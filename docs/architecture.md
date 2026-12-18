@@ -1326,7 +1326,7 @@ desktop sees one normal window with one taskbar entry.
 |---|---|
 | Core bar service (`app/core/src/profileBar/`) | Keeps the member order, the active member and whether the group is shown, in process memory, because they describe this core's own engines. It runs the switch, reads the event ring of each engine and serves `GET /api/profile-bar`. |
 | Bar page (`app/ui/src/profileBar/`) | The page at `/profile-bar?host=<profile id>`. It polls `GET /api/profile-bar` and draws the tabs. The menus and the hover card load `/profile-bar/pop` in a bubble of the engine. |
-| Engine | `setOneWindow` adds the bar view on the dock side of each normal window and gives every window the app id `antidetect-lw-profiles`. `setDesktopPresence` takes the engine off the desktop and back. `getWindowBounds`, `setWindowBounds` and `activateWindow` carry a switch. `readProfileBarKeys` reports the switch keys and the window events (`contracts/src/engine-ipc.md`). |
+| Engine | `setOneWindow` adds the bar view on the dock side of each normal window and gives every window one app id: on Linux one per group size, with a desktop entry and a count icon that the core writes, else `antidetect-lw-profiles`. `setDesktopPresence` takes the engine off the desktop and back. `getWindowBounds`, `setWindowBounds` and `activateWindow` carry a switch. `readProfileBarKeys` reports the switch keys and the window events (`contracts/src/engine-ipc.md`). |
 | Desktop shell | Long-polls `GET /api/shell/requests` and brings the home screen to the front on a `showMain` request. The tray item Show profiles posts `POST /api/profile-bar/show`. |
 
 ### The bar view

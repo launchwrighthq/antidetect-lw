@@ -183,7 +183,7 @@ export interface CoreHarnessOptions {
   // a hidden launch takes the private screen and no gap exists.
   hiddenDisplays?: HiddenDisplays;
   // Builds the profile bar, as buildCore does, with these desktop parts.
-  profileBar?: Pick<ProfileBarDeps, "env" | "log" | "keyWaitMs">;
+  profileBar?: Pick<ProfileBarDeps, "env" | "log" | "keyWaitMs" | "appIdFor">;
   // The engine arguments of every launch, such as a --fake-engine- switch.
   engineArgs?: readonly string[];
   proxy?: ProxyHarnessOptions;

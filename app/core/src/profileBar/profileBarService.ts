@@ -4,14 +4,15 @@
 // route, the tray, the keys and a person's launch or show. No agent call does (D11).
 // The state describes this core's own engines on this desktop, so it stays in process memory.
 
-import type {
-  ProfileBarDock,
-  ProfileBarKeyEvent,
-  ProfileBarNotice,
-  ProfileBarState,
-  ProfileBarStep,
-  ShellRequestsResult,
-  WindowMode,
+import {
+  ONE_WINDOW_APP_ID,
+  type ProfileBarDock,
+  type ProfileBarKeyEvent,
+  type ProfileBarNotice,
+  type ProfileBarState,
+  type ProfileBarStep,
+  type ShellRequestsResult,
+  type WindowMode,
 } from "@antidetect/contracts";
 import { conflict, HttpError } from "../errors.ts";
 import type { LaunchedSession, LaunchRequest, SessionManager } from "../sessionManager.ts";
@@ -31,6 +32,9 @@ export interface ProfileBarDeps {
   inSync: (profileId: string) => boolean;
   // The core's HTTP port for the barUrl of setOneWindow.
   corePort: () => number | null;
+  // The app id of the members from the profile ids of the group. Linux gives each group size its
+  // own taskbar icon. Default: ONE_WINDOW_APP_ID for every group.
+  appIdFor?: (profileIds: readonly string[]) => Promise<string>;
   // With WAYLAND_DISPLAY set, a person's switch waits for the activation token of the input.
   env: NodeJS.ProcessEnv;
   log?: (line: string) => void;
@@ -113,7 +117,15 @@ export function createProfileBarService(deps: ProfileBarDeps): ProfileBarService
     log,
     ...(deps.keyWaitMs === undefined ? {} : { waitMs: deps.keyWaitMs }),
   });
-  const members = createBarMembers({ group, keys, moves, dock: deps.dock, corePort: deps.corePort, log });
+  const members = createBarMembers({
+    group,
+    keys,
+    moves,
+    dock: deps.dock,
+    corePort: deps.corePort,
+    appIdFor: deps.appIdFor ?? (async () => ONE_WINDOW_APP_ID),
+    log,
+  });
 
   function background(what: string, work: () => Promise<unknown>): void {
     work().catch((error: unknown) => log(`profile bar: ${what} failed: ${errorText(error)}`));
@@ -121,6 +133,12 @@ export function createProfileBarService(deps: ProfileBarDeps): ProfileBarService
 
   function inChain(what: string, work: () => Promise<unknown>): void {
     background(what, () => moves.serial(work));
+  }
+
+  // After a member joined or left: the app id follows the group, then one member is on the desktop.
+  async function settle(): Promise<void> {
+    await members.identify();
+    await moves.settle();
   }
 
   function state(): ProfileBarState {
@@ -202,6 +220,7 @@ export function createProfileBarService(deps: ProfileBarDeps): ProfileBarService
   async function join(session: LaunchedSession, showWith: { token: string | undefined } | null): Promise<void> {
     if (deps.sessions.get(session.profileId) !== session || !oneWindow()) return;
     const joined = await members.join(session);
+    await members.identify();
     if (joined && showWith && group.member(session.profileId)) await moves.show(session, showWith.token);
     else await moves.settle();
   }
@@ -230,7 +249,7 @@ export function createProfileBarService(deps: ProfileBarDeps): ProfileBarService
           log(`profile bar: the join of profile ${session.profileId} failed: ${errorText(error)}`);
         }
       }
-      await moves.settle();
+      await settle();
     });
   }
 
@@ -317,7 +336,7 @@ export function createProfileBarService(deps: ProfileBarDeps): ProfileBarService
         });
         inChain("the sync start", async () => {
           for (const session of leaving) await members.leave(session, true);
-          await moves.settle();
+          await settle();
         });
         return;
       }
@@ -364,6 +383,7 @@ export function createProfileBarService(deps: ProfileBarDeps): ProfileBarService
       group.setOnDesktop(id, false);
       inChain(`the hide of profile ${id}`, async () => {
         await members.leave(session, false);
+        await members.identify();
         const next = wasShown ? neighbour(id) : undefined;
         if (next) await moves.show(next, tokens.take());
         else await moves.settle();
@@ -374,6 +394,7 @@ export function createProfileBarService(deps: ProfileBarDeps): ProfileBarService
       const wasShown = oneWindow() && group.lastShownId === profileId && !group.hidden;
       tabs.set(profileId, "stopped");
       inChain(`the group after the exit of profile ${profileId}`, async () => {
+        await members.identify();
         const next = wasShown ? neighbour(profileId) : undefined;
         if (!next) return moves.settle();
         await Promise.race([keys.whenEnded(profileId), sleep(EXIT_EVENT_WAIT_MS)]);
@@ -384,7 +405,7 @@ export function createProfileBarService(deps: ProfileBarDeps): ProfileBarService
     sessionEnded(profileId) {
       if (tabs.find(profileId)?.state !== "stopped") tabs.remove(profileId);
       group.forget(profileId);
-      if (oneWindow()) inChain(`the group after the end of profile ${profileId}`, () => moves.settle());
+      if (oneWindow()) inChain(`the group after the end of profile ${profileId}`, settle);
     },
   };
 }

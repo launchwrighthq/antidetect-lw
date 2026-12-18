@@ -13,7 +13,7 @@ import { fakeBarInput, fakeDesktopPresence, fakeExiting, fakeOneWindow, fakePers
 import { createToolDispatcher, type ToolDispatcher } from "@antidetect/mcp";
 import { ONE_WINDOW_APP_ID, type InputEvent, type KeyModifier, type ProfileBarState, type ShellRequestsResult } from "@antidetect/contracts";
 import { CoreApi, profileLifecycle, profileNameReader, sessionResolver, type ProfileSummary } from "../src/index.ts";
-import { createProfileBarService } from "../src/profileBar/profileBarService.ts";
+import { createProfileBarService, type ProfileBarDeps } from "../src/profileBar/profileBarService.ts";
 import { requestJson, startCoreHarness, waitFor, type CoreHarness, type CoreHarnessOptions } from "./support/coreHarness.ts";
 
 interface EngineCall {
@@ -51,11 +51,18 @@ describe("one-window group", () => {
     };
   }
 
-  async function start(options: Pick<CoreHarnessOptions, "engineArgs"> & { env?: NodeJS.ProcessEnv } = {}): Promise<CoreHarness> {
+  async function start(
+    options: Pick<CoreHarnessOptions, "engineArgs"> & { env?: NodeJS.ProcessEnv } & Pick<ProfileBarDeps, "appIdFor"> = {},
+  ): Promise<CoreHarness> {
     harness = await startCoreHarness(dir, undefined, {
       wrapEngineHost: recordingHost,
       ...(options.engineArgs ? { engineArgs: options.engineArgs } : {}),
-      profileBar: { env: options.env ?? {}, log: (line) => void logs.push(line), keyWaitMs: 2000 },
+      profileBar: {
+        env: options.env ?? {},
+        log: (line) => void logs.push(line),
+        keyWaitMs: 2000,
+        ...(options.appIdFor ? { appIdFor: options.appIdFor } : {}),
+      },
     });
     return harness;
   }
@@ -256,6 +263,23 @@ describe("one-window group", () => {
       [second, "setDesktopPresence", { onDesktop: true }],
     ]);
     expect(await shownOf([first, second])).toEqual([first, second]);
+  });
+
+  it("Taskbar icon: the app id follows the group, and each member gets the new one", async () => {
+    await start({ appIdFor: async (ids) => (ids.length === 1 ? `own-${ids[0]}` : `group-${ids.length}`) });
+    await setMode("one-window");
+    const ids = [await profile("First"), await profile("Second"), await profile("Third")];
+    for (const id of ids) await personLaunch(id);
+    await quiet();
+    for (const id of ids) expect((await fakeOneWindow(await socket(id))).appId).toBe("group-3");
+
+    expect((await post(`/api/profiles/${ids[2]}/stop`, undefined, UI)).status).toBe(200);
+    await quiet();
+    for (const id of ids.slice(0, 2)) expect((await fakeOneWindow(await socket(id))).appId).toBe("group-2");
+
+    expect((await post(`/api/profiles/${ids[1]}/stop`, undefined, UI)).status).toBe(200);
+    await quiet();
+    expect(await fakeOneWindow(await socket(ids[0]!))).toMatchObject({ enabled: true, appId: `own-${ids[0]}` });
   });
 
   it("Core restart: a new profile bar service with two members on the desktop keeps the focused one", async () => {

@@ -1,8 +1,9 @@
 // Launch one profile through the core HTTP API. A profile's desktop entry runs it
 // when the user clicks the profile in the dock or in Activities (spec R59, A28).
 // A 409 means the profile already runs, so its window is open: that is success.
+// The entry of a one-window group passes --profile-bar, which shows the group.
 //
-//   node launch-profile.mjs <profileId> <coreUrl>
+//   node launch-profile.mjs <profileId | --profile-bar> <coreUrl>
 
 import { spawn } from "node:child_process";
 
@@ -31,15 +32,14 @@ function reasonOf(text, status) {
 }
 
 if (!profileId) {
-  process.stderr.write("usage: launch-profile.mjs <profileId> <coreUrl>\n");
+  process.stderr.write("usage: launch-profile.mjs <profileId | --profile-bar> <coreUrl>\n");
   process.exit(2);
 }
 
 let response;
 try {
-  response = await fetch(new URL(`/api/profiles/${encodeURIComponent(profileId)}/launch`, coreUrl), {
-    method: "POST",
-  });
+  const path = profileId === "--profile-bar" ? "/api/profile-bar/show" : `/api/profiles/${encodeURIComponent(profileId)}/launch`;
+  response = await fetch(new URL(path, coreUrl), { method: "POST" });
 } catch (error) {
   fail(`The app is not running at ${coreUrl}. Open Antidetect LW and try again. (${error.message})`);
 }

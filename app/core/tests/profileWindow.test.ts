@@ -8,6 +8,8 @@ import { engineWindowArgs } from "@antidetect/engine-host";
 import { hiddenScreen, profileWindow, viewportEstimate } from "../src/profileWindow.ts";
 import {
   desktopExecArg,
+  linuxGroupAppId,
+  linuxGroupClass,
   linuxWindowClass,
   removeLinuxWindowIcon,
   writeLinuxWindowIcon,
@@ -107,6 +109,27 @@ describe("the Linux window icon", () => {
 
     await removeLinuxWindowIcon(alpha.id, paths);
     await expect(stat(join(paths.applicationsDir, `${windowClass}.desktop`))).rejects.toThrow();
+  });
+
+  it("gives a group of one its profile's class, and a larger group a hidden entry with the member count", async () => {
+    dir = await mkdtemp(join(tmpdir(), "antidetect-icon-"));
+    const paths = { iconDir: join(dir, "icons"), applicationsDir: join(dir, "applications") };
+    expect(await linuxGroupAppId([alpha.id], paths, launcher)).toBe(linuxWindowClass(alpha.id));
+
+    const ids = (count: number) => Array.from({ length: count }, (_, index) => `profile-${index}`);
+    const pair = await linuxGroupAppId(ids(2), paths, launcher);
+    expect(pair).toBe("antidetect-lw-profiles-2");
+    const entry = await readFile(join(paths.applicationsDir, `${pair}.desktop`), "utf8");
+    expect(entry).toContain("\nNoDisplay=true\n");
+    expect(entry).toContain(`\nStartupWMClass=${pair}\n`);
+    expect(entry).toContain("Exec=/usr/bin/node /opt/antidetect-lw/bin/launch-profile.mjs --profile-bar http://127.0.0.1:4765\n");
+    const svg = await readFile(join(paths.iconDir, `${pair}.svg`), "utf8");
+    expect(svg).toContain(">2</text>");
+    expect(svg).toContain("data:image/png;base64,");
+
+    const many = await linuxGroupAppId(ids(12), paths, launcher);
+    expect(many).toBe(linuxGroupClass(10));
+    expect(await readFile(join(paths.iconDir, `${many}.svg`), "utf8")).toContain(">9+</text>");
   });
 
   it("quotes Exec arguments by the Desktop Entry rules", () => {

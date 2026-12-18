@@ -554,7 +554,7 @@ The core reads `onDesktop` to keep exactly one member on the desktop.
 | `enabled` | `true` to show the bar, `false` to remove it. |
 | `barUrl` | The page of the bar view: `http://127.0.0.1:<core port>/profile-bar?host=<profile id>`. |
 | `dock` | `bottom`, `top`, `left` or `right` (`PROFILE_BAR_DOCKS`). |
-| `appId` | The app id of every window: `antidetect-lw-profiles` (`ONE_WINDOW_APP_ID`). |
+| `appId` | The app id of every window. On Linux the core sends `antidetect-lw-profiles-<n>` for a group of n members (`-many` past 9), and the profile's own class for a group of one. On other systems it sends `antidetect-lw-profiles` (`ONE_WINDOW_APP_ID`). |
 
 With `enabled: true`, `barUrl`, `dock` and `appId` are required, and a missing or empty one fails
 with `invalid_params`. A later call replaces them, and a new `dock` moves the bar at once. The bar
@@ -562,7 +562,9 @@ is a view on the dock side of the page area: 40 px high at the bottom or the top
 (`PROFILE_BAR_HEIGHT`), 200 px wide at the left or the right (`PROFILE_BAR_SIDE_WIDTH`). A popup
 window, an app window and a DevTools window get no bar. On Linux every window takes `appId` as its
 Wayland app id and X11 `WM_CLASS`, on Windows as its AppUserModelID, and on Linux it draws Chrome's
-classic frame and buttons. `enabled: false` removes the bar, the app id and the frame pin.
+classic frame and buttons. An X11 window also names its desktop entry in `_KDE_NET_WM_DESKTOP_FILE`
+with each class change, so KWin keeps no entry of an earlier class. `enabled: false` removes the
+bar, the app id and the frame pin. A later call with another `appId` changes the app id at once.
 
 The bar view runs in an off-the-record profile of its own. It has no extension and no proxy, and it
 is no CDP or automation target, so `listTabs` does not list it. `outerWidth`, `outerHeight`,

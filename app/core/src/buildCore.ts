@@ -41,6 +41,7 @@ import { withProfileJoin } from "./deviceRowProfiles.ts";
 import {
   defaultLinuxProfileLauncher,
   defaultLinuxWindowIconPaths,
+  linuxGroupAppId,
   linuxWindowClass,
   removeLinuxWindowIcon,
   writeLinuxWindowIcon,
@@ -424,6 +425,7 @@ export async function buildCoreParts(config: CoreConfig): Promise<CoreServiceDep
     relaunch: (profileId) => new CoreApi(context).launchProfile(profileId, "visible", true, false, "ui"),
     inSync: (profileId) => sync.roleOf(profileId) !== undefined,
     corePort: listenPort.get,
+    ...(iconPaths ? { appIdFor: (profileIds: readonly string[]) => linuxGroupAppId(profileIds, iconPaths, launcher) } : {}),
     env: process.env,
   });
   context.profileBar = profileBar;

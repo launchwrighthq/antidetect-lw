@@ -7,8 +7,7 @@
 // F11 toggles full screen (home-layout spec 2.2, fullscreen.rs). A page brings this window to the
 // front with a navigation too (show_main.rs), and the core asks for it when a profile bar asks for
 // the home screen (shell_requests.rs). Before the home page asks the core to show a profile, it
-// takes an activation token with a navigation (activation_token.rs). The hidden desktop entry of the
-// one-window profile windows gives their taskbar entry the app icon (panel_entry.rs).
+// takes an activation token with a navigation (activation_token.rs).
 //
 // A tray keeps the app in the background: closing the window hides it, the core
 // keeps profiles running, and the tray reopens the window (tray.rs). A "Start at
@@ -21,7 +20,6 @@ use tauri_plugin_autostart::{ManagerExt, MacosLauncher};
 mod activation_token;
 mod downloads;
 mod fullscreen;
-mod panel_entry;
 mod shell_requests;
 mod show_main;
 mod tray;
@@ -133,9 +131,6 @@ pub fn run() {
             apply_autostart_from_core(app.handle());
             tray::build(app.handle(), &target)?;
             shell_requests::start(app.handle(), &target)?;
-            if let Err(error) = panel_entry::write_entry() {
-                eprintln!("antidetect-lw-shell: the profile windows get no app icon of their own: {error}");
-            }
 
             Ok(())
         })
