@@ -183,6 +183,31 @@ STOCK = {
         "  Profile* profile = const_cast<Profile*>(browser->GetProfile());\n"
         "}\n"
     ),
+    one_window.X11_WINDOW: (
+        '#include "ui/ozone/platform/x11/x11_window.h"\n'
+        "\n"
+        "namespace {\n"
+        "x11::Window GetWindowFromEvent(const x11::Event& xev) {\n"
+        "  return x11::Window::None;\n"
+        "}\n"
+        "\n"
+        "}  // namespace\n"
+        "\n"
+        "void X11Window::Initialize(PlatformWindowInitProperties properties) {\n"
+        "  if (!properties.wm_class_name.empty() || !properties.wm_class_class.empty()) {\n"
+        "    SetWindowClassHint(&connection_.get(), xwindow_, properties.wm_class_name,\n"
+        "                       properties.wm_class_class);\n"
+        "  }\n"
+        "}\n"
+        "\n"
+        "void X11Window::SetWindowClass(const std::string& wm_class_name,\n"
+        "                               const std::string& wm_class_class,\n"
+        "                               const std::string& wayland_app_id) {\n"
+        "  SetWindowClassHint(&connection_.get(), xwindow_, wm_class_name,\n"
+        "                     wm_class_class);\n"
+        "  connection_->Flush();\n"
+        "}\n"
+    ),
 }
 
 # One text per edit that the run must leave exactly once in its file.
@@ -221,6 +246,9 @@ EDITS = {
     one_window.PROPERTY_MANAGER_WIN + ".cc": [
         one_window.STATE_INCLUDE, "antidetect_one_window_subscription_ = ",
         "ui::win::SetAppIdForWindow("],
+    one_window.X11_WINDOW: ["void SetAntidetectDesktopFile(",
+                            "                             properties.wm_class_class);\n  }\n",
+                            "  SetAntidetectDesktopFile(connection_.get(), xwindow_, wm_class_class);\n"],
 }
 
 
@@ -299,6 +327,17 @@ class IntegrateOneWindowTest(unittest.TestCase):
         direct = network.index("CreateDirect()")
         self.assertLess(network.index("IsProfileBarProfile(profile_)"), direct)
         self.assertLess(direct, network.index("AddToNetworkContextParams"))
+
+    def test_the_x11_window_names_its_desktop_entry_with_each_class(self):
+        window = self.integrate()[one_window.X11_WINDOW]
+        helper = window.index("void SetAntidetectDesktopFile(")
+        self.assertLess(helper, window.index("}  // namespace"))
+        self.assertIn('starts_with("antidetect-lw-")', window)
+        self.assertIn("DeleteProperty(window, atom)", window)
+        init = window[window.index("X11Window::Initialize"):window.index("X11Window::SetWindowClass")]
+        self.assertLess(init.index("SetWindowClassHint"), init.index("SetAntidetectDesktopFile"))
+        change = window[window.index("X11Window::SetWindowClass"):]
+        self.assertLess(change.index("SetAntidetectDesktopFile"), change.index("Flush()"))
 
 
 if __name__ == "__main__":

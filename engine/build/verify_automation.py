@@ -2643,6 +2643,13 @@ def wm_class(window):
     return re.findall(r'"([^"]*)"', x11_property(window, "WM_CLASS"))
 
 
+def desktop_file(window):
+    """The desktop entry that _KDE_NET_WM_DESKTOP_FILE names, or None."""
+    found = re.findall(r'"([^"]*)"', x11_property(window,
+                                                  "_KDE_NET_WM_DESKTOP_FILE"))
+    return found[0] if found else None
+
+
 def engine_window(x11, pid, timeout=10):
     """The one client window of the engine pid on the private display."""
     deadline = time.time() + timeout
@@ -2888,6 +2895,9 @@ def one_window_windowed(run, engine, client, x11, profile, proxy):
     window = presence_round_trip(client, x11, engine.pid)
     expect(ONE_WINDOW_APP_ID in wm_class(window),
            "the member window has WM_CLASS %r" % wm_class(window))
+    expect(desktop_file(window) == ONE_WINDOW_APP_ID,
+           "the member window names the desktop entry %r" %
+           desktop_file(window))
     cursor = expect_bar_click(run, engine, client, x11, cursor)
     expect_closes_kept(run, engine, client, x11, cursor)
     client.call("navigate", {"url": run.input_url})
@@ -2900,6 +2910,9 @@ def one_window_windowed(run, engine, client, x11, profile, proxy):
     expect(ONE_WINDOW_APP_ID not in wm_class(window),
            "the window keeps the app id off one-window mode: %r" %
            wm_class(window))
+    expect(desktop_file(window) != ONE_WINDOW_APP_ID,
+           "the window keeps the desktop entry of the group off one-window "
+           "mode: %r" % desktop_file(window))
     print("NOTE one_window_bar: docks, page values, isolation, app id, bar "
           "click and close paths checked on the private X11 display with %s"
           % url)

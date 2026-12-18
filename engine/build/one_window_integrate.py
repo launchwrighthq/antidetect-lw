@@ -47,6 +47,7 @@ BROWSER_WIDGET = FRAME + "browser_widget.cc"
 FRAME_FACTORY = FRAME + "browser_frame_view_factory_views.cc"
 LINUX_UI_GETTER = "chrome/browser/ui/views/chrome_browser_main_extra_parts_views_linux.cc"
 PROPERTY_MANAGER_WIN = FRAME + "browser_window_property_manager_win"
+X11_WINDOW = "ui/ozone/platform/x11/x11_window.cc"
 
 
 def sources(tree):
@@ -309,6 +310,50 @@ def linux_window_identity(tree):
     )
 
 
+def x11_desktop_file(tree):
+    # On X11, KWin picks the desktop entry of a window once, when it
+    # maps the window, unless _KDE_NET_WM_DESKTOP_FILE names the entry. A
+    # member maps again each time it comes back on the desktop, so the window
+    # names the entry of its class each time the class changes.
+    tree.insert_after(
+        X11_WINDOW,
+        "  return x11::Window::None;\n}\n",
+        "\n"
+        "// Antidetect LW: KWin reads the desktop entry of an X11 window when it\n"
+        "// maps the window, and reads this property again on each change. A class\n"
+        "// of another program clears it, so the desktop falls back to WM_CLASS.\n"
+        "void SetAntidetectDesktopFile(x11::Connection& connection,\n"
+        "                              x11::Window window,\n"
+        "                              const std::string& wm_class_class) {\n"
+        "  const x11::Atom atom = connection.GetAtom(\"_KDE_NET_WM_DESKTOP_FILE\");\n"
+        "  if (wm_class_class.starts_with(\"antidetect-lw-\")) {\n"
+        "    connection.SetStringProperty(window, atom,\n"
+        "                                 connection.GetAtom(\"UTF8_STRING\"),\n"
+        "                                 wm_class_class);\n"
+        "  } else {\n"
+        "    connection.DeleteProperty(window, atom);\n"
+        "  }\n"
+        "}\n",
+        marker="void SetAntidetectDesktopFile(",
+    )
+    tree.insert_after(
+        X11_WINDOW,
+        "    SetWindowClassHint(&connection_.get(), xwindow_, properties.wm_class_name,\n"
+        "                       properties.wm_class_class);\n",
+        "    SetAntidetectDesktopFile(connection_.get(), xwindow_,\n"
+        "                             properties.wm_class_class);\n",
+        marker="SetAntidetectDesktopFile(connection_.get(), xwindow_,\n"
+        "                             properties.wm_class_class);",
+    )
+    tree.insert_after(
+        X11_WINDOW,
+        "  SetWindowClassHint(&connection_.get(), xwindow_, wm_class_name,\n"
+        "                     wm_class_class);\n",
+        "  SetAntidetectDesktopFile(connection_.get(), xwindow_, wm_class_class);\n",
+        marker="SetAntidetectDesktopFile(connection_.get(), xwindow_, wm_class_class);",
+    )
+
+
 def linux_classic_theme(tree):
     # D7: the classic NativeTheme, no GTK or Qt theme supplier, Chrome's frame
     # buttons, and no toolkit theme for the menus and bubbles of the window.
@@ -419,5 +464,6 @@ def integrate(tree):
     page_window_rect(tree)
     bar_isolation(tree)
     linux_window_identity(tree)
+    x11_desktop_file(tree)
     linux_classic_theme(tree)
     windows_app_id(tree)
