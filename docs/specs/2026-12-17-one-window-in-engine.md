@@ -108,7 +108,7 @@ When this spec is implemented, the earlier spec takes the status `superseded-by`
 | D1 | Each normal browser window of a group member shows the bar as a view on its dock side, beside the page, as docked developer tools sit (2.2). | The bar is part of the window, so the desktop moves, stacks and minimizes them together. | A separate bar window (today): each desktop needs its own glue, and it drifts. A native C++ bar: it rewrites the React bar. |
 | D2 | One member is on the desktop, the active one. Every other member is off the desktop through `setDesktopPresence`, and its pages keep drawing (2.3). | The live move is built and checked on Linux, Windows and macOS. An agent keeps working in a profile behind. | Covered windows behind the active one (today): N taskbar entries and stacking fights. Minimize: a minimized window on Wayland stalls. |
 | D3 | A switch reads the bounds and state of the window on the desktop, gives them to the chosen member, shows it with the activation token of the person's input, then takes the old member off (2.4). | Show before hide leaves no empty frame. The new window takes the same place. | Hide first: the desktop shows a gap. A stored group rectangle: a second copy that drifts. |
-| D4 | Every member window uses one app id, `antidetect-lw-profiles`, in One window mode (2.5). | The one taskbar entry keeps its icon and its place across a switch. | The per-profile class: the entry jumps on each switch. |
+| D4 | Every member window uses one app id in One window mode (2.5). On Linux the app id names the group size, and a group of one keeps its profile's class (A5). | The one taskbar entry keeps its icon and its place across a switch. | The per-profile class for every group: the entry jumps on each switch. |
 | D5 | Minimize, maximize, move and resize are the window's own controls. The core keeps no minimize or geometry state of the group (2.6). | The desktop owns that state, so no copy can drift. | Buttons on the bar (today): they copy the native ones. |
 | D6 | A close of the window hides the group: every member goes off the desktop and keeps running. The tray item Show profiles and the running badge bring the group back (2.6, Q1). | The person keeps the agents' work. | Close stops the active profile: a close by habit loses a session. |
 | D7 | On Linux in One window, every member window draws Chrome's own frame and buttons with the classic theme. The engine does not write the profile's theme setting (2.7). | Every window of the group looks the same. Separate windows keeps the person's choice. | Keep each profile's theme: two button styles in one group. |
@@ -179,11 +179,25 @@ the desktop picks the place (`positioned: false`). A Linux host that runs the en
 
 ### 2.5 The taskbar entry (D4)
 
-In One window, each member window takes the app id `antidetect-lw-profiles`: the Wayland app id and
-the X11 `WM_CLASS` on Linux, the AppUserModelID on Windows. The engine sets it while the window is
-off the desktop, so the change takes effect at the next show. The shell keeps the hidden desktop
-entry of that id, so the desktop shows the app icon. The entry title is the page title of the active
-member, as for any browser window.
+In One window, each member window takes one app id: the Wayland app id and the X11 `WM_CLASS` on
+Linux, the AppUserModelID on Windows. The entry title is the page title of the active member, as for
+any browser window.
+
+| Group | App id on Linux | Taskbar icon on Linux |
+|---|---|---|
+| One member | The profile's own class, `antidetect-lw-<id8>` | The profile icon, as in Separate windows |
+| 2 to 9 members | `antidetect-lw-profiles-<n>` | The browser emblem with a badge of n |
+| 10 or more | `antidetect-lw-profiles-many` | The browser emblem with a badge `9+` |
+
+The core writes a hidden desktop entry and an SVG icon for each group size, beside the profile
+entries. The entry command shows the group, as the tray item Show profiles does. When a member joins
+or leaves, the core sends `setOneWindow` again with the new app id to each member. Windows and macOS
+keep the one app id `antidetect-lw-profiles`.
+
+An X11 window names its entry in `_KDE_NET_WM_DESKTOP_FILE` with each class change. KWin picks the
+entry of an X11 window once, when it maps the window, and a member maps again at each show. Without
+the property, a window that was shown in the group kept the group entry after the mode went off
+(A6).
 
 On macOS each engine process has its own Dock icon. The active member has one, and the members off
 the desktop have none (agent display spec 2.3). A switch can move the Dock icon. Risk 3.5 says so.
@@ -283,7 +297,7 @@ keep their keys and values, so no migration runs. The dock side moves to the rig
 |---|---|
 | The bar window, its poll and its window state route | `app/shell/src-tauri/src/profile_bar.rs`, `profile_bar/watch.rs`, `report.rs`, `native.rs`, `GET /api/profile-bar/window` |
 | The input region | `profile_bar/input_region.rs`, `app/ui/src/profileBar/useInputRegion.ts` |
-| The Wayland app id of the strip | `profile_bar/panel_entry.rs` keeps only the desktop entry of 2.5 |
+| The Wayland app id of the strip and the shell's group entry | `profile_bar/panel_entry.rs` and the later `panel_entry.rs`: the core writes the entries of 2.5 (A5) |
 | The group frames | `kwinGroupScript.ts`, `kwinGroupFrame.ts`, `relayGroupFrame.ts`, `groupFrame.ts`, `groupGeometry.ts`, `windowGroup.ts`, `frameBodies.ts`, `barFrame.ts` |
 | The frame buttons and the pop height | `FrameButtons.tsx`, `usePopHeight.ts` |
 | Engine methods | `setWindowOwner`, `setTaskbarPresence`, `setWindowState`, `window_group*.cc` |
@@ -456,6 +470,8 @@ wide. Its arrow now follows the half of the bar that holds the anchor.
 | A2 | The running badge of the home screen shows the group with its bar (user, 2026-12-17: "clicking in antidetect on "running" badge brings window without sidebar"). |
 | A3 | Minimize and restore keep the group whole: no lost icon, no lost tray entry, no profile window grouped under the main app icon (user, 2026-12-17). |
 | A4 | Every profile window of the group has the same window buttons (user, 2026-12-17: "1 tab has these icons [...] - one these"). |
+| A5 | The group's taskbar icon is the browser icon with the number of profiles, and a group of one shows its profile icon (user, 2026-12-18: "I propose for one-window have icon like chrome + some number instead of profile icon there in the bottom? when its separated it becomes single icon"; a group of one: "Its own profile icon"). |
+| A6 | After the mode goes off, each window shows its own profile icon (user, 2026-12-18: "when separation is done , 1 window is left with box icon, not browser icon"). |
 
 ## 5. Done means
 
@@ -464,7 +480,7 @@ wide. Its arrow now follows the half of the bar that holds the anchor.
 | D1 | Each normal window of a member shows the bar on its dock side, 40 px high at the bottom or top and 200 px wide at the left or right, beside the page. | Engine checks of 3.3, and L1. | merged |
 | D2 | At most one member is on the desktop. The others are off it, and their pages keep drawing. | Core tests of 3.3, and L1. | merged |
 | D3 | A switch gives the new member the bounds and state of the old one, shows it, then takes the old one off. | A core test of the call order, and L1. | merged |
-| D4 | The group has one taskbar, panel or switcher entry, with the app id `antidetect-lw-profiles` on Linux and Windows. | L1 and L4. | merged |
+| D4 | The group has one taskbar, panel or switcher entry: one app id per group size on Linux, `antidetect-lw-profiles` on Windows. | L1 and L4. | merged |
 | D5 | Minimize, restore, maximize, move and resize use the window's own controls. The core keeps no minimize or geometry state of the group. | Core tests, and L1. | merged |
 | D6 | Each close path of 2.6 hides the group and stops no profile. Show profiles and the running badge bring it back. | Core and engine checks, and L1. | merged |
 | D7 | On Linux in One window, every member window draws Chrome's frame and buttons with the classic theme, whatever the profile's theme. Separate windows keeps the profile's theme. | An engine check with a GTK theme profile, and L1. | merged |
@@ -481,6 +497,8 @@ wide. Its arrow now follows the half of the bar that holds the anchor.
 | A2 | The running badge of a member shows the group with that member and its bar. | A core test, and L1. | merged |
 | A3 | After minimize and restore, the group has its one entry, the tray item works, and no member joins the main app's entry. | L1. | merged |
 | A4 | Two members with different theme settings show the same window buttons. | L1 with one GTK theme profile and one classic profile. | merged |
+| A5 | On Linux the group's one taskbar entry shows the browser emblem with the member count, the count follows joins and leaves, and a group of one shows its profile icon. | A core test of the app id per group size, a unit test of the entries, and a KDE check on the laptop. | merged |
+| A6 | After the mode goes off, every former member has its own profile entry and icon, also a window that was shown in the group. | The engine check of `_KDE_NET_WM_DESKTOP_FILE`, and the KWin window list on the laptop. | merged |
 | R1 | `engine-ipc.md`, `docs/architecture.md` and the MCP tool text describe the new behavior. | Read the documents. | merged |
 | R2 | L1 passes in a private KDE session with X11 engines. | The run log with the KWin window list per step. | merged |
 | R3 | The engine release with `setOneWindow` builds on Linux, Windows and macOS and passes the engine checks of 3.3. | CI and build host logs. | merged |
