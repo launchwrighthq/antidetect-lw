@@ -1,0 +1,101 @@
+{
+  "country": "TW",
+  "language": "zh",
+  "searchEngine": "https://www.google.com.tw/",
+  "searchTerms": [
+    "明天天氣 台北",
+    "中華職棒 戰績",
+    "滷肉飯 做法",
+    "高鐵 時刻表",
+    "國定假日",
+    "週末 去哪玩",
+    "籃球 比分",
+    "今晚 電視節目",
+    "牛肉麵 食譜",
+    "油價",
+    "台北 美食"
+  ],
+  "sites": [
+    {
+      "url": "https://udn.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://news.ltn.com.tw/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.cna.com.tw/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.ettoday.net/",
+      "theme": "news"
+    },
+    {
+      "url": "https://news.pts.org.tw/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.cwa.gov.tw/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://zh.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.momoshop.com.tw/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://24h.pchome.com.tw/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://sports.ltn.com.tw/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://sports.ettoday.net/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://icook.tw/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.thsrc.com.tw/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.atmovies.com.tw/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.ithome.com.tw/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.techbang.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.storm.mg/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.setn.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.nownews.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.pxmart.com.tw/",
+      "theme": "shopping"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

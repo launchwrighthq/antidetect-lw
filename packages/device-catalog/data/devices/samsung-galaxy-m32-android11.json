@@ -1,0 +1,266 @@
+{
+  "id": "samsung-galaxy-m32-android11",
+  "label": "Samsung Galaxy M32",
+  "class": "mobile",
+  "platform": "Android",
+  "source": "browserstack real device Samsung Galaxy M32 Android 11.0 (observed Chrome 152.0.7977.54), collected 2026-11-19",
+  "device": {
+    "navigator": {
+      "platform": "Linux armv81",
+      "vendor": "Google Inc.",
+      "hardwareConcurrency": 8,
+      "deviceMemory": 4,
+      "languages": [
+        "en-US",
+        "en"
+      ],
+      "maxTouchPoints": 5,
+      "userAgentData": {
+        "mobile": true,
+        "model": "SM-M326B",
+        "platform": "Android",
+        "platformVersion": "11.0.0",
+        "architecture": "",
+        "bitness": "",
+        "wow64": false
+      }
+    },
+    "screen": {
+      "width": 385,
+      "height": 854,
+      "availWidth": 385,
+      "availHeight": 854,
+      "colorDepth": 24,
+      "pixelDepth": 24,
+      "devicePixelRatio": 1.875,
+      "orientation": {
+        "angle": 0,
+        "type": "portrait-primary"
+      }
+    },
+    "webgl": {
+      "unmaskedVendor": "ARM",
+      "unmaskedRenderer": "Mali-G57 MC3",
+      "parameters": {
+        "ALIASED_LINE_WIDTH_RANGE": [
+          1,
+          4095.9375
+        ],
+        "ALIASED_POINT_SIZE_RANGE": [
+          1,
+          1024
+        ],
+        "ALPHA_BITS": 8,
+        "BLUE_BITS": 8,
+        "DEPTH_BITS": 24,
+        "GREEN_BITS": 8,
+        "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 48,
+        "MAX_CUBE_MAP_TEXTURE_SIZE": 4096,
+        "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+        "MAX_RENDERBUFFER_SIZE": 8192,
+        "MAX_TEXTURE_IMAGE_UNITS": 16,
+        "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+        "MAX_TEXTURE_SIZE": 4096,
+        "MAX_VARYING_VECTORS": 31,
+        "MAX_VERTEX_ATTRIBS": 16,
+        "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 16,
+        "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+        "MAX_VIEWPORT_DIMS": [
+          8192,
+          8192
+        ],
+        "RED_BITS": 8,
+        "SAMPLES": 4,
+        "SAMPLE_BUFFERS": 1,
+        "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+        "STENCIL_BITS": 0,
+        "SUBPIXEL_BITS": 4,
+        "VERSION": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+        "MAX_3D_TEXTURE_SIZE": 4096,
+        "MAX_ARRAY_TEXTURE_LAYERS": 256,
+        "MAX_COLOR_ATTACHMENTS": 4,
+        "MAX_COMBINED_UNIFORM_BLOCKS": 60,
+        "MAX_DRAW_BUFFERS": 4,
+        "MAX_ELEMENT_INDEX": 2147483647,
+        "MAX_FRAGMENT_UNIFORM_COMPONENTS": 4096,
+        "MAX_SAMPLES": 4,
+        "MAX_SERVER_WAIT_TIMEOUT": 0,
+        "MAX_TEXTURE_LOD_BIAS": 255.99609375,
+        "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS": 4,
+        "MAX_UNIFORM_BLOCK_SIZE": 65536,
+        "MAX_UNIFORM_BUFFER_BINDINGS": 72,
+        "MAX_VARYING_COMPONENTS": 124,
+        "MAX_VERTEX_UNIFORM_COMPONENTS": 4096,
+        "RENDERER": "WebKit WebGL",
+        "VENDOR": "WebKit"
+      },
+      "extensions": [
+        "ANGLE_instanced_arrays",
+        "EXT_blend_minmax",
+        "EXT_color_buffer_half_float",
+        "EXT_float_blend",
+        "EXT_texture_filter_anisotropic",
+        "EXT_sRGB",
+        "OES_element_index_uint",
+        "OES_fbo_render_mipmap",
+        "OES_standard_derivatives",
+        "OES_texture_float",
+        "OES_texture_float_linear",
+        "OES_texture_half_float",
+        "OES_texture_half_float_linear",
+        "OES_vertex_array_object",
+        "WEBGL_color_buffer_float",
+        "WEBGL_compressed_texture_astc",
+        "WEBGL_compressed_texture_etc",
+        "WEBGL_compressed_texture_etc1",
+        "WEBGL_debug_renderer_info",
+        "WEBGL_debug_shaders",
+        "WEBGL_depth_texture",
+        "WEBGL_lose_context",
+        "WEBGL_multi_draw"
+      ],
+      "shaderPrecision": {
+        "FRAGMENT_SHADER.HIGH_FLOAT": {
+          "precision": 23,
+          "rangeMax": 127,
+          "rangeMin": 127
+        },
+        "FRAGMENT_SHADER.HIGH_INT": {
+          "precision": 0,
+          "rangeMax": 30,
+          "rangeMin": 31
+        },
+        "FRAGMENT_SHADER.LOW_FLOAT": {
+          "precision": 10,
+          "rangeMax": 15,
+          "rangeMin": 15
+        },
+        "FRAGMENT_SHADER.LOW_INT": {
+          "precision": 0,
+          "rangeMax": 14,
+          "rangeMin": 15
+        },
+        "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+          "precision": 10,
+          "rangeMax": 15,
+          "rangeMin": 15
+        },
+        "FRAGMENT_SHADER.MEDIUM_INT": {
+          "precision": 0,
+          "rangeMax": 14,
+          "rangeMin": 15
+        },
+        "VERTEX_SHADER.HIGH_FLOAT": {
+          "precision": 23,
+          "rangeMax": 127,
+          "rangeMin": 127
+        },
+        "VERTEX_SHADER.HIGH_INT": {
+          "precision": 0,
+          "rangeMax": 30,
+          "rangeMin": 31
+        },
+        "VERTEX_SHADER.LOW_FLOAT": {
+          "precision": 10,
+          "rangeMax": 15,
+          "rangeMin": 15
+        },
+        "VERTEX_SHADER.LOW_INT": {
+          "precision": 0,
+          "rangeMax": 14,
+          "rangeMin": 15
+        },
+        "VERTEX_SHADER.MEDIUM_FLOAT": {
+          "precision": 10,
+          "rangeMax": 15,
+          "rangeMin": 15
+        },
+        "VERTEX_SHADER.MEDIUM_INT": {
+          "precision": 0,
+          "rangeMax": 14,
+          "rangeMin": 15
+        }
+      }
+    },
+    "noiseSeeds": {
+      "canvas": "f91385503bee3080",
+      "audio": "bc5aceadfaf57318",
+      "webgl": "88c4a9cb2c03e9a2",
+      "rects": "9b6397997b04c8e3"
+    },
+    "fonts": [
+      "arial",
+      "helvetica",
+      "tahoma",
+      "verdana",
+      "sans-serif-thin",
+      "sans-serif-light",
+      "sans-serif-medium",
+      "sans-serif-black",
+      "sans-serif-condensed",
+      "sans-serif-condensed-light",
+      "sans-serif-condensed-medium",
+      "times",
+      "times new roman",
+      "palatino",
+      "georgia",
+      "baskerville",
+      "goudy",
+      "ITC Stone Serif",
+      "sans-serif-monospace",
+      "monaco",
+      "serif-monospace",
+      "courier",
+      "courier new",
+      "casual",
+      "cursive",
+      "sans-serif-smallcaps",
+      "sec-roboto-light",
+      "sec-roboto-condensed",
+      "sec-roboto-condensed-light",
+      "roboto-num3l",
+      "roboto-num3r"
+    ],
+    "timezone": "America/New_York",
+    "locale": "en-US",
+    "firstDayOfWeek": 0,
+    "mediaDevices": [
+      {
+        "kind": "audioinput",
+        "label": "",
+        "groupId": ""
+      },
+      {
+        "kind": "videoinput",
+        "label": "",
+        "groupId": ""
+      },
+      {
+        "kind": "audiooutput",
+        "label": "",
+        "groupId": ""
+      }
+    ],
+    "networkInfo": {
+      "effectiveType": "4g",
+      "downlink": 10,
+      "rtt": 50,
+      "saveData": false
+    },
+    "sensors": {
+      "available": true,
+      "sampleRateHz": 62.5,
+      "deviceMotion": true,
+      "deviceOrientation": true,
+      "accelerometer": true,
+      "gyroscope": true,
+      "magnetometer": false
+    },
+    "battery": {
+      "charging": false,
+      "level": 0.43,
+      "chargingTime": 0,
+      "dischargingTime": 11590
+    }
+  }
+}

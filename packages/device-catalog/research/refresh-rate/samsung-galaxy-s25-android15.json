@@ -1,0 +1,26 @@
+{
+ "source": "browserstack-automate real device Samsung Galaxy S25 Android 15.0",
+ "chromeVersion": "152.0.7977.54",
+ "date": "2026-12-16",
+ "method": "requestAnimationFrame deltas over 5 s per state on https://example.com/",
+ "result": {
+  "still": {
+   "frames": 151,
+   "medianMs": 33.3,
+   "medianHz": 30,
+   "meanHz": 30
+  },
+  "animated": {
+   "frames": 151,
+   "medianMs": 33.3,
+   "medianHz": 30,
+   "meanHz": 30
+  },
+  "afterSwipe": {
+   "frames": 151,
+   "medianMs": 33.3,
+   "medianHz": 30,
+   "meanHz": 30
+  }
+ }
+}

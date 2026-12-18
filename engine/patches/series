@@ -1,0 +1,16 @@
+0001-base-device-profile-and-automation-ipc.patch
+0002-navigator.patch
+0003-uach.patch
+0004-screen.patch
+0005-webgl.patch
+0006-canvas.patch
+0007-audio.patch
+0008-rects.patch
+0009-fonts.patch
+0010-timezone-icu.patch
+0011-mediadevices.patch
+0012-netinfo.patch
+0013-sensors.patch
+0014-misc.patch
+0015-tls-h2.patch
+0016-automation-hardening.patch

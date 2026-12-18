@@ -1,0 +1,6 @@
+l2: dell-xps-15-9530-win11 https://abrahamjuliot.github.io/creepjs/: load 0.8 s, {'stable': True, 'textLength': 4586, 'waitedS': 9.1}
+l2: dell-xps-15-9530-win11 https://browserleaks.com/javascript: load 0.8 s, {'stable': True, 'textLength': 6485, 'waitedS': 8.0}
+l2: dell-xps-15-9530-win11 https://browserleaks.com/canvas: load 0.9 s, {'stable': True, 'textLength': 1229, 'waitedS': 9.0}
+l2: dell-xps-15-9530-win11 https://browserleaks.com/webgl: load 0.7 s, {'stable': True, 'textLength': 3858, 'waitedS': 8.0}
+l2: dell-xps-15-9530-win11 https://browserleaks.com/webgpu: load 0.6 s, {'stable': True, 'textLength': 6542, 'waitedS': 9.1}
+l2: dell-xps-15-9530-win11 https://browserleaks.com/fonts: load 0.7 s, {'stable': True, 'textLength': 1231, 'waitedS': 9.0}

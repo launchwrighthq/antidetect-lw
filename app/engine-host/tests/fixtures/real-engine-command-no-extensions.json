@@ -1,0 +1,241 @@
+{
+  "recordedAt": "2026-11-23",
+  "enginePath": "/opt/antidetect/engine",
+  "params": {
+    "userDataDir": "/data/profiles/p1",
+    "socketPath": "/run/antidetect/p1.sock",
+    "proxy": {
+      "type": "SOCKS5",
+      "host": "192.0.2.2",
+      "port": 1080
+    },
+    "deviceConfig": {
+      "chromeVersion": "141.0.7390.54",
+      "navigator": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+        "appVersion": "5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+        "platform": "Win32",
+        "vendor": "Google Inc.",
+        "hardwareConcurrency": 8,
+        "deviceMemory": 8,
+        "languages": [
+          "en-US",
+          "en"
+        ],
+        "maxTouchPoints": 0,
+        "userAgentData": {
+          "brands": [
+            {
+              "brand": "Google Chrome",
+              "version": "141"
+            },
+            {
+              "brand": "Not?A_Brand",
+              "version": "8"
+            },
+            {
+              "brand": "Chromium",
+              "version": "141"
+            }
+          ],
+          "mobile": false,
+          "model": "",
+          "platform": "Windows",
+          "platformVersion": "15.0.0",
+          "fullVersionList": [
+            {
+              "brand": "Google Chrome",
+              "version": "141.0.7390.54"
+            },
+            {
+              "brand": "Not?A_Brand",
+              "version": "8.0.0.0"
+            },
+            {
+              "brand": "Chromium",
+              "version": "141.0.7390.54"
+            }
+          ],
+          "architecture": "x86",
+          "bitness": "64",
+          "wow64": false
+        }
+      },
+      "screen": {
+        "width": 1920,
+        "height": 1080,
+        "availWidth": 1920,
+        "availHeight": 1040,
+        "colorDepth": 24,
+        "pixelDepth": 24,
+        "devicePixelRatio": 1,
+        "orientation": {
+          "type": "landscape-primary",
+          "angle": 0
+        }
+      },
+      "webgl": {
+        "unmaskedVendor": "Google Inc. (NVIDIA)",
+        "unmaskedRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "parameters": {
+          "MAX_TEXTURE_SIZE": 16384,
+          "MAX_RENDERBUFFER_SIZE": 16384,
+          "MAX_VIEWPORT_DIMS": [
+            32767,
+            32767
+          ]
+        },
+        "extensions": [
+          "EXT_color_buffer_float",
+          "OES_texture_float",
+          "WEBGL_debug_renderer_info"
+        ]
+      },
+      "noiseSeeds": {
+        "canvas": "desktop-canvas-seed",
+        "audio": "desktop-audio-seed",
+        "webgl": "desktop-webgl-seed",
+        "rects": "desktop-rects-seed"
+      },
+      "fonts": [
+        "Arial",
+        "Calibri",
+        "Segoe UI",
+        "Tahoma",
+        "Times New Roman",
+        "Verdana"
+      ],
+      "timezone": "America/New_York",
+      "locale": "en-US",
+      "firstDayOfWeek": 0,
+      "mediaDevices": [
+        {
+          "kind": "audioinput",
+          "label": "",
+          "groupId": "group-a"
+        },
+        {
+          "kind": "audiooutput",
+          "label": "",
+          "groupId": "group-a"
+        },
+        {
+          "kind": "videoinput",
+          "label": "",
+          "groupId": "group-b"
+        }
+      ],
+      "networkInfo": {
+        "effectiveType": "4g",
+        "downlink": 10,
+        "rtt": 50,
+        "saveData": false
+      },
+      "sensors": {
+        "available": false,
+        "sampleRateHz": 0,
+        "deviceMotion": false,
+        "deviceOrientation": false,
+        "accelerometer": false,
+        "gyroscope": false,
+        "magnetometer": false
+      },
+      "plugins": [
+        {
+          "name": "PDF Viewer",
+          "description": "Portable Document Format",
+          "filename": "internal-pdf-viewer"
+        },
+        {
+          "name": "Chrome PDF Viewer",
+          "description": "Portable Document Format",
+          "filename": "internal-pdf-viewer"
+        }
+      ],
+      "mimeTypes": [
+        {
+          "type": "application/pdf",
+          "description": "Portable Document Format",
+          "suffixes": "pdf"
+        },
+        {
+          "type": "text/pdf",
+          "description": "Portable Document Format",
+          "suffixes": "pdf"
+        }
+      ],
+      "battery": {
+        "charging": true,
+        "level": 1,
+        "chargingTime": 0,
+        "dischargingTime": 0
+      },
+      "tls": {
+        "templateId": "chrome-141-win-x64",
+        "ja3": "771,4865-4866-4867",
+        "ja4": "t13d1516h2_8daaf6152771_02713d6af862"
+      }
+    },
+    "googleServices": false,
+    "hideExtensions": true,
+    "window": {
+      "title": "demo-shop",
+      "color": "#A855F7",
+      "size": {
+        "width": 1280,
+        "height": 800
+      },
+      "linuxClass": "antidetect-p1"
+    },
+    "fontSet": {
+      "path": "/data/profiles/p1/antidetect-font-set.json",
+      "env": {
+        "FONTCONFIG_FILE": "/data/profiles/p1/fonts.conf"
+      }
+    },
+    "extraArgs": [
+      "--no-sandbox",
+      "--ozone-platform=x11"
+    ],
+    "platform": "linux",
+    "vulkanEnv": {
+      "VK_DRIVER_FILES": "/usr/share/vulkan/icd.d/intel_icd.x86_64.json"
+    }
+  },
+  "command": {
+    "file": "/opt/antidetect/engine",
+    "args": [
+      "--user-data-dir=/data/profiles/p1",
+      "--antidetect-ipc-socket=/run/antidetect/p1.sock",
+      "--antidetect-device-config={\"chromeVersion\":\"141.0.7390.54\",\"navigator\":{\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\"appVersion\":\"5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\"platform\":\"Win32\",\"vendor\":\"Google Inc.\",\"hardwareConcurrency\":8,\"deviceMemory\":8,\"languages\":[\"en-US\",\"en\"],\"maxTouchPoints\":0,\"userAgentData\":{\"brands\":[{\"brand\":\"Google Chrome\",\"version\":\"141\"},{\"brand\":\"Not?A_Brand\",\"version\":\"8\"},{\"brand\":\"Chromium\",\"version\":\"141\"}],\"mobile\":false,\"model\":\"\",\"platform\":\"Windows\",\"platformVersion\":\"15.0.0\",\"fullVersionList\":[{\"brand\":\"Google Chrome\",\"version\":\"141.0.7390.54\"},{\"brand\":\"Not?A_Brand\",\"version\":\"8.0.0.0\"},{\"brand\":\"Chromium\",\"version\":\"141.0.7390.54\"}],\"architecture\":\"x86\",\"bitness\":\"64\",\"wow64\":false}},\"screen\":{\"width\":1920,\"height\":1080,\"availWidth\":1920,\"availHeight\":1040,\"colorDepth\":24,\"pixelDepth\":24,\"devicePixelRatio\":1,\"orientation\":{\"type\":\"landscape-primary\",\"angle\":0}},\"webgl\":{\"unmaskedVendor\":\"Google Inc. (NVIDIA)\",\"unmaskedRenderer\":\"ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11 vs_5_0 ps_5_0, D3D11)\",\"parameters\":{\"MAX_TEXTURE_SIZE\":16384,\"MAX_RENDERBUFFER_SIZE\":16384,\"MAX_VIEWPORT_DIMS\":[32767,32767]},\"extensions\":[\"EXT_color_buffer_float\",\"OES_texture_float\",\"WEBGL_debug_renderer_info\"]},\"noiseSeeds\":{\"canvas\":\"desktop-canvas-seed\",\"audio\":\"desktop-audio-seed\",\"webgl\":\"desktop-webgl-seed\",\"rects\":\"desktop-rects-seed\"},\"fonts\":[\"Arial\",\"Calibri\",\"Segoe UI\",\"Tahoma\",\"Times New Roman\",\"Verdana\"],\"timezone\":\"America/New_York\",\"locale\":\"en-US\",\"firstDayOfWeek\":0,\"mediaDevices\":[{\"kind\":\"audioinput\",\"label\":\"\",\"groupId\":\"group-a\"},{\"kind\":\"audiooutput\",\"label\":\"\",\"groupId\":\"group-a\"},{\"kind\":\"videoinput\",\"label\":\"\",\"groupId\":\"group-b\"}],\"networkInfo\":{\"effectiveType\":\"4g\",\"downlink\":10,\"rtt\":50,\"saveData\":false},\"sensors\":{\"available\":false,\"sampleRateHz\":0,\"deviceMotion\":false,\"deviceOrientation\":false,\"accelerometer\":false,\"gyroscope\":false,\"magnetometer\":false},\"plugins\":[{\"name\":\"PDF Viewer\",\"description\":\"Portable Document Format\",\"filename\":\"internal-pdf-viewer\"},{\"name\":\"Chrome PDF Viewer\",\"description\":\"Portable Document Format\",\"filename\":\"internal-pdf-viewer\"}],\"mimeTypes\":[{\"type\":\"application/pdf\",\"description\":\"Portable Document Format\",\"suffixes\":\"pdf\"},{\"type\":\"text/pdf\",\"description\":\"Portable Document Format\",\"suffixes\":\"pdf\"}],\"battery\":{\"charging\":true,\"level\":1,\"chargingTime\":0,\"dischargingTime\":0},\"tls\":{\"templateId\":\"chrome-141-win-x64\",\"ja3\":\"771,4865-4866-4867\",\"ja4\":\"t13d1516h2_8daaf6152771_02713d6af862\"}}",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--disable-field-trial-config",
+      "--restore-last-session",
+      "--hide-crash-restore-bubble",
+      "--accept-lang=en-US,en",
+      "--disable-sync",
+      "--disable-background-networking",
+      "--disable-domain-reliability",
+      "--disable-features=OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,AutofillServerCommunication,NtpOneGoogleBar,NtpMiddleSlotPromo,ZeroSuggestPrefetching,ZeroSuggestPrefetchingOnSRP,ZeroSuggestPrefetchingOnWeb,PreconnectToSearch",
+      "--disable-component-update",
+      "--no-pings",
+      "--antidetect-google-services-off",
+      "--antidetect-hide-extensions",
+      "--proxy-server=socks5://192.0.2.2:1080",
+      "--proxy-bypass-list=<-loopback>",
+      "--webrtc-ip-handling-policy=disable_non_proxied_udp",
+      "--antidetect-font-set=/data/profiles/p1/antidetect-font-set.json",
+      "--antidetect-profile-name=demo-shop",
+      "--antidetect-profile-color=#A855F7",
+      "--window-size=1280,800",
+      "--class=antidetect-p1",
+      "--antidetect-frame-rate=60",
+      "--no-sandbox",
+      "--ozone-platform=x11"
+    ],
+    "env": {
+      "FONTCONFIG_FILE": "/data/profiles/p1/fonts.conf"
+    }
+  }
+}

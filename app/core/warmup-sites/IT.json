@@ -1,0 +1,119 @@
+{
+  "country": "IT",
+  "language": "it",
+  "searchEngine": "https://www.google.it/",
+  "searchTerms": [
+    "meteo domani roma",
+    "classifica serie a",
+    "ricetta carbonara",
+    "orari treni milano roma",
+    "giorni festivi",
+    "cosa fare nel weekend",
+    "risultati calcio oggi",
+    "programmi tv stasera",
+    "ricetta tiramisù",
+    "prezzo benzina oggi",
+    "borghi più belli d'italia"
+  ],
+  "sites": [
+    {
+      "url": "https://www.corriere.it/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.repubblica.it/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.ansa.it/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.ilsole24ore.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.lastampa.it/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.rainews.it/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.ilmeteo.it/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.3bmeteo.com/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://it.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.treccani.it/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.unieuro.it/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.esselunga.it/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.gazzetta.it/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.corrieredellosport.it/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.tuttosport.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.giallozafferano.it/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.cucchiaio.it/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.trenitalia.com/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.italia.it/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.hdblog.it/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.comingsoon.it/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.raiplay.it/",
+      "theme": "video",
+      "video": true,
+      "videoPath": "/video/"
+    },
+    {
+      "url": "https://www.ilpost.it/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.touringclub.it/",
+      "theme": "travel"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

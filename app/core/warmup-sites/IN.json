@@ -1,0 +1,105 @@
+{
+  "country": "IN",
+  "language": "en",
+  "searchEngine": "https://www.google.co.in/",
+  "searchTerms": [
+    "weather today delhi",
+    "ipl points table",
+    "paneer butter masala recipe",
+    "train running status",
+    "gold rate today",
+    "how to make masala chai",
+    "best places to visit in kerala",
+    "cricket score live",
+    "new movies this friday",
+    "mutual fund returns",
+    "monsoon update"
+  ],
+  "sites": [
+    {
+      "url": "https://timesofindia.indiatimes.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.thehindu.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.hindustantimes.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.ndtv.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://mausam.imd.gov.in/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://en.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.india.gov.in/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.flipkart.com/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.amazon.in/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.croma.com/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.reliancedigital.in/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.cricbuzz.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.espncricinfo.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://sportstar.thehindu.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://hebbarskitchen.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.archanaskitchen.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.incredibleindia.gov.in/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.gadgets360.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.deccanherald.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.thequint.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.filmfare.com/",
+      "theme": "entertainment"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

@@ -1,0 +1,6 @@
+{
+  "creepjs": { "score": 92, "failingSignals": [], "raw": { "trust": "A" } },
+  "browserleaks": { "score": 88, "failingSignals": [], "raw": {} },
+  "pixelscan": { "score": 41, "failingSignals": ["timezone mismatch"], "raw": {} },
+  "amiunique": { "score": 70, "failingSignals": ["webgl unique"], "raw": {} }
+}

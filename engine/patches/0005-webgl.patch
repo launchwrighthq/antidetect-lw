@@ -1,0 +1,73 @@
+Patch 0005: WebGL surface
+Group: webgl (spec section 2.2)
+
+Target files (the Chromium surfaces this group owns):
+  third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc
+  third_party/blink/renderer/modules/webgl/webgl_debug_renderer_info.cc
+  gpu/config/gpu_info.cc
+
+Mechanism: getParameter returns the device-profile unmasked vendor and renderer, the parameter and extension lists, and the shader precision. readPixels adds deterministic per-profile noise keyed by noiseSeeds.webgl.
+Config fields: webgl.unmaskedVendor, unmaskedRenderer, parameters, extensions, shaderPrecision, noiseSeeds.webgl
+Built in the tree by engine/build/integrate.py: integrate_webgl_profile and
+integrate_webgl_limits answer and enforce the webgl and webgl2 blocks
+(hardware-leaks spec D7, D8).
+
+This patch lands the override unit as new files under
+components/antidetect/. The one call-site edit into each target file
+above is marked IMPLEMENT in the .cc, and applied during the rebase
+onto the pinned tag, where the real surrounding lines exist.
+diff --git a/components/antidetect/surfaces/webgl_surface.h b/components/antidetect/surfaces/webgl_surface.h
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/webgl_surface.h
+@@ -0,0 +1,20 @@
++// WebGL surface override (spec 2.2). It reads the device profile and returns the
++// faked value. The matching .cc wires it into the Chromium binding.
++
++#ifndef COMPONENTS_ANTIDETECT_SURFACES_WEBGL_SURFACE_H_
++#define COMPONENTS_ANTIDETECT_SURFACES_WEBGL_SURFACE_H_
++
++#include <string>
++#include <vector>
++
++namespace antidetect {
++
++std::string WebglUnmaskedVendor(const std::string& real);
++std::string WebglUnmaskedRenderer(const std::string& real);
++std::vector<std::string> WebglExtensions();
++// Applies deterministic noise to one readback byte span.
++void WebglReadbackNoise(unsigned char* pixels, int length);
++
++}  // namespace antidetect
++
++#endif  // COMPONENTS_ANTIDETECT_SURFACES_WEBGL_SURFACE_H_
+diff --git a/components/antidetect/surfaces/webgl_surface.cc b/components/antidetect/surfaces/webgl_surface.cc
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/webgl_surface.cc
+@@ -0,0 +1,25 @@
++// webgl_surface surface override (spec 2.2). The WebGL getters read the device-profile strings; the readback adds seeded noise.
++
++#include "components/antidetect/surfaces/webgl_surface.h"
++
++#include "components/antidetect/device_profile.h"
++
++namespace antidetect {
++
++std::string WebglUnmaskedRenderer(const std::string& real) {
++  return DeviceProfile::Get().GetString("webgl.unmaskedRenderer", real);
++}
++
++std::vector<std::string> WebglExtensions() {
++  return DeviceProfile::Get().GetStringList("webgl.extensions");
++}
++
++// IMPLEMENT:
++// return WebglUnmaskedVendor and WebglUnmaskedRenderer from
++// WebGLRenderingContextBase::getParameter for UNMASKED_VENDOR_WEBGL and
++// UNMASKED_RENDERER_WEBGL; return WebglExtensions from
++// getSupportedExtensions; and call WebglReadbackNoise on the pixel buffer
++// in readPixels, seeded by noiseSeeds.webgl, so the readback hash is stable
++// per profile and unique across profiles.
++
++}  // namespace antidetect

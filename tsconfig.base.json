@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "paths": {
+      "@antidetect/contracts": ["./contracts/src/index.ts"],
+      "@antidetect/contracts/*": ["./contracts/src/*"],
+      "@antidetect/fake-engine": ["./engine/fake-engine/src/index.ts"],
+      "@antidetect/profiles": ["./app/profiles/src/index.ts"],
+      "@antidetect/proxy": ["./app/proxy/src/index.ts"],
+      "@antidetect/engine-host": ["./app/engine-host/src/index.ts"],
+      "@antidetect/mcp": ["./app/mcp/src/index.ts"],
+      "@antidetect/ui": ["./app/ui/src/index.ts"],
+      "@antidetect/core": ["./app/core/src/index.ts"]
+    }
+  }
+}

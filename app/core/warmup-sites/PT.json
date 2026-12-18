@@ -1,0 +1,109 @@
+{
+  "country": "PT",
+  "language": "pt",
+  "searchEngine": "https://www.google.pt/",
+  "searchTerms": [
+    "tempo amanhã lisboa",
+    "classificação liga portugal",
+    "receita bacalhau à brás",
+    "horários cp",
+    "feriados",
+    "o que fazer no fim de semana",
+    "resultados futebol",
+    "programação tv hoje",
+    "receita pastel de nata",
+    "preço combustível",
+    "praias no algarve"
+  ],
+  "sites": [
+    {
+      "url": "https://www.publico.pt/",
+      "theme": "news"
+    },
+    {
+      "url": "https://observador.pt/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.dn.pt/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.rtp.pt/noticias/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.ipma.pt/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://pt.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.sapo.pt/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.fnac.pt/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.continente.pt/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.abola.pt/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.24kitchen.pt/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.teleculinaria.pt/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.visitportugal.com/pt-pt",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.cp.pt/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://pplware.sapo.pt/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://cinecartaz.publico.pt/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.tempo.pt/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.radiopopular.pt/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.visitlisboa.com/pt-pt",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.noticiasaominuto.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://eco.sapo.pt/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.pingodoce.pt/receitas/",
+      "theme": "food"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

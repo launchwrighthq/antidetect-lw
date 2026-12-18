@@ -1,0 +1,184 @@
+[
+  {
+    "name": "google-pixel-10-android16",
+    "osKey": "android-16",
+    "kind": "android",
+    "device": "Google Pixel 10",
+    "osVersion": "16.0"
+  },
+  {
+    "name": "google-pixel-10-pro-android16",
+    "osKey": "android-16",
+    "kind": "android",
+    "device": "Google Pixel 10 Pro",
+    "osVersion": "16.0"
+  },
+  {
+    "name": "google-pixel-10-pro-xl-android16",
+    "osKey": "android-16",
+    "kind": "android",
+    "device": "Google Pixel 10 Pro XL",
+    "osVersion": "16.0"
+  },
+  {
+    "name": "google-pixel-6-android12",
+    "osKey": "android-12",
+    "kind": "android",
+    "device": "Google Pixel 6",
+    "osVersion": "12.0"
+  },
+  {
+    "name": "google-pixel-7-android13",
+    "osKey": "android-13",
+    "kind": "android",
+    "device": "Google Pixel 7",
+    "osVersion": "13.0"
+  },
+  {
+    "name": "google-pixel-7-pro-android13",
+    "osKey": "android-13",
+    "kind": "android",
+    "device": "Google Pixel 7 Pro",
+    "osVersion": "13.0"
+  },
+  {
+    "name": "google-pixel-8-android14",
+    "osKey": "android-14",
+    "kind": "android",
+    "device": "Google Pixel 8",
+    "osVersion": "14.0"
+  },
+  {
+    "name": "google-pixel-8-pro-android14",
+    "osKey": "android-14",
+    "kind": "android",
+    "device": "Google Pixel 8 Pro",
+    "osVersion": "14.0"
+  },
+  {
+    "name": "google-pixel-9-android15",
+    "osKey": "android-15",
+    "kind": "android",
+    "device": "Google Pixel 9",
+    "osVersion": "15.0"
+  },
+  {
+    "name": "google-pixel-9-pro-android15",
+    "osKey": "android-15",
+    "kind": "android",
+    "device": "Google Pixel 9 Pro",
+    "osVersion": "15.0"
+  },
+  {
+    "name": "google-pixel-9-pro-xl-android15",
+    "osKey": "android-15",
+    "kind": "android",
+    "device": "Google Pixel 9 Pro XL",
+    "osVersion": "15.0"
+  },
+  {
+    "name": "motorola-moto-g71-5g-android11",
+    "osKey": "android-11",
+    "kind": "android",
+    "device": "Motorola Moto G71 5G",
+    "osVersion": "11.0"
+  },
+  {
+    "name": "oneplus-11r-android13",
+    "osKey": "android-13",
+    "kind": "android",
+    "device": "OnePlus 11R",
+    "osVersion": "13.0"
+  },
+  {
+    "name": "oneplus-12r-android14",
+    "osKey": "android-14",
+    "kind": "android",
+    "device": "OnePlus 12R",
+    "osVersion": "14.0"
+  },
+  {
+    "name": "oneplus-13r-android15",
+    "osKey": "android-15",
+    "kind": "android",
+    "device": "OnePlus 13R",
+    "osVersion": "15.0"
+  },
+  {
+    "name": "samsung-galaxy-m32-android11",
+    "osKey": "android-11",
+    "kind": "android",
+    "device": "Samsung Galaxy M32",
+    "osVersion": "11.0"
+  },
+  {
+    "name": "samsung-galaxy-s21-android12",
+    "osKey": "android-12",
+    "kind": "android",
+    "device": "Samsung Galaxy S21",
+    "osVersion": "12.0"
+  },
+  {
+    "name": "samsung-galaxy-s22-android12",
+    "osKey": "android-12",
+    "kind": "android",
+    "device": "Samsung Galaxy S22",
+    "osVersion": "12.0"
+  },
+  {
+    "name": "samsung-galaxy-s22-plus-android12",
+    "osKey": "android-12",
+    "kind": "android",
+    "device": "Samsung Galaxy S22 Plus",
+    "osVersion": "12.0"
+  },
+  {
+    "name": "samsung-galaxy-s22-ultra-android12",
+    "osKey": "android-12",
+    "kind": "android",
+    "device": "Samsung Galaxy S22 Ultra",
+    "osVersion": "12.0"
+  },
+  {
+    "name": "samsung-galaxy-s23-android13",
+    "osKey": "android-13",
+    "kind": "android",
+    "device": "Samsung Galaxy S23",
+    "osVersion": "13.0"
+  },
+  {
+    "name": "samsung-galaxy-s23-ultra-android13",
+    "osKey": "android-13",
+    "kind": "android",
+    "device": "Samsung Galaxy S23 Ultra",
+    "osVersion": "13.0"
+  },
+  {
+    "name": "samsung-galaxy-s24-android14",
+    "osKey": "android-14",
+    "kind": "android",
+    "device": "Samsung Galaxy S24",
+    "osVersion": "14.0"
+  },
+  {
+    "name": "samsung-galaxy-s24-ultra-android14",
+    "osKey": "android-14",
+    "kind": "android",
+    "device": "Samsung Galaxy S24 Ultra",
+    "osVersion": "14.0"
+  },
+  {
+    "name": "samsung-galaxy-s25-android15",
+    "osKey": "android-15",
+    "kind": "android",
+    "device": "Samsung Galaxy S25",
+    "osVersion": "15.0"
+  },
+  {
+    "name": "samsung-galaxy-s25-ultra-android15",
+    "osKey": "android-15",
+    "kind": "android",
+    "device": "Samsung Galaxy S25 Ultra",
+    "osVersion": "15.0"
+  }
+]

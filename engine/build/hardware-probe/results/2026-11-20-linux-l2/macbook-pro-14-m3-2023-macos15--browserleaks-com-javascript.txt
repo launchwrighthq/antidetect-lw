@@ -1,0 +1,403 @@
+Home Page
+IP Address
+JavaScript
+WebRTC Leak Test
+Canvas Fingerprint
+WebGL Report
+Font Fingerprinting
+Geolocation API
+Features Detection
+TLS Client Test
+Content Filters
+More Tools
+Settings
+JavaScript Browser Information
+window iframe.contentWindow
+JavaScript Detection
+JavaScript Enabled	
+✔
+True
+Inline Scripts	
+✔
+True
+Same-Origin Scripts	
+✔
+True
+Third-Party Scripts	
+✔
+True
+Document Object
+Document Referrer	empty [recheck]
+Screen Object
+Screen Resolution	
+1512×982 30-bit TrueColor (viewport: 1489×854)
+
+Date/Time
+System Time	Fri Nov 20 2026 11:27:34 GMT-0500 (Eastern Standard Time)
+toLocaleString	11/20/2026, 11:27:34 AM
+toLocaleFormat	undefined
+Internationalization API
+DateTimeFormat	Friday, November 20, 2026 at 11:27:34 AM Eastern Standard Time
+hourCycle	h12
+locale	en-US
+calendar	gregory
+numberingSystem	latn
+timeZone	America/New_York
+year	numeric
+month	numeric
+day	numeric
+Navigator Object
+userAgent	Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+appVersion	5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+appName	Netscape
+appCodeName	Mozilla
+product	Gecko
+productSub	20030107
+vendor	Google Inc.
+vendorSub	empty
+buildID	undefined
+platform	MacIntel
+oscpu	undefined
+hardwareConcurrency	8
+deviceMemory	8
+devicePosture.type	continuous
+language	en-US
+languages	["en-US","en"]
+onLine	true
+doNotTrack	null
+cookieEnabled	true
+maxTouchPoints	0
+webdriver	false
+pdfViewerEnabled	true
+globalPrivacyControl	undefined
+navigator.userAgentData (Client Hints)
+API Status	
+✔
+Enabled
+brands	[{"brand":"Google Chrome","version":"141"},
+{"brand":"Not?A_Brand","version":"8"},
+{"brand":"Chromium","version":"141"}]
+mobile	false
+platform	macOS
+platformVersion	15.4.1
+architecture	arm
+bitness	64
+wow64	false
+model	empty
+uaFullVersion	141.0.7390.54
+fullVersionList	[{"brand":"Google Chrome","version":"141.0.7390.54"},
+{"brand":"Not?A_Brand","version":"8.0.0.0"},
+{"brand":"Chromium","version":"141.0.7390.54"}]
+formFactors	["Desktop"]
+navigator.plugins
+plugins	PDF Viewer, internal-pdf-viewer, Portable Document Format
+Chrome PDF Viewer, internal-pdf-viewer, Portable Document Format
+Chromium PDF Viewer, internal-pdf-viewer, Portable Document Format
+Microsoft Edge PDF Viewer, internal-pdf-viewer, Portable Document Format
+WebKit built-in PDF, internal-pdf-viewer, Portable Document Format
+mimeTypes	application/pdf, pdf, Portable Document Format
+text/pdf, pdf, Portable Document Format
+Battery Status API
+API Status	
+✔
+Enabled
+charging	true
+chargingTime	0
+dischargingTime	0
+level	1
+Network Information API
+API Status	
+✔
+Enabled
+type	undefined
+effectiveType	4g
+downlink	10
+downlinkMax	undefined
+rtt	100
+saveData	false
+Web Bluetooth API
+API Status	
+✖
+Disabled / Not Supported
+Web Audio API
+API Status	
+✔
+Enabled
+State	suspended
+Sample Rate	48000
+Max Channel Count	2
+Number of Inputs	1
+Number of Outputs	0
+Channel Count	2
+Channel Count Mode	explicit
+Channel Interpretation	speakers
+FFT Size	2048
+Frequency Bin Count	1024
+Min Decibels	-100
+Max Decibels	-30
+Smoothing Time Constant	0.8
+SpeechSynthesis
+API Status	
+✔
+Enabled
+Speech Voices	
+Daniel
+Albert
+Alice
+Alva
+Amélie
+Amira
+Anna
+Bad News
+Bahh
+Bells
+Boing
+Bubbles
+Carmit
+Cellos
+Damayanti
+Daria
+Eddy (English (United States))
+Eddy (English (United Kingdom))
+Eddy (Chinese (China mainland))
+Eddy (Chinese (Taiwan))
+Eddy (German (Germany))
+Eddy (Spanish (Spain))
+Eddy (Spanish (Mexico))
+Eddy (Finnish (Finland))
+Eddy (French (Canada))
+Eddy (French (France))
+Eddy (Italian (Italy))
+Eddy (Japanese (Japan))
+Eddy (Korean (South Korea))
+Eddy (Portuguese (Brazil))
+Ellen
+Flo (English (United States))
+Flo (English (United Kingdom))
+Flo (Chinese (China mainland))
+Flo (Chinese (Taiwan))
+Flo (German (Germany))
+Flo (Spanish (Spain))
+Flo (Spanish (Mexico))
+Flo (Finnish (Finland))
+Flo (French (Canada))
+Flo (French (France))
+Flo (Italian (Italy))
+Flo (Japanese (Japan))
+Flo (Korean (South Korea))
+Flo (Portuguese (Brazil))
+Fred
+Geeta
+Good News
+Grandma (English (United States))
+Grandma (English (United Kingdom))
+Grandma (Chinese (China mainland))
+Grandma (Chinese (Taiwan))
+Grandma (German (Germany))
+Grandma (Spanish (Spain))
+Grandma (Spanish (Mexico))
+Grandma (Finnish (Finland))
+Grandma (French (Canada))
+Grandma (French (France))
+Grandma (Italian (Italy))
+Grandma (Japanese (Japan))
+Grandma (Korean (South Korea))
+Grandma (Portuguese (Brazil))
+Grandpa (English (United States))
+Grandpa (English (United Kingdom))
+Grandpa (Chinese (China mainland))
+Grandpa (Chinese (Taiwan))
+Grandpa (German (Germany))
+Grandpa (Spanish (Spain))
+Grandpa (Spanish (Mexico))
+Grandpa (Finnish (Finland))
+Grandpa (French (Canada))
+Grandpa (French (France))
+Grandpa (Italian (Italy))
+Grandpa (Japanese (Japan))
+Grandpa (Korean (South Korea))
+Grandpa (Portuguese (Brazil))
+Ioana
+Jacques
+Jester
+Joana
+Junior
+Kanya
+Karen
+Kathy
+Kyoko
+Lana
+Laura
+Lekha
+Lesya
+Linh
+Luciana
+Majed
+Meijia
+Melina
+Milena
+Moira
+Montse
+Mónica
+Nora
+Organ
+Paulina
+Piya
+Ralph
+Reed (English (United States))
+Reed (English (United Kingdom))
+Reed (Chinese (China mainland))
+Reed (Chinese (Taiwan))
+Reed (German (Germany))
+Reed (Spanish (Spain))
+Reed (Spanish (Mexico))
+Reed (Finnish (Finland))
+Reed (French (Canada))
+Reed (Italian (Italy))
+Reed (Japanese (Japan))
+Reed (Korean (South Korea))
+Reed (Portuguese (Brazil))
+Rishi
+Rocko (English (United States))
+Rocko (English (United Kingdom))
+Rocko (Chinese (China mainland))
+Rocko (Chinese (Taiwan))
+Rocko (German (Germany))
+Rocko (Spanish (Spain))
+Rocko (Spanish (Mexico))
+Rocko (Finnish (Finland))
+Rocko (French (Canada))
+Rocko (French (France))
+Rocko (Italian (Italy))
+Rocko (Japanese (Japan))
+Rocko (Korean (South Korea))
+Rocko (Portuguese (Brazil))
+Samantha
+Sandy (English (United States))
+Sandy (English (United Kingdom))
+Sandy (Chinese (China mainland))
+Sandy (Chinese (Taiwan))
+Sandy (German (Germany))
+Sandy (Spanish (Spain))
+Sandy (Spanish (Mexico))
+Sandy (Finnish (Finland))
+Sandy (French (Canada))
+Sandy (French (France))
+Sandy (Italian (Italy))
+Sandy (Japanese (Japan))
+Sandy (Korean (South Korea))
+Sandy (Portuguese (Brazil))
+Sara
+Satu
+Shelley (English (United States))
+Shelley (English (United Kingdom))
+Shelley (Chinese (China mainland))
+Shelley (Chinese (Taiwan))
+Shelley (German (Germany))
+Shelley (Spanish (Spain))
+Shelley (Spanish (Mexico))
+Shelley (Finnish (Finland))
+Shelley (French (Canada))
+Shelley (French (France))
+Shelley (Italian (Italy))
+Shelley (Japanese (Japan))
+Shelley (Korean (South Korea))
+Shelley (Portuguese (Brazil))
+Sinji
+Soumya
+Superstar
+Tessa
+Thomas
+Tina
+Tingting
+Trinoids
+Tünde
+Vani
+Whisper
+Wobble
+Xander
+Yelda
+Yuna
+Zarvox
+Zosia
+Zuzana
+Google Deutsch
+Google US English
+Google UK English Female
+Google UK English Male
+Google español
+Google español de Estados Unidos
+Google français
+Google हिन्दी
+Google Bahasa Indonesia
+Google italiano
+Google 日本語
+Google 한국의
+Google Nederlands
+Google polski
+Google português do Brasil
+Google русский
+Google 普通话（中国大陆）
+Google 粤語（香港）
+Google 國語（臺灣）
+
+Rest of window.navigator
+scheduling	[object Scheduling]
+userActivation	[object UserActivation]
+geolocation	[object Geolocation]
+webkitTemporaryStorage	[object DeprecatedStorageQuota]
+webkitPersistentStorage	[object DeprecatedStorageQuota]
+windowControlsOverlay	[object WindowControlsOverlay]
+getGamepads	function getGamepads() { [native code] }
+javaEnabled	function javaEnabled() { [native code] }
+sendBeacon	function sendBeacon() { [native code] }
+vibrate	function vibrate() { [native code] }
+deprecatedRunAdAuctionEnforcesKAnonymity	false
+protectedAudience	[object ProtectedAudience]
+storageBuckets	[object StorageBucketManager]
+clipboard	[object Clipboard]
+credentials	[object CredentialsContainer]
+keyboard	[object Keyboard]
+managed	[object NavigatorManagedData]
+mediaDevices	[object MediaDevices]
+storage	[object StorageManager]
+serviceWorker	[object ServiceWorkerContainer]
+virtualKeyboard	[object VirtualKeyboard]
+wakeLock	[object WakeLock]
+userAgentData	[object NavigatorUAData]
+login	[object NavigatorLogin]
+ink	[object Ink]
+mediaCapabilities	[object MediaCapabilities]
+hid	[object HID]
+locks	[object LockManager]
+gpu	[object GPU]
+mediaSession	[object MediaSession]
+presentation	[object Presentation]
+serial	[object Serial]
+usb	[object USB]
+xr	[object XRSystem]
+adAuctionComponents	function adAuctionComponents() { [native code] }
+runAdAuction	function runAdAuction() { [native code] }
+canLoadAdAuctionFencedFrame	function canLoadAdAuctionFencedFrame() { [native code] }
+clearAppBadge	function clearAppBadge() { [native code] }
+getBattery	function getBattery() { [native code] }
+getUserMedia	function getUserMedia() { [native code] }
+requestMIDIAccess	function requestMIDIAccess() { [native code] }
+requestMediaKeySystemAccess	function requestMediaKeySystemAccess() { [native code] }
+setAppBadge	function setAppBadge() { [native code] }
+webkitGetUserMedia	function webkitGetUserMedia() { [native code] }
+clearOriginJoinedAdInterestGroups	function clearOriginJoinedAdInterestGroups() { [native code] }
+createAuctionNonce	function createAuctionNonce() { [native code] }
+joinAdInterestGroup	function joinAdInterestGroup() { [native code] }
+leaveAdInterestGroup	function leaveAdInterestGroup() { [native code] }
+updateAdInterestGroups	function updateAdInterestGroups() { [native code] }
+deprecatedReplaceInURN	function deprecatedReplaceInURN() { [native code] }
+deprecatedURNToURL	function deprecatedURNToURL() { [native code] }
+getInstalledRelatedApps	function getInstalledRelatedApps() { [native code] }
+getInterestGroupAdAuctionData	function getInterestGroupAdAuctionData() { [native code] }
+registerProtocolHandler	function registerProtocolHandler() { [native code] }
+unregisterProtocolHandler	function unregisterProtocolHandler() { [native code] }
+Further Reading
+Leave a Comment (159)
+BrowserLeaks © 2011-2026 All Rights Reserved
+moc.skaelresworb@tcatnoc:otliam

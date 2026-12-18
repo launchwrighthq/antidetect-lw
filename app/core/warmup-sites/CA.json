@@ -1,0 +1,109 @@
+{
+  "country": "CA",
+  "language": "en",
+  "searchEngine": "https://www.google.ca/",
+  "searchTerms": [
+    "weather toronto tomorrow",
+    "nhl scores tonight",
+    "easy butter chicken recipe",
+    "via rail schedule",
+    "long weekend events",
+    "how to winterize a car",
+    "best hiking trails in bc",
+    "canada post tracking",
+    "movies playing near me",
+    "maple syrup recipes",
+    "exchange rate usd cad"
+  ],
+  "sites": [
+    {
+      "url": "https://www.cbc.ca/news",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.ctvnews.ca/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.theglobeandmail.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://nationalpost.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://globalnews.ca/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.thestar.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://weather.gc.ca/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.theweathernetwork.com/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://en.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.canada.ca/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.canadiantire.ca/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.tsn.ca/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.sportsnet.ca/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.nhl.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.ricardocuisine.com/en/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.viarail.ca/en",
+      "theme": "travel"
+    },
+    {
+      "url": "https://parks.canada.ca/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://travel.destinationcanada.com/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://mobilesyrup.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.cp24.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.cbc.ca/arts",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.thecanadianencyclopedia.ca/en",
+      "theme": "reference"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

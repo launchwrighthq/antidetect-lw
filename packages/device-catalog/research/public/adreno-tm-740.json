@@ -1,0 +1,78 @@
+{
+ "gpuKey": "adreno-tm-740",
+ "unmaskedRenderer": "Adreno (TM) 740",
+ "devices": [
+  "oneplus-12r-android14",
+  "samsung-galaxy-s23-android13",
+  "samsung-galaxy-s23-ultra-android13"
+ ],
+ "osKeys": [
+  "android-13",
+  "android-14"
+ ],
+ "source": "public: Chromium 141.0.7390.54 source tree, read 2026-11-20; pci-ids.ucw.cz where named",
+ "chromeVersion": "141.0.7390.54 (source)",
+ "collectedAt": "2026-11-20",
+ "measured": {
+  "value": null,
+  "note": "No public source with measured per-GPU WebGL2 or WebGPU values was found. web3dsurvey.com publishes only aggregate shares per limit, feature and vendor, not per renderer"
+ },
+ "statusKey": {
+  "derived-from-source": "the value follows from the named Chromium code; it is not a measurement",
+  "inferred-from-gpu-family": "the Dawn table maps a device id range; the GPU family name, not its exact id, places it in the range",
+  "gap": "no measured or derivable value",
+  "not-applicable": "the surface has no value on this GPU and OS"
+ },
+ "backend": {
+  "webgl": "native GLES driver through the Chrome command buffer",
+  "webgpu": "Dawn Vulkan"
+ },
+ "webgpu": {
+  "adapterAvailable": {
+   "value": {
+    "android-13": true,
+    "android-14": true
+   },
+   "status": "derived-from-source",
+   "method": "gpu/config/webgpu_blocklist_impl.cc GetWebGPUAdapterBlocklistReason: ARM, Qualcomm and Intel pass on Android 12+ with Vulkan and on Android 10+ with OpenGLES; webgpu_decoder_impl.cc also needs SharedTextureMemoryAHardwareBuffer (Vulkan) or external images (OpenGLES)"
+  },
+  "info": {
+   "value": {
+    "vendor": "qualcomm",
+    "architecture": "adreno-7xx",
+    "device": "",
+    "description": ""
+   },
+   "status": "inferred-from-gpu-family",
+   "method": "same mapping. third_party/dawn/src/dawn/gpu_info.json (device id & mask -> architecture), generator js_enum_case in third_party/dawn/generator/dawn_gpu_info_generator.py. third_party/blink/renderer/modules/webgpu/gpu_adapter.cc CreateAdapterInfoForAdapter: without WebGPUDeveloperFeatures the info carries vendor, architecture, subgroupMinSize, subgroupMaxSize and isFallbackAdapter; device and description stay empty strings"
+  },
+  "limits": {
+   "value": null,
+   "status": "gap",
+   "method": "third_party/dawn/src/dawn/native/Limits.cpp ApplyLimitTiers; Chrome turns tiered limits on (gpu/command_buffer/service/webgpu_decoder_impl.cc tiered_adapter_limits_). The reported limits are the tier that the real backend limits reach, so they need a measured run on that GPU or backend"
+  },
+  "features": {
+   "value": null,
+   "status": "gap"
+  },
+  "subgroupSizes": {
+   "value": null,
+   "status": "gap"
+  }
+ },
+ "webgl2": {
+  "value": null,
+  "status": "gap",
+  "method": "the limits and extensions come from the vendor GLES or Vulkan driver; no public per-GPU list found. A BrowserStack real-device run is the planned source (D15)"
+ },
+ "proxy": null,
+ "profile": {
+  "file": "data/gpu/adreno-tm-740.json",
+  "inferred": true,
+  "measuredOn": "Adreno (TM) 740 of the Samsung Galaxy S23 Ultra",
+  "run": "research/browserstack/samsung-galaxy-s23-ultra-android13.json",
+  "osOverrides": {
+   "android-14-oneplus": "research/browserstack/oneplus-12r-android14.json"
+  }
+ }
+}

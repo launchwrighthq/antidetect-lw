@@ -1,0 +1,15 @@
+# Target linux-arm64 (spec D14, build order 2). A real ARM desktop build, so a
+# mobile or ARM profile reads arm64 at the instruction-set level (spec D10).
+# Copy this file to out/linux-arm64/args.gn (gn-gen.sh does this).
+
+import("//antidetect_args_common.gni")
+
+target_os = "linux"
+target_cpu = "arm64"
+
+# Desktop Widevine uses the library CDM, fetched by the component updater.
+enable_library_cdms = true
+
+# A cross build from an x64 host uses the bundled sysroot. Set this to false
+# only on a native arm64 host with system libraries present.
+use_sysroot = true

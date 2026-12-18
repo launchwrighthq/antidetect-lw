@@ -1,0 +1,32 @@
+/.claude/state/
+/.claude/agent-harness/**/__pycache__/
+
+# Rendered spec pages (generated)
+/docs/specs/dist/
+/docs/superpowers/plans/dist/
+
+# Env files (secrets); the examples stay tracked
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# IDE
+/.idea/
+
+# Local GitHub identity of each checkout
+/.gh-identity
+
+# Playwright MCP output
+/.playwright-mcp/
+
+# Node
+node_modules/
+dist/
+
+# Python
+data/.venv/
+packages/device-catalog/.venv/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/

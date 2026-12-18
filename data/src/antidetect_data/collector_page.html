@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antidetect LW device collector</title>
+</head>
+<body>
+<h1>Share your device profile</h1>
+<p>This page reads the public fingerprint surface of your browser and stores it
+as an anonymous sample. It records no name, no account and no network address.
+It runs only when you press the button.</p>
+<button id="share">Share my device profile</button>
+<pre id="result"></pre>
+<script>
+function readSurface() {
+  const n = navigator;
+  const uaData = n.userAgentData || {};
+  const webgl = readWebgl();
+  return {
+    navigator: {
+      userAgent: n.userAgent,
+      appVersion: n.appVersion,
+      platform: n.platform,
+      vendor: n.vendor,
+      hardwareConcurrency: n.hardwareConcurrency,
+      deviceMemory: n.deviceMemory,
+      languages: Array.from(n.languages || []),
+      maxTouchPoints: n.maxTouchPoints,
+      userAgentData: {
+        brands: uaData.brands || [],
+        mobile: !!uaData.mobile,
+        platform: uaData.platform || ""
+      }
+    },
+    screen: {
+      width: screen.width,
+      height: screen.height,
+      availWidth: screen.availWidth,
+      availHeight: screen.availHeight,
+      colorDepth: screen.colorDepth,
+      pixelDepth: screen.pixelDepth,
+      devicePixelRatio: window.devicePixelRatio
+    },
+    webgl: webgl,
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    locale: n.language
+  };
+}
+function readWebgl() {
+  try {
+    const gl = document.createElement("canvas").getContext("webgl");
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    return {
+      unmaskedVendor: gl.getParameter(info.UNMASKED_VENDOR_WEBGL),
+      unmaskedRenderer: gl.getParameter(info.UNMASKED_RENDERER_WEBGL),
+      parameters: {},
+      extensions: gl.getSupportedExtensions() || []
+    };
+  } catch (e) {
+    return { unmaskedVendor: "", unmaskedRenderer: "", parameters: {}, extensions: [] };
+  }
+}
+document.getElementById("share").addEventListener("click", async () => {
+  const out = document.getElementById("result");
+  try {
+    const res = await fetch("/collect", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(readSurface())
+    });
+    out.textContent = "Thank you. " + (await res.text());
+  } catch (e) {
+    out.textContent = "Could not store the sample.";
+  }
+});
+</script>
+</body>
+</html>

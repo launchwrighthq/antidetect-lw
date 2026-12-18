@@ -1,0 +1,452 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://antidetect.lw/schemas/device-config.schema.json",
+  "title": "DeviceConfig",
+  "description": "Per-profile device config. The engine reads it before the first navigation and sets every fingerprint surface of spec section 2.2 from it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "chromeVersion",
+    "navigator",
+    "screen",
+    "webgl",
+    "noiseSeeds",
+    "fonts",
+    "timezone",
+    "locale",
+    "firstDayOfWeek",
+    "mediaDevices",
+    "networkInfo",
+    "sensors",
+    "plugins",
+    "mimeTypes",
+    "battery",
+    "tls"
+  ],
+  "properties": {
+    "chromeVersion": {
+      "type": "string",
+      "description": "Full Chrome version the profile claims, for example 141.0.7390.54.",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "navigator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "userAgent",
+        "appVersion",
+        "platform",
+        "vendor",
+        "hardwareConcurrency",
+        "deviceMemory",
+        "languages",
+        "maxTouchPoints",
+        "userAgentData"
+      ],
+      "properties": {
+        "userAgent": { "type": "string" },
+        "appVersion": { "type": "string" },
+        "platform": { "type": "string" },
+        "vendor": { "type": "string" },
+        "hardwareConcurrency": { "type": "integer", "minimum": 1 },
+        "deviceMemory": { "type": "number", "minimum": 0.25 },
+        "languages": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "maxTouchPoints": { "type": "integer", "minimum": 0 },
+        "webdriver": {
+          "type": "boolean",
+          "description": "navigator.webdriver. The core sets false on every launch, so a launch with --remote-debugging-pipe reads false (automation-port D5)."
+        },
+        "userAgentData": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "brands",
+            "mobile",
+            "model",
+            "platform",
+            "platformVersion",
+            "fullVersionList",
+            "architecture",
+            "bitness",
+            "wow64"
+          ],
+          "properties": {
+            "brands": { "$ref": "#/$defs/brandList" },
+            "mobile": { "type": "boolean" },
+            "model": { "type": "string" },
+            "platform": { "type": "string" },
+            "platformVersion": { "type": "string" },
+            "fullVersionList": { "$ref": "#/$defs/brandList" },
+            "architecture": { "type": "string" },
+            "bitness": { "type": "string" },
+            "wow64": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "screen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "availWidth",
+        "availHeight",
+        "colorDepth",
+        "pixelDepth",
+        "devicePixelRatio",
+        "orientation"
+      ],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "availWidth": { "type": "integer", "minimum": 1 },
+        "availHeight": { "type": "integer", "minimum": 1 },
+        "colorDepth": { "type": "integer", "minimum": 1 },
+        "pixelDepth": { "type": "integer", "minimum": 1 },
+        "devicePixelRatio": { "type": "number", "minimum": 0.5 },
+        "orientation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "angle"],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["portrait-primary", "portrait-secondary", "landscape-primary", "landscape-secondary"]
+            },
+            "angle": { "type": "integer", "enum": [0, 90, 180, 270] }
+          }
+        },
+        "refreshRate": {
+          "type": "number",
+          "description": "Optional refresh rate of the device in Hz. With no field the engine presents 60.",
+          "minimum": 1,
+          "maximum": 500
+        }
+      }
+    },
+    "webgl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unmaskedVendor", "unmaskedRenderer", "parameters", "extensions"],
+      "properties": {
+        "unmaskedVendor": { "type": "string" },
+        "unmaskedRenderer": { "type": "string" },
+        "parameters": {
+          "type": "object",
+          "description": "WebGL parameter name to value, for example MAX_TEXTURE_SIZE.",
+          "additionalProperties": {
+            "oneOf": [
+              { "type": "number" },
+              { "type": "string" },
+              { "type": "array", "items": { "type": "number" } }
+            ]
+          }
+        },
+        "extensions": { "type": "array", "items": { "type": "string" } },
+        "shaderPrecision": {
+          "type": "object",
+          "description": "Optional shader precision ranges keyed by shader and precision name.",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["rangeMin", "rangeMax", "precision"],
+            "properties": {
+              "rangeMin": { "type": "integer" },
+              "rangeMax": { "type": "integer" },
+              "precision": { "type": "integer" }
+            }
+          }
+        }
+      }
+    },
+    "noiseSeeds": {
+      "type": "object",
+      "description": "Per-profile deterministic noise seeds. Fixed at profile creation so the readback hash is stable across launches.",
+      "additionalProperties": false,
+      "required": ["canvas", "audio", "webgl", "rects"],
+      "properties": {
+        "canvas": { "type": "string", "minLength": 1 },
+        "audio": { "type": "string", "minLength": 1 },
+        "webgl": { "type": "string", "minLength": 1 },
+        "rects": { "type": "string", "minLength": 1 }
+      }
+    },
+    "fonts": {
+      "type": "array",
+      "description": "Font family names the renderer exposes, matched to the claimed OS.",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "timezone": {
+      "type": "string",
+      "description": "IANA timezone name, for example America/New_York.",
+      "minLength": 1
+    },
+    "locale": {
+      "type": "string",
+      "description": "BCP-47 locale, for example en-US.",
+      "minLength": 2
+    },
+    "firstDayOfWeek": { "type": "integer", "minimum": 0, "maximum": 6 },
+    "mediaDevices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "label", "groupId"],
+        "properties": {
+          "kind": { "type": "string", "enum": ["audioinput", "audiooutput", "videoinput"] },
+          "label": { "type": "string" },
+          "groupId": { "type": "string" }
+        }
+      }
+    },
+    "networkInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["effectiveType", "downlink", "rtt", "saveData"],
+      "properties": {
+        "effectiveType": { "type": "string", "enum": ["slow-2g", "2g", "3g", "4g"] },
+        "downlink": { "type": "number", "minimum": 0 },
+        "rtt": { "type": "integer", "minimum": 0 },
+        "saveData": { "type": "boolean" }
+      }
+    },
+    "sensors": {
+      "type": "object",
+      "description": "Mobile motion sensors. available is false on a desktop profile.",
+      "additionalProperties": false,
+      "required": [
+        "available",
+        "sampleRateHz",
+        "deviceMotion",
+        "deviceOrientation",
+        "accelerometer",
+        "gyroscope",
+        "magnetometer"
+      ],
+      "properties": {
+        "available": { "type": "boolean" },
+        "sampleRateHz": { "type": "number", "minimum": 0 },
+        "deviceMotion": { "type": "boolean" },
+        "deviceOrientation": { "type": "boolean" },
+        "accelerometer": { "type": "boolean" },
+        "gyroscope": { "type": "boolean" },
+        "magnetometer": { "type": "boolean" }
+      }
+    },
+    "plugins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "description", "filename"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "filename": { "type": "string" }
+        }
+      }
+    },
+    "mimeTypes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "description", "suffixes"],
+        "properties": {
+          "type": { "type": "string" },
+          "description": { "type": "string" },
+          "suffixes": { "type": "string" }
+        }
+      }
+    },
+    "battery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["charging", "level", "chargingTime", "dischargingTime"],
+      "properties": {
+        "charging": { "type": "boolean" },
+        "level": { "type": "number", "minimum": 0, "maximum": 1 },
+        "chargingTime": { "type": "number", "minimum": 0 },
+        "dischargingTime": { "type": "number", "minimum": 0 }
+      }
+    },
+    "tls": {
+      "type": "object",
+      "description": "TLS and HTTP/2 fingerprint template, matched to the claimed Chrome version.",
+      "additionalProperties": false,
+      "required": ["templateId"],
+      "properties": {
+        "templateId": { "type": "string", "minLength": 1 },
+        "ja3": { "type": "string" },
+        "ja4": { "type": "string" },
+        "h2SettingsId": { "type": "string" }
+      }
+    },
+    "webgl2": {
+      "description": "Optional WebGL2 values of the claimed GPU. Without it, a WebGL2 context reads the webgl limits.",
+      "$ref": "#/$defs/webglProfile"
+    },
+    "webgpu": {
+      "type": "object",
+      "description": "Optional WebGPU adapter of the claimed GPU. Without it, requestAdapter() returns null on every host.",
+      "additionalProperties": false,
+      "required": ["info", "features", "limits"],
+      "properties": {
+        "info": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["vendor", "architecture", "device", "description"],
+          "properties": {
+            "vendor": { "type": "string" },
+            "architecture": { "type": "string" },
+            "device": { "type": "string" },
+            "description": { "type": "string" },
+            "subgroupMinSize": { "type": "integer", "minimum": 0 },
+            "subgroupMaxSize": { "type": "integer", "minimum": 0 },
+            "isFallbackAdapter": { "type": "boolean" }
+          }
+        },
+        "features": { "type": "array", "items": { "type": "string" } },
+        "limits": {
+          "type": "object",
+          "description": "GPUSupportedLimits name to value, for example maxTextureDimension2D.",
+          "additionalProperties": { "type": "number" }
+        }
+      }
+    },
+    "voices": {
+      "type": "array",
+      "description": "Optional speechSynthesis voices the renderer exposes, in their measured order. Absent means an empty list.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "lang", "localService", "default", "voiceURI"],
+        "properties": {
+          "name": { "type": "string" },
+          "lang": { "type": "string" },
+          "localService": { "type": "boolean" },
+          "default": { "type": "boolean" },
+          "voiceURI": { "type": "string" }
+        }
+      }
+    },
+    "voiceTiming": {
+      "type": "object",
+      "description": "Optional speaking rate of a silent speak(), measured on the claimed OS.",
+      "additionalProperties": false,
+      "required": ["charsPerSecond"],
+      "properties": {
+        "charsPerSecond": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "emojiFamily": {
+      "type": "string",
+      "description": "Optional emoji font family of the claimed OS, for example Segoe UI Emoji.",
+      "minLength": 1
+    },
+    "genericFonts": {
+      "type": "object",
+      "description": "Optional family that each CSS generic family resolves to on the claimed OS.",
+      "additionalProperties": false,
+      "required": ["sansSerif", "serif", "monospace", "systemUi"],
+      "properties": {
+        "sansSerif": { "type": "string", "minLength": 1 },
+        "serif": { "type": "string", "minLength": 1 },
+        "monospace": { "type": "string", "minLength": 1 },
+        "systemUi": { "type": "string", "minLength": 1 },
+        "cursive": { "type": "string", "minLength": 1 },
+        "fantasy": { "type": "string", "minLength": 1 }
+      }
+    },
+    "geolocation": {
+      "type": "object",
+      "description": "Optional navigator.geolocation answer, set per launch from the override, the proxy exit or the locale capital. Accuracy is in meters.",
+      "additionalProperties": false,
+      "required": ["latitude", "longitude", "accuracy"],
+      "properties": {
+        "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+        "longitude": { "type": "number", "minimum": -180, "maximum": 180 },
+        "accuracy": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "description": "Optional disk of the claimed device. capacityGB lists the marketed sizes in decimal GB. The core sets volumeBytes per profile at launch, and the engine computes the storage quota from it.",
+      "additionalProperties": false,
+      "required": ["capacityGB"],
+      "properties": {
+        "capacityGB": { "type": "array", "minItems": 1, "items": { "type": "number", "exclusiveMinimum": 0 } },
+        "volumeBytes": { "type": "integer", "exclusiveMinimum": 0, "multipleOf": 4096 }
+      }
+    },
+    "bluetooth": {
+      "type": "object",
+      "description": "Optional Bluetooth state of the claimed device: the answer of navigator.bluetooth.getAvailability() on every host.",
+      "additionalProperties": false,
+      "required": ["adapterPresent"],
+      "properties": {
+        "adapterPresent": { "type": "boolean" }
+      }
+    },
+    "media": {
+      "type": "object",
+      "description": "Optional user preferences that a page reads. With no prefersReducedMotion a page reads false on every host.",
+      "additionalProperties": false,
+      "properties": {
+        "prefersReducedMotion": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "webglParameters": {
+      "type": "object",
+      "description": "WebGL constant name to value, for example MAX_TEXTURE_SIZE.",
+      "additionalProperties": {
+        "oneOf": [
+          { "type": "number" },
+          { "type": "string" },
+          { "type": "array", "items": { "type": "number" } }
+        ]
+      }
+    },
+    "shaderPrecision": {
+      "type": "object",
+      "description": "Shader precision ranges keyed by <VERTEX_SHADER|FRAGMENT_SHADER>.<LOW_FLOAT|MEDIUM_FLOAT|HIGH_FLOAT|LOW_INT|MEDIUM_INT|HIGH_INT>.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rangeMin", "rangeMax", "precision"],
+        "properties": {
+          "rangeMin": { "type": "integer" },
+          "rangeMax": { "type": "integer" },
+          "precision": { "type": "integer" }
+        }
+      }
+    },
+    "webglProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parameters", "extensions"],
+      "properties": {
+        "parameters": { "$ref": "#/$defs/webglParameters" },
+        "extensions": { "type": "array", "items": { "type": "string" } },
+        "shaderPrecision": { "$ref": "#/$defs/shaderPrecision" }
+      }
+    },
+    "brandList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["brand", "version"],
+        "properties": {
+          "brand": { "type": "string" },
+          "version": { "type": "string" }
+        }
+      }
+    }
+  }
+}

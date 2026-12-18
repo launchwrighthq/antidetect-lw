@@ -1,0 +1,164 @@
+BrowserLeaks
+
+        Home Page
+        IP Address
+        JavaScript
+        WebRTC Leak Test
+        Canvas Fingerprint
+        WebGL Report
+        Font Fingerprinting
+        Geolocation API
+        Features Detection
+        TLS Client Test
+        Content Filters
+        More Tools
+        Settings
+
+Font Fingerprinting
+
+Font fingerprinting techniques rely on measuring the dimensions of HTML elements filled with text or single Unicode glyphs. However, font rendering in web browsers can be affected by multiple factors, leading to subtle differences in these measurements.
+Font metrics measurement is a brute force method that tries different fonts from a large dictionary of known typefaces. By comparing the size of the rendered element to the default values, this method can determine if a font is present on the system.
+Unicode glyphs measurement technique uses special Unicode characters with a large font size and default letterforms as a font-family to create fingerprints by hashing the obtained measurement results.
+
+JavaScript Disabled
+
+mmmMMMmmmlllmmmLLL₹▁₺₸ẞॿmmmiiimmmIIImmmwwwmmmWWW
+
+  Font Metrics
+  Fingerprint✔ 880c48de9a74502453ee9e6987f30112
+  Report98 fonts and 77 unique metrics found
+  4197,142	default, serif
+4248,143	sans-serif, Arial, Helvetica
+3460,150	monospace, Consolas
+4265,178	cursive, Comic Sans MS
+3856,156	fantasy, Impact
+4286,170	system-ui, Segoe UI, Segoe UI Variable Text
+4318,128	Bahnschrift
+4010,156	Calibri
+4311,150	Cambria
+4311,128	Cambria Math
+4124,156	Candara
+3677,149	Cascadia Code, Cascadia Mono
+4423,156	Constantia
+4111,156	Corbel
+4020,156	Corbel Light
+3762,145	Courier, Courier 10 Pitch, Courier New
+4297,170	Ebrima, Gadugi, Leelawadee UI, Segoe UI Emoji, Segoe UI Historic
+4311,145	Franklin Gothic Medium
+3251,129	Gabriola
+4589,145	Georgia
+4086,158	Ink Free
+4344,291	Javanese Text
+3766,128	Lucida Console
+4547,196	Lucida Sans Unicode
+4377,170	Malgun Gothic
+5441,128	Marlett
+2956,128	Microsoft Himalaya
+4586,171	Microsoft JhengHei
+4390,171	Microsoft JhengHei Light
+4586,163	Microsoft JhengHei UI
+4297,168	Microsoft New Tai Lue
+4315,164	Microsoft PhagsPa
+4179,145	Microsoft Sans Serif
+4297,163	Microsoft Tai Le
+4643,169	Microsoft YaHei
+4372,164	Microsoft YaHei Light
+4643,163	Microsoft YaHei UI
+3266,128	Microsoft Yi Baiti
+3265,129	MingLiU-ExtB, MingLiU_HKSCS-ExtB
+4180,136	Mongolian Baiti
+3254,128	MS Gothic
+3844,128	MS PGothic, MS UI Gothic
+4416,206	MV Boli
+4297,239	Myanmar Text
+4302,170	Nirmala UI
+3318,128	NSimSun, SimSun
+4546,172	Palatino Linotype
+4006,129	PMingLiU-ExtB
+4225,128	Segoe Fluent Icons, Segoe MDL2 Assets
+4951,223	Segoe Print
+5120,202	Segoe Script
+4798,170	Segoe UI Black
+4065,170	Segoe UI Light
+4429,170	Segoe UI Semibold
+4342,170	Segoe UI Symbol
+4224,170	Segoe UI Variable Display
+4423,170	Segoe UI Variable Small
+3265,128	SimSun-ExtB
+3927,128	Sitka Banner
+4040,128	Sitka Display
+4181,128	Sitka Heading
+4870,128	Sitka Small
+4350,128	Sitka Subheading
+4576,128	Sitka Text
+4327,169	Sylfaen
+3703,157	Symbol
+4266,154	Tahoma
+4149,148	Trebuchet MS
+4828,156	Verdana
+4525,128	Webdings
+5252,142	Wingdings, Wingdings 2, Wingdings 3
+4520,165	Yu Gothic
+4290,165	Yu Gothic Light
+4527,165	Yu Gothic Medium
+4424,170	Yu Gothic UI
+4198,170	Yu Gothic UI Light
+4576,170	Yu Gothic UI Semibold
+  Unicode Glyphs
+  Fingerprint✔ 9bd4a4d4
+  glyph	default		sans-serif	serif		monospace	cursive		fantasy
+
+U+20B9	800,1840	890,1839	800,1840	715,1522	977,2229	800,1994
+U+2581	938,1864	938,1859	938,1864	762,1532	938,2229	938,1989
+U+20BA	800,1840	890,1839	800,1840	715,1522	977,2229	800,1994
+U+A73D	989,1840	1175,1839	989,1840	804,1522	989,2229	989,1994
+U+FFFD	938,1864	938,1859	938,1864	762,1532	938,2229	938,1989
+U+20B8	977,1840	977,1839	977,1840	715,1522	977,2229	977,1994
+U+05C6	488,1840	564,1839	488,1840	396,1522	488,2229	488,1994
+U+1E9E	1141,1840	1124,1839	1141,1840	715,1522	1141,2229	1141,1994
+U+097F	962,2129	962,2129	962,2129	781,1729	962,2229	962,2129
+U+F003	1245,1840	1200,1839	1245,1840	715,1522	800,2229	269,1952
+U+1CDA	0,2129		0,2129		0,2129		0,1729		0,2229		0,2129
+U+17DD	951,2129	951,2129	951,2129	773,1729	951,2229	951,2129
+U+23AE	1965,1900	1965,1885	1965,1900	1596,1561	1965,2229	1965,1969
+U+0D02	1937,2129	1937,2129	1937,2129	1574,1729	1937,2229	1937,2129
+U+0B82	951,2129	951,2129	951,2129	773,1729	951,2229	951,2129
+U+115A	1600,2128	1600,2128	1600,2128	1300,1741	1600,2229	1600,2128
+U+2425	938,1864	938,1859	938,1864	762,1532	938,2229	938,1989
+U+302E	1484,2128	1484,2128	1484,2128	1205,1741	1484,2229	1484,2128
+U+A830	388,2129	388,2129	388,2129	315,1729	388,2229	388,2129
+U+2B06	938,1900	938,1885	938,1900	762,1561	938,2229	938,1969
+U+21E4	1380,1900	1380,1885	1380,1900	1121,1561	1380,2229	1380,1969
+U+20BD	800,1840	890,1839	800,1840	715,1522	995,2229	800,1994
+U+2C7B	711,1840	784,1839	711,1840	715,1522	711,2229	711,1994
+U+20B0	800,1840	834,1839	800,1840	715,1522	800,2229	800,1994
+U+FBEE	1021,1840	1021,1839	1021,1840	830,1522	1021,2229	1021,1994
+U+F810	1245,1840	1200,1839	1245,1840	715,1522	800,2229	1200,1952
+U+FFFF	1245,1840	1200,1839	1245,1840	715,1522	800,2229	1200,1952
+U+007F	800,1939	800,1953	800,1939	650,1585	800,2242	800,2093
+U+10A0	1200,1855	1200,1840	1200,1855	975,1524	1200,2229	1200,1952
+U+1D790	1120,1900	1120,1885	1120,1900	910,1561	1120,2229	1120,1969
+U+0700	846,2129	846,2129	846,2129	687,1729	846,2229	846,2129
+U+1950	864,2035	864,2035	864,2035	702,1653	864,2314	864,2165
+U+3095	1600,2112	1600,2112	1600,2112	1300,1716	1600,2229	1600,2112
+U+532D	1600,2112	1600,2112	1600,2112	1300,1716	1600,2229	1600,2112
+U+061C	0,1840		0,1839		0,1840		0,1522		0,2229		0,1952
+U+20E3	0,1981		0,1966		0,1981		0,1627		0,2229		0,1952
+U+FFF9	1245,1840	1200,1839	1245,1840	715,1522	800,2229	1200,1952
+U+0218	890,1840	1067,1839	890,1840	715,1522	1109,2229	827,1952
+U+058F	1217,1840	1163,1839	1217,1840	715,1522	1170,2229	1217,1994
+U+08E4	0,1840		0,1839		0,1840		0,1522		0,2229		0,1994
+U+09B3	1245,1840	1200,1839	1245,1840	715,1522	800,2229	1200,1952
+U+1C50	977,2129	977,2129	977,2129	794,1729	977,2229	977,2129
+U+2619	938,1864	938,1859	938,1864	762,1532	938,2229	938,1989
+
+Further Reading
+
+  Font Fingerprinting Defenses Roadmap – Tor Project
+  JavaScript/CSS Font Detector by Lalit Patel  – Github
+  Fingerprinting Web Users Through Font Metrics – David Fifield and Serge Egelman
+
+Leave a Comment (101)
+
+BrowserLeaks © 2011-2026 All Rights Reservedmoc.skaelresworb@tcatnoc:otliam
+

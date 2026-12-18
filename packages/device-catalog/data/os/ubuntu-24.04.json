@@ -1,0 +1,234 @@
+{
+  "osKey": "ubuntu-24.04",
+  "label": "Ubuntu 24.04",
+  "voices": [
+    {
+      "name": "Google Deutsch",
+      "lang": "de-DE",
+      "localService": false,
+      "default": true,
+      "voiceURI": "Google Deutsch"
+    },
+    {
+      "name": "Google US English",
+      "lang": "en-US",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google US English"
+    },
+    {
+      "name": "Google UK English Female",
+      "lang": "en-GB",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google UK English Female"
+    },
+    {
+      "name": "Google UK English Male",
+      "lang": "en-GB",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google UK English Male"
+    },
+    {
+      "name": "Google español",
+      "lang": "es-ES",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google español"
+    },
+    {
+      "name": "Google español de Estados Unidos",
+      "lang": "es-US",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google español de Estados Unidos"
+    },
+    {
+      "name": "Google français",
+      "lang": "fr-FR",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google français"
+    },
+    {
+      "name": "Google हिन्दी",
+      "lang": "hi-IN",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google हिन्दी"
+    },
+    {
+      "name": "Google Bahasa Indonesia",
+      "lang": "id-ID",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google Bahasa Indonesia"
+    },
+    {
+      "name": "Google italiano",
+      "lang": "it-IT",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google italiano"
+    },
+    {
+      "name": "Google 日本語",
+      "lang": "ja-JP",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google 日本語"
+    },
+    {
+      "name": "Google 한국의",
+      "lang": "ko-KR",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google 한국의"
+    },
+    {
+      "name": "Google Nederlands",
+      "lang": "nl-NL",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google Nederlands"
+    },
+    {
+      "name": "Google polski",
+      "lang": "pl-PL",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google polski"
+    },
+    {
+      "name": "Google português do Brasil",
+      "lang": "pt-BR",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google português do Brasil"
+    },
+    {
+      "name": "Google русский",
+      "lang": "ru-RU",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google русский"
+    },
+    {
+      "name": "Google 普通话（中国大陆）",
+      "lang": "zh-CN",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google 普通话（中国大陆）"
+    },
+    {
+      "name": "Google 粤語（香港）",
+      "lang": "zh-HK",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google 粤語（香港）"
+    },
+    {
+      "name": "Google 國語（臺灣）",
+      "lang": "zh-TW",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google 國語（臺灣）"
+    }
+  ],
+  "firstCallVoiceCount": 0,
+  "voiceTiming": {
+    "charsPerSecond": 15.02
+  },
+  "emojiFamily": "Noto Color Emoji",
+  "genericFonts": {
+    "sansSerif": "Liberation Sans",
+    "serif": "Liberation Serif",
+    "monospace": "DejaVu Sans Mono",
+    "systemUi": "Ubuntu Sans",
+    "cursive": "Liberation Serif",
+    "fantasy": "Liberation Serif"
+  },
+  "extraFonts": [
+    {
+      "family": "Noto Sans CJK HK",
+      "source": "Ubuntu 24.04 package fonts-noto-cjk, a recommend of ubuntu-desktop-minimal (https://packages.ubuntu.com/noble/ubuntu-desktop-minimal, read 2026-11-30); the Pixelscan Linux font check of 2026-11-30 asks for it"
+    },
+    {
+      "family": "Noto Sans Mono CJK JP",
+      "source": "Ubuntu 24.04 package fonts-noto-cjk, a recommend of ubuntu-desktop-minimal (https://packages.ubuntu.com/noble/ubuntu-desktop-minimal, read 2026-11-30); the Pixelscan Linux font check of 2026-11-30 asks for it"
+    },
+    {
+      "family": "Noto Sans Mono CJK SC",
+      "source": "Ubuntu 24.04 package fonts-noto-cjk, a recommend of ubuntu-desktop-minimal (https://packages.ubuntu.com/noble/ubuntu-desktop-minimal, read 2026-11-30); the Pixelscan Linux font check of 2026-11-30 asks for it"
+    },
+    {
+      "family": "Noto Serif CJK SC",
+      "source": "Ubuntu 24.04 package fonts-noto-cjk, a recommend of ubuntu-desktop-minimal (https://packages.ubuntu.com/noble/ubuntu-desktop-minimal, read 2026-11-30); the Pixelscan Linux font check of 2026-11-30 asks for it"
+    },
+    {
+      "family": "OpenSymbol",
+      "source": "Ubuntu 24.04 package fonts-opensymbol, a dependency of libreoffice-core, which the LibreOffice recommends of ubuntu-desktop install (https://packages.ubuntu.com/noble/libreoffice-core, read 2026-11-30); the Pixelscan Linux font check of 2026-11-30 asks for it"
+    },
+    {
+      "family": "Droid Sans Fallback",
+      "source": "Ubuntu 24.04 package fonts-droid-fallback, a recommend of the Ghostscript library package libgs10-common (https://packages.ubuntu.com/noble/libgs10-common, read 2026-11-30); the Pixelscan Linux font check of 2026-11-30 asks for it"
+    }
+  ],
+  "check": {
+    "emojiShapeHash": "eb915222",
+    "fontWidths": "research/ubuntu/ubuntu-24.04-chrome149.json"
+  },
+  "sources": {
+    "voices": {
+      "source": "linux-laptop-arc",
+      "host": "Linux laptop, an Ubuntu 24.04 based distribution (noble base)",
+      "chromeVersion": "149.0.7827.196",
+      "date": "2026-11-20",
+      "method": "voices.html in headless Google Chrome, --autoplay-policy=no-user-gesture-required",
+      "file": "research/ubuntu/voices-timing.json",
+      "inferred": false,
+      "note": "Measured on an Ubuntu 24.04 based distribution (noble base) with Chrome 149."
+    },
+    "firstCallVoiceCount": {
+      "source": "linux-laptop-arc",
+      "host": "Linux laptop, an Ubuntu 24.04 based distribution (noble base)",
+      "chromeVersion": "149.0.7827.196",
+      "date": "2026-11-20",
+      "method": "voices.html in headless Google Chrome, --autoplay-policy=no-user-gesture-required",
+      "file": "research/ubuntu/voices-timing.json",
+      "inferred": false,
+      "note": "Measured on an Ubuntu 24.04 based distribution (noble base) with Chrome 149."
+    },
+    "voiceTiming": {
+      "source": "linux-laptop-arc",
+      "host": "Linux laptop, an Ubuntu 24.04 based distribution (noble base)",
+      "chromeVersion": "149.0.7827.196",
+      "date": "2026-11-20",
+      "method": "voices.html in headless Google Chrome, --autoplay-policy=no-user-gesture-required",
+      "file": "research/ubuntu/voices-timing.json",
+      "inferred": false,
+      "note": "Measured on an Ubuntu 24.04 based distribution (noble base) with Chrome 149."
+    },
+    "emojiFamily": {
+      "source": "linux-laptop-arc",
+      "host": "Linux laptop, an Ubuntu 24.04 based distribution (noble base)",
+      "chromeVersion": "149.0.7827.196",
+      "date": "2026-11-20",
+      "method": "run.py --collect, headless Google Chrome, no DBUS session bus. GPU values are SwiftShader and do not count",
+      "file": "research/ubuntu/ubuntu-24.04-chrome149.json",
+      "inferred": false,
+      "note": "Measured on an Ubuntu 24.04 based distribution (noble base) with Chrome 149."
+    },
+    "genericFonts": {
+      "source": "linux-laptop-arc",
+      "host": "Linux laptop, an Ubuntu 24.04 based distribution (noble base)",
+      "chromeVersion": "149.0.7827.196",
+      "date": "2026-11-20",
+      "method": "run.py --collect, headless Google Chrome, no DBUS session bus. GPU values are SwiftShader and do not count",
+      "file": "research/ubuntu/ubuntu-24.04-chrome149.json",
+      "inferred": true,
+      "note": "Measured on an Ubuntu 24.04 based distribution (noble base) with Chrome 149. system-ui matched no listed family in headless Chrome on a non-GNOME desktop; Ubuntu Sans is the Ubuntu 24.04 GNOME interface font."
+    }
+  }
+}

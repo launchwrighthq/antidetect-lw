@@ -1,0 +1,36 @@
+/* The Grid and Table buttons (home-layout spec 2.3): a 64 x 32 px group of two 28 px buttons. */
+.view-switch {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 1px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.view-switch-button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--control-sm);
+  height: var(--control-sm);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.view-switch-button:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+
+.view-switch-button:focus-visible {
+  outline-offset: -2px;
+}
+
+.view-switch-button[aria-pressed="true"] {
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+}

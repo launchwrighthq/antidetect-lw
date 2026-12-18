@@ -1,0 +1,50 @@
+[
+  {
+    "tool": "export_cookies",
+    "reason": "Client.export_cookies uses the route POST /api/profiles/{id}/cookies/export and writes the file with mode 0600."
+  },
+  {
+    "tool": "import_cookies",
+    "reason": "Client.import_cookies uses the route POST /api/profiles/{id}/cookies/import, which also takes a file for a stopped profile."
+  },
+  {
+    "tool": "list_profiles",
+    "reason": "Client.profiles reads GET /api/profiles, so a session needs no tool that lists every profile."
+  },
+  {
+    "tool": "launch_profile",
+    "reason": "The client launches a profile through POST /api/profiles/{id}/launch when it opens a session."
+  },
+  {
+    "tool": "stop_profile",
+    "reason": "The client stops a profile through POST /api/profiles/{id}/stop."
+  },
+  {
+    "tool": "focus_profile",
+    "reason": "A client call names its profile in the path, so it needs no focused profile."
+  },
+  {
+    "tool": "show_profile",
+    "reason": "Session.show posts to POST /api/profiles/{id}/show, which the agent display setting does not limit."
+  },
+  {
+    "tool": "hide_profile",
+    "reason": "Session.hide posts to POST /api/profiles/{id}/hide, which also takes a profile that a person opened."
+  },
+  {
+    "tool": "delete_profile",
+    "reason": "Client.delete_profile deletes the profile and its data through DELETE /api/profiles/{id}?permanent=true."
+  },
+  {
+    "tool": "backup_profile",
+    "reason": "Session.backup posts to POST /api/profiles/{id}/backups, which also takes a stopped profile, and polls the job."
+  },
+  {
+    "tool": "list_backups",
+    "reason": "Session.list_backups reads GET /api/backups?profileId=, which also lists the backups of a stopped profile."
+  },
+  {
+    "tool": "backup_job",
+    "reason": "Client.backup_job reads GET /api/transfer-jobs/{id}, which needs no running profile."
+  }
+]

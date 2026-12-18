@@ -1,0 +1,7 @@
+# Netscape HTTP Cookie File
+# https://curl.se/docs/http-cookies.html
+
+.example.com	TRUE	/	TRUE	1999999999	prefs	theme=dark
+#HttpOnly_www.example.com	FALSE	/app	TRUE	0	sid	abc
+example.org	FALSE	/	FALSE	1999999999	broken
+.example.net	TRUE	/	FALSE	1999999999	empty	

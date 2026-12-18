@@ -1,0 +1,226 @@
+Home Page
+IP Address
+JavaScript
+WebRTC Leak Test
+Canvas Fingerprint
+WebGL Report
+Font Fingerprinting
+Geolocation API
+Features Detection
+TLS Client Test
+Content Filters
+More Tools
+Settings
+JavaScript Browser Information
+window iframe.contentWindow
+JavaScript Detection
+JavaScript Enabled	
+✔
+True
+Inline Scripts	
+✔
+True
+Same-Origin Scripts	
+✔
+True
+Third-Party Scripts	
+✔
+True
+Document Object
+Document Referrer	empty [recheck]
+Screen Object
+Screen Resolution	
+1280×800 16:10 24-bit TrueColor (viewport: 1257×661)
+
+Date/Time
+System Time	Fri Nov 20 2026 11:26:33 GMT-0500 (Eastern Standard Time)
+toLocaleString	11/20/2026, 11:26:33 AM
+toLocaleFormat	undefined
+Internationalization API
+DateTimeFormat	Friday, November 20, 2026 at 11:26:33 AM Eastern Standard Time
+hourCycle	h12
+locale	en-US
+calendar	gregory
+numberingSystem	latn
+timeZone	America/New_York
+year	numeric
+month	numeric
+day	numeric
+Navigator Object
+userAgent	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+appVersion	5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+appName	Netscape
+appCodeName	Mozilla
+product	Gecko
+productSub	20030107
+vendor	Google Inc.
+vendorSub	empty
+buildID	undefined
+platform	Win32
+oscpu	undefined
+hardwareConcurrency	20
+deviceMemory	8
+devicePosture.type	continuous
+language	en-US
+languages	["en-US","en"]
+onLine	true
+doNotTrack	null
+cookieEnabled	true
+maxTouchPoints	0
+webdriver	false
+pdfViewerEnabled	true
+globalPrivacyControl	undefined
+navigator.userAgentData (Client Hints)
+API Status	
+✔
+Enabled
+brands	[{"brand":"Google Chrome","version":"141"},
+{"brand":"Not?A_Brand","version":"8"},
+{"brand":"Chromium","version":"141"}]
+mobile	false
+platform	Windows
+platformVersion	15.0.0
+architecture	x86
+bitness	64
+wow64	false
+model	empty
+uaFullVersion	141.0.7390.54
+fullVersionList	[{"brand":"Google Chrome","version":"141.0.7390.54"},
+{"brand":"Not?A_Brand","version":"8.0.0.0"},
+{"brand":"Chromium","version":"141.0.7390.54"}]
+formFactors	["Desktop"]
+navigator.plugins
+plugins	PDF Viewer, internal-pdf-viewer, Portable Document Format
+Chrome PDF Viewer, internal-pdf-viewer, Portable Document Format
+Chromium PDF Viewer, internal-pdf-viewer, Portable Document Format
+Microsoft Edge PDF Viewer, internal-pdf-viewer, Portable Document Format
+WebKit built-in PDF, internal-pdf-viewer, Portable Document Format
+mimeTypes	application/pdf, pdf, Portable Document Format
+text/pdf, pdf, Portable Document Format
+Battery Status API
+API Status	
+✔
+Enabled
+charging	true
+chargingTime	0
+dischargingTime	0
+level	1
+Network Information API
+API Status	
+✔
+Enabled
+type	undefined
+effectiveType	4g
+downlink	10
+downlinkMax	undefined
+rtt	100
+saveData	false
+Web Bluetooth API
+API Status	
+✖
+Disabled / Not Supported
+Web Audio API
+API Status	
+✔
+Enabled
+State	suspended
+Sample Rate	48000
+Max Channel Count	2
+Number of Inputs	1
+Number of Outputs	0
+Channel Count	2
+Channel Count Mode	explicit
+Channel Interpretation	speakers
+FFT Size	2048
+Frequency Bin Count	1024
+Min Decibels	-100
+Max Decibels	-30
+Smoothing Time Constant	0.8
+SpeechSynthesis
+API Status	
+✔
+Enabled
+Speech Voices	
+Microsoft David - English (United States)
+Microsoft Mark - English (United States)
+Microsoft Zira - English (United States)
+Google Deutsch
+Google US English
+Google UK English Female
+Google UK English Male
+Google español
+Google español de Estados Unidos
+Google français
+Google हिन्दी
+Google Bahasa Indonesia
+Google italiano
+Google 日本語
+Google 한국의
+Google Nederlands
+Google polski
+Google português do Brasil
+Google русский
+Google 普通话（中国大陆）
+Google 粤語（香港）
+Google 國語（臺灣）
+
+Rest of window.navigator
+scheduling	[object Scheduling]
+userActivation	[object UserActivation]
+geolocation	[object Geolocation]
+webkitTemporaryStorage	[object DeprecatedStorageQuota]
+webkitPersistentStorage	[object DeprecatedStorageQuota]
+windowControlsOverlay	[object WindowControlsOverlay]
+getGamepads	function getGamepads() { [native code] }
+javaEnabled	function javaEnabled() { [native code] }
+sendBeacon	function sendBeacon() { [native code] }
+vibrate	function vibrate() { [native code] }
+deprecatedRunAdAuctionEnforcesKAnonymity	false
+protectedAudience	[object ProtectedAudience]
+storageBuckets	[object StorageBucketManager]
+clipboard	[object Clipboard]
+credentials	[object CredentialsContainer]
+keyboard	[object Keyboard]
+managed	[object NavigatorManagedData]
+mediaDevices	[object MediaDevices]
+storage	[object StorageManager]
+serviceWorker	[object ServiceWorkerContainer]
+virtualKeyboard	[object VirtualKeyboard]
+wakeLock	[object WakeLock]
+userAgentData	[object NavigatorUAData]
+login	[object NavigatorLogin]
+ink	[object Ink]
+mediaCapabilities	[object MediaCapabilities]
+hid	[object HID]
+locks	[object LockManager]
+gpu	[object GPU]
+mediaSession	[object MediaSession]
+presentation	[object Presentation]
+serial	[object Serial]
+usb	[object USB]
+xr	[object XRSystem]
+adAuctionComponents	function adAuctionComponents() { [native code] }
+runAdAuction	function runAdAuction() { [native code] }
+canLoadAdAuctionFencedFrame	function canLoadAdAuctionFencedFrame() { [native code] }
+clearAppBadge	function clearAppBadge() { [native code] }
+getBattery	function getBattery() { [native code] }
+getUserMedia	function getUserMedia() { [native code] }
+requestMIDIAccess	function requestMIDIAccess() { [native code] }
+requestMediaKeySystemAccess	function requestMediaKeySystemAccess() { [native code] }
+setAppBadge	function setAppBadge() { [native code] }
+webkitGetUserMedia	function webkitGetUserMedia() { [native code] }
+clearOriginJoinedAdInterestGroups	function clearOriginJoinedAdInterestGroups() { [native code] }
+createAuctionNonce	function createAuctionNonce() { [native code] }
+joinAdInterestGroup	function joinAdInterestGroup() { [native code] }
+leaveAdInterestGroup	function leaveAdInterestGroup() { [native code] }
+updateAdInterestGroups	function updateAdInterestGroups() { [native code] }
+deprecatedReplaceInURN	function deprecatedReplaceInURN() { [native code] }
+deprecatedURNToURL	function deprecatedURNToURL() { [native code] }
+getInstalledRelatedApps	function getInstalledRelatedApps() { [native code] }
+getInterestGroupAdAuctionData	function getInterestGroupAdAuctionData() { [native code] }
+registerProtocolHandler	function registerProtocolHandler() { [native code] }
+unregisterProtocolHandler	function unregisterProtocolHandler() { [native code] }
+Further Reading
+Leave a Comment (159)
+BrowserLeaks © 2011-2026 All Rights Reserved
+moc.skaelresworb@tcatnoc:otliam

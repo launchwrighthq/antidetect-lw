@@ -1,0 +1,10 @@
+{
+  "name": "@antidetect/patchtest",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Validates the engine patch series, the gn args and the pinned tag.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

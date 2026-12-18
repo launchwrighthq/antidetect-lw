@@ -1,0 +1,169 @@
+{
+  "google-pixel-10-android16": {
+    "launched": "2025-08-28",
+    "announced": "2025-08-20",
+    "source": "Google blog The Keyword, read 2026-12-11",
+    "url": "https://blog.google/products/pixel/google-pixel-10-pro-xl/"
+  },
+  "google-pixel-10-pro-android16": {
+    "launched": "2025-08-28",
+    "announced": "2025-08-20",
+    "source": "Google blog The Keyword, read 2026-12-11",
+    "url": "https://blog.google/products/pixel/google-pixel-10-pro-xl/"
+  },
+  "google-pixel-10-pro-xl-android16": {
+    "launched": "2025-08-28",
+    "announced": "2025-08-20",
+    "source": "Google blog The Keyword, read 2026-12-11",
+    "url": "https://blog.google/products/pixel/google-pixel-10-pro-xl/"
+  },
+  "google-pixel-6-android12": {
+    "launched": "2021-10-28",
+    "announced": "2021-10-19",
+    "source": "Google blog The Keyword, read 2026-12-11",
+    "url": "https://blog.google/products-and-platforms/devices/pixel/meet-pixel-6-pixel-6-pro/"
+  },
+  "google-pixel-7-android13": {
+    "launched": "2022-10-13",
+    "announced": "2022-10-06",
+    "source": "Google blog The Keyword, read 2026-12-11",
+    "url": "https://blog.google/products-and-platforms/devices/pixel/pixel-7-pixel-7-pro/"
+  },
+  "google-pixel-7-pro-android13": {
+    "launched": "2022-10-13",
+    "announced": "2022-10-06",
+    "source": "Google blog The Keyword, read 2026-12-11",
+    "url": "https://blog.google/products-and-platforms/devices/pixel/pixel-7-pixel-7-pro/"
+  },
+  "google-pixel-8-android14": {
+    "launched": "2023-10-12",
+    "announced": "2023-10-04",
+    "source": "Google blog The Keyword, read 2026-12-11",
+    "url": "https://blog.google/products/pixel/google-pixel-8-pro/"
+  },
+  "google-pixel-8-pro-android14": {
+    "launched": "2023-10-12",
+    "announced": "2023-10-04",
+    "source": "Google blog The Keyword, read 2026-12-11",
+    "url": "https://blog.google/products/pixel/google-pixel-8-pro/"
+  },
+  "google-pixel-9-android15": {
+    "launched": "2024-08-22",
+    "announced": "2024-08-13",
+    "source": "Google blog The Keyword, read 2026-12-11",
+    "url": "https://blog.google/products/pixel/google-pixel-9-pro-xl/"
+  },
+  "google-pixel-9-pro-android15": {
+    "launched": "2024-09-04",
+    "announced": "2024-08-13",
+    "source": "Google blog The Keyword, read 2026-12-11",
+    "url": "https://blog.google/products/pixel/google-pixel-9-pro-xl/",
+    "note": "The Pixel 9 Pro reached shelves later than the Pixel 9 and the Pixel 9 Pro XL."
+  },
+  "google-pixel-9-pro-xl-android15": {
+    "launched": "2024-08-22",
+    "announced": "2024-08-13",
+    "source": "Google blog The Keyword, read 2026-12-11",
+    "url": "https://blog.google/products/pixel/google-pixel-9-pro-xl/"
+  },
+  "motorola-moto-g71-5g-android11": {
+    "launched": "2021-12-29",
+    "announced": "2021-11-18",
+    "source": "GSMArena news of 2021-11-19 for the announcement, read 2026-12-11. The Motorola newsroom page returns HTTP 403.",
+    "url": "https://m.gsmarena.com/moto_g71_5g_g51_5g_and_g31_are_headed_to_india-news-51928.php",
+    "note": "No fetched page gives the first retail day. 2021-12-29 is the date of a DNP India article that says the sale in China had started, so the phone was on sale by that day."
+  },
+  "oneplus-11r-android13": {
+    "launched": "2023-02-28",
+    "announced": "2023-02-07",
+    "source": "EarthAndroid, a reprint of the OnePlus open-sale notice for India, read 2026-12-11. No OnePlus page was found.",
+    "url": "https://www.earthandroid.com/oneplus-11r-5g-will-go-on-sale-from-28th-february/"
+  },
+  "oneplus-12r-android14": {
+    "launched": "2024-02-06",
+    "announced": "2024-01-23",
+    "source": "Wikipedia, read 2026-12-11. No vendor page was found.",
+    "url": "https://en.wikipedia.org/wiki/OnePlus_12R"
+  },
+  "oneplus-13r-android15": {
+    "launched": "2025-01-13",
+    "announced": "2025-01-07",
+    "source": "NewZNew for the first sale day in India, read 2026-12-11. No OnePlus page was found.",
+    "url": "https://www.newznew.com/oneplus-13r/",
+    "note": "The announcement day is from Wikipedia, OnePlus 13R, which lists the model CPH2691."
+  },
+  "samsung-galaxy-m32-android11": {
+    "launched": "2021-09-02",
+    "announced": "2021-08-25",
+    "source": "GSMArena news of 2021-08-25, read 2026-12-11. The Samsung India newsroom page timed out.",
+    "url": "https://m.gsmarena.com/samsung_galaxy_m32_5g_specs_price_sale_date-news-50656.php",
+    "note": "The model SM-M326B is the Galaxy M32 5G, so the dates are those of the M32 5G in India."
+  },
+  "samsung-galaxy-s21-android12": {
+    "launched": "2021-01-29",
+    "announced": "2021-01-14",
+    "source": "Wikipedia, read 2026-12-11. The Samsung newsroom page timed out.",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S21"
+  },
+  "samsung-galaxy-s22-android12": {
+    "launched": "2022-02-25",
+    "announced": "2022-02-09",
+    "source": "Samsung Mobile Press, read 2026-12-11",
+    "url": "https://www.samsungmobilepress.com/articles/new-samsung-galaxy-s22-and-s22-plus-deliver-revolutionary-camera-experiences-day-and-night",
+    "note": "The release has the Seoul dateline 2022-02-10. The event day 2022-02-09 is from Wikipedia, Samsung Galaxy S22."
+  },
+  "samsung-galaxy-s22-plus-android12": {
+    "launched": "2022-02-25",
+    "announced": "2022-02-09",
+    "source": "Samsung Mobile Press, read 2026-12-11",
+    "url": "https://www.samsungmobilepress.com/articles/new-samsung-galaxy-s22-and-s22-plus-deliver-revolutionary-camera-experiences-day-and-night",
+    "note": "The release has the Seoul dateline 2022-02-10. The event day 2022-02-09 is from Wikipedia, Samsung Galaxy S22."
+  },
+  "samsung-galaxy-s22-ultra-android12": {
+    "launched": "2022-02-25",
+    "announced": "2022-02-09",
+    "source": "Samsung Mobile Press, read 2026-12-11",
+    "url": "https://www.samsungmobilepress.com/articles/samsung-galaxy-s22-ultra-offers-the-ultimate-and-most-premium-s-series-experience-yet",
+    "note": "The release has the Seoul dateline 2022-02-10. The event day 2022-02-09 is from Wikipedia, Samsung Galaxy S22."
+  },
+  "samsung-galaxy-s23-android13": {
+    "launched": "2023-02-17",
+    "announced": "2023-02-01",
+    "source": "Samsung Mobile Press, read 2026-12-11",
+    "url": "https://www.samsungmobilepress.com/press-releases/take-your-passions-further-with-the-new-samsung-galaxy-s23-series-designed-for-a-premium-experience-today-and-beyond"
+  },
+  "samsung-galaxy-s23-ultra-android13": {
+    "launched": "2023-02-17",
+    "announced": "2023-02-01",
+    "source": "Samsung Mobile Press, read 2026-12-11",
+    "url": "https://www.samsungmobilepress.com/press-releases/take-your-passions-further-with-the-new-samsung-galaxy-s23-series-designed-for-a-premium-experience-today-and-beyond"
+  },
+  "samsung-galaxy-s24-android14": {
+    "launched": "2024-01-31",
+    "announced": "2024-01-17",
+    "source": "Samsung Mobile Press, read 2026-12-11",
+    "url": "https://www.samsungmobilepress.com/press-releases/samsung-galaxy-s24-series-is-now-available-worldwide/",
+    "note": "The announcement day is the dateline of the Samsung Mobile Press launch release of the series."
+  },
+  "samsung-galaxy-s24-ultra-android14": {
+    "launched": "2024-01-31",
+    "announced": "2024-01-17",
+    "source": "Samsung Mobile Press, read 2026-12-11",
+    "url": "https://www.samsungmobilepress.com/press-releases/samsung-galaxy-s24-series-is-now-available-worldwide/",
+    "note": "The announcement day is the dateline of the Samsung Mobile Press launch release of the series."
+  },
+  "samsung-galaxy-s25-android15": {
+    "launched": "2025-02-07",
+    "announced": "2025-01-22",
+    "source": "Samsung Mobile Press, read 2026-12-11",
+    "url": "https://www.samsungmobilepress.com/press-releases/samsung-galaxy-s25-series-arrives-worldwide/",
+    "note": "The announcement day is the dateline of the Samsung Mobile Press launch release of the series."
+  },
+  "samsung-galaxy-s25-ultra-android15": {
+    "launched": "2025-02-07",
+    "announced": "2025-01-22",
+    "source": "Samsung Mobile Press, read 2026-12-11",
+    "url": "https://www.samsungmobilepress.com/press-releases/samsung-galaxy-s25-series-arrives-worldwide/",
+    "note": "The announcement day is the dateline of the Samsung Mobile Press launch release of the series."
+  }
+}

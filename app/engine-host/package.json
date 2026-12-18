@@ -1,0 +1,23 @@
+{
+  "name": "@antidetect/engine-host",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@antidetect/contracts": "workspace:*",
+    "@antidetect/proxy": "workspace:*"
+  },
+  "devDependencies": {
+    "@antidetect/fake-engine": "workspace:*",
+    "@types/node": "26.6.6",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}

@@ -1,0 +1,64 @@
+Patch 0011: media devices surface
+Group: mediadevices (spec section 2.2)
+
+Target files (the Chromium surfaces this group owns):
+  third_party/blink/renderer/modules/mediastream/media_devices.cc
+  content/browser/renderer_host/media/media_devices_manager.cc
+
+Mechanism: enumerateDevices returns the device-profile media device list (kind, label, groupId).
+Config fields: mediaDevices
+
+This patch lands the override unit as new files under
+components/antidetect/. The one call-site edit into each target file
+above is marked IMPLEMENT in the .cc, and applied during the rebase
+onto the pinned tag, where the real surrounding lines exist.
+diff --git a/components/antidetect/surfaces/media_devices_surface.h b/components/antidetect/surfaces/media_devices_surface.h
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/media_devices_surface.h
+@@ -0,0 +1,17 @@
++// media devices surface override (spec 2.2). It reads the device profile and returns the
++// faked value. The matching .cc wires it into the Chromium binding.
++
++#ifndef COMPONENTS_ANTIDETECT_SURFACES_MEDIA_DEVICES_SURFACE_H_
++#define COMPONENTS_ANTIDETECT_SURFACES_MEDIA_DEVICES_SURFACE_H_
++
++#include <string>
++#include <vector>
++
++namespace antidetect {
++
++// Returns the device-profile media devices as kind|label|groupId rows.
++std::vector<std::string> MediaDeviceRows();
++
++}  // namespace antidetect
++
++#endif  // COMPONENTS_ANTIDETECT_SURFACES_MEDIA_DEVICES_SURFACE_H_
+diff --git a/components/antidetect/surfaces/media_devices_surface.cc b/components/antidetect/surfaces/media_devices_surface.cc
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/media_devices_surface.cc
+@@ -0,0 +1,23 @@
++// media_devices_surface surface override (spec 2.2). enumerateDevices reads the device-profile list.
++
++#include "components/antidetect/surfaces/media_devices_surface.h"
++
++#include "components/antidetect/device_profile.h"
++
++namespace antidetect {
++
++std::vector<std::string> MediaDeviceRows() {
++  std::vector<std::string> out;
++  const base::Value::List* list = DeviceProfile::Get().config().FindList("mediaDevices");
++  if (!list) return out;
++  // IMPLEMENT: map each entry to a MediaDeviceInfo (kind, label, groupId).
++  return out;
++}
++
++// IMPLEMENT:
++// build the MediaDeviceInfo list in MediaDevices::enumerateDevices from
++// MediaDeviceRows, and match the label and count in
++// media_devices_manager.cc, so the camera, microphone and speaker counts
++// match the device.
++
++}  // namespace antidetect

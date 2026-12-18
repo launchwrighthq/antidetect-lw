@@ -1,0 +1,109 @@
+{
+  "country": "VN",
+  "language": "vi",
+  "searchEngine": "https://www.google.com.vn/",
+  "searchTerms": [
+    "thời tiết ngày mai hà nội",
+    "bảng xếp hạng v-league",
+    "cách nấu phở",
+    "lịch tàu hỏa",
+    "ngày lễ",
+    "đi đâu cuối tuần",
+    "kết quả bóng đá",
+    "lịch phát sóng tv hôm nay",
+    "cách làm bánh xèo",
+    "giá xăng hôm nay",
+    "tỷ giá đô la"
+  ],
+  "sites": [
+    {
+      "url": "https://vnexpress.net/",
+      "theme": "news"
+    },
+    {
+      "url": "https://tuoitre.vn/",
+      "theme": "news"
+    },
+    {
+      "url": "https://thanhnien.vn/",
+      "theme": "news"
+    },
+    {
+      "url": "https://dantri.com.vn/",
+      "theme": "news"
+    },
+    {
+      "url": "https://vietnamnet.vn/",
+      "theme": "news"
+    },
+    {
+      "url": "https://vtv.vn/",
+      "theme": "news"
+    },
+    {
+      "url": "https://nchmf.gov.vn/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://vi.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://chinhphu.vn/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://tiki.vn/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://bongda.com.vn/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://monngonmoingay.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://vietnam.travel/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://dsvn.vn/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://genk.vn/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://tinhte.vn/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://kenh14.vn/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://nld.com.vn/",
+      "theme": "news"
+    },
+    {
+      "url": "https://laodong.vn/",
+      "theme": "news"
+    },
+    {
+      "url": "https://cellphones.com.vn/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://webthethao.vn/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://thoitiet.vn/",
+      "theme": "weather"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

@@ -1,0 +1,62 @@
+Patch 0008: client rects surface
+Group: rects (spec section 2.2)
+
+Target files (the Chromium surfaces this group owns):
+  third_party/blink/renderer/core/dom/element.cc
+  third_party/blink/renderer/core/geometry/dom_rect.cc
+
+Mechanism: getClientRects and getBoundingClientRect add sub-pixel noise keyed by noiseSeeds.rects.
+Config fields: noiseSeeds.rects
+
+This patch lands the override unit as new files under
+components/antidetect/. The one call-site edit into each target file
+above is marked IMPLEMENT in the .cc, and applied during the rebase
+onto the pinned tag, where the real surrounding lines exist.
+diff --git a/components/antidetect/surfaces/rects_surface.h b/components/antidetect/surfaces/rects_surface.h
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/rects_surface.h
+@@ -0,0 +1,17 @@
++// client rects surface override (spec 2.2). It reads the device profile and returns the
++// faked value. The matching .cc wires it into the Chromium binding.
++
++#ifndef COMPONENTS_ANTIDETECT_SURFACES_RECTS_SURFACE_H_
++#define COMPONENTS_ANTIDETECT_SURFACES_RECTS_SURFACE_H_
++
++#include <string>
++#include <vector>
++
++namespace antidetect {
++
++// Applies a seeded sub-pixel offset to one rect edge value.
++double RectsSubpixelNoise(double value);
++
++}  // namespace antidetect
++
++#endif  // COMPONENTS_ANTIDETECT_SURFACES_RECTS_SURFACE_H_
+diff --git a/components/antidetect/surfaces/rects_surface.cc b/components/antidetect/surfaces/rects_surface.cc
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/rects_surface.cc
+@@ -0,0 +1,21 @@
++// rects_surface surface override (spec 2.2). The layout readback adds a seeded sub-pixel offset.
++
++#include "components/antidetect/surfaces/rects_surface.h"
++
++#include "components/antidetect/device_profile.h"
++
++namespace antidetect {
++
++double RectsSubpixelNoise(double value) {
++  const std::string seed = DeviceProfile::Get().GetString("noiseSeeds.rects", "");
++  // IMPLEMENT: add a seeded offset below 0.01 px, stable per edge.
++  (void)seed;
++  return value;
++}
++
++// IMPLEMENT:
++// apply RectsSubpixelNoise to the x, y, width and height in
++// Element::getClientRects and Element::getBoundingClientRect, through
++// DOMRect, seeded by noiseSeeds.rects.
++
++}  // namespace antidetect

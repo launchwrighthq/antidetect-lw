@@ -1,0 +1,68 @@
+Patch 0004: screen surface
+Group: screen (spec section 2.2)
+
+Target files (the Chromium surfaces this group owns):
+  third_party/blink/renderer/core/frame/screen.cc
+  third_party/blink/renderer/core/frame/local_dom_window.cc
+  third_party/blink/renderer/core/frame/screen_orientation/screen_orientation.cc
+
+Mechanism: The Screen getters and devicePixelRatio return the device-profile metrics.
+Config fields: screen.width, height, availWidth, availHeight, colorDepth, pixelDepth, devicePixelRatio, orientation
+
+This patch lands the override unit as new files under
+components/antidetect/. The one call-site edit into each target file
+above is marked IMPLEMENT in the .cc, and applied during the rebase
+onto the pinned tag, where the real surrounding lines exist.
+diff --git a/components/antidetect/surfaces/screen_surface.h b/components/antidetect/surfaces/screen_surface.h
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/screen_surface.h
+@@ -0,0 +1,20 @@
++// screen surface override (spec 2.2). It reads the device profile and returns the
++// faked value. The matching .cc wires it into the Chromium binding.
++
++#ifndef COMPONENTS_ANTIDETECT_SURFACES_SCREEN_SURFACE_H_
++#define COMPONENTS_ANTIDETECT_SURFACES_SCREEN_SURFACE_H_
++
++#include <string>
++#include <vector>
++
++namespace antidetect {
++
++int ScreenWidth(int real);
++int ScreenHeight(int real);
++int ScreenColorDepth(int real);
++double DevicePixelRatio(double real);
++std::string OrientationType(const std::string& real);
++
++}  // namespace antidetect
++
++#endif  // COMPONENTS_ANTIDETECT_SURFACES_SCREEN_SURFACE_H_
+diff --git a/components/antidetect/surfaces/screen_surface.cc b/components/antidetect/surfaces/screen_surface.cc
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/screen_surface.cc
+@@ -0,0 +1,23 @@
++// screen_surface surface override (spec 2.2). Each screen getter reads one field from the device profile.
++
++#include "components/antidetect/surfaces/screen_surface.h"
++
++#include "components/antidetect/device_profile.h"
++
++namespace antidetect {
++
++int ScreenWidth(int real) {
++  return DeviceProfile::Get().GetInt("screen.width", real);
++}
++
++double DevicePixelRatio(double real) {
++  return DeviceProfile::Get().GetDouble("screen.devicePixelRatio", real);
++}
++
++// IMPLEMENT:
++// call ScreenWidth, ScreenHeight and ScreenColorDepth from Screen::width,
++// height and colorDepth; DevicePixelRatio from
++// LocalDOMWindow::devicePixelRatio; OrientationType and OrientationAngle
++// from ScreenOrientation::type and angle.
++
++}  // namespace antidetect

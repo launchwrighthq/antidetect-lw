@@ -1,0 +1,26 @@
+{
+ "source": "browserstack-automate real device Google Pixel 8 Pro Android 14.0",
+ "chromeVersion": "152.0.7977.54",
+ "date": "2026-12-16",
+ "method": "requestAnimationFrame deltas over 5 s per state on https://example.com/",
+ "result": {
+  "still": {
+   "frames": 150,
+   "medianMs": 33.3,
+   "medianHz": 30,
+   "meanHz": 30
+  },
+  "animated": {
+   "frames": 150,
+   "medianMs": 33.3,
+   "medianHz": 30,
+   "meanHz": 30
+  },
+  "afterSwipe": {
+   "frames": 151,
+   "medianMs": 33.3,
+   "medianHz": 30,
+   "meanHz": 30
+  }
+ }
+}

@@ -1,0 +1,102 @@
+{
+  "country": "US",
+  "language": "en",
+  "searchEngine": "https://www.google.com/",
+  "searchTerms": [
+    "weather this weekend",
+    "nfl scores",
+    "easy dinner ideas",
+    "how to unclog a drain",
+    "national parks near me",
+    "best coffee maker",
+    "movie times near me",
+    "banana bread recipe",
+    "how many cups in a quart",
+    "stock market today",
+    "gas prices near me",
+    "thanksgiving side dishes"
+  ],
+  "sites": [
+    {
+      "url": "https://www.cnn.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.npr.org/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.cbsnews.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.weather.gov/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.usa.gov/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.target.com/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.bestbuy.com/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.espn.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.nfl.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.mlb.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.foodnetwork.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.imdb.com/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.rottentomatoes.com/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.theverge.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.cnet.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.nps.gov/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.pbs.org/newshour/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.latimes.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.loc.gov/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://variety.com/",
+      "theme": "entertainment"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

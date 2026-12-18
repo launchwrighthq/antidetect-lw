@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://antidetect.lw/schemas/device-catalog-device.schema.json",
+  "title": "DeviceCatalogDevice",
+  "description": "One device file of the device catalog: the machine facts of one real device, without the Chrome release fields. render(device, major) adds them from releases/chrome-<major>.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "label",
+    "class",
+    "platform",
+    "source",
+    "device"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Stable device id. The file name is <id>.json."
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "class": {
+      "enum": [
+        "desktop",
+        "mobile"
+      ]
+    },
+    "platform": {
+      "enum": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Where the hardware values come from."
+    },
+    "retired": {
+      "type": "boolean",
+      "description": "A retired device stays loadable by id and leaves the device lists. The lock hash leaves this field out."
+    },
+    "device": {
+      "type": "object",
+      "description": "Every DeviceConfig field except the eight Chrome release fields.",
+      "required": [
+        "navigator",
+        "screen",
+        "webgl",
+        "noiseSeeds",
+        "fonts",
+        "timezone",
+        "locale",
+        "firstDayOfWeek",
+        "mediaDevices",
+        "networkInfo",
+        "sensors",
+        "battery"
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "chromeVersion"
+            ]
+          },
+          {
+            "required": [
+              "plugins"
+            ]
+          },
+          {
+            "required": [
+              "mimeTypes"
+            ]
+          },
+          {
+            "required": [
+              "tls"
+            ]
+          }
+        ]
+      },
+      "properties": {
+        "navigator": {
+          "type": "object",
+          "required": [
+            "platform",
+            "vendor",
+            "hardwareConcurrency",
+            "deviceMemory",
+            "languages",
+            "maxTouchPoints",
+            "userAgentData"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "userAgent"
+                ]
+              },
+              {
+                "required": [
+                  "appVersion"
+                ]
+              }
+            ]
+          },
+          "properties": {
+            "userAgentData": {
+              "type": "object",
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "brands"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "fullVersionList"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+# Target linux-x64 (spec D14, build order 1). The cheapest build; it unblocks
+# the others. Copy this file to out/linux-x64/args.gn (gn-gen.sh does this).
+
+import("//antidetect_args_common.gni")
+
+target_os = "linux"
+target_cpu = "x64"
+
+# Desktop Widevine uses the library CDM, fetched by the component updater.
+enable_library_cdms = true
+
+# A desktop Linux profile reads x86-64 in a WebAssembly or timing probe, which
+# matches a desktop device config.

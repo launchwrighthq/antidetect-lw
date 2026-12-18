@@ -1,0 +1,113 @@
+{
+  "country": "DK",
+  "language": "da",
+  "searchEngine": "https://www.google.dk/",
+  "searchTerms": [
+    "vejret i morgen københavn",
+    "superliga stilling",
+    "opskrift frikadeller",
+    "dsb køreplan",
+    "helligdage",
+    "hvad skal man lave i weekenden",
+    "fodboldresultater",
+    "tv i aften",
+    "opskrift æbleskiver",
+    "benzinpris i dag",
+    "udflugter på sjælland"
+  ],
+  "sites": [
+    {
+      "url": "https://www.dr.dk/nyheder",
+      "theme": "news"
+    },
+    {
+      "url": "https://nyheder.tv2.dk/",
+      "theme": "news"
+    },
+    {
+      "url": "https://politiken.dk/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.berlingske.dk/",
+      "theme": "news"
+    },
+    {
+      "url": "https://jyllands-posten.dk/",
+      "theme": "news"
+    },
+    {
+      "url": "https://ekstrabladet.dk/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.dmi.dk/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://da.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.borger.dk/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.power.dk/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.bilka.dk/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.bold.dk/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.tipsbladet.dk/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://sport.tv2.dk/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.valdemarsro.dk/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.arla.dk/opskrifter/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.dsb.dk/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.visitdenmark.dk/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.computerworld.dk/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://soundvenue.com/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.dr.dk/drtv/",
+      "theme": "video"
+    },
+    {
+      "url": "https://www.information.dk/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.dk-kogebogen.dk/",
+      "theme": "food"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

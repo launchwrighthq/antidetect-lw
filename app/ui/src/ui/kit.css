@@ -1,0 +1,1043 @@
+/* The kit styles. Flat: 6 px radius for controls and tags, 8 px for cards, 12 px for dialogs.
+   Tokens only. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: var(--type-body);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1 {
+  font: var(--type-title);
+}
+
+h2 {
+  font: var(--type-section);
+}
+
+h3,
+h4 {
+  font: var(--type-label-strong);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+code,
+.mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- button ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--control-md);
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: var(--type-control);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn svg {
+  flex: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent), var(--on-accent) 10%);
+}
+
+.btn-quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-2);
+}
+
+.btn-quiet:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.btn-danger {
+  color: var(--danger);
+}
+
+.btn-sm {
+  height: var(--control-sm);
+  padding: 0 10px;
+}
+
+.btn-icon {
+  width: var(--control-md);
+  padding: 0;
+}
+
+.btn-sm.btn-icon {
+  width: var(--control-sm);
+}
+
+/* ---------- country flag ---------- */
+.flag {
+  display: inline-block;
+  flex: none;
+  width: 18px;
+  height: 12px;
+  border-radius: 2px;
+  outline: 1px solid rgb(0 0 0 / 0.12);
+  outline-offset: -1px;
+  vertical-align: middle;
+}
+
+.flag-none {
+  background: var(--sunken);
+}
+
+/* ---------- profile avatar ---------- */
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  color: var(--on-accent);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.avatar-sm {
+  width: 24px;
+  height: 24px;
+  font-size: 10px;
+}
+
+.avatar-md {
+  width: 36px;
+  height: 36px;
+  font-size: 14px;
+}
+
+.avatar-lg {
+  width: 48px;
+  height: 48px;
+  font-size: 18px;
+}
+
+/* ---------- status chip ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: var(--radius-sm);
+  background: var(--sunken);
+  color: var(--ink-2);
+  font: var(--type-control);
+  font-size: 12px;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* The text of a chip in a narrow cell ends in an ellipsis. Bare text in the flex chip cannot. */
+.chip-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chip::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-3);
+  flex: none;
+}
+
+.chip[data-tone="ok"] {
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+}
+
+.chip[data-tone="ok"]::before {
+  background: var(--accent);
+}
+
+.chip[data-tone="warn"] {
+  background: var(--warn-wash);
+  color: var(--warn);
+}
+
+.chip[data-tone="warn"]::before {
+  background: var(--warn);
+}
+
+.chip[data-tone="danger"] {
+  background: var(--danger-wash);
+  color: var(--danger);
+}
+
+.chip[data-tone="danger"]::before {
+  background: var(--danger);
+}
+
+/* ---------- fields ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field-label {
+  font: var(--type-control);
+  color: var(--ink-2);
+}
+
+.field-hint {
+  font: var(--type-meta);
+  color: var(--ink-3);
+}
+
+.field-error {
+  font: var(--type-meta);
+  color: var(--danger);
+}
+
+[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+/* :where keeps these defaults at zero specificity, so a screen class sets the width. */
+:where(input:not([type="checkbox"], [type="radio"], [type="color"], [type="file"]), select, textarea) {
+  height: var(--control-md);
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0 10px;
+  font: var(--type-body);
+}
+
+:where(textarea) {
+  height: auto;
+  min-height: 72px;
+  padding: 6px 10px;
+  resize: vertical;
+}
+
+:where(select) {
+  appearance: none;
+  padding-right: 30px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink-2) 50%),
+    linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+  background-position:
+    calc(100% - 15px) 14px,
+    calc(100% - 11px) 14px;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-3);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  border-color: transparent;
+}
+
+/* A drawn radio: a native one gets a square focus ring in Chromium. */
+input[type="radio"] {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+input[type="radio"]::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: scale(0);
+}
+
+input[type="radio"]:checked {
+  border-color: var(--accent);
+}
+
+input[type="radio"]:checked::before {
+  transform: scale(1);
+}
+
+input[type="radio"]:focus,
+input[type="checkbox"]:focus {
+  outline: none;
+}
+
+input[type="radio"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background: var(--sunken);
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+input[type="color"] {
+  width: 56px;
+  height: var(--control-md);
+  padding: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.unit {
+  color: var(--ink-2);
+  font: var(--type-control);
+  font-weight: 400;
+}
+
+.with-unit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- switch ---------- */
+.switch {
+  position: relative;
+  flex: none;
+  width: 32px;
+  height: 18px;
+  border: 0;
+  border-radius: 9px;
+  padding: 0;
+  background: var(--line-strong);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.switch[aria-checked="true"] {
+  background: var(--accent);
+}
+
+.switch[aria-checked="true"]::after {
+  transform: translateX(14px);
+}
+
+.switch:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- segmented control ---------- */
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-md);
+  background: var(--sunken);
+  border: 1px solid var(--line);
+  max-width: 100%;
+  overflow-x: auto;
+  align-self: flex-start;
+}
+
+.segment {
+  height: var(--control-sm);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-2);
+  font: var(--type-control);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.segment:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.segment:focus-visible {
+  outline-offset: -2px;
+}
+
+.segment[aria-checked="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.segment:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- page, header, section ---------- */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 28px var(--gutter) 48px;
+  min-width: 0;
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  min-height: 36px;
+}
+
+.page-head-lead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.page-head-text {
+  min-width: 0;
+}
+
+.page-head p {
+  margin-top: 4px;
+  color: var(--ink-2);
+  max-width: 72ch;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.section-note {
+  color: var(--ink-2);
+}
+
+/* ---------- tabs ---------- */
+.tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.tab {
+  height: var(--control-md);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-2);
+  font: var(--type-control);
+  cursor: pointer;
+}
+
+.tab:hover {
+  background: var(--hover);
+}
+
+.tab[aria-selected="true"] {
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+}
+
+/* ---------- settings rows ---------- */
+.setting-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.setting-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  min-height: 56px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.setting-row:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.setting-text {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.setting-label {
+  font: var(--type-label-strong);
+}
+
+.setting-help {
+  color: var(--ink-2);
+  max-width: 64ch;
+}
+
+.setting-control {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.setting-control select {
+  width: 200px;
+}
+
+.setting-value {
+  color: var(--ink);
+}
+
+/* ---------- banner and empty state ---------- */
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--warn-wash);
+  color: var(--ink);
+}
+
+.banner > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--warn);
+}
+
+.banner[data-tone="ok"] {
+  background: var(--accent-wash);
+}
+
+.banner[data-tone="ok"] > svg {
+  color: var(--accent);
+}
+
+.banner[data-tone="danger"] {
+  background: var(--danger-wash);
+}
+
+.banner[data-tone="danger"] > svg {
+  color: var(--danger);
+}
+
+.banner-body {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 28px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+}
+
+.empty-title {
+  font-weight: 600;
+}
+
+.empty-text {
+  color: var(--ink-2);
+  margin-top: -6px;
+}
+
+/* ---------- table ---------- */
+.table-wrap {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  min-width: 0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table th {
+  position: sticky;
+  top: 0;
+  height: 32px;
+  padding: 0 12px;
+  background: var(--sunken);
+  color: var(--ink-2);
+  font: var(--type-meta);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+
+.table td {
+  height: 44px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child > td {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover > td {
+  background: color-mix(in srgb, var(--hover) 50%, transparent);
+}
+
+.row-actions {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.row-actions .btn + .btn {
+  margin-left: 6px;
+}
+
+.cell-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- menu ---------- */
+.menu-anchor {
+  position: relative;
+}
+
+.menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+}
+
+/* A menu at the pointer (ContextMenu.tsx sets left and top). */
+.menu.menu-context {
+  position: fixed;
+  right: auto;
+  z-index: 40;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  height: var(--control-md);
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-item:hover,
+.menu-item:focus-visible {
+  background: var(--hover);
+  outline: none;
+}
+
+.menu-item-danger {
+  color: var(--danger);
+}
+
+/* The group that the list shows, in a Move to group menu (home-layout G2). */
+.menu-item-current {
+  gap: 8px;
+  color: var(--ink-2);
+  cursor: default;
+}
+
+.menu-item-current:hover {
+  background: transparent;
+}
+
+.menu-item-label {
+  flex: 1;
+}
+
+.menu-item-note {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.menu-line {
+  width: 100%;
+  margin: 4px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.menu-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px;
+}
+
+/* ---------- dialog ---------- */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--scrim);
+}
+
+.dialog {
+  width: min(480px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  overflow: hidden;
+}
+
+.dialog:focus-visible {
+  outline: none;
+}
+
+.dialog[data-width="wide"] {
+  width: min(880px, 100%);
+}
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px 4px 24px;
+}
+
+.dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 12px 24px 24px;
+  overflow: auto;
+  min-height: 0;
+}
+
+.dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+  }
+}
+
+/* Toasts float over the page, so a message never moves the content. The stack sits 12 px over
+   the status bar, which is 28 px high (.statusbar in styles.css). The newest toast is at the bottom. */
+.toasts {
+  position: fixed;
+  right: 20px;
+  bottom: calc(28px + 12px);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(380px, calc(100vw - 40px));
+  pointer-events: none;
+}
+
+.toast {
+  position: relative;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-pop);
+  pointer-events: auto;
+}
+
+.toast .banner {
+  padding-right: 40px;
+}
+
+.toast .banner[data-tone="info"] {
+  background: var(--sunken);
+}
+
+.toast .banner[data-tone="info"] > svg {
+  color: var(--ink-2);
+}
+
+/* A content toast, such as a batch, draws its own body inside the toast frame. */
+.toast-content {
+  padding: 10px 40px 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.toast-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.toast-close:hover {
+  background: rgb(0 0 0 / 0.06);
+}
+
+/* A toast action, such as Undo, sits left of the close button. */
+.toast-with-action .banner,
+.toast-with-action .toast-content {
+  padding-right: 96px;
+}
+
+.toast-action {
+  position: absolute;
+  top: 7px;
+  right: 40px;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: var(--type-control);
+  cursor: pointer;
+}
+
+.toast-action:hover {
+  background: var(--hover);
+}
+
+/* A chip with a dot of its own color, such as a tag, and a close button. */
+.chip[data-dot]::before {
+  background: var(--chip-dot);
+}
+
+.chip-button {
+  border: 0;
+  cursor: pointer;
+}
+
+.chip-button:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.chip-remove {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-right: -3px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.chip-remove:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+/* A color dot beside a label, such as a tag or a status in a list. */
+.dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot, var(--ink-3));
+}
+
+/* A count beside a label. The tone changes the colors only, never the box. */
+.count {
+  flex: none;
+  min-width: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--hover);
+  color: var(--ink-2);
+  font: var(--type-meta);
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+  text-align: center;
+}
+
+.count[data-tone="live"] {
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+}

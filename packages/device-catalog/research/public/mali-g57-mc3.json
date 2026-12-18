@@ -1,0 +1,71 @@
+{
+ "gpuKey": "mali-g57-mc3",
+ "unmaskedRenderer": "Mali-G57 MC3",
+ "devices": [
+  "samsung-galaxy-m32-android11"
+ ],
+ "osKeys": [
+  "android-11"
+ ],
+ "source": "public: Chromium 141.0.7390.54 source tree, read 2026-11-20; pci-ids.ucw.cz where named",
+ "chromeVersion": "141.0.7390.54 (source)",
+ "collectedAt": "2026-11-20",
+ "measured": {
+  "value": null,
+  "note": "No public source with measured per-GPU WebGL2 or WebGPU values was found. web3dsurvey.com publishes only aggregate shares per limit, feature and vendor, not per renderer"
+ },
+ "statusKey": {
+  "derived-from-source": "the value follows from the named Chromium code; it is not a measurement",
+  "inferred-from-gpu-family": "the Dawn table maps a device id range; the GPU family name, not its exact id, places it in the range",
+  "gap": "no measured or derivable value",
+  "not-applicable": "the surface has no value on this GPU and OS"
+ },
+ "backend": {
+  "webgl": "native GLES driver through the Chrome command buffer",
+  "webgpu": "Dawn Vulkan"
+ },
+ "webgpu": {
+  "adapterAvailable": {
+   "value": {
+    "android-11": "unknown: Vulkan is blocked below Android 12; the OpenGLES path needs external-image support"
+   },
+   "status": "derived-from-source",
+   "method": "gpu/config/webgpu_blocklist_impl.cc GetWebGPUAdapterBlocklistReason: ARM, Qualcomm and Intel pass on Android 12+ with Vulkan and on Android 10+ with OpenGLES; webgpu_decoder_impl.cc also needs SharedTextureMemoryAHardwareBuffer (Vulkan) or external images (OpenGLES)"
+  },
+  "info": {
+   "value": {
+    "vendor": "arm",
+    "architecture": "valhall",
+    "device": "",
+    "description": ""
+   },
+   "status": "inferred-from-gpu-family",
+   "method": "Mali-G57 is Valhall (Arm, 1st gen); same mapping. third_party/dawn/src/dawn/gpu_info.json (device id & mask -> architecture), generator js_enum_case in third_party/dawn/generator/dawn_gpu_info_generator.py. third_party/blink/renderer/modules/webgpu/gpu_adapter.cc CreateAdapterInfoForAdapter: without WebGPUDeveloperFeatures the info carries vendor, architecture, subgroupMinSize, subgroupMaxSize and isFallbackAdapter; device and description stay empty strings"
+  },
+  "limits": {
+   "value": null,
+   "status": "gap",
+   "method": "third_party/dawn/src/dawn/native/Limits.cpp ApplyLimitTiers; Chrome turns tiered limits on (gpu/command_buffer/service/webgpu_decoder_impl.cc tiered_adapter_limits_). The reported limits are the tier that the real backend limits reach, so they need a measured run on that GPU or backend"
+  },
+  "features": {
+   "value": null,
+   "status": "gap"
+  },
+  "subgroupSizes": {
+   "value": null,
+   "status": "gap"
+  }
+ },
+ "webgl2": {
+  "value": null,
+  "status": "gap",
+  "method": "the limits and extensions come from the vendor GLES or Vulkan driver; no public per-GPU list found. A BrowserStack real-device run is the planned source (D15)"
+ },
+ "proxy": null,
+ "profile": {
+  "file": "data/gpu/mali-g57-mc3.json",
+  "inferred": true,
+  "measuredOn": "Mali-G57 MC3 of the Samsung Galaxy M32",
+  "run": "research/browserstack/samsung-galaxy-m32-android11.json"
+ }
+}

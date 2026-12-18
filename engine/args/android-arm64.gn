@@ -1,0 +1,17 @@
+# Target android-arm64 (spec D14, build order 6). The Android build carries the
+# Android mobile profiles, so an Android profile runs on real ARM (spec D10).
+# Copy this file to out/android-arm64/args.gn (gn-gen.sh does this). The ninja
+# target is an apk, not chrome: set NINJA_TARGETS=chrome_public_apk.
+
+import("//antidetect_args_common.gni")
+
+target_os = "android"
+target_cpu = "arm64"
+
+# Android gets Widevine from the platform MediaDrm, not the library CDM, so
+# enable_library_cdms stays at its Android default (off). enable_widevine from
+# common.gni turns on the MediaDrm path.
+
+# The minimum Android API level the engine runs on. Match it to the device
+# configs that claim an Android version.
+android64_ndk_api_level = 26

@@ -1,0 +1,98 @@
+/* The import dialog and its preview (profile-backup-transfer board import-dialog.svg,
+   import-preview.svg). The foot reaches the dialog edges like the kit dialog-foot. Tokens only. */
+
+/* Step 1 stays mounted behind the preview, so the flex rule must not show it. */
+.import-dialog[hidden] {
+  display: none;
+}
+
+.import-lead {
+  margin: 0;
+  font: var(--type-meta);
+}
+
+.import-switch {
+  align-self: flex-start;
+  margin-top: -8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: var(--type-control);
+  cursor: pointer;
+}
+
+.import-switch:hover {
+  color: var(--accent-ink);
+  text-decoration: underline;
+}
+
+.import-foot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin: 0 -24px -24px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--line);
+}
+
+/* Two columns in a wide dialog, one column in a normal one. */
+.import-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  gap: 16px 32px;
+  align-items: start;
+}
+
+.import-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.import-column .host-fit {
+  margin-block: 0;
+}
+
+.import-facts {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 8px 0;
+  margin: 0;
+}
+
+.import-facts dt {
+  color: var(--ink-2);
+  font: var(--type-control);
+  line-height: 20px;
+}
+
+.import-facts dd {
+  margin: 0;
+  color: var(--ink);
+  font: var(--type-body);
+  overflow-wrap: anywhere;
+}
+
+.import-report {
+  grid-template-columns: 150px minmax(0, 1fr);
+}
+
+.import-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.import-clash {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.import-clash-title {
+  margin: 0;
+  font: var(--type-label-strong);
+}

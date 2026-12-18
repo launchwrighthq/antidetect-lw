@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<head>
+  <title>reCAPTCHA demo</title>
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body>
+  <form id="recaptcha-demo-form" method="POST">
+    <div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" data-s="fixture-s-token" data-callback="onCaptcha"></div> <!-- public site key: gitleaks:allow -->
+    <textarea id="g-recaptcha-response" name="g-recaptcha-response" style="display: none"></textarea>
+    <input type="submit" id="recaptcha-demo-submit" value="Submit">
+  </form>
+</body>
+</html>

@@ -1,0 +1,556 @@
+{
+  "gpuKey": "angle-apple-angle-metal-renderer-apple-m1-unspecified-version",
+  "unmaskedVendor": "Google Inc. (Apple)",
+  "unmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+  "webgl": {
+    "parameters": {
+      "ALIASED_LINE_WIDTH_RANGE": [
+        1,
+        1
+      ],
+      "ALIASED_POINT_SIZE_RANGE": [
+        1,
+        511
+      ],
+      "ALPHA_BITS": 8,
+      "BLUE_BITS": 8,
+      "DEPTH_BITS": 24,
+      "GREEN_BITS": 8,
+      "MAX_COLOR_ATTACHMENTS": 8,
+      "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 32,
+      "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+      "MAX_DRAW_BUFFERS": 8,
+      "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+      "MAX_RENDERBUFFER_SIZE": 16384,
+      "MAX_TEXTURE_IMAGE_UNITS": 16,
+      "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+      "MAX_TEXTURE_SIZE": 16384,
+      "MAX_VARYING_VECTORS": 30,
+      "MAX_VERTEX_ATTRIBS": 16,
+      "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 16,
+      "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+      "MAX_VIEWPORT_DIMS": [
+        16384,
+        16384
+      ],
+      "RED_BITS": 8,
+      "RENDERER": "WebKit WebGL",
+      "SAMPLES": 4,
+      "SAMPLE_BUFFERS": 1,
+      "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+      "STENCIL_BITS": 0,
+      "SUBPIXEL_BITS": 4,
+      "VENDOR": "WebKit",
+      "VERSION": "WebGL 1.0 (OpenGL ES 2.0 Chromium)"
+    },
+    "extensions": [
+      "ANGLE_instanced_arrays",
+      "EXT_blend_minmax",
+      "EXT_clip_control",
+      "EXT_color_buffer_half_float",
+      "EXT_depth_clamp",
+      "EXT_disjoint_timer_query",
+      "EXT_float_blend",
+      "EXT_frag_depth",
+      "EXT_polygon_offset_clamp",
+      "EXT_shader_texture_lod",
+      "EXT_texture_compression_bptc",
+      "EXT_texture_compression_rgtc",
+      "EXT_texture_filter_anisotropic",
+      "EXT_texture_mirror_clamp_to_edge",
+      "EXT_sRGB",
+      "KHR_parallel_shader_compile",
+      "OES_element_index_uint",
+      "OES_fbo_render_mipmap",
+      "OES_standard_derivatives",
+      "OES_texture_float",
+      "OES_texture_float_linear",
+      "OES_texture_half_float",
+      "OES_texture_half_float_linear",
+      "OES_vertex_array_object",
+      "WEBGL_blend_func_extended",
+      "WEBGL_color_buffer_float",
+      "WEBGL_compressed_texture_astc",
+      "WEBGL_compressed_texture_etc",
+      "WEBGL_compressed_texture_etc1",
+      "WEBGL_compressed_texture_pvrtc",
+      "WEBGL_compressed_texture_s3tc",
+      "WEBGL_compressed_texture_s3tc_srgb",
+      "WEBGL_debug_renderer_info",
+      "WEBGL_debug_shaders",
+      "WEBGL_depth_texture",
+      "WEBGL_draw_buffers",
+      "WEBGL_lose_context",
+      "WEBGL_multi_draw",
+      "WEBGL_polygon_mode"
+    ],
+    "shaderPrecision": {
+      "FRAGMENT_SHADER.HIGH_FLOAT": {
+        "precision": 23,
+        "rangeMax": 127,
+        "rangeMin": 127
+      },
+      "FRAGMENT_SHADER.HIGH_INT": {
+        "precision": 0,
+        "rangeMax": 30,
+        "rangeMin": 31
+      },
+      "FRAGMENT_SHADER.LOW_FLOAT": {
+        "precision": 23,
+        "rangeMax": 127,
+        "rangeMin": 127
+      },
+      "FRAGMENT_SHADER.LOW_INT": {
+        "precision": 0,
+        "rangeMax": 30,
+        "rangeMin": 31
+      },
+      "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+        "precision": 23,
+        "rangeMax": 127,
+        "rangeMin": 127
+      },
+      "FRAGMENT_SHADER.MEDIUM_INT": {
+        "precision": 0,
+        "rangeMax": 30,
+        "rangeMin": 31
+      },
+      "VERTEX_SHADER.HIGH_FLOAT": {
+        "precision": 23,
+        "rangeMax": 127,
+        "rangeMin": 127
+      },
+      "VERTEX_SHADER.HIGH_INT": {
+        "precision": 0,
+        "rangeMax": 30,
+        "rangeMin": 31
+      },
+      "VERTEX_SHADER.LOW_FLOAT": {
+        "precision": 23,
+        "rangeMax": 127,
+        "rangeMin": 127
+      },
+      "VERTEX_SHADER.LOW_INT": {
+        "precision": 0,
+        "rangeMax": 30,
+        "rangeMin": 31
+      },
+      "VERTEX_SHADER.MEDIUM_FLOAT": {
+        "precision": 23,
+        "rangeMax": 127,
+        "rangeMin": 127
+      },
+      "VERTEX_SHADER.MEDIUM_INT": {
+        "precision": 0,
+        "rangeMax": 30,
+        "rangeMin": 31
+      }
+    }
+  },
+  "webgl2": {
+    "parameters": {
+      "ALIASED_LINE_WIDTH_RANGE": [
+        1,
+        1
+      ],
+      "ALIASED_POINT_SIZE_RANGE": [
+        1,
+        511
+      ],
+      "ALPHA_BITS": 8,
+      "BLUE_BITS": 8,
+      "DEPTH_BITS": 24,
+      "GREEN_BITS": 8,
+      "MAX_3D_TEXTURE_SIZE": 2048,
+      "MAX_ARRAY_TEXTURE_LAYERS": 2048,
+      "MAX_CLIENT_WAIT_TIMEOUT_WEBGL": 0,
+      "MAX_COLOR_ATTACHMENTS": 8,
+      "MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS": 53248,
+      "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 32,
+      "MAX_COMBINED_UNIFORM_BLOCKS": 24,
+      "MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS": 53248,
+      "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+      "MAX_DRAW_BUFFERS": 8,
+      "MAX_ELEMENTS_INDICES": 2147483647,
+      "MAX_ELEMENTS_VERTICES": 2147483647,
+      "MAX_ELEMENT_INDEX": 4294967294,
+      "MAX_FRAGMENT_INPUT_COMPONENTS": 120,
+      "MAX_FRAGMENT_UNIFORM_BLOCKS": 12,
+      "MAX_FRAGMENT_UNIFORM_COMPONENTS": 4096,
+      "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+      "MAX_PROGRAM_TEXEL_OFFSET": 7,
+      "MAX_RENDERBUFFER_SIZE": 16384,
+      "MAX_SAMPLES": 4,
+      "MAX_SERVER_WAIT_TIMEOUT": 0,
+      "MAX_TEXTURE_IMAGE_UNITS": 16,
+      "MAX_TEXTURE_LOD_BIAS": 15,
+      "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+      "MAX_TEXTURE_SIZE": 16384,
+      "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS": 128,
+      "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS": 4,
+      "MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS": 4,
+      "MAX_UNIFORM_BLOCK_SIZE": 16384,
+      "MAX_UNIFORM_BUFFER_BINDINGS": 24,
+      "MAX_VARYING_COMPONENTS": 120,
+      "MAX_VARYING_VECTORS": 30,
+      "MAX_VERTEX_ATTRIBS": 16,
+      "MAX_VERTEX_OUTPUT_COMPONENTS": 120,
+      "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 16,
+      "MAX_VERTEX_UNIFORM_BLOCKS": 12,
+      "MAX_VERTEX_UNIFORM_COMPONENTS": 4096,
+      "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+      "MAX_VIEWPORT_DIMS": [
+        16384,
+        16384
+      ],
+      "MIN_PROGRAM_TEXEL_OFFSET": -8,
+      "RED_BITS": 8,
+      "RENDERER": "WebKit WebGL",
+      "SAMPLES": 4,
+      "SAMPLE_BUFFERS": 1,
+      "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "STENCIL_BITS": 0,
+      "SUBPIXEL_BITS": 4,
+      "UNIFORM_BUFFER_OFFSET_ALIGNMENT": 16,
+      "VENDOR": "WebKit",
+      "VERSION": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "extensions": [
+      "EXT_clip_control",
+      "EXT_color_buffer_float",
+      "EXT_color_buffer_half_float",
+      "EXT_conservative_depth",
+      "EXT_depth_clamp",
+      "EXT_disjoint_timer_query_webgl2",
+      "EXT_float_blend",
+      "EXT_polygon_offset_clamp",
+      "EXT_render_snorm",
+      "EXT_texture_compression_bptc",
+      "EXT_texture_compression_rgtc",
+      "EXT_texture_filter_anisotropic",
+      "EXT_texture_mirror_clamp_to_edge",
+      "EXT_texture_norm16",
+      "KHR_parallel_shader_compile",
+      "NV_shader_noperspective_interpolation",
+      "OES_draw_buffers_indexed",
+      "OES_sample_variables",
+      "OES_shader_multisample_interpolation",
+      "OES_texture_float_linear",
+      "WEBGL_blend_func_extended",
+      "WEBGL_clip_cull_distance",
+      "WEBGL_compressed_texture_astc",
+      "WEBGL_compressed_texture_etc",
+      "WEBGL_compressed_texture_etc1",
+      "WEBGL_compressed_texture_pvrtc",
+      "WEBGL_compressed_texture_s3tc",
+      "WEBGL_compressed_texture_s3tc_srgb",
+      "WEBGL_debug_renderer_info",
+      "WEBGL_debug_shaders",
+      "WEBGL_lose_context",
+      "WEBGL_multi_draw",
+      "WEBGL_polygon_mode",
+      "WEBGL_provoking_vertex",
+      "WEBGL_render_shared_exponent",
+      "WEBGL_stencil_texturing"
+    ],
+    "shaderPrecision": {
+      "FRAGMENT_SHADER.HIGH_FLOAT": {
+        "precision": 23,
+        "rangeMax": 127,
+        "rangeMin": 127
+      },
+      "FRAGMENT_SHADER.HIGH_INT": {
+        "precision": 0,
+        "rangeMax": 30,
+        "rangeMin": 31
+      },
+      "FRAGMENT_SHADER.LOW_FLOAT": {
+        "precision": 23,
+        "rangeMax": 127,
+        "rangeMin": 127
+      },
+      "FRAGMENT_SHADER.LOW_INT": {
+        "precision": 0,
+        "rangeMax": 30,
+        "rangeMin": 31
+      },
+      "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+        "precision": 23,
+        "rangeMax": 127,
+        "rangeMin": 127
+      },
+      "FRAGMENT_SHADER.MEDIUM_INT": {
+        "precision": 0,
+        "rangeMax": 30,
+        "rangeMin": 31
+      },
+      "VERTEX_SHADER.HIGH_FLOAT": {
+        "precision": 23,
+        "rangeMax": 127,
+        "rangeMin": 127
+      },
+      "VERTEX_SHADER.HIGH_INT": {
+        "precision": 0,
+        "rangeMax": 30,
+        "rangeMin": 31
+      },
+      "VERTEX_SHADER.LOW_FLOAT": {
+        "precision": 23,
+        "rangeMax": 127,
+        "rangeMin": 127
+      },
+      "VERTEX_SHADER.LOW_INT": {
+        "precision": 0,
+        "rangeMax": 30,
+        "rangeMin": 31
+      },
+      "VERTEX_SHADER.MEDIUM_FLOAT": {
+        "precision": 23,
+        "rangeMax": 127,
+        "rangeMin": 127
+      },
+      "VERTEX_SHADER.MEDIUM_INT": {
+        "precision": 0,
+        "rangeMax": 30,
+        "rangeMin": 31
+      }
+    }
+  },
+  "webgpu": {
+    "info": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "device": "",
+      "description": "",
+      "subgroupMinSize": 4,
+      "subgroupMaxSize": 64,
+      "isFallbackAdapter": false
+    },
+    "features": [
+      "bgra8unorm-storage",
+      "clip-distances",
+      "core-features-and-limits",
+      "depth-clip-control",
+      "depth32float-stencil8",
+      "dual-source-blending",
+      "float32-blendable",
+      "float32-filterable",
+      "indirect-first-instance",
+      "rg11b10ufloat-renderable",
+      "shader-f16",
+      "subgroups",
+      "texture-compression-astc",
+      "texture-compression-astc-sliced-3d",
+      "texture-compression-bc",
+      "texture-compression-bc-sliced-3d",
+      "texture-compression-etc2",
+      "timestamp-query"
+    ],
+    "limits": {
+      "maxBindGroups": 4,
+      "maxBindGroupsPlusVertexBuffers": 24,
+      "maxBindingsPerBindGroup": 1000,
+      "maxBufferSize": 4294967296,
+      "maxColorAttachmentBytesPerSample": 128,
+      "maxColorAttachments": 8,
+      "maxComputeInvocationsPerWorkgroup": 1024,
+      "maxComputeWorkgroupSizeX": 1024,
+      "maxComputeWorkgroupSizeY": 1024,
+      "maxComputeWorkgroupSizeZ": 64,
+      "maxComputeWorkgroupStorageSize": 32768,
+      "maxComputeWorkgroupsPerDimension": 65535,
+      "maxDynamicStorageBuffersPerPipelineLayout": 8,
+      "maxDynamicUniformBuffersPerPipelineLayout": 10,
+      "maxInterStageShaderVariables": 28,
+      "maxSampledTexturesPerShaderStage": 16,
+      "maxSamplersPerShaderStage": 16,
+      "maxStorageBufferBindingSize": 4294967292,
+      "maxStorageBuffersPerShaderStage": 10,
+      "maxStorageTexturesPerShaderStage": 8,
+      "maxTextureArrayLayers": 2048,
+      "maxTextureDimension1D": 16384,
+      "maxTextureDimension2D": 16384,
+      "maxTextureDimension3D": 2048,
+      "maxUniformBufferBindingSize": 65536,
+      "maxUniformBuffersPerShaderStage": 12,
+      "maxVertexAttributes": 30,
+      "maxVertexBufferArrayStride": 2048,
+      "maxVertexBuffers": 8,
+      "minStorageBufferOffsetAlignment": 256,
+      "minUniformBufferOffsetAlignment": 256
+    }
+  },
+  "check": {
+    "webglLimits": {
+      "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+        "aboveLimit": "INVALID_ENUM",
+        "atLimit": "NO_ERROR",
+        "limit": 32
+      },
+      "MAX_RENDERBUFFER_SIZE": {
+        "aboveLimit": "INVALID_VALUE",
+        "atLimit": "NO_ERROR",
+        "limit": 16384
+      },
+      "MAX_TEXTURE_SIZE": {
+        "aboveLimit": "INVALID_VALUE",
+        "atLimit": "NO_ERROR",
+        "limit": 16384
+      },
+      "MAX_VERTEX_ATTRIBS": {
+        "aboveLimit": "INVALID_VALUE",
+        "atLimit": "NO_ERROR",
+        "limit": 16
+      },
+      "MAX_VERTEX_UNIFORM_VECTORS": {
+        "aboveLimitLinks": false,
+        "limit": 1024
+      },
+      "MAX_VIEWPORT_DIMS": {
+        "clampedTo": [
+          16384,
+          16384
+        ],
+        "limit": [
+          16384,
+          16384
+        ]
+      }
+    },
+    "webgl2Limits": {
+      "MAX_3D_TEXTURE_SIZE": {
+        "aboveLimit": "INVALID_VALUE",
+        "atLimit": "NO_ERROR",
+        "limit": 2048
+      },
+      "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+        "aboveLimit": "INVALID_ENUM",
+        "atLimit": "NO_ERROR",
+        "limit": 32
+      },
+      "MAX_RENDERBUFFER_SIZE": {
+        "aboveLimit": "INVALID_VALUE",
+        "atLimit": "NO_ERROR",
+        "limit": 16384
+      },
+      "MAX_TEXTURE_SIZE": {
+        "aboveLimit": "INVALID_VALUE",
+        "atLimit": "NO_ERROR",
+        "limit": 16384
+      },
+      "MAX_UNIFORM_BUFFER_BINDINGS": {
+        "aboveLimit": "INVALID_VALUE",
+        "atLimit": "NO_ERROR",
+        "limit": 24
+      },
+      "MAX_VERTEX_ATTRIBS": {
+        "aboveLimit": "INVALID_VALUE",
+        "atLimit": "NO_ERROR",
+        "limit": 16
+      },
+      "MAX_VERTEX_UNIFORM_VECTORS": {
+        "aboveLimitLinks": false,
+        "limit": 1024
+      },
+      "MAX_VIEWPORT_DIMS": {
+        "clampedTo": [
+          16384,
+          16384
+        ],
+        "limit": [
+          16384,
+          16384
+        ]
+      }
+    },
+    "webgpuDeviceAboveLimit": "OperationError"
+  },
+  "osOverrides": {
+    "macos-12": {
+      "webgpu": {
+        "info": {
+          "vendor": "apple",
+          "architecture": "common-3",
+          "device": "",
+          "description": "",
+          "subgroupMinSize": 4,
+          "subgroupMaxSize": 64,
+          "isFallbackAdapter": false
+        },
+        "features": [
+          "bgra8unorm-storage",
+          "clip-distances",
+          "core-features-and-limits",
+          "depth-clip-control",
+          "depth32float-stencil8",
+          "dual-source-blending",
+          "float32-blendable",
+          "float32-filterable",
+          "indirect-first-instance",
+          "rg11b10ufloat-renderable",
+          "shader-f16",
+          "subgroups",
+          "texture-compression-astc",
+          "texture-compression-astc-sliced-3d",
+          "texture-compression-bc",
+          "texture-compression-bc-sliced-3d",
+          "texture-compression-etc2",
+          "timestamp-query"
+        ],
+        "limits": {
+          "maxBindGroups": 4,
+          "maxBindGroupsPlusVertexBuffers": 24,
+          "maxBindingsPerBindGroup": 1000,
+          "maxBufferSize": 4294967296,
+          "maxColorAttachmentBytesPerSample": 128,
+          "maxColorAttachments": 8,
+          "maxComputeInvocationsPerWorkgroup": 1024,
+          "maxComputeWorkgroupSizeX": 1024,
+          "maxComputeWorkgroupSizeY": 1024,
+          "maxComputeWorkgroupSizeZ": 64,
+          "maxComputeWorkgroupStorageSize": 32768,
+          "maxComputeWorkgroupsPerDimension": 65535,
+          "maxDynamicStorageBuffersPerPipelineLayout": 8,
+          "maxDynamicUniformBuffersPerPipelineLayout": 10,
+          "maxInterStageShaderVariables": 28,
+          "maxSampledTexturesPerShaderStage": 16,
+          "maxSamplersPerShaderStage": 16,
+          "maxStorageBufferBindingSize": 4294967292,
+          "maxStorageBuffersPerShaderStage": 10,
+          "maxStorageTexturesPerShaderStage": 8,
+          "maxTextureArrayLayers": 2048,
+          "maxTextureDimension1D": 16384,
+          "maxTextureDimension2D": 16384,
+          "maxTextureDimension3D": 2048,
+          "maxUniformBufferBindingSize": 65536,
+          "maxUniformBuffersPerShaderStage": 12,
+          "maxVertexAttributes": 30,
+          "maxVertexBufferArrayStride": 2048,
+          "maxVertexBuffers": 8,
+          "minStorageBufferOffsetAlignment": 256,
+          "minUniformBufferOffsetAlignment": 256
+        }
+      },
+      "source": {
+        "source": "browserstack-automate OS X Sonoma",
+        "host": "BrowserStack Automate, OS X Sonoma (14.3.0)",
+        "chromeVersion": "141.0.7390.55",
+        "date": "2026-11-20",
+        "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+        "file": "research/browserstack/macos-14.json",
+        "inferred": true,
+        "note": "Dawn 141 reports the architecture common-3 on macos-12 (research/public/angle-apple-angle-metal-renderer-apple-m1-unspecified-version.json). The other values come from research/browserstack/macos-14.json; no run measured this GPU on macos-12."
+      }
+    }
+  },
+  "source": {
+    "source": "browserstack-automate OS X Sonoma",
+    "host": "BrowserStack Automate, OS X Sonoma (14.3.0)",
+    "chromeVersion": "141.0.7390.55",
+    "date": "2026-11-20",
+    "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+    "file": "research/browserstack/macos-14.json",
+    "inferred": false,
+    "note": "Real Apple M1 GPU of a BrowserStack macOS 14.3 host. The macOS 15.4 run on an M1 (research/browserstack/macos-15.json) gives the same values."
+  }
+}

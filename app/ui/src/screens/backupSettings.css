@@ -1,0 +1,29 @@
+/* The Backups section of Settings (profile-backup-transfer board settings-backups.svg).
+   The recovery key shows under its row in a sunken box. Tokens only. */
+
+.backup-path {
+  width: 260px;
+  font-family: var(--font-mono);
+}
+
+.recovery-key-row {
+  border-bottom: 1px solid var(--line);
+}
+
+.recovery-key-row > .setting-row:first-child {
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.recovery-key {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--sunken);
+  color: var(--ink);
+  font: var(--type-mono);
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+  user-select: all;
+}

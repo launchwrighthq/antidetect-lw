@@ -1,0 +1,466 @@
+name: engine-build
+
+# Builds Antidetect LW engine targets. Manual, or dispatched by
+# engine-release-watch.yml for each target at a release branch commit
+# (engine version updates spec 2.4). run_ninja off validates depot_tools, sync,
+# patch apply and gn gen without the multi-hour compile. A release-profile
+# compile adds each green target to the draft release engine-v<version>, and
+# linux-x64 first runs the gating checks into checks-linux-x64.json. The
+# hardware check runs by hand on a Windows machine (spec Q4, amendment A3); its result file lands in
+# engine/build/hardware-probe/results/. Nothing here signs, merges or pushes.
+# gn-gen.sh bakes the committed key engine/args/google-api-key (public open-source spec D5).
+# No trigger runs on pull_request, so no fork run reaches the self-hosted runners.
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Build target. all builds linux-x64, linux-arm64, windows-x64 and mac-arm64.
+        type: choice
+        options:
+          - linux-x64
+          - linux-arm64
+          - windows-x64
+          - mac-arm64
+          - android-arm64
+          - all
+        default: linux-x64
+      version:
+        description: Chromium version. Empty reads engine/build/CHROMIUM_TAG.
+        type: string
+        default: ""
+      run_ninja:
+        description: Run the full ninja compile (hours). Off stops after gn gen.
+        type: boolean
+        default: false
+      build_profile:
+        description: dev is a fast unoptimized build; release is the shipped build.
+        type: choice
+        options:
+          - dev
+          - release
+        default: dev
+
+permissions:
+  contents: write
+  statuses: read
+
+concurrency:
+  group: engine-build-${{ github.ref }}-${{ inputs.target }}-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubicloud-standard-2
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      major: ${{ steps.plan.outputs.major }}
+      linux: ${{ steps.plan.outputs.linux }}
+      windows: ${{ steps.plan.outputs.windows }}
+      mac: ${{ steps.plan.outputs.mac }}
+      release: ${{ steps.plan.outputs.release }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Plan the targets and the version
+        id: plan
+        env:
+          TARGET: ${{ inputs.target }}
+          VERSION_INPUT: ${{ inputs.version }}
+          RELEASE: ${{ inputs.run_ninja && inputs.build_profile == 'release' }}
+        run: |
+          tag=$(tr -d '[:space:]' < engine/build/CHROMIUM_TAG)
+          version="${VERSION_INPUT:-$tag}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "version $version is not a full Chromium version" >&2
+            exit 1
+          fi
+          # A release asset must come from a commit whose CHROMIUM_TAG is that version.
+          if [ "$RELEASE" = "true" ] && [ "$version" != "$tag" ]; then
+            echo "a release build of $version needs engine/build/CHROMIUM_TAG $version at $GITHUB_SHA; it holds $tag" >&2
+            exit 1
+          fi
+          case "$TARGET" in
+            all) linux='["linux-x64","linux-arm64"]'; windows=true; mac=true ;;
+            windows-x64) linux='[]'; windows=true; mac=false ;;
+            mac-arm64) linux='[]'; windows=false; mac=true ;;
+            *) linux="[\"$TARGET\"]"; windows=false; mac=false ;;
+          esac
+          {
+            echo "version=$version"
+            echo "major=${version%%.*}"
+            echo "linux=$linux"
+            echo "windows=$windows"
+            echo "mac=$mac"
+            echo "release=$RELEASE"
+          } >> "$GITHUB_OUTPUT"
+          echo "engine-build: $version, linux $linux, windows $windows, mac $mac, release $RELEASE" >> "$GITHUB_STEP_SUMMARY"
+
+  linux:
+    needs: plan
+    if: ${{ needs.plan.outputs.linux != '[]' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(needs.plan.outputs.linux) }}
+    runs-on: ubicloud-standard-30
+    timeout-minutes: 480
+    env:
+      # Not named TARGET: Rust bindgen in a Chromium dependency reads TARGET as
+      # its target triple and refuses to build when it is set.
+      ANTIDETECT_TARGET: ${{ matrix.target }}
+      VERSION: ${{ needs.plan.outputs.version }}
+      MAJOR: ${{ needs.plan.outputs.major }}
+      RELEASE: ${{ needs.plan.outputs.release }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check the publish-audit status
+        if: needs.plan.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          gh api -H "Accept: application/vnd.github.raw+json" "repos/$REPO/contents/tools/check-publish-audit.sh?ref=$SHA" \
+            > "$RUNNER_TEMP/check-publish-audit.sh"
+          bash "$RUNNER_TEMP/check-publish-audit.sh" "$REPO" "$SHA"
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Keep the Chromium checkout outside the repo checkout. Chromium's node
+      # build tools walk up to the nearest package.json; the repo root sets
+      # "type": "module", which makes node treat Chromium's CommonJS .js scripts
+      # as ES modules and fail with "require is not defined".
+      - name: Work paths outside the checkout
+        run: |
+          echo "CHROMIUM_SRC=$HOME/chromium/src" >> "$GITHUB_ENV"
+          echo "DEPOT_TOOLS_DIR=$HOME/depot_tools" >> "$GITHUB_ENV"
+
+      - name: Host facts
+        run: |
+          echo "cpus: $(nproc)"
+          free -h
+          df -h /
+
+      - name: Base packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git curl python3 python3-venv lsb-release file
+
+      - name: Git identity for gclient
+        run: |
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+
+      - name: Set the Chromium version
+        run: echo "$VERSION" > engine/build/CHROMIUM_TAG
+
+      - name: Fetch depot_tools
+        run: bash engine/build/fetch-depot-tools.sh
+
+      - name: Put depot_tools on PATH
+        run: echo "$DEPOT_TOOLS_DIR" >> "$GITHUB_PATH"
+
+      - name: Sync Chromium at the pinned tag
+        env:
+          GCLIENT_JOBS: "4"
+          SHALLOW: "1"
+        run: |
+          os_list=""
+          if [ "$ANTIDETECT_TARGET" = "android-arm64" ]; then
+            os_list="android"
+          fi
+          ok=0
+          for attempt in 1 2 3; do
+            echo "sync attempt $attempt of 3"
+            if TARGET_OS_LIST="$os_list" bash engine/build/sync-chromium.sh; then
+              ok=1
+              break
+            fi
+            echo "sync attempt $attempt failed, retrying after 60s"
+            sleep 60
+          done
+          test "$ok" = 1
+
+      - name: Install Chromium build deps
+        run: |
+          flags=(--no-prompt)
+          if [ "$ANTIDETECT_TARGET" = "android-arm64" ]; then
+            flags+=(--android)
+          fi
+          sudo "$CHROMIUM_SRC/build/install-build-deps.sh" "${flags[@]}"
+
+      # gclient fetches the arm64 sysroot only when .gclient sets target_cpu
+      # arm64 (DEPS condition checkout_arm64). The x64 runner cross-compiles,
+      # so install it here. The x64 sysroot for the host tools is already there.
+      - name: Install the arm64 sysroot
+        if: ${{ matrix.target == 'linux-arm64' }}
+        run: python3 "$CHROMIUM_SRC/build/linux/sysroot_scripts/install-sysroot.py" --arch=arm64
+
+      - name: Apply the patch series
+        run: bash engine/build/apply-series.sh
+
+      - name: Integrate the renderer hooks
+        run: python3 engine/build/integrate.py
+
+      - name: Apply the browser icon
+        run: python3 engine/build/brand.py && python3 engine/build/brand.py --check
+
+      # gn-gen.sh reads the committed engine/args/google-api-key. The check counts the baked line.
+      - name: Generate the build with gn gen
+        env:
+          ANTIDETECT_DEV_BUILD: ${{ inputs.build_profile == 'dev' && '1' || '0' }}
+        run: |
+          bash engine/build/gn-gen.sh "$ANTIDETECT_TARGET"
+          keys=$(grep -c '^google_api_key = ' "$CHROMIUM_SRC/out/$ANTIDETECT_TARGET/args.gn" || true)
+          echo "google_api_key lines in args.gn: $keys"
+          test "$keys" = 1 || { echo "args.gn must hold 1 google_api_key line; check engine/args/google-api-key" >&2; exit 1; }
+
+      - name: Compile with ninja
+        if: ${{ inputs.run_ninja }}
+        env:
+          NINJA_KEEP_GOING: "1"
+        run: bash engine/build/ninja-build.sh "$ANTIDETECT_TARGET"
+
+      # The ninja log prints only a sample of the compile lines, so list the
+      # automation objects to show they compiled (spec check "Linux arm64 build").
+      # integrate.py adds them to //chrome/browser:core, so they land in its
+      # object folder without the source folder in the path.
+      - name: List the automation objects
+        if: ${{ inputs.run_ninja && startsWith(matrix.target, 'linux-') && success() }}
+        run: |
+          objs=$(find "$CHROMIUM_SRC/out/$ANTIDETECT_TARGET/obj/chrome/browser/core" -name 'automation_*.o')
+          test -n "$objs" || { echo "no automation objects under out/$ANTIDETECT_TARGET/obj"; exit 1; }
+          echo "$objs"
+          echo "automation objects: $(echo "$objs" | wc -l)"
+
+      - name: Package the binary
+        if: ${{ inputs.run_ninja && success() }}
+        run: |
+          tar czf "chrome-$ANTIDETECT_TARGET.tar.gz" -C "$CHROMIUM_SRC/out/$ANTIDETECT_TARGET" \
+            --exclude=obj --exclude=gen .
+
+      - name: Upload the binary
+        if: ${{ inputs.run_ninja && success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: chrome-${{ matrix.target }}
+          path: chrome-${{ matrix.target }}.tar.gz
+          if-no-files-found: error
+          retention-days: 1
+
+      # The checks of spec 2.4 need a private X display, openbox, a private
+      # session bus, Google Chrome for the release reading, and the workspace
+      # packages for launch-plan.ts and the catalog render.
+      - name: Check tools
+        if: ${{ inputs.run_ninja && matrix.target == 'linux-x64' && success() }}
+        run: |
+          sudo apt-get install -y xvfb openbox dbus dbus-x11 xauth xautomation
+          curl -fsSLo /tmp/google-chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+          sudo apt-get install -y /tmp/google-chrome.deb
+          google-chrome-stable --version
+
+      - name: Node and pnpm
+        if: ${{ inputs.run_ninja && matrix.target == 'linux-x64' && success() }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: uv
+        if: ${{ inputs.run_ninja && matrix.target == 'linux-x64' && success() }}
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install workspace dependencies
+        if: ${{ inputs.run_ninja && matrix.target == 'linux-x64' && success() }}
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+
+      # Each check adds one line to checks.json. A failed check does not stop
+      # the others; publish refuses the release by the check name. A check that
+      # runs past 30 minutes fails: on Chrome 159 all of them took 6 minutes.
+      - name: Run the gating checks
+        id: checks
+        if: ${{ inputs.run_ninja && matrix.target == 'linux-x64' && success() }}
+        run: |
+          chrome="$CHROMIUM_SRC/out/$ANTIDETECT_TARGET/chrome"
+          : > checks.json
+          failed=0
+          run_check() {
+            local name="$1"
+            shift
+            echo "::group::$name"
+            if timeout -k 30 1800 "$@"; then result=pass; else result=fail; failed=1; fi
+            echo "::endgroup::"
+            printf '{"check": "%s", "result": "%s"}\n' "$name" "$result" >> checks.json
+          }
+          run_check verify-spoof bash engine/build/verify-spoof.sh "$chrome"
+          run_check verify-hide-extensions bash engine/build/verify-hide-extensions.sh "$chrome"
+          run_check verify-mobile-viewport bash engine/build/verify-mobile-viewport.sh "$chrome"
+          run_check verify-geolocation bash engine/build/verify-geolocation.sh "$chrome"
+          run_check verify-automation bash engine/build/verify-automation.sh "$chrome"
+          run_check verify-extension-automation bash engine/build/verify-extension-automation.sh "$chrome"
+          echo "::group::verify-release"
+          # The other checks launch the engine with --no-sandbox too. Without it the
+          # host probe of a CI run ended in ECONNRESET.
+          bash engine/build/verify-release.sh "$chrome" "$MAJOR" --out-dir release-readings \
+            --checks checks.json --engine-arg=--no-sandbox || failed=1
+          echo "::endgroup::"
+          cat checks.json
+          echo "failed=$failed" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the check results
+        if: ${{ always() && steps.checks.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: checks-${{ matrix.target }}
+          path: |
+            checks.json
+            release-readings/
+          retention-days: 30
+
+      - name: Attach the target to the draft release
+        if: ${{ env.RELEASE == 'true' && startsWith(matrix.target, 'linux-') && success() }}
+        run: |
+          staging="$RUNNER_TEMP/release"
+          mkdir -p "$staging"
+          checks=()
+          if [ -f checks.json ]; then checks=(--checks checks.json); fi
+          python3 engine/build/release_publish.py attach --version "$VERSION" --target "$ANTIDETECT_TARGET" \
+            --out-dir "$CHROMIUM_SRC/out/$ANTIDETECT_TARGET" --binary chrome --commit "$GITHUB_SHA" \
+            --schedule "$(python3 engine/build/release_watch.py schedule "$MAJOR")" --work-dir "$staging" \
+            "${checks[@]}"
+
+      - name: Fail on a failed check
+        if: ${{ steps.checks.outputs.failed == '1' }}
+        run: |
+          echo "a gating check failed; see checks.json" >&2
+          exit 1
+
+  # A self-hosted runner with the label antidetect-windows (spec D7). Without a registered runner (Q3) the
+  # job stays queued, and the release publishes without this target.
+  windows-x64:
+    needs: plan
+    if: ${{ needs.plan.outputs.windows == 'true' }}
+    runs-on: [self-hosted, antidetect-windows]
+    timeout-minutes: 720
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+      MAJOR: ${{ needs.plan.outputs.major }}
+      RELEASE: ${{ needs.plan.outputs.release }}
+      RUN_NINJA: ${{ inputs.run_ninja }}
+      ANTIDETECT_DEV_BUILD: ${{ inputs.build_profile == 'dev' && '1' || '0' }}
+      GH_TOKEN: ${{ github.token }}
+      # The repository variable names the Chromium checkout of the runner. Without it,
+      # sync-chromium.sh stops with "CHROMIUM_SRC is not set".
+      CHROMIUM_SRC: ${{ vars.ENGINE_CHROMIUM_SRC_WINDOWS }}
+    steps:
+      - name: Check the publish-audit status
+        if: needs.plan.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          gh api -H "Accept: application/vnd.github.raw+json" "repos/$REPO/contents/tools/check-publish-audit.sh?ref=$SHA" \
+            > "$RUNNER_TEMP/check-publish-audit.sh"
+          bash "$RUNNER_TEMP/check-publish-audit.sh" "$REPO" "$SHA"
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare the windows-x64 tree
+        run: |
+          echo "$VERSION" > engine/build/CHROMIUM_TAG
+          bash engine/build/sync-chromium.sh
+          bash engine/build/apply-series.sh
+          python3 engine/build/integrate.py
+          python3 engine/build/brand.py
+          python3 engine/build/brand.py --check
+
+      - name: Generate the build with gn gen
+        run: |
+          bash engine/build/gn-gen.sh win-x64
+          keys=$(grep -c '^google_api_key = ' "$CHROMIUM_SRC/out/win-x64/args.gn" || true)
+          echo "google_api_key lines in args.gn: $keys"
+          test "$keys" = 1 || { echo "args.gn must hold 1 google_api_key line; check engine/args/google-api-key" >&2; exit 1; }
+
+      - name: Compile windows-x64
+        if: ${{ env.RUN_NINJA == 'true' }}
+        run: bash engine/build/ninja-build.sh win-x64
+
+      - name: Attach the target to the draft release
+        if: ${{ env.RELEASE == 'true' && success() }}
+        run: |
+          staging="$RUNNER_TEMP/release"
+          mkdir -p "$staging"
+          python3 engine/build/release_publish.py attach --version "$VERSION" --target windows-x64 \
+            --out-dir "$CHROMIUM_SRC/out/win-x64" --binary chrome.exe --commit "$GITHUB_SHA" \
+            --schedule "$(python3 engine/build/release_watch.py schedule "$MAJOR")" --work-dir "$staging"
+
+  # A self-hosted macOS arm64 runner with the label antidetect-mac (spec D7), as windows-x64.
+  mac-arm64:
+    needs: plan
+    if: ${{ needs.plan.outputs.mac == 'true' }}
+    runs-on: [self-hosted, antidetect-mac]
+    timeout-minutes: 720
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+      MAJOR: ${{ needs.plan.outputs.major }}
+      RELEASE: ${{ needs.plan.outputs.release }}
+      RUN_NINJA: ${{ inputs.run_ninja }}
+      ANTIDETECT_DEV_BUILD: ${{ inputs.build_profile == 'dev' && '1' || '0' }}
+      GH_TOKEN: ${{ github.token }}
+      # The repository variable names the Chromium checkout of the runner. Without it,
+      # sync-chromium.sh stops with "CHROMIUM_SRC is not set".
+      CHROMIUM_SRC: ${{ vars.ENGINE_CHROMIUM_SRC_MAC }}
+    steps:
+      - name: Check the publish-audit status
+        if: needs.plan.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          gh api -H "Accept: application/vnd.github.raw+json" "repos/$REPO/contents/tools/check-publish-audit.sh?ref=$SHA" \
+            > "$RUNNER_TEMP/check-publish-audit.sh"
+          bash "$RUNNER_TEMP/check-publish-audit.sh" "$REPO" "$SHA"
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare the mac-arm64 tree
+        run: |
+          echo "$VERSION" > engine/build/CHROMIUM_TAG
+          bash engine/build/sync-chromium.sh
+          bash engine/build/apply-series.sh
+          python3 engine/build/integrate.py
+          python3 engine/build/brand.py
+          python3 engine/build/brand.py --check
+
+      - name: Generate the build with gn gen
+        run: |
+          bash engine/build/gn-gen.sh mac-arm64
+          keys=$(grep -c '^google_api_key = ' "$CHROMIUM_SRC/out/mac-arm64/args.gn" || true)
+          echo "google_api_key lines in args.gn: $keys"
+          test "$keys" = 1 || { echo "args.gn must hold 1 google_api_key line; check engine/args/google-api-key" >&2; exit 1; }
+
+      - name: Compile mac-arm64
+        if: ${{ env.RUN_NINJA == 'true' }}
+        run: bash engine/build/ninja-build.sh mac-arm64
+
+      - name: Attach the target to the draft release
+        if: ${{ env.RELEASE == 'true' && success() }}
+        run: |
+          staging="$RUNNER_TEMP/release"
+          mkdir -p "$staging"
+          python3 engine/build/release_publish.py attach --version "$VERSION" --target mac-arm64 \
+            --out-dir "$CHROMIUM_SRC/out/mac-arm64" --binary Chromium.app/Contents/MacOS/Chromium \
+            --commit "$GITHUB_SHA" \
+            --schedule "$(python3 engine/build/release_watch.py schedule "$MAJOR")" --work-dir "$staging"

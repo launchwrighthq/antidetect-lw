@@ -1,0 +1,104 @@
+{
+ "source": "windows-laptop-rtx4090",
+ "host": "Windows 11 laptop, NVIDIA RTX 4090 Laptop GPU and Intel UHD Graphics",
+ "chromeVersion": "157.0.8103.39",
+ "method": "voices.html from session 0, a background session, --autoplay-policy=no-user-gesture-required",
+ "date": "2026-11-20",
+ "collectedAt": "2026-11-20T12:22:25.951Z",
+ "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+ "firstCall": 0,
+ "events": [
+  {
+   "ms": 5,
+   "length": 5
+  }
+ ],
+ "polls": [
+  {
+   "ms": 1,
+   "length": 0
+  },
+  {
+   "ms": 101,
+   "length": 5
+  }
+ ],
+ "gpu": [
+  {
+   "label": "t0",
+   "ms": 314,
+   "adapter": null
+  },
+  {
+   "label": "t3s",
+   "ms": 3063,
+   "adapter": {
+    "vendor": "intel",
+    "architecture": "gen-12lp"
+   }
+  }
+ ],
+ "voices": [
+  {
+   "name": "Microsoft David - English (United States)",
+   "lang": "en-US",
+   "localService": true,
+   "default": true,
+   "voiceURI": "Microsoft David - English (United States)"
+  },
+  {
+   "name": "Microsoft Mark - English (United States)",
+   "lang": "en-US",
+   "localService": true,
+   "default": false,
+   "voiceURI": "Microsoft Mark - English (United States)"
+  },
+  {
+   "name": "Microsoft Zira - English (United States)",
+   "lang": "en-US",
+   "localService": true,
+   "default": false,
+   "voiceURI": "Microsoft Zira - English (United States)"
+  },
+  {
+   "name": "Microsoft Irina - Russian (Russia)",
+   "lang": "ru-RU",
+   "localService": true,
+   "default": false,
+   "voiceURI": "Microsoft Irina - Russian (Russia)"
+  },
+  {
+   "name": "Microsoft Pavel - Russian (Russia)",
+   "lang": "ru-RU",
+   "localService": true,
+   "default": false,
+   "voiceURI": "Microsoft Pavel - Russian (Russia)"
+  }
+ ],
+ "speak": [
+  {
+   "text": "Hardware probe check.",
+   "events": [
+    {
+     "type": "error",
+     "ms": 15009,
+     "charIndex": 0,
+     "error": "interrupted"
+    }
+   ],
+   "timedOut": true
+  },
+  {
+   "text": "The quick brown fox jumps over the lazy dog while seven wizards quietly box jumping zebras.",
+   "events": [
+    {
+     "type": "error",
+     "ms": 1,
+     "charIndex": 0,
+     "error": "interrupted"
+    }
+   ],
+   "timedOut": false
+  }
+ ]
+}

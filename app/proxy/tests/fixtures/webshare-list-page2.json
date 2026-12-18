@@ -1,0 +1,9 @@
+{
+  "count": 5,
+  "next": null,
+  "previous": "https://proxy.webshare.io/api/v2/proxy/list/?mode=direct&page=1&page_size=100",
+  "results": [
+    { "id": "d-4", "username": "wsuser", "password": "wspass4", "proxy_address": "198.51.100.4", "port": "6004", "valid": true, "country_code": "us", "city_name": "Dallas" },
+    { "id": "d-5", "username": "wsuser", "password": "wspass5", "proxy_address": "198.51.100.5", "port": 6005, "valid": true, "country_code": "GB", "city_name": "London" }
+  ]
+}

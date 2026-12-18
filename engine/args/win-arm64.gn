@@ -1,0 +1,13 @@
+# Target win-arm64 (spec D14, build order 5). A real ARM Windows build, so an
+# ARM profile reads arm64 at the instruction-set level (spec D10). Copy this
+# file to out/win-arm64/args.gn (gn-gen.sh does this).
+
+import("//antidetect_args_common.gni")
+
+target_os = "win"
+target_cpu = "arm64"
+
+# Desktop Widevine uses the library CDM, fetched by the component updater.
+enable_library_cdms = true
+
+# Cross build from an x64 Windows or Linux host with the packaged toolchain.

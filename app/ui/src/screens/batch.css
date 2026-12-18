@@ -1,0 +1,170 @@
+/* The batch toast (home-layout spec 2.7, N7), inside the toast frame of kit.css. */
+
+.toast[data-tone="ok"] > .toast-content:has(> .batch-toast) {
+  background: var(--accent-wash);
+}
+
+.toast[data-tone="danger"] > .toast-content:has(> .batch-toast) {
+  background: var(--danger-wash);
+}
+
+.batch-toast {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.batch-toast-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+}
+
+.batch-toast-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+
+.batch-toast-mark[data-tone="ok"] {
+  color: var(--accent);
+}
+
+.batch-toast-mark[data-tone="danger"] {
+  color: var(--danger);
+}
+
+/* Two lines at most, so a result such as "Moved <name> out of <group>" shows whole beside Undo. */
+.batch-toast-title {
+  display: -webkit-box;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font: var(--type-label-strong);
+  color: var(--ink);
+}
+
+.batch-toast-count {
+  flex: none;
+  font: var(--type-meta);
+  color: var(--ink-2);
+}
+
+.batch-toast-bar {
+  display: flex;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.batch-toast-bar span[data-state="done"] {
+  background: var(--accent);
+}
+
+.batch-toast-bar span[data-state="failed"] {
+  background: var(--danger);
+}
+
+.batch-toast-bar span[data-state="skipped"],
+.batch-toast-bar span[data-state="interrupted"] {
+  background: var(--caution);
+}
+
+.batch-toast-bar span[data-state="cancelled"] {
+  background: var(--line-strong);
+}
+
+.batch-toast-note {
+  margin: 0;
+  font: var(--type-meta);
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.batch-toast-note[data-tone="danger"] {
+  color: var(--danger);
+}
+
+/* Four 24 px lines show, and the rest scroll. */
+.batch-toast-items {
+  max-height: 96px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.batch-toast-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+}
+
+.batch-toast-item-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 14px;
+  color: var(--ink-3);
+}
+
+.batch-toast-item[data-state="done"] .batch-toast-item-mark {
+  color: var(--accent);
+}
+
+.batch-toast-item[data-state="failed"] .batch-toast-item-mark {
+  color: var(--danger);
+}
+
+.batch-toast-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.batch-toast-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--type-body);
+  color: var(--ink);
+}
+
+.batch-toast-row {
+  margin-right: 6px;
+  font: var(--type-meta);
+  color: var(--ink-3);
+}
+
+.batch-toast-state {
+  flex: none;
+  font: var(--type-meta);
+  color: var(--ink-2);
+}
+
+.batch-toast-error {
+  margin: 0 0 4px 22px;
+  font: var(--type-meta);
+  color: var(--danger);
+  overflow-wrap: anywhere;
+}
+
+.batch-toast-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.batch-toast-actions:empty {
+  display: none;
+}

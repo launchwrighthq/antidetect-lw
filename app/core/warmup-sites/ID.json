@@ -1,0 +1,109 @@
+{
+  "country": "ID",
+  "language": "id",
+  "searchEngine": "https://www.google.co.id/",
+  "searchTerms": [
+    "cuaca besok jakarta",
+    "klasemen liga 1",
+    "resep nasi goreng",
+    "jadwal kereta api",
+    "hari libur nasional",
+    "tempat wisata akhir pekan",
+    "hasil sepak bola",
+    "jadwal tv hari ini",
+    "resep rendang",
+    "harga bensin",
+    "kurs dolar hari ini"
+  ],
+  "sites": [
+    {
+      "url": "https://www.kompas.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.detik.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.cnnindonesia.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.liputan6.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.antaranews.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.bmkg.go.id/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://id.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://indonesia.go.id/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.tokopedia.com/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.bola.net/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.bolasport.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://cookpad.com/id",
+      "theme": "food"
+    },
+    {
+      "url": "https://resepkoki.id/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.indonesia.travel/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.kai.id/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://inet.detik.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://jalantikus.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.accuweather.com/id/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.suara.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.okezone.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.kapanlagi.com/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.erafone.com/",
+      "theme": "shopping"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

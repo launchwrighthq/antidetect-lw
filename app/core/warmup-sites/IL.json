@@ -1,0 +1,105 @@
+{
+  "country": "IL",
+  "language": "he",
+  "searchEngine": "https://www.google.co.il/",
+  "searchTerms": [
+    "מזג אוויר מחר תל אביב",
+    "טבלת ליגת העל",
+    "מתכון שקשוקה",
+    "לוח זמנים רכבת ישראל",
+    "חגים",
+    "מה לעשות בסוף השבוע",
+    "תוצאות כדורגל",
+    "לוח שידורים היום",
+    "מתכון חלה",
+    "מחיר דלק",
+    "טיולים בצפון"
+  ],
+  "sites": [
+    {
+      "url": "https://www.haaretz.co.il/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.maariv.co.il/",
+      "theme": "news"
+    },
+    {
+      "url": "https://news.walla.co.il/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.mako.co.il/",
+      "theme": "news"
+    },
+    {
+      "url": "https://ims.gov.il/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://he.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.ivory.co.il/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.shufersal.co.il/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.sport5.co.il/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.one.co.il/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://sports.walla.co.il/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.seret.co.il/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.kikar.co.il/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.israelhayom.co.il/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.calcalist.co.il/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.globes.co.il/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.themarker.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.mako.co.il/food",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.parks.org.il/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.ice.co.il/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.bug.co.il/",
+      "theme": "shopping"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

@@ -1,0 +1,113 @@
+{
+  "country": "CH",
+  "language": "de",
+  "searchEngine": "https://www.google.ch/",
+  "searchTerms": [
+    "wetter zürich morgen",
+    "super league tabelle",
+    "rösti rezept",
+    "sbb fahrplan",
+    "skigebiete schweiz",
+    "fondue rezept",
+    "nachrichten schweiz",
+    "wanderungen im herbst",
+    "feiertage zürich",
+    "kinoprogramm bern",
+    "zopf backen"
+  ],
+  "sites": [
+    {
+      "url": "https://www.srf.ch/news",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.nzz.ch/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.20min.ch/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.blick.ch/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.watson.ch/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.meteoschweiz.admin.ch/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.meteonews.ch/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://de.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.ch.ch/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.galaxus.ch/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.srf.ch/sport",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.nau.ch/sport",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.bettybossi.ch/",
+      "theme": "food"
+    },
+    {
+      "url": "https://fooby.ch/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.sbb.ch/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.digitec.ch/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.swissinfo.ch/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.cineman.ch/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.luzernerzeitung.ch/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.aargauerzeitung.ch/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.brack.ch/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.zuerich.com/de",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.srf.ch/kultur",
+      "theme": "entertainment"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

@@ -1,0 +1,26 @@
+4227,142	default, serif, cursive, fantasy
+4263,143	sans-serif, Arial, Arimo, Helvetica, Liberation Sans
+3786,149	monospace, DejaVu Sans Mono
+4605,175	system-ui, Noto Sans
+4602,128	C059
+3768,145	Courier, Courier 10 Pitch, Courier New, Cousine, Liberation Mono
+4857,153	D050000L
+4823,149	DejaVu Sans
+4917,149	DejaVu Serif
+3763,128	FreeMono
+4182,128	FreeSans
+4214,128	FreeSerif
+4174,138	KacstArt, KacstBook, KacstDigital, KacstFarsi, KacstLetter, KacstNaskh, KacstOffice, KacstPen, KacstPoster, KacstScreen, KacstTitle
+4174,147	KacstDecorative
+4174,169	KacstOne
+4174,198	KacstQurn
+4174,197	KacstTitleL
+4086,257	Khmer OS
+4086,225	Khmer OS System
+4304,153	Lato
+3534,120	Liberation Sans Narrow
+4222,96		mry_KacstQurn
+3325,185	MS Gothic, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, ＭＳ ゴシック
+4618,185	MS PGothic, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, ＭＳ Ｐゴシック
+4989,184	MS PMincho, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, PMingLiU, SimSun, 宋体, 新細明體, ＭＳ Ｐ明朝
+3782,128	Nimbus Mono PS

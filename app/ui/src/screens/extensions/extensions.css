@@ -1,0 +1,383 @@
+/* The extension library, its dialogs and the editor section (extensions spec 2.13). */
+
+.ext-table {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ext-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 3fr) minmax(96px, 1fr) minmax(150px, 1.6fr) minmax(140px, 1.8fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ext-head {
+  min-height: 32px;
+  color: var(--ink-2);
+  font: var(--type-meta);
+  font-weight: 500;
+}
+
+.ext-cell {
+  min-width: 0;
+}
+
+.ext-name-cell,
+.ext-editor-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ext-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--sunken);
+  color: var(--ink-2);
+  font: var(--type-label-strong);
+  object-fit: contain;
+}
+
+.ext-icon-lg {
+  width: 40px;
+  height: 40px;
+}
+
+.ext-name-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.ext-name {
+  font: var(--type-label-strong);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ext-id {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ext-sub {
+  color: var(--ink-3);
+  font: var(--type-meta);
+}
+
+.ext-version,
+.ext-usage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.ext-usage {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ext-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.ext-chip-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.ext-chip-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.ext-banner-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ext-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  font: var(--type-control);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ext-link:disabled {
+  color: var(--ink-3);
+  cursor: default;
+}
+
+/* ---------- store (marketplace spec 2.2) ---------- */
+.search.ext-search {
+  flex: none;
+  max-width: none;
+}
+
+.ext-store-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.ext-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ext-chip-toggle {
+  height: var(--control-sm);
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: calc(var(--control-sm) / 2);
+  background: var(--surface);
+  color: var(--ink);
+  font: var(--type-control);
+  cursor: pointer;
+}
+
+.ext-chip-toggle:hover {
+  background: var(--hover);
+}
+
+.ext-chip-toggle[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+}
+
+.ext-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ext-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 132px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.ext-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ext-card-head .ext-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ext-card-head > .btn,
+.ext-card-head > .chip {
+  flex: none;
+}
+
+.ext-card-text {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink-2);
+  font: var(--type-body);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* ---------- dialogs ---------- */
+.ext-install-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.ext-install-head {
+  font: var(--type-label-strong);
+}
+
+.ext-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--sunken);
+}
+
+.ext-preview-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
+}
+
+.ext-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ext-facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ink-2);
+}
+
+.ext-facts svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.ext-footnote,
+.ext-dialog-lead {
+  color: var(--ink-2);
+  font: var(--type-meta);
+}
+
+.ext-dialog-lead {
+  font: var(--type-body);
+}
+
+.ext-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ext-check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.ext-check-label {
+  flex: 1;
+  font: var(--type-label-strong);
+}
+
+.ext-usage-list ul,
+.ext-review-list {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+/* ---------- editor section ---------- */
+.ext-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: var(--form-width);
+}
+
+.ext-editor-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.ext-editor-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.ext-editor-row {
+  min-height: 60px;
+  padding: 8px 0;
+}
+
+.ext-editor-row select {
+  width: 180px;
+  flex: none;
+}
+
+.ext-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--warn-wash);
+}
+
+.ext-hide-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-2);
+}
+
+.ext-hide-line > span {
+  flex: 1;
+}
+
+@media (max-width: 900px) {
+  .ext-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .ext-head {
+    display: none;
+  }
+
+  .ext-row > .ext-cell:not(.ext-name-cell):not(.ext-actions) {
+    grid-column: 1;
+  }
+}

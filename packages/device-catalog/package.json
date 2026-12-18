@@ -1,0 +1,23 @@
+{
+  "name": "@antidetect/device-catalog",
+  "version": "0.3.0",
+  "description": "Real device profiles and Chrome release facts, rendered into device configs and browser headers.",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "pack:npm": "bash scripts/npm-pack.sh"
+  },
+  "dependencies": {
+    "@antidetect/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}

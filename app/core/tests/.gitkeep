@@ -1,0 +1,2 @@
+# The core service tests land here. They wire the subsystems against the
+# reference fake engine.

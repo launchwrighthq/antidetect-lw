@@ -1,0 +1,10 @@
+{
+  "count": 5,
+  "next": "https://proxy.webshare.io/api/v2/proxy/list/?mode=direct&page=2&page_size=100",
+  "previous": null,
+  "results": [
+    { "id": "d-1", "username": "wsuser", "password": "wspass1", "proxy_address": "198.51.100.1", "port": 6001, "valid": true, "country_code": "US", "city_name": "Ashburn" },
+    { "id": "d-2", "username": "wsuser", "password": "wspass2", "proxy_address": "198.51.100.2", "port": 6002, "valid": false, "country_code": "US", "city_name": "Ashburn" },
+    { "id": "d-3", "username": "wsuser", "password": "wspass3", "proxy_address": "198.51.100.3", "port": 6003, "valid": true, "country_code": "DE", "city_name": "Frankfurt" }
+  ]
+}

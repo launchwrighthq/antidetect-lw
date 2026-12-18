@@ -1,0 +1,111 @@
+{
+  "country": "ES",
+  "language": "es",
+  "searchEngine": "https://www.google.es/",
+  "searchTerms": [
+    "tiempo mañana madrid",
+    "clasificación liga",
+    "receta tortilla de patatas",
+    "horarios renfe",
+    "festivos",
+    "qué hacer este fin de semana",
+    "resultados fútbol hoy",
+    "programación tv esta noche",
+    "receta paella valenciana",
+    "precio gasolina hoy",
+    "cómo quitar manchas de vino"
+  ],
+  "sites": [
+    {
+      "url": "https://elpais.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.elmundo.es/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.abc.es/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.lavanguardia.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.20minutos.es/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.rtve.es/noticias/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.aemet.es/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://es.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.elcorteingles.es/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.marca.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://as.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.mundodeportivo.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.recetasgratis.net/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.directoalpaladar.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.renfe.com/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.spain.info/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.xataka.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.sensacine.com/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.rtve.es/play/",
+      "theme": "video",
+      "video": true,
+      "videoPath": "/play/videos/"
+    },
+    {
+      "url": "https://www.eldiario.es/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.recetasderechupete.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.meteored.com/",
+      "theme": "weather"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

@@ -1,0 +1,105 @@
+{
+  "country": "NO",
+  "language": "nb",
+  "searchEngine": "https://www.google.no/",
+  "searchTerms": [
+    "været i morgen oslo",
+    "eliteserien tabell",
+    "oppskrift fårikål",
+    "vy rutetider",
+    "helligdager",
+    "hva skal man gjøre i helgen",
+    "fotballresultater",
+    "tv i kveld",
+    "oppskrift vafler",
+    "bensinpris i dag",
+    "turer i nærheten"
+  ],
+  "sites": [
+    {
+      "url": "https://www.nrk.no/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.vg.no/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.dagbladet.no/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.aftenposten.no/",
+      "theme": "news"
+    },
+    {
+      "url": "https://e24.no/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.tv2.no/",
+      "theme": "news"
+    },
+    {
+      "url": "https://no.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://snl.no/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.power.no/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.komplett.no/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.matprat.no/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.vy.no/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.nrk.no/sport/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.fotball.no/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.tek.no/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.filmweb.no/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://tv.nrk.no/",
+      "theme": "video"
+    },
+    {
+      "url": "https://www.nettavisen.no/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.bt.no/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.clasohlson.com/no/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.entur.no/",
+      "theme": "travel"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

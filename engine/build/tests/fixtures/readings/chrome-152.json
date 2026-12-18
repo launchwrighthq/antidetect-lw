@@ -1,0 +1,91 @@
+{
+ "major": 152,
+ "fullVersion": "152.0.7977.54",
+ "stableDate": "2026-08-12",
+ "brands": [
+  {
+   "brand": "Chromium",
+   "version": "152"
+  },
+  {
+   "brand": "Not?A_Brand",
+   "version": "24"
+  },
+  {
+   "brand": "Google Chrome",
+   "version": "152"
+  }
+ ],
+ "fullVersionList": [
+  {
+   "brand": "Chromium",
+   "version": "152.0.7977.54"
+  },
+  {
+   "brand": "Not?A_Brand",
+   "version": "24.0.0.0"
+  },
+  {
+   "brand": "Google Chrome",
+   "version": "152.0.7977.54"
+  }
+ ],
+ "userAgent": {
+  "Windows": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+  "macOS": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+  "Linux": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+  "Android": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Mobile Safari/537.36"
+ },
+ "plugins": {
+  "desktop": [
+   {
+    "name": "PDF Viewer",
+    "description": "Portable Document Format",
+    "filename": "internal-pdf-viewer"
+   },
+   {
+    "name": "Chrome PDF Viewer",
+    "description": "Portable Document Format",
+    "filename": "internal-pdf-viewer"
+   },
+   {
+    "name": "Chromium PDF Viewer",
+    "description": "Portable Document Format",
+    "filename": "internal-pdf-viewer"
+   },
+   {
+    "name": "Microsoft Edge PDF Viewer",
+    "description": "Portable Document Format",
+    "filename": "internal-pdf-viewer"
+   },
+   {
+    "name": "WebKit built-in PDF",
+    "description": "Portable Document Format",
+    "filename": "internal-pdf-viewer"
+   }
+  ],
+  "mobile": []
+ },
+ "mimeTypes": {
+  "desktop": [
+   {
+    "type": "application/pdf",
+    "description": "Portable Document Format",
+    "suffixes": "pdf"
+   },
+   {
+    "type": "text/pdf",
+    "description": "Portable Document Format",
+    "suffixes": "pdf"
+   }
+  ],
+  "mobile": []
+ },
+ "impersonate": {
+  "Windows": "chrome152",
+  "macOS": "chrome152_macos",
+  "Linux": "chrome152",
+  "Android": null
+ },
+ "source": "Measured on BrowserStack real phones on 2026-11-19: full version 152.0.7977.54, the brand order Chromium, Not?A_Brand, Google Chrome, the GREASE entry Not?A_Brand 24 with 24.0.0.0 in fullVersionList, and empty mobile plugins and mimeTypes. Inferred: the desktop full version from the phone build, and the desktop plugins and mimeTypes from Chrome 141. The reduced user agent strings are the Chrome 141 templates with Chrome/152.0.0.0. The impersonate names are curl_cffi 0.17.0 targets; Android has none."
+}

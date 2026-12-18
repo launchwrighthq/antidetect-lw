@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><title>voices</title></head><body><script>
+// Records how the voice list fills over 8 s, the page WebGPU adapter at t0 and t0+3 s,
+// and speak() timing for the default voice, then posts to /result?name=<name>.
+const t0 = performance.now();
+const ms = () => Math.round(performance.now() - t0);
+const brief = (v) => ({ name: v.name, lang: v.lang, localService: v.localService, default: v.default, voiceURI: v.voiceURI });
+const out = { collectedAt: new Date().toISOString(), userAgent: navigator.userAgent, firstCall: speechSynthesis.getVoices().length,
+  events: [], polls: [], gpu: [] };
+speechSynthesis.addEventListener("voiceschanged", () => out.events.push({ ms: ms(), length: speechSynthesis.getVoices().length }));
+async function adapter(label) {
+  try {
+    const a = navigator.gpu ? await navigator.gpu.requestAdapter() : undefined;
+    out.gpu.push({ label, ms: ms(), adapter: a === undefined ? "no navigator.gpu" : a && { vendor: a.info.vendor, architecture: a.info.architecture } });
+  } catch (e) { out.gpu.push({ label, ms: ms(), error: String(e) }); }
+}
+function speak(text) {
+  return new Promise((resolve) => {
+    const events = []; const s0 = performance.now();
+    const u = new SpeechSynthesisUtterance(text); u.volume = 0;
+    const done = (timedOut) => { speechSynthesis.cancel(); resolve({ text, events, timedOut }); };
+    for (const n of ["start", "boundary", "end", "error"]) u.addEventListener(n, (e) => {
+      events.push({ type: n, ms: Math.round(performance.now() - s0), charIndex: e.charIndex, error: e.error || null });
+      if (n === "end" || n === "error") done(false);
+    });
+    setTimeout(() => done(true), 15000);
+    speechSynthesis.speak(u);
+  });
+}
+(async () => {
+  adapter("t0");
+  let last = -1;
+  while (ms() < 8000) {
+    const n = speechSynthesis.getVoices().length;
+    if (n !== last) { out.polls.push({ ms: ms(), length: n }); last = n; }
+    if (ms() > 3000 && out.gpu.length < 2) adapter("t3s");
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  out.voices = speechSynthesis.getVoices().map(brief);
+  out.speak = [await speak("Hardware probe check."),
+    await speak("The quick brown fox jumps over the lazy dog while seven wizards quietly box jumping zebras.")];
+  const name = new URLSearchParams(location.search).get("name") || "voices";
+  await fetch("/result?name=" + encodeURIComponent(name), { method: "POST", body: JSON.stringify(out) });
+  document.title = "done";
+})();
+</script></body></html>

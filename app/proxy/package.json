@@ -1,0 +1,24 @@
+{
+  "name": "@antidetect/proxy",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@antidetect/contracts": "workspace:*",
+    "quickjs-emscripten": "0.32.0",
+    "socks": "2.8.10",
+    "undici": "8.12.3"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}

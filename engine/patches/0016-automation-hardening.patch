@@ -1,0 +1,68 @@
+Patch 0016: automation hardening surface
+Group: automation-hardening (spec section 2.2)
+
+Target files (the Chromium surfaces this group owns):
+  third_party/blink/renderer/core/frame/navigator.cc
+  content/browser/devtools/devtools_agent_host_impl.cc
+  chrome/browser/ui/startup/automation_infobar_delegate.cc
+
+Mechanism: navigator.webdriver reports false, the cdc_ globals and the DevTools-injected globals are absent, and Runtime.enable side effects stay off the page.
+Config fields: none (constant hardening)
+
+This patch lands the override unit as new files under
+components/antidetect/. The one call-site edit into each target file
+above is marked IMPLEMENT in the .cc, and applied during the rebase
+onto the pinned tag, where the real surrounding lines exist.
+diff --git a/components/antidetect/surfaces/automation_hardening_surface.h b/components/antidetect/surfaces/automation_hardening_surface.h
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/automation_hardening_surface.h
+@@ -0,0 +1,19 @@
++// automation hardening surface override (spec 2.2). It reads the device profile and returns the
++// faked value. The matching .cc wires it into the Chromium binding.
++
++#ifndef COMPONENTS_ANTIDETECT_SURFACES_AUTOMATION_HARDENING_SURFACE_H_
++#define COMPONENTS_ANTIDETECT_SURFACES_AUTOMATION_HARDENING_SURFACE_H_
++
++#include <string>
++#include <vector>
++
++namespace antidetect {
++
++// navigator.webdriver is always false.
++bool WebdriverValue();
++// No cdc_ or DevTools-injected globals are present.
++bool AutomationGlobalsPresent();
++
++}  // namespace antidetect
++
++#endif  // COMPONENTS_ANTIDETECT_SURFACES_AUTOMATION_HARDENING_SURFACE_H_
+diff --git a/components/antidetect/surfaces/automation_hardening_surface.cc b/components/antidetect/surfaces/automation_hardening_surface.cc
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/automation_hardening_surface.cc
+@@ -0,0 +1,24 @@
++// automation_hardening_surface surface override (spec 2.2). The automation signals read clean, with no per-profile value.
++
++#include "components/antidetect/surfaces/automation_hardening_surface.h"
++
++#include "components/antidetect/device_profile.h"
++
++namespace antidetect {
++
++bool WebdriverValue() {
++  return false;
++}
++
++bool AutomationGlobalsPresent() {
++  return false;
++}
++
++// IMPLEMENT:
++// return WebdriverValue from Navigator::webdriver; remove the cdc_ globals
++// and the DevTools binding globals from the main-world context in
++// devtools_agent_host_impl.cc; keep Runtime.enable side effects out of the
++// page world; and drop the --enable-automation infobar
++// (automation_infobar_delegate.cc), so no automation signal reaches the page.
++
++}  // namespace antidetect

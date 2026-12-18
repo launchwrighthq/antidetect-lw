@@ -1,0 +1,115 @@
+{
+  "country": "SE",
+  "language": "sv",
+  "searchEngine": "https://www.google.se/",
+  "searchTerms": [
+    "väder imorgon stockholm",
+    "allsvenskan tabell",
+    "recept köttbullar",
+    "sj tidtabell",
+    "röda dagar",
+    "vad göra i helgen",
+    "fotbollsresultat",
+    "tv tablå ikväll",
+    "recept kanelbullar",
+    "bensinpris idag",
+    "utflyktsmål nära stockholm"
+  ],
+  "sites": [
+    {
+      "url": "https://www.svt.se/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.dn.se/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.aftonbladet.se/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.expressen.se/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.svd.se/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.gp.se/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.smhi.se/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.klart.se/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://sv.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.1177.se/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.clasohlson.com/se/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.ikea.com/se/sv/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.ica.se/recept/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.koket.se/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.sj.se/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://visitsweden.se/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.fotbollskanalen.se/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.aftonbladet.se/sportbladet",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.moviezine.se/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.svtplay.se/",
+      "theme": "video",
+      "video": true,
+      "videoPath": "/video/"
+    },
+    {
+      "url": "https://www.sydsvenskan.se/",
+      "theme": "news"
+    },
+    {
+      "url": "https://feber.se/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.arla.se/recept/",
+      "theme": "food"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

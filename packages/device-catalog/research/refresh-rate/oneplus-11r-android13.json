@@ -1,0 +1,26 @@
+{
+ "source": "browserstack-automate real device OnePlus 11R Android 13.0",
+ "chromeVersion": "152.0.7977.54",
+ "date": "2026-12-16",
+ "method": "requestAnimationFrame deltas over 5 s per state on https://example.com/",
+ "result": {
+  "still": {
+   "frames": 452,
+   "medianMs": 11.1,
+   "medianHz": 90,
+   "meanHz": 90
+  },
+  "animated": {
+   "frames": 452,
+   "medianMs": 11.1,
+   "medianHz": 90,
+   "meanHz": 90
+  },
+  "afterSwipe": {
+   "frames": 452,
+   "medianMs": 11.1,
+   "medianHz": 90,
+   "meanHz": 90
+  }
+ }
+}

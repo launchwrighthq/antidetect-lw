@@ -1,0 +1,199 @@
+/* The home table view (home-layout spec 2.3, V3). The fixed columns add up to 724 px, and Name
+   keeps 160 px at least. Each step hides one column where the table stops fitting: Device below
+   an 884 px list, Trust below 744 px and Group below 688 px. */
+.profile-table-box {
+  container-type: inline-size;
+}
+
+.profile-table {
+  width: 100%;
+  min-width: 884px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font: var(--type-body);
+  color: var(--ink);
+}
+
+.profile-table .col-select {
+  width: 36px;
+}
+
+.profile-table .col-locale {
+  width: 60px;
+}
+
+.profile-table .col-group {
+  width: 100px;
+}
+
+.profile-table .col-state {
+  width: 88px;
+}
+
+.profile-table .col-proxy {
+  width: 108px;
+}
+
+.profile-table .col-device {
+  width: 140px;
+}
+
+.profile-table .col-trust {
+  width: 56px;
+}
+
+.profile-table .col-actions {
+  width: 136px;
+}
+
+/* -28px is the top padding of .list-main, so the head sticks at the visible top. During a
+   selection the sticky selection bar (control-md plus 16 px of padding) holds that place. */
+.profile-table th {
+  position: sticky;
+  top: -28px;
+  z-index: 15;
+  height: 36px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--sunken);
+  color: var(--ink-2);
+  font: 600 11px/16px var(--font-sans);
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.profile-table-selecting th {
+  top: calc(var(--control-md) + 16px - 28px);
+}
+
+.profile-table td {
+  height: 48px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.profile-table .col-actions {
+  overflow: visible;
+}
+
+.profile-row:hover td {
+  background: var(--hover);
+}
+
+.profile-row-selected td,
+.profile-row-selected:hover td {
+  background: var(--accent-wash);
+}
+
+.profile-table td.col-select {
+  position: relative;
+}
+
+.table-strip {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 3px;
+  height: 32px;
+  border-radius: 1.5px;
+}
+
+.table-check {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 0 0 0 2px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.table-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.table-sort:hover,
+.table-sort[data-active] {
+  color: var(--ink);
+}
+
+.table-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.table-ellipsis {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table-muted {
+  color: var(--ink-3);
+}
+
+.table-quiet {
+  color: var(--ink-2);
+}
+
+.profile-table td .chip {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.table-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+@container (max-width: 883px) {
+  .profile-table {
+    min-width: 744px;
+  }
+
+  .profile-table .col-device {
+    display: none;
+  }
+}
+
+@container (max-width: 743px) {
+  .profile-table {
+    min-width: 688px;
+  }
+
+  .profile-table .col-trust {
+    display: none;
+  }
+}
+
+/* The 900 px window gives a 620 px list, so Group hides there. */
+@container (max-width: 687px) {
+  .profile-table {
+    min-width: 588px;
+  }
+
+  .profile-table .col-group {
+    display: none;
+  }
+}

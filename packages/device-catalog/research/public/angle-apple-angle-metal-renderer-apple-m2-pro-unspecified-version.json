@@ -1,0 +1,73 @@
+{
+ "gpuKey": "angle-apple-angle-metal-renderer-apple-m2-pro-unspecified-version",
+ "unmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+ "devices": [
+  "macbook-pro-14-m2-pro-2023-macos15"
+ ],
+ "osKeys": [
+  "macos-15"
+ ],
+ "source": "public: Chromium 141.0.7390.54 source tree, read 2026-11-20; pci-ids.ucw.cz where named",
+ "chromeVersion": "141.0.7390.54 (source)",
+ "collectedAt": "2026-11-20",
+ "measured": {
+  "value": null,
+  "note": "No public source with measured per-GPU WebGL2 or WebGPU values was found. web3dsurvey.com publishes only aggregate shares per limit, feature and vendor, not per renderer"
+ },
+ "statusKey": {
+  "derived-from-source": "the value follows from the named Chromium code; it is not a measurement",
+  "inferred-from-gpu-family": "the Dawn table maps a device id range; the GPU family name, not its exact id, places it in the range",
+  "gap": "no measured or derivable value",
+  "not-applicable": "the surface has no value on this GPU and OS"
+ },
+ "backend": {
+  "webgl": "ANGLE Metal",
+  "webgpu": "Dawn Metal",
+  "metalFamily": "Metal GPU family Apple8 (Apple developer Metal feature set tables)"
+ },
+ "webgpu": {
+  "adapterAvailable": {
+   "value": true,
+   "status": "derived-from-source",
+   "method": "gpu/config/webgpu_blocklist_impl.cc GetWebGPUAdapterBlocklistReason: the only macOS rule blocks AMD on macOS 12"
+  },
+  "info": {
+   "value": {
+    "macos-15": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "",
+     "description": ""
+    }
+   },
+   "status": "derived-from-source",
+   "method": "Apple GPUs report no PCI device id, so PhysicalDeviceMTL.mm sets the architecture from the Metal family: metal-3 on macOS 13 or later (MTLGPUFamilyMetal3), common-3 on macOS 12. Vendor 0x106b gives apple (third_party/dawn/src/dawn/gpu_info.json (device id & mask -> architecture), generator js_enum_case in third_party/dawn/generator/dawn_gpu_info_generator.py). third_party/blink/renderer/modules/webgpu/gpu_adapter.cc CreateAdapterInfoForAdapter: without WebGPUDeveloperFeatures the info carries vendor, architecture, subgroupMinSize, subgroupMaxSize and isFallbackAdapter; device and description stay empty strings. The value depends on the OS profile, so it is keyed by OS key"
+  },
+  "limits": {
+   "value": null,
+   "status": "gap",
+   "method": "third_party/dawn/src/dawn/native/Limits.cpp ApplyLimitTiers; Chrome turns tiered limits on (gpu/command_buffer/service/webgpu_decoder_impl.cc tiered_adapter_limits_). The reported limits are the tier that the real backend limits reach, so they need a measured run on that GPU or backend"
+  },
+  "features": {
+   "value": null,
+   "status": "gap",
+   "method": "Metal family dependent; no public per-GPU list found"
+  },
+  "subgroupSizes": {
+   "value": null,
+   "status": "gap"
+  }
+ },
+ "webgl2": {
+  "value": null,
+  "status": "gap",
+  "method": "third_party/angle/src/libANGLE/renderer/metal (DisplayMtl.mm, mtl_format_table_autogen.mm) checks Metal families up to Apple7 and Mac2, so every Apple silicon GPU gets the caps of the measured Apple M4 (research/public/family-rule.md)"
+ },
+ "proxy": "macos-desktop-m4 Apple M4, Chrome 141 (research/chrome141/macos-26.5-apple-m4.json). ANGLE Metal and Dawn Metal treat every Apple silicon GPU alike (research/public/family-rule.md)",
+ "profile": {
+  "file": "data/gpu/angle-apple-angle-metal-renderer-apple-m2-pro-unspecified-version.json",
+  "inferred": true,
+  "measuredOn": "Apple M4",
+  "run": "research/chrome141/macos-26.5-apple-m4.json"
+ }
+}

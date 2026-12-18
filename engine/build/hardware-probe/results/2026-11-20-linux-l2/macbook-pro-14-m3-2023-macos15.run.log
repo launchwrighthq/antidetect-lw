@@ -1,0 +1,6 @@
+l2: macbook-pro-14-m3-2023-macos15 https://abrahamjuliot.github.io/creepjs/: load 0.6 s, {'stable': True, 'textLength': 4552, 'waitedS': 9.1}
+l2: macbook-pro-14-m3-2023-macos15 https://browserleaks.com/javascript: load 0.9 s, {'stable': True, 'textLength': 9841, 'waitedS': 8.0}
+l2: macbook-pro-14-m3-2023-macos15 https://browserleaks.com/canvas: load 0.9 s, {'stable': True, 'textLength': 1229, 'waitedS': 9.0}
+l2: macbook-pro-14-m3-2023-macos15 https://browserleaks.com/webgl: load 0.7 s, {'stable': True, 'textLength': 3911, 'waitedS': 8.0}
+l2: macbook-pro-14-m3-2023-macos15 https://browserleaks.com/webgpu: load 0.6 s, {'stable': True, 'textLength': 6542, 'waitedS': 9.0}
+l2: macbook-pro-14-m3-2023-macos15 https://browserleaks.com/fonts: load 0.7 s, {'stable': True, 'textLength': 1233, 'waitedS': 9.2}

@@ -1,0 +1,123 @@
+{
+  "country": "JP",
+  "language": "ja",
+  "searchEngine": "https://www.google.co.jp/",
+  "searchTerms": [
+    "明日の天気 東京",
+    "jリーグ 順位",
+    "肉じゃが レシピ",
+    "電車 乗り換え",
+    "祝日",
+    "週末 おでかけ",
+    "野球 結果",
+    "今日のテレビ番組",
+    "カレー 作り方",
+    "ガソリン 価格",
+    "紅葉 見頃"
+  ],
+  "sites": [
+    {
+      "url": "https://www3.nhk.or.jp/news/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.asahi.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://mainichi.jp/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.yomiuri.co.jp/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.nikkei.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.sankei.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.jma.go.jp/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://tenki.jp/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://weathernews.jp/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://ja.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://kotobank.jp/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.rakuten.co.jp/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.yodobashi.com/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.nikkansports.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.sponichi.co.jp/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://cookpad.com/jp",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.kurashiru.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.jalan.net/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.jorudan.co.jp/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://eiga.com/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.itmedia.co.jp/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://gigazine.net/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.nicovideo.jp/",
+      "theme": "video",
+      "video": true,
+      "videoPath": "/watch/"
+    },
+    {
+      "url": "https://www.jiji.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://delishkitchen.tv/",
+      "theme": "food"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

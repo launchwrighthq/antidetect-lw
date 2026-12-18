@@ -1,0 +1,248 @@
+BrowserLeaks
+
+        Home Page
+        IP Address
+        JavaScript
+        WebRTC Leak Test
+        Canvas Fingerprint
+        WebGL Report
+        Font Fingerprinting
+        Geolocation API
+        Features Detection
+        TLS Client Test
+        Content Filters
+        More Tools
+        Settings
+
+WebGPU Browser Report
+
+WebGPU is a low-level graphics API that enables web applications to render high-performance graphics using the user's graphics hardware. It has been developed as the successor to WebGL. WebGPU can also collect device information, which may be used to create a unique browser fingerprint. By comparing hardware rendering artifacts and performance differences, fingerprinting scripts can potentially identify and track individual users across the web.
+
+  Your Web Browser
+  HTTP User-AgentMozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+  WebGPU Support Detection
+  This browser supports WebGPU✔ True
+
+  WebGPU Fingerprint
+  WebGPU Report Hash17366f87f7e5875461e6a90824adc0cdPretty-print
+
+  WebGPU Adapter Inforaw keys
+  Supported Adapters#1
+
+  Power Preferenceundefined
+  Is Fallback Adapterfalse
+  Vendorintel
+  Architecturegen-12lp
+  Deviceempty
+  Descriptionempty
+  Driverundefined
+  Backendundefined
+  Typeundefined
+  Memory Heapsundefined
+  D3D Shader Modelundefined
+  Vulkan Driver Versionundefined
+  Subgroup Matrix Configsundefined
+  Subgroup Max Size128
+  Subgroup Max Size128
+
+  Adapter Limits
+
+  Max Texture Dimension 1D16384
+  Max Texture Dimension 2D16384
+  Max Texture Dimension 3D2048
+  Max Texture Array Layers2048
+  Max Bind Groups4
+  Max Bind Groups Plus Vertex Buffers24
+  Max Bindings Per Bind Group1000
+  Max Dynamic Uniform Buffers Per Pipeline Layout10
+  Max Dynamic Storage Buffers Per Pipeline Layout8
+  Max Sampled Textures Per Shader Stage16
+  Max Samplers Per Shader Stage16
+  Max Storage Buffers Per Shader Stage10
+  Max Storage Buffers In Vertex Stageundefined
+  Max Storage Buffers In Fragment Stageundefined
+  Max Storage Textures Per Shader Stage8
+  Max Storage Textures In Vertex Stageundefined
+  Max Storage Textures In Fragment Stageundefined
+  Max Uniform Buffers Per Shader Stage12
+  Max Uniform Buffer Binding Size65536
+  Max Storage Buffer Binding Size2147483644
+  Min Uniform Buffer Offset Alignment256
+  Min Storage Buffer Offset Alignment256
+  Max Vertex Buffers8
+  Max Buffer Size2147483648
+  Max Vertex Attributes30
+  Max Vertex Buffer Array Stride2048
+  Max Inter Stage Shader Variables28
+  Max Color Attachments8
+  Max Color Attachment Bytes Per Sample128
+  Max Compute Workgroup Storage Size32768
+  Max Compute Invocations Per Workgroup1024
+  Max Compute Workgroup Size X1024
+  Max Compute Workgroup Size Y1024
+  Max Compute Workgroup Size Z64
+  Max Compute Workgroups Per Dimension65535
+  Max Immediate Sizeundefined
+
+  Adapter Features
+
+  core-features-and-limits✔ True
+  depth-clip-control✔ True
+  depth32float-stencil8✔ True
+  texture-compression-bc✔ True
+  texture-compression-bc-sliced-3d✔ True
+  texture-compression-etc2✖ False
+  texture-compression-astc✖ False
+  texture-compression-astc-sliced-3d✖ False
+  timestamp-query✔ True
+  indirect-first-instance✔ True
+  shader-f16✔ True
+  rg11b10ufloat-renderable✔ True
+  bgra8unorm-storage✔ True
+  float32-filterable✔ True
+  float32-blendable✔ True
+  clip-distances✔ True
+  dual-source-blending✔ True
+  subgroups✔ True
+  texture-component-swizzle✖ False
+  subgroups-f16✖ False
+  texture-formats-tier1✖ False
+  texture-formats-tier2✖ False
+  primitive-index✖ False
+  chromium-experimental-timestamp-query-inside-passes✖ False
+  chromium-experimental-multi-draw-indirect✖ False
+  chromium-experimental-subgroup-matrix✖ False
+    chromium-experimental-subgroups✖ False
+  chromium-experimental-subgroup-uniform-control-flow✖ False
+  chromium-experimental-unorm16-texture-formats✖ False
+  chromium-experimental-snorm16-texture-formats✖ False
+
+  Texture Format Capabilities
+
+  r8unorm✖ False
+  r8snorm✖ False
+  r8uint✖ False
+  r8sint✖ False
+  r16uint✖ False
+  r16sint✖ False
+  r16float✖ False
+  rg8unorm✖ False
+  rg8snorm✖ False
+  rg8uint✖ False
+  rg8sint✖ False
+  r32uint✖ False
+  r32sint✖ False
+  r32float✖ False
+  rg16uint✖ False
+  rg16sint✖ False
+  rg16float✖ False
+  rgba8unorm✖ False
+  rgba8unorm-srgb✖ False
+  rgba8snorm✖ False
+  rgba8uint✖ False
+  rgba8sint✖ False
+  bgra8unorm✖ False
+  bgra8unorm-srgb✖ False
+  rgb9e5ufloat✖ False
+  rgb10a2uint✖ False
+  rgb10a2unorm✖ False
+  rg11b10ufloat✖ False
+  rg32uint✖ False
+  rg32sint✖ False
+  rg32float✖ False
+  rgba16uint✖ False
+  rgba16sint✖ False
+  rgba16float✖ False
+  rgba32uint✖ False
+  rgba32sint✖ False
+  rgba32float✖ False
+  depth32float✖ False
+  depth32float-stencil8✖ False
+  depth24plus✖ False
+  depth24plus-stencil8✖ False
+  depth16unorm✖ False
+  stencil8✖ False
+  bc1-rgba-unorm✖ False
+  bc1-rgba-unorm-srgb✖ False
+  bc2-rgba-unorm✖ False
+  bc2-rgba-unorm-srgb✖ False
+  bc3-rgba-unorm✖ False
+  bc3-rgba-unorm-srgb✖ False
+  bc4-r-unorm✖ False
+  bc4-r-snorm✖ False
+  bc5-rg-unorm✖ False
+  bc5-rg-snorm✖ False
+  bc6h-rgb-ufloat✖ False
+  bc6h-rgb-float✖ False
+  bc7-rgba-unorm✖ False
+  bc7-rgba-unorm-srgb✖ False
+  etc2-rgb8unorm✖ False
+  etc2-rgb8unorm-srgb✖ False
+  etc2-rgb8a1unorm✖ False
+  etc2-rgb8a1unorm-srgb✖ False
+  etc2-rgba8unorm✖ False
+  etc2-rgba8unorm-srgb✖ False
+  eac-r11unorm✖ False
+  eac-r11snorm✖ False
+  eac-rg11unorm✖ False
+  eac-rg11snorm✖ False
+  astc-4x4-unorm✖ False
+  astc-4x4-unorm-srgb✖ False
+  astc-5x4-unorm✖ False
+  astc-5x4-unorm-srgb✖ False
+  astc-5x5-unorm✖ False
+  astc-5x5-unorm-srgb✖ False
+  astc-6x5-unorm✖ False
+  astc-6x5-unorm-srgb✖ False
+  astc-6x6-unorm✖ False
+  astc-6x6-unorm-srgb✖ False
+  astc-8x5-unorm✖ False
+  astc-8x5-unorm-srgb✖ False
+  astc-8x6-unorm✖ False
+  astc-8x6-unorm-srgb✖ False
+  astc-8x8-unorm✖ False
+  astc-8x8-unorm-srgb✖ False
+  astc-10x5-unorm✖ False
+  astc-10x5-unorm-srgb✖ False
+  astc-10x6-unorm✖ False
+  astc-10x6-unorm-srgb✖ False
+  astc-10x8-unorm✖ False
+  astc-10x8-unorm-srgb✖ False
+  astc-10x10-unorm✖ False
+  astc-10x10-unorm-srgb✖ False
+  astc-12x10-unorm✖ False
+  astc-12x10-unorm-srgb✖ False
+  astc-12x12-unorm✖ False
+  astc-12x12-unorm-srgb✖ False
+  astc-12x12-unorm-srgb✖ False
+  r16unorm✖ False
+  rg16unorm✖ False
+  rgba16unorm✖ False
+  r16snorm✖ False
+  rg16snorm✖ False
+  rgba16snorm✖ False
+
+  WGSL Language Features
+
+  packed_4x8_integer_dot_product✔ True
+  unrestricted_pointer_parameters✔ True
+  pointer_composite_access✔ True
+  readonly_and_readwrite_storage_textures✔ True
+
+  Miscellaneous
+
+  Preferred Canvas Formatbgra8unorm
+  GPU Canvas Alpha Modeopaque
+  GPU Canvas Tone Mapping Modeextended
+
+Further Reading
+
+  WebGPU Specification – W3C
+  WebGPU Implementation Status – Can I Use
+
+  The story of WebGPU, The successor to WebGL
+
+Leave a Comment (11)
+
+BrowserLeaks © 2011-2026 All Rights Reservedmoc.skaelresworb@tcatnoc:otliam
+

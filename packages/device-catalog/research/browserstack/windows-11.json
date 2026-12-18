@@ -1,0 +1,1493 @@
+{
+ "source": "browserstack-automate Windows 11",
+ "chromeVersion": "141.0.7390.55",
+ "date": "2026-11-20",
+ "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+ "gpuReachable": false,
+ "chromeChoice": "browserVersion 141.0: the engine claims Chrome 141 and BrowserStack offers it",
+ "target": {
+  "name": "windows-11",
+  "osKey": "windows-11",
+  "kind": "desktop",
+  "os": "Windows",
+  "osVersion": "11"
+ },
+ "osKey": "windows-11",
+ "sessionId": "0000000000000000000000000000000000000000",
+ "browserName": "chrome",
+ "browserVersion": "141.0.7390.55",
+ "platformName": "windows",
+ "collectedAt": "2026-11-20T15:02:28.125Z",
+ "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+ "virtualGpu": true,
+ "fontsMeasured": [
+  "Arial",
+  "Arial Black",
+  "Bahnschrift",
+  "Calibri",
+  "Calibri Light",
+  "Cambria",
+  "Cambria Math",
+  "Candara",
+  "Candara Light",
+  "Cascadia Code",
+  "Cascadia Mono",
+  "Comic Sans MS",
+  "Consolas",
+  "Constantia",
+  "Corbel",
+  "Corbel Light",
+  "Courier New",
+  "Ebrima",
+  "Franklin Gothic Medium",
+  "Gabriola",
+  "Gadugi",
+  "Georgia",
+  "Helvetica",
+  "HoloLens MDL2 Assets",
+  "Impact",
+  "Ink Free",
+  "Javanese Text",
+  "Leelawadee UI",
+  "Lucida Console",
+  "Lucida Sans Unicode",
+  "MS Gothic",
+  "MS PGothic",
+  "MS UI Gothic",
+  "MV Boli",
+  "Malgun Gothic",
+  "Marlett",
+  "Microsoft Himalaya",
+  "Microsoft JhengHei",
+  "Microsoft JhengHei Light",
+  "Microsoft JhengHei UI",
+  "Microsoft New Tai Lue",
+  "Microsoft PhagsPa",
+  "Microsoft Sans Serif",
+  "Microsoft Tai Le",
+  "Microsoft YaHei",
+  "Microsoft YaHei Light",
+  "Microsoft YaHei UI",
+  "Microsoft Yi Baiti",
+  "MingLiU-ExtB",
+  "MingLiU_HKSCS-ExtB",
+  "Mongolian Baiti",
+  "Myanmar Text",
+  "NSimSun",
+  "Nirmala UI",
+  "PMingLiU-ExtB",
+  "Palatino Linotype",
+  "Segoe Fluent Icons",
+  "Segoe MDL2 Assets",
+  "Segoe Print",
+  "Segoe Script",
+  "Segoe UI",
+  "Segoe UI Black",
+  "Segoe UI Emoji",
+  "Segoe UI Historic",
+  "Segoe UI Light",
+  "Segoe UI Semibold",
+  "Segoe UI Symbol",
+  "Segoe UI Variable Display",
+  "Segoe UI Variable Small",
+  "Segoe UI Variable Text",
+  "SimSun",
+  "SimSun-ExtB",
+  "SimSun-ExtG",
+  "Sitka Banner",
+  "Sitka Display",
+  "Sitka Heading",
+  "Sitka Small",
+  "Sitka Subheading",
+  "Sitka Text",
+  "Sylfaen",
+  "Symbol",
+  "Tahoma",
+  "Times",
+  "Times New Roman",
+  "Trebuchet MS",
+  "Verdana",
+  "Webdings",
+  "Wingdings",
+  "Yu Gothic",
+  "Yu Gothic Light",
+  "Yu Gothic Medium",
+  "Yu Gothic UI",
+  "Yu Gothic UI Light",
+  "Yu Gothic UI Semibold"
+ ],
+ "result": {
+  "audioHash": "172.671650966069",
+  "canvasHash": "909c6e71",
+  "collectedAt": "2026-11-20T15:02:28.125Z",
+  "emoji": {
+   "emoji": [
+    "😀",
+    "👍🏽",
+    "👨‍👩‍👧",
+    "🇺🇸",
+    "❤️",
+    "🫠",
+    "🥲",
+    "☺",
+    "✌️",
+    "🧑‍💻"
+   ],
+   "presence": {
+    "Android Emoji": false,
+    "Apple Color Emoji": false,
+    "EmojiOne Color": false,
+    "Noto Color Emoji": false,
+    "Samsung Color Emoji": false,
+    "Segoe UI Emoji": true,
+    "Twemoji Mozilla": false
+   },
+   "resolvesTo": [
+    "Segoe UI Emoji"
+   ],
+   "shape": {
+    "hash": "706d8bf6",
+    "inked": 807
+   },
+   "widths": [
+    65.90625,
+    65.90625,
+    60.140625,
+    46.0078125,
+    65.90625,
+    65.90625,
+    65.90625,
+    49.0078125,
+    65.90625,
+    65.90625
+   ]
+  },
+  "fonts": {
+   "generics": {
+    "cursive": {
+     "matches": [
+      "Comic Sans MS"
+     ],
+     "widths": [
+      642.7734375,
+      1300.359375
+     ]
+    },
+    "fantasy": {
+     "matches": [
+      "Impact"
+     ],
+     "widths": [
+      588.046875,
+      1105.6640625
+     ]
+    },
+    "monospace": {
+     "matches": [
+      "Consolas"
+     ],
+     "widths": [
+      501.421875,
+      1425.09375
+     ]
+    },
+    "sans-serif": {
+     "matches": [
+      "Arial",
+      "Helvetica"
+     ],
+     "widths": [
+      648.609375,
+      1230.09375
+     ]
+    },
+    "serif": {
+     "matches": [
+      "Mongolian Baiti",
+      "Times",
+      "Times New Roman"
+     ],
+     "widths": [
+      622.875,
+      1129.125
+     ]
+    },
+    "system-ui": {
+     "matches": [
+      "Ebrima",
+      "Gadugi",
+      "Microsoft New Tai Lue",
+      "Microsoft PhagsPa",
+      "Microsoft Tai Le",
+      "Myanmar Text",
+      "Segoe UI"
+     ],
+     "widths": [
+      667.828125,
+      1223.4375
+     ]
+    }
+   },
+   "otherOs": {
+    "android": [
+     "Roboto",
+     "Noto Sans",
+     "Droid Sans",
+     "Noto Color Emoji",
+     "SamsungOne",
+     "Google Sans"
+    ],
+    "linux": [
+     "DejaVu Sans",
+     "Liberation Sans",
+     "Ubuntu",
+     "Cantarell",
+     "Nimbus Sans",
+     "Liberation Mono"
+    ],
+    "mac": [
+     "Helvetica Neue",
+     "Menlo",
+     "Apple Color Emoji",
+     "Avenir",
+     "Geneva",
+     "Lucida Grande"
+    ],
+    "windows": [
+     "Segoe UI",
+     "Calibri",
+     "Consolas",
+     "Cambria",
+     "Segoe UI Emoji",
+     "MS Gothic"
+    ]
+   },
+   "presence": {
+    "Apple Color Emoji": false,
+    "Arial": true,
+    "Arial Black": true,
+    "Avenir": false,
+    "Bahnschrift": true,
+    "Calibri": true,
+    "Calibri Light": true,
+    "Cambria": true,
+    "Cambria Math": true,
+    "Candara": true,
+    "Candara Light": true,
+    "Cantarell": false,
+    "Cascadia Code": true,
+    "Cascadia Mono": true,
+    "Comic Sans MS": true,
+    "Consolas": true,
+    "Constantia": true,
+    "Corbel": true,
+    "Corbel Light": true,
+    "Courier New": true,
+    "DejaVu Sans": false,
+    "Droid Sans": false,
+    "Ebrima": true,
+    "Franklin Gothic Medium": true,
+    "Gabriola": true,
+    "Gadugi": true,
+    "Geneva": false,
+    "Georgia": true,
+    "Google Sans": false,
+    "Helvetica": true,
+    "Helvetica Neue": false,
+    "HoloLens MDL2 Assets": false,
+    "Impact": true,
+    "Ink Free": true,
+    "Javanese Text": true,
+    "Leelawadee UI": true,
+    "Liberation Mono": false,
+    "Liberation Sans": false,
+    "Lucida Console": true,
+    "Lucida Grande": false,
+    "Lucida Sans Unicode": true,
+    "MS Gothic": true,
+    "MS PGothic": true,
+    "MS UI Gothic": true,
+    "MV Boli": true,
+    "Malgun Gothic": true,
+    "Marlett": true,
+    "Menlo": false,
+    "Microsoft Himalaya": true,
+    "Microsoft JhengHei": true,
+    "Microsoft JhengHei Light": true,
+    "Microsoft JhengHei UI": true,
+    "Microsoft New Tai Lue": true,
+    "Microsoft PhagsPa": true,
+    "Microsoft Sans Serif": true,
+    "Microsoft Tai Le": true,
+    "Microsoft YaHei": true,
+    "Microsoft YaHei Light": true,
+    "Microsoft YaHei UI": true,
+    "Microsoft Yi Baiti": true,
+    "MingLiU-ExtB": true,
+    "MingLiU_HKSCS-ExtB": true,
+    "Mongolian Baiti": true,
+    "Myanmar Text": true,
+    "NSimSun": true,
+    "Nimbus Sans": false,
+    "Nirmala UI": true,
+    "Noto Color Emoji": false,
+    "Noto Sans": false,
+    "PMingLiU-ExtB": true,
+    "Palatino Linotype": true,
+    "Roboto": false,
+    "SamsungOne": false,
+    "Segoe Fluent Icons": true,
+    "Segoe MDL2 Assets": true,
+    "Segoe Print": true,
+    "Segoe Script": true,
+    "Segoe UI": true,
+    "Segoe UI Black": true,
+    "Segoe UI Emoji": true,
+    "Segoe UI Historic": true,
+    "Segoe UI Light": true,
+    "Segoe UI Semibold": true,
+    "Segoe UI Symbol": true,
+    "Segoe UI Variable Display": true,
+    "Segoe UI Variable Small": true,
+    "Segoe UI Variable Text": true,
+    "SimSun": true,
+    "SimSun-ExtB": true,
+    "SimSun-ExtG": true,
+    "Sitka Banner": true,
+    "Sitka Display": true,
+    "Sitka Heading": true,
+    "Sitka Small": true,
+    "Sitka Subheading": true,
+    "Sitka Text": true,
+    "Sylfaen": true,
+    "Symbol": true,
+    "Tahoma": true,
+    "Times": true,
+    "Times New Roman": true,
+    "Trebuchet MS": true,
+    "Ubuntu": false,
+    "Verdana": true,
+    "Webdings": true,
+    "Wingdings": true,
+    "Yu Gothic": true,
+    "Yu Gothic Light": true,
+    "Yu Gothic Medium": true,
+    "Yu Gothic UI": true,
+    "Yu Gothic UI Light": true,
+    "Yu Gothic UI Semibold": true
+   },
+   "testStrings": [
+    "mmmmmmmmmmlli1WQ@#&",
+    "The quick brown fox jumps over the lazy dog 0123456789"
+   ],
+   "widths": {
+    "Arial": [
+     648.609375,
+     1230.09375
+    ],
+    "Arial Black": [
+     757.8515625,
+     1504.7109375
+    ],
+    "Bahnschrift": [
+     642.5859375,
+     1210.3125
+    ],
+    "Calibri": [
+     614.859375,
+     1119.9609375
+    ],
+    "Calibri Light": [
+     608.4375,
+     1108.6171875
+    ],
+    "Cambria": [
+     645.2109375,
+     1190.5078125
+    ],
+    "Cambria Math": [
+     645.2109375,
+     1190.5078125
+    ],
+    "Candara": [
+     623.4609375,
+     1156.4296875
+    ],
+    "Candara Light": [
+     617.6953125,
+     1147.5234375
+    ],
+    "Cascadia Code": [
+     534.375,
+     1518.75
+    ],
+    "Cascadia Mono": [
+     534.375,
+     1518.75
+    ],
+    "Comic Sans MS": [
+     642.7734375,
+     1300.359375
+    ],
+    "Consolas": [
+     501.421875,
+     1425.09375
+    ],
+    "Constantia": [
+     656.2265625,
+     1176.046875
+    ],
+    "Corbel": [
+     642.5390625,
+     1121.109375
+    ],
+    "Corbel Light": [
+     625.8984375,
+     1074.140625
+    ],
+    "Courier New": [
+     547.2890625,
+     1555.453125
+    ],
+    "Ebrima": [
+     667.828125,
+     1223.4375
+    ],
+    "Franklin Gothic Medium": [
+     651.3046875,
+     1197.140625
+    ],
+    "Gabriola": [
+     473.54296875,
+     832.8515625
+    ],
+    "Gadugi": [
+     667.828125,
+     1223.4375
+    ],
+    "Georgia": [
+     677.0625,
+     1218.984375
+    ],
+    "Helvetica": [
+     648.609375,
+     1230.09375
+    ],
+    "HoloLens MDL2 Assets": [
+     622.875,
+     1129.125
+    ],
+    "Impact": [
+     588.046875,
+     1105.6640625
+    ],
+    "Ink Free": [
+     586.0798950195312,
+     1207.6317138671875
+    ],
+    "Javanese Text": [
+     644.1796875,
+     1197.4921875
+    ],
+    "Leelawadee UI": [
+     667.828125,
+     1221.9375
+    ],
+    "Lucida Console": [
+     549.515625,
+     1561.78125
+    ],
+    "Lucida Sans Unicode": [
+     703.4765625,
+     1377.9609375
+    ],
+    "MS Gothic": [
+     456,
+     1296
+    ],
+    "MS PGothic": [
+     561,
+     1149.75
+    ],
+    "MS UI Gothic": [
+     561,
+     1149.75
+    ],
+    "MV Boli": [
+     656.5078125,
+     1361.5546875
+    ],
+    "Malgun Gothic": [
+     682.5,
+     1278.421875
+    ],
+    "Marlett": [
+     860.203125,
+     2222.625
+    ],
+    "Microsoft Himalaya": [
+     417.234375,
+     756.421875
+    ],
+    "Microsoft JhengHei": [
+     718.4765625,
+     1293.84375
+    ],
+    "Microsoft JhengHei Light": [
+     680.15625,
+     1251.8203125
+    ],
+    "Microsoft JhengHei UI": [
+     718.4765625,
+     1293.84375
+    ],
+    "Microsoft New Tai Lue": [
+     667.828125,
+     1223.4375
+    ],
+    "Microsoft PhagsPa": [
+     667.828125,
+     1223.4375
+    ],
+    "Microsoft Sans Serif": [
+     649.453125,
+     1225.6640625
+    ],
+    "Microsoft Tai Le": [
+     667.828125,
+     1223.4375
+    ],
+    "Microsoft YaHei": [
+     726.09375,
+     1330.1484375
+    ],
+    "Microsoft YaHei Light": [
+     678.3515625,
+     1248.0234375
+    ],
+    "Microsoft YaHei UI": [
+     726.09375,
+     1330.1484375
+    ],
+    "Microsoft Yi Baiti": [
+     503.1328125,
+     1066.1015625
+    ],
+    "MingLiU-ExtB": [
+     456,
+     1296
+    ],
+    "MingLiU_HKSCS-ExtB": [
+     456,
+     1296
+    ],
+    "Mongolian Baiti": [
+     622.875,
+     1129.125
+    ],
+    "Myanmar Text": [
+     667.828125,
+     1223.4375
+    ],
+    "NSimSun": [
+     456,
+     1296
+    ],
+    "Nirmala UI": [
+     667.828125,
+     1221.9375
+    ],
+    "PMingLiU-ExtB": [
+     585.46875,
+     1071.5625
+    ],
+    "Palatino Linotype": [
+     668.5078125,
+     1216.453125
+    ],
+    "Segoe Fluent Icons": [
+     622.875,
+     1147.6875
+    ],
+    "Segoe MDL2 Assets": [
+     622.875,
+     1139.4609375
+    ],
+    "Segoe Print": [
+     779.3203125,
+     1465.1015625
+    ],
+    "Segoe Script": [
+     789.1640625,
+     1542.984375
+    ],
+    "Segoe UI": [
+     667.828125,
+     1223.4375
+    ],
+    "Segoe UI Black": [
+     720.7265625,
+     1364.90625
+    ],
+    "Segoe UI Emoji": [
+     667.828125,
+     1221.9375
+    ],
+    "Segoe UI Historic": [
+     667.828125,
+     1221.9375
+    ],
+    "Segoe UI Light": [
+     627.984375,
+     1155.46875
+    ],
+    "Segoe UI Semibold": [
+     673.265625,
+     1253.34375
+    ],
+    "Segoe UI Symbol": [
+     667.828125,
+     1221.9375
+    ],
+    "Segoe UI Variable Display": [
+     648.46875,
+     1196.5078125
+    ],
+    "Segoe UI Variable Small": [
+     680.3203125,
+     1259.15625
+    ],
+    "Segoe UI Variable Text": [
+     660.140625,
+     1215.75
+    ],
+    "SimSun": [
+     456,
+     1296
+    ],
+    "SimSun-ExtB": [
+     456,
+     1296
+    ],
+    "SimSun-ExtG": [
+     456,
+     1296
+    ],
+    "Sitka Banner": [
+     592.7039794921875,
+     1052.9490966796875
+    ],
+    "Sitka Display": [
+     610.1119384765625,
+     1095.8077392578125
+    ],
+    "Sitka Heading": [
+     631.8079833984375,
+     1149.5889892578125
+    ],
+    "Sitka Small": [
+     739.37060546875,
+     1406.6983642578125
+    ],
+    "Sitka Subheading": [
+     657.7918701171875,
+     1214.122314453125
+    ],
+    "Sitka Text": [
+     692.6505126953125,
+     1300.28759765625
+    ],
+    "Sylfaen": [
+     644.8125,
+     1161.1875
+    ],
+    "Symbol": [
+     529.171875,
+     1262.15625
+    ],
+    "Tahoma": [
+     650.578125,
+     1232.71875
+    ],
+    "Times": [
+     622.875,
+     1129.125
+    ],
+    "Times New Roman": [
+     622.875,
+     1129.125
+    ],
+    "Trebuchet MS": [
+     634.9921875,
+     1235.2265625
+    ],
+    "Verdana": [
+     744.3046875,
+     1412.3671875
+    ],
+    "Webdings": [
+     677.90625,
+     2354.8125
+    ],
+    "Wingdings": [
+     872.6953125,
+     2412.84375
+    ],
+    "Yu Gothic": [
+     660.6328125,
+     1265.484375
+    ],
+    "Yu Gothic Light": [
+     626.0859375,
+     1185.3984375
+    ],
+    "Yu Gothic Medium": [
+     660.75,
+     1263.5625
+    ],
+    "Yu Gothic UI": [
+     667.1015625,
+     1223.4375
+    ],
+    "Yu Gothic UI Light": [
+     627.2578125,
+     1157.34375
+    ],
+    "Yu Gothic UI Semibold": [
+     672.5390625,
+     1254.890625
+    ]
+   }
+  },
+  "high": {
+   "architecture": "x86",
+   "bitness": "64",
+   "brands": [
+    {
+     "brand": "Google Chrome",
+     "version": "141"
+    },
+    {
+     "brand": "Not?A_Brand",
+     "version": "8"
+    },
+    {
+     "brand": "Chromium",
+     "version": "141"
+    }
+   ],
+   "formFactors": [
+    "Desktop"
+   ],
+   "fullVersionList": [
+    {
+     "brand": "Google Chrome",
+     "version": "141.0.7390.55"
+    },
+    {
+     "brand": "Not?A_Brand",
+     "version": "8.0.0.0"
+    },
+    {
+     "brand": "Chromium",
+     "version": "141.0.7390.55"
+    }
+   ],
+   "mobile": false,
+   "model": "",
+   "platform": "Windows",
+   "platformVersion": "19.0.0",
+   "wow64": false
+  },
+  "localFontAccess": {
+   "permission": "prompt",
+   "queryLocalFonts": "function"
+  },
+  "navigator": {
+   "appVersion": "5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+   "deviceMemory": 8,
+   "hardwareConcurrency": 4,
+   "languages": [
+    "en-US",
+    "en"
+   ],
+   "maxTouchPoints": 0,
+   "platform": "Win32",
+   "timezone": "Europe/Berlin",
+   "uaBrands": [
+    "Google Chrome/141",
+    "Not?A_Brand/8",
+    "Chromium/141"
+   ],
+   "uaMobile": false,
+   "uaPlatform": "Windows",
+   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+   "vendor": "Google Inc.",
+   "webdriver": true
+  },
+  "plugins": {
+   "mimeTypes": [
+    "application/pdf",
+    "text/pdf"
+   ],
+   "pdfViewerEnabled": true,
+   "plugins": [
+    "PDF Viewer",
+    "Chrome PDF Viewer",
+    "Chromium PDF Viewer",
+    "Microsoft Edge PDF Viewer",
+    "WebKit built-in PDF"
+   ]
+  },
+  "screen": {
+   "availHeight": 1032,
+   "availLeft": 0,
+   "availTop": 0,
+   "availWidth": 1920,
+   "colorDepth": 24,
+   "colorGamut": "srgb",
+   "dpr": 1,
+   "height": 1080,
+   "hover": "hover",
+   "innerHeight": 865,
+   "innerWidth": 929,
+   "mqDeviceHeight": 1080,
+   "mqDeviceWidth": 1920,
+   "mqResolution": 1,
+   "mqWidth": 929,
+   "orientation": "landscape-primary",
+   "outerHeight": 1012,
+   "outerWidth": 945,
+   "pixelDepth": 24,
+   "pointer": "fine",
+   "screenX": 10,
+   "screenY": 10,
+   "visualViewport": [
+    929,
+    865
+   ],
+   "width": 1920
+  },
+  "url": "https://example.com/",
+  "voices": {
+   "events": [
+    {
+     "length": 0,
+     "ms": 39
+    },
+    {
+     "length": 3,
+     "ms": 42
+    }
+   ],
+   "firstCall": 0,
+   "voices": [
+    {
+     "default": true,
+     "lang": "en-US",
+     "localService": true,
+     "name": "Microsoft David - English (United States)",
+     "voiceURI": "Microsoft David - English (United States)"
+    },
+    {
+     "default": false,
+     "lang": "en-US",
+     "localService": true,
+     "name": "Microsoft Mark - English (United States)",
+     "voiceURI": "Microsoft Mark - English (United States)"
+    },
+    {
+     "default": false,
+     "lang": "en-US",
+     "localService": true,
+     "name": "Microsoft Zira - English (United States)",
+     "voiceURI": "Microsoft Zira - English (United States)"
+    }
+   ],
+   "voiceschanged": true,
+   "waitedMs": 5055
+  },
+  "webgl": {
+   "extensions": [
+    "ANGLE_instanced_arrays",
+    "EXT_blend_minmax",
+    "EXT_clip_control",
+    "EXT_color_buffer_half_float",
+    "EXT_depth_clamp",
+    "EXT_float_blend",
+    "EXT_frag_depth",
+    "EXT_polygon_offset_clamp",
+    "EXT_shader_texture_lod",
+    "EXT_texture_compression_bptc",
+    "EXT_texture_compression_rgtc",
+    "EXT_texture_filter_anisotropic",
+    "EXT_texture_mirror_clamp_to_edge",
+    "EXT_sRGB",
+    "OES_element_index_uint",
+    "OES_fbo_render_mipmap",
+    "OES_standard_derivatives",
+    "OES_texture_float",
+    "OES_texture_float_linear",
+    "OES_texture_half_float",
+    "OES_texture_half_float_linear",
+    "OES_vertex_array_object",
+    "WEBGL_color_buffer_float",
+    "WEBGL_compressed_texture_astc",
+    "WEBGL_compressed_texture_etc",
+    "WEBGL_compressed_texture_etc1",
+    "WEBGL_compressed_texture_s3tc",
+    "WEBGL_compressed_texture_s3tc_srgb",
+    "WEBGL_debug_renderer_info",
+    "WEBGL_debug_shaders",
+    "WEBGL_depth_texture",
+    "WEBGL_draw_buffers",
+    "WEBGL_lose_context",
+    "WEBGL_multi_draw",
+    "WEBGL_polygon_mode"
+   ],
+   "limits": {
+    "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+     "aboveLimit": "INVALID_ENUM",
+     "atLimit": "NO_ERROR",
+     "limit": 64
+    },
+    "MAX_RENDERBUFFER_SIZE": {
+     "aboveLimit": "INVALID_VALUE",
+     "atLimit": "NO_ERROR",
+     "limit": 8192
+    },
+    "MAX_TEXTURE_SIZE": {
+     "aboveLimit": "INVALID_VALUE",
+     "atLimit": "NO_ERROR",
+     "limit": 8192
+    },
+    "MAX_VERTEX_ATTRIBS": {
+     "aboveLimit": "INVALID_VALUE",
+     "atLimit": "NO_ERROR",
+     "limit": 16
+    },
+    "MAX_VERTEX_UNIFORM_VECTORS": {
+     "aboveLimitLinks": false,
+     "limit": 4096
+    },
+    "MAX_VIEWPORT_DIMS": {
+     "clampedTo": [
+      8192,
+      8192
+     ],
+     "limit": [
+      8192,
+      8192
+     ]
+    }
+   },
+   "parameters": {
+    "ALIASED_LINE_WIDTH_RANGE": [
+     1,
+     1
+    ],
+    "ALIASED_POINT_SIZE_RANGE": [
+     1,
+     1023
+    ],
+    "ALPHA_BITS": 8,
+    "BLUE_BITS": 8,
+    "DEPTH_BITS": 24,
+    "GREEN_BITS": 8,
+    "MAX_COLOR_ATTACHMENTS": 6,
+    "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 64,
+    "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+    "MAX_DRAW_BUFFERS": 6,
+    "MAX_FRAGMENT_UNIFORM_VECTORS": 4096,
+    "MAX_RENDERBUFFER_SIZE": 8192,
+    "MAX_TEXTURE_IMAGE_UNITS": 32,
+    "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+    "MAX_TEXTURE_SIZE": 8192,
+    "MAX_VARYING_VECTORS": 31,
+    "MAX_VERTEX_ATTRIBS": 16,
+    "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+    "MAX_VERTEX_UNIFORM_VECTORS": 4096,
+    "MAX_VIEWPORT_DIMS": [
+     8192,
+     8192
+    ],
+    "RED_BITS": 8,
+    "RENDERER": "WebKit WebGL",
+    "SAMPLES": 4,
+    "SAMPLE_BUFFERS": 1,
+    "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+    "STENCIL_BITS": 0,
+    "SUBPIXEL_BITS": 4,
+    "UNMASKED_RENDERER_WEBGL": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "UNMASKED_VENDOR_WEBGL": "Google Inc. (Google)",
+    "VENDOR": "WebKit",
+    "VERSION": "WebGL 1.0 (OpenGL ES 2.0 Chromium)"
+   },
+   "shaderPrecision": {
+    "FRAGMENT_SHADER.HIGH_FLOAT": {
+     "precision": 23,
+     "rangeMax": 127,
+     "rangeMin": 127
+    },
+    "FRAGMENT_SHADER.HIGH_INT": {
+     "precision": 0,
+     "rangeMax": 30,
+     "rangeMin": 31
+    },
+    "FRAGMENT_SHADER.LOW_FLOAT": {
+     "precision": 10,
+     "rangeMax": 15,
+     "rangeMin": 15
+    },
+    "FRAGMENT_SHADER.LOW_INT": {
+     "precision": 0,
+     "rangeMax": 14,
+     "rangeMin": 15
+    },
+    "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+     "precision": 10,
+     "rangeMax": 15,
+     "rangeMin": 15
+    },
+    "FRAGMENT_SHADER.MEDIUM_INT": {
+     "precision": 0,
+     "rangeMax": 14,
+     "rangeMin": 15
+    },
+    "VERTEX_SHADER.HIGH_FLOAT": {
+     "precision": 23,
+     "rangeMax": 127,
+     "rangeMin": 127
+    },
+    "VERTEX_SHADER.HIGH_INT": {
+     "precision": 0,
+     "rangeMax": 30,
+     "rangeMin": 31
+    },
+    "VERTEX_SHADER.LOW_FLOAT": {
+     "precision": 10,
+     "rangeMax": 15,
+     "rangeMin": 15
+    },
+    "VERTEX_SHADER.LOW_INT": {
+     "precision": 0,
+     "rangeMax": 14,
+     "rangeMin": 15
+    },
+    "VERTEX_SHADER.MEDIUM_FLOAT": {
+     "precision": 10,
+     "rangeMax": 15,
+     "rangeMin": 15
+    },
+    "VERTEX_SHADER.MEDIUM_INT": {
+     "precision": 0,
+     "rangeMax": 14,
+     "rangeMin": 15
+    }
+   }
+  },
+  "webgl2": {
+   "extensions": [
+    "EXT_clip_control",
+    "EXT_color_buffer_float",
+    "EXT_color_buffer_half_float",
+    "EXT_conservative_depth",
+    "EXT_depth_clamp",
+    "EXT_float_blend",
+    "EXT_polygon_offset_clamp",
+    "EXT_texture_compression_bptc",
+    "EXT_texture_compression_rgtc",
+    "EXT_texture_filter_anisotropic",
+    "EXT_texture_mirror_clamp_to_edge",
+    "NV_shader_noperspective_interpolation",
+    "OES_draw_buffers_indexed",
+    "OES_sample_variables",
+    "OES_shader_multisample_interpolation",
+    "OES_texture_float_linear",
+    "OVR_multiview2",
+    "WEBGL_clip_cull_distance",
+    "WEBGL_compressed_texture_astc",
+    "WEBGL_compressed_texture_etc",
+    "WEBGL_compressed_texture_etc1",
+    "WEBGL_compressed_texture_s3tc",
+    "WEBGL_compressed_texture_s3tc_srgb",
+    "WEBGL_debug_renderer_info",
+    "WEBGL_debug_shaders",
+    "WEBGL_lose_context",
+    "WEBGL_multi_draw",
+    "WEBGL_polygon_mode",
+    "WEBGL_stencil_texturing"
+   ],
+   "limits": {
+    "MAX_3D_TEXTURE_SIZE": {
+     "aboveLimit": "INVALID_VALUE",
+     "atLimit": "NO_ERROR",
+     "limit": 2048
+    },
+    "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+     "aboveLimit": "INVALID_ENUM",
+     "atLimit": "NO_ERROR",
+     "limit": 64
+    },
+    "MAX_RENDERBUFFER_SIZE": {
+     "aboveLimit": "INVALID_VALUE",
+     "atLimit": "NO_ERROR",
+     "limit": 8192
+    },
+    "MAX_TEXTURE_SIZE": {
+     "aboveLimit": "INVALID_VALUE",
+     "atLimit": "NO_ERROR",
+     "limit": 8192
+    },
+    "MAX_UNIFORM_BUFFER_BINDINGS": {
+     "aboveLimit": "INVALID_VALUE",
+     "atLimit": "NO_ERROR",
+     "limit": 72
+    },
+    "MAX_VERTEX_ATTRIBS": {
+     "aboveLimit": "INVALID_VALUE",
+     "atLimit": "NO_ERROR",
+     "limit": 16
+    },
+    "MAX_VERTEX_UNIFORM_VECTORS": {
+     "aboveLimitLinks": false,
+     "limit": 4096
+    },
+    "MAX_VIEWPORT_DIMS": {
+     "clampedTo": [
+      8192,
+      8192
+     ],
+     "limit": [
+      8192,
+      8192
+     ]
+    }
+   },
+   "parameters": {
+    "ALIASED_LINE_WIDTH_RANGE": [
+     1,
+     1
+    ],
+    "ALIASED_POINT_SIZE_RANGE": [
+     1,
+     1023
+    ],
+    "ALPHA_BITS": 8,
+    "BLUE_BITS": 8,
+    "DEPTH_BITS": 24,
+    "GREEN_BITS": 8,
+    "MAX_3D_TEXTURE_SIZE": 2048,
+    "MAX_ARRAY_TEXTURE_LAYERS": 2048,
+    "MAX_CLIENT_WAIT_TIMEOUT_WEBGL": 0,
+    "MAX_COLOR_ATTACHMENTS": 6,
+    "MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS": 245760,
+    "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 64,
+    "MAX_COMBINED_UNIFORM_BLOCKS": 60,
+    "MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS": 245760,
+    "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+    "MAX_DRAW_BUFFERS": 6,
+    "MAX_ELEMENTS_INDICES": 2147483647,
+    "MAX_ELEMENTS_VERTICES": 2147483647,
+    "MAX_ELEMENT_INDEX": 1073741823,
+    "MAX_FRAGMENT_INPUT_COMPONENTS": 128,
+    "MAX_FRAGMENT_UNIFORM_BLOCKS": 14,
+    "MAX_FRAGMENT_UNIFORM_COMPONENTS": 16384,
+    "MAX_FRAGMENT_UNIFORM_VECTORS": 4096,
+    "MAX_PROGRAM_TEXEL_OFFSET": 7,
+    "MAX_RENDERBUFFER_SIZE": 8192,
+    "MAX_SAMPLES": 4,
+    "MAX_SERVER_WAIT_TIMEOUT": 0,
+    "MAX_TEXTURE_IMAGE_UNITS": 32,
+    "MAX_TEXTURE_LOD_BIAS": 15,
+    "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+    "MAX_TEXTURE_SIZE": 8192,
+    "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS": 128,
+    "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS": 4,
+    "MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS": 4,
+    "MAX_UNIFORM_BLOCK_SIZE": 65536,
+    "MAX_UNIFORM_BUFFER_BINDINGS": 72,
+    "MAX_VARYING_COMPONENTS": 124,
+    "MAX_VARYING_VECTORS": 31,
+    "MAX_VERTEX_ATTRIBS": 16,
+    "MAX_VERTEX_OUTPUT_COMPONENTS": 128,
+    "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+    "MAX_VERTEX_UNIFORM_BLOCKS": 14,
+    "MAX_VERTEX_UNIFORM_COMPONENTS": 16384,
+    "MAX_VERTEX_UNIFORM_VECTORS": 4096,
+    "MAX_VIEWPORT_DIMS": [
+     8192,
+     8192
+    ],
+    "MIN_PROGRAM_TEXEL_OFFSET": -8,
+    "RED_BITS": 8,
+    "RENDERER": "WebKit WebGL",
+    "SAMPLES": 4,
+    "SAMPLE_BUFFERS": 1,
+    "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "STENCIL_BITS": 0,
+    "SUBPIXEL_BITS": 4,
+    "UNIFORM_BUFFER_OFFSET_ALIGNMENT": 256,
+    "UNMASKED_RENDERER_WEBGL": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "UNMASKED_VENDOR_WEBGL": "Google Inc. (Google)",
+    "VENDOR": "WebKit",
+    "VERSION": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+   },
+   "shaderPrecision": {
+    "FRAGMENT_SHADER.HIGH_FLOAT": {
+     "precision": 23,
+     "rangeMax": 127,
+     "rangeMin": 127
+    },
+    "FRAGMENT_SHADER.HIGH_INT": {
+     "precision": 0,
+     "rangeMax": 30,
+     "rangeMin": 31
+    },
+    "FRAGMENT_SHADER.LOW_FLOAT": {
+     "precision": 10,
+     "rangeMax": 15,
+     "rangeMin": 15
+    },
+    "FRAGMENT_SHADER.LOW_INT": {
+     "precision": 0,
+     "rangeMax": 14,
+     "rangeMin": 15
+    },
+    "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+     "precision": 10,
+     "rangeMax": 15,
+     "rangeMin": 15
+    },
+    "FRAGMENT_SHADER.MEDIUM_INT": {
+     "precision": 0,
+     "rangeMax": 14,
+     "rangeMin": 15
+    },
+    "VERTEX_SHADER.HIGH_FLOAT": {
+     "precision": 23,
+     "rangeMax": 127,
+     "rangeMin": 127
+    },
+    "VERTEX_SHADER.HIGH_INT": {
+     "precision": 0,
+     "rangeMax": 30,
+     "rangeMin": 31
+    },
+    "VERTEX_SHADER.LOW_FLOAT": {
+     "precision": 10,
+     "rangeMax": 15,
+     "rangeMin": 15
+    },
+    "VERTEX_SHADER.LOW_INT": {
+     "precision": 0,
+     "rangeMax": 14,
+     "rangeMin": 15
+    },
+    "VERTEX_SHADER.MEDIUM_FLOAT": {
+     "precision": 10,
+     "rangeMax": 15,
+     "rangeMin": 15
+    },
+    "VERTEX_SHADER.MEDIUM_INT": {
+     "precision": 0,
+     "rangeMax": 14,
+     "rangeMin": 15
+    }
+   }
+  },
+  "webgpu": {
+   "adapter": null,
+   "present": true
+  },
+  "speak": {
+   "chars": 83,
+   "defaultVoice": "Microsoft David - English (United States)",
+   "events": [
+    {
+     "charIndex": 0,
+     "charLength": 0,
+     "elapsedTime": 321.3999938964844,
+     "error": null,
+     "ms": 322,
+     "name": null,
+     "type": "start"
+    },
+    {
+     "charIndex": 0,
+     "charLength": 0,
+     "elapsedTime": 456.3999938964844,
+     "error": null,
+     "ms": 457,
+     "name": "sentence",
+     "type": "boundary"
+    },
+    {
+     "charIndex": 0,
+     "charLength": 3,
+     "elapsedTime": 560.7000122070312,
+     "error": null,
+     "ms": 561,
+     "name": "word",
+     "type": "boundary"
+    },
+    {
+     "charIndex": 4,
+     "charLength": 5,
+     "elapsedTime": 708.7000122070312,
+     "error": null,
+     "ms": 709,
+     "name": "word",
+     "type": "boundary"
+    },
+    {
+     "charIndex": 10,
+     "charLength": 5,
+     "elapsedTime": 1008.4000244140625,
+     "error": null,
+     "ms": 1009,
+     "name": "word",
+     "type": "boundary"
+    },
+    {
+     "charIndex": 16,
+     "charLength": 3,
+     "elapsedTime": 1308.5,
+     "error": null,
+     "ms": 1309,
+     "name": "word",
+     "type": "boundary"
+    },
+    {
+     "charIndex": 20,
+     "charLength": 5,
+     "elapsedTime": 1658.9000244140625,
+     "error": null,
+     "ms": 1659,
+     "name": "word",
+     "type": "boundary"
+    },
+    {
+     "charIndex": 26,
+     "charLength": 4,
+     "elapsedTime": 1958.4000244140625,
+     "error": null,
+     "ms": 1958,
+     "name": "word",
+     "type": "boundary"
+    },
+    {
+     "charIndex": 31,
+     "charLength": 3,
+     "elapsedTime": 2208.199951171875,
+     "error": null,
+     "ms": 2208,
+     "name": "word",
+     "type": "boundary"
+    },
+    {
+     "charIndex": 35,
+     "charLength": 4,
+     "elapsedTime": 2358.10009765625,
+     "error": null,
+     "ms": 2358,
+     "name": "word",
+     "type": "boundary"
+    },
+    {
+     "charIndex": 40,
+     "charLength": 3,
+     "elapsedTime": 2708.89990234375,
+     "error": null,
+     "ms": 2709,
+     "name": "word",
+     "type": "boundary"
+    },
+    {
+     "charIndex": 45,
+     "charLength": 4,
+     "elapsedTime": 3508.89990234375,
+     "error": null,
+     "ms": 3509,
+     "name": "word",
+     "type": "boundary"
+    },
+    {
+     "charIndex": 50,
+     "charLength": 2,
+     "elapsedTime": 3708.300048828125,
+     "error": null,
+     "ms": 3708,
+     "name": "word",
+     "type": "boundary"
+    },
+    {
+     "charIndex": 53,
+     "charLength": 6,
+     "elapsedTime": 3808.89990234375,
+     "error": null,
+     "ms": 3809,
+     "name": "word",
+     "type": "boundary"
+    },
+    {
+     "charIndex": 60,
+     "charLength": 5,
+     "elapsedTime": 4208.2998046875,
+     "error": null,
+     "ms": 4208,
+     "name": "word",
+     "type": "boundary"
+    },
+    {
+     "charIndex": 66,
+     "charLength": 3,
+     "elapsedTime": 4458.7998046875,
+     "error": null,
+     "ms": 4459,
+     "name": "word",
+     "type": "boundary"
+    },
+    {
+     "charIndex": 70,
+     "charLength": 3,
+     "elapsedTime": 4609,
+     "error": null,
+     "ms": 4609,
+     "name": "word",
+     "type": "boundary"
+    },
+    {
+     "charIndex": 74,
+     "charLength": 3,
+     "elapsedTime": 4858.39990234375,
+     "error": null,
+     "ms": 4859,
+     "name": "word",
+     "type": "boundary"
+    },
+    {
+     "charIndex": 78,
+     "charLength": 4,
+     "elapsedTime": 5058.7998046875,
+     "error": null,
+     "ms": 5059,
+     "name": "word",
+     "type": "boundary"
+    },
+    {
+     "charIndex": 0,
+     "charLength": 0,
+     "elapsedTime": 6199.60009765625,
+     "error": null,
+     "ms": 6200,
+     "name": null,
+     "type": "end"
+    }
+   ],
+   "text": "The quick brown fox jumps over the lazy dog, then it sleeps under the old oak tree.",
+   "timedOut": false
+  }
+ },
+ "wallSeconds": 18
+}

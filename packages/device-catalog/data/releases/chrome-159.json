@@ -1,0 +1,91 @@
+{
+  "major": 159,
+  "fullVersion": "159.0.8154.58",
+  "stableDate": "2026-11-18",
+  "brands": [
+    {
+      "brand": "Google Chrome",
+      "version": "159"
+    },
+    {
+      "brand": "Not/A)Brand",
+      "version": "8"
+    },
+    {
+      "brand": "Chromium",
+      "version": "159"
+    }
+  ],
+  "fullVersionList": [
+    {
+      "brand": "Google Chrome",
+      "version": "159.0.8154.58"
+    },
+    {
+      "brand": "Not/A)Brand",
+      "version": "8.0.0.0"
+    },
+    {
+      "brand": "Chromium",
+      "version": "159.0.8154.58"
+    }
+  ],
+  "userAgent": {
+    "Windows": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "macOS": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "Linux": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "Android": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36"
+  },
+  "plugins": {
+    "desktop": [
+      {
+        "name": "PDF Viewer",
+        "description": "Portable Document Format",
+        "filename": "internal-pdf-viewer"
+      },
+      {
+        "name": "Chrome PDF Viewer",
+        "description": "Portable Document Format",
+        "filename": "internal-pdf-viewer"
+      },
+      {
+        "name": "Chromium PDF Viewer",
+        "description": "Portable Document Format",
+        "filename": "internal-pdf-viewer"
+      },
+      {
+        "name": "Microsoft Edge PDF Viewer",
+        "description": "Portable Document Format",
+        "filename": "internal-pdf-viewer"
+      },
+      {
+        "name": "WebKit built-in PDF",
+        "description": "Portable Document Format",
+        "filename": "internal-pdf-viewer"
+      }
+    ],
+    "mobile": []
+  },
+  "mimeTypes": {
+    "desktop": [
+      {
+        "type": "application/pdf",
+        "description": "Portable Document Format",
+        "suffixes": "pdf"
+      },
+      {
+        "type": "text/pdf",
+        "description": "Portable Document Format",
+        "suffixes": "pdf"
+      }
+    ],
+    "mobile": []
+  },
+  "impersonate": {
+    "Windows": null,
+    "macOS": null,
+    "Linux": null,
+    "Android": null
+  },
+  "source": "Measured on 2026-12-11 from google-chrome-stable 159.0.8154.58 unpacked from Google's Linux package on a Linux x64 machine (reading A of engine/build/hardware-probe/run.py in a private Xvfb): the brand order Google Chrome, Not/A)Brand, Chromium, the GREASE entry Not/A)Brand 8 with 8.0.0.0 in fullVersionList, the fullVersionList, the Linux user agent and the names of the desktop plugins and mimeTypes. Inferred: the Windows, macOS and Android user agents are the Chrome 152 templates with Chrome/159.0.0.0, and the plugins and mimeTypes are copied from chrome-152.json. impersonate is null on every platform until curl_cffi names a target for Chrome 159. stableDate is the first serving.startTime of Chrome 159 on the Android stable channel in the Chrome VersionHistory API (versionhistory.googleapis.com), read on 2026-12-11."
+}

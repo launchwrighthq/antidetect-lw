@@ -1,0 +1,21 @@
+# The project facts of agent-harness. Every key has a default, so this file can stay as it is.
+# `ah install` writes this file only when none exists. It never rewrites it.
+# `python3 .claude/agent-harness/bin/ah config get <key>` prints a value, for example
+# harness.baseBranch. The agent-harness README lists every key.
+
+[harness]
+gateCommand = "bash tools/verify.sh"
+testCommand = "bash tools/verify.sh"
+# baseBranch = "main"                 # the origin HEAD branch, else main
+# disable = []                        # ids of hooks, rules, skills and git hooks to leave out
+# enable = []                         # ids of items that are off by default
+# manifests = []                      # extra manifests of the project, relative to the root
+
+[specs]
+# dirs = ["docs/specs", "docs/superpowers/plans"]
+# A QA report folder (docs/spec.md): add "docs/qa" to dirs, then:
+# [specs.kinds."docs/qa"]
+# kind = "qa"
+
+[deploy]
+# docs/deploy.md has examples, one for a workstation deploy with Kamal nodes

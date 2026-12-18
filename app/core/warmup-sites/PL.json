@@ -1,0 +1,113 @@
+{
+  "country": "PL",
+  "language": "pl",
+  "searchEngine": "https://www.google.pl/",
+  "searchTerms": [
+    "pogoda jutro warszawa",
+    "tabela ekstraklasy",
+    "przepis na pierogi",
+    "rozkład jazdy pkp",
+    "dni wolne od pracy",
+    "co robić w weekend",
+    "wyniki meczów",
+    "program tv dziś",
+    "przepis na sernik",
+    "ceny paliw",
+    "kurs euro"
+  ],
+  "sites": [
+    {
+      "url": "https://www.onet.pl/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.wp.pl/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.interia.pl/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.gazeta.pl/",
+      "theme": "news"
+    },
+    {
+      "url": "https://meteo.imgw.pl/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.twojapogoda.pl/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://pl.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.gov.pl/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.euro.com.pl/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.allegro.pl/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.sport.pl/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://przegladsportowy.onet.pl/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.kwestiasmaku.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://aniagotuje.pl/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.intercity.pl/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.polska.travel/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.filmweb.pl/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.benchmark.pl/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://vod.tvp.pl/",
+      "theme": "video"
+    },
+    {
+      "url": "https://www.money.pl/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.polsatnews.pl/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.morele.net/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.przepisy.pl/",
+      "theme": "food"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

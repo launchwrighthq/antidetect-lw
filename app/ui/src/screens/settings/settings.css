@@ -1,0 +1,160 @@
+/* The Settings page: stacked section cards, fold rows and the site list table. The page
+   header stays in view while the cards scroll, so Save settings is always one click away.
+   Tokens only. */
+
+.page.settings {
+  gap: 20px;
+}
+
+.settings > .page-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin-block: -28px -8px;
+  padding-block: 28px 12px;
+  background: var(--surface);
+}
+
+.settings > .section {
+  gap: 0;
+  padding: 20px 24px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.settings > .section > .section-head {
+  padding-bottom: 14px;
+}
+
+.settings > .section > .banner {
+  margin-bottom: 12px;
+}
+
+.settings > .section > .section-note {
+  padding-block: 4px 14px;
+  font: var(--type-meta);
+}
+
+/* The last row of a card closes on the card border, not on a rule of its own. */
+.settings > .section > .setting-list > :last-child,
+.settings > .section > .team-lists > :last-child {
+  border-bottom: 0;
+}
+
+/* Inside a row group a wrapper draws the rule, so its first row draws none. */
+.fold-row {
+  border-bottom: 1px solid var(--line);
+}
+
+.setting-list > .fold-row:first-child {
+  border-top: 1px solid var(--line);
+}
+
+/* kit.css loads after this file, so each rule that overrides a kit rule outranks it. */
+.fold-row > .setting-row:first-child {
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.fold-toggle svg {
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.fold-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.fold-body {
+  padding-bottom: 16px;
+}
+
+.fold-body .org-block {
+  margin-bottom: 0;
+}
+
+/* Why this host has no hidden display, under the hint of the agent browser window. */
+.setting-reason {
+  display: block;
+  color: var(--warn);
+}
+
+.settings-paths {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 24px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--sunken);
+}
+
+.settings-paths dt {
+  color: var(--ink-2);
+  font: var(--type-control);
+  line-height: 20px;
+}
+
+.settings-paths dd {
+  margin: 0;
+  min-width: 0;
+}
+
+/* The site list table scrolls inside its fold, so 40 lists stay one screen tall. */
+.site-list-table {
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.site-list-table .num {
+  text-align: right;
+  width: 1%;
+  white-space: nowrap;
+}
+
+.site-list-table td.muted {
+  white-space: nowrap;
+  font: var(--type-meta);
+}
+
+.site-list-name {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.site-list-name .muted {
+  font: var(--type-meta);
+}
+
+.site-list-confirm {
+  margin-right: 8px;
+  font: var(--type-control);
+}
+
+/* Window mode: two radio options, each with a hint line under its label (one-window D1). */
+.window-mode-options {
+  display: flex;
+  flex: 1 1 360px;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.window-mode-option {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.window-mode-label {
+  font: var(--type-control);
+}
+
+.window-mode-hint {
+  grid-column: 2;
+  color: var(--ink-2);
+  font: var(--type-meta);
+}

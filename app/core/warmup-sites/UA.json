@@ -1,0 +1,101 @@
+{
+  "country": "UA",
+  "language": "uk",
+  "searchEngine": "https://www.google.com.ua/",
+  "searchTerms": [
+    "погода завтра київ",
+    "таблиця упл",
+    "рецепт борщу",
+    "розклад поїздів",
+    "курс долара",
+    "що робити на вихідних",
+    "результати футболу",
+    "телепрограма на сьогодні",
+    "рецепт вареників",
+    "ціни на пальне",
+    "куди поїхати в карпати"
+  ],
+  "sites": [
+    {
+      "url": "https://www.ukrinform.ua/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.unian.ua/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.rbc.ua/",
+      "theme": "news"
+    },
+    {
+      "url": "https://tsn.ua/",
+      "theme": "news"
+    },
+    {
+      "url": "https://sinoptik.ua/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://meteo.gov.ua/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://uk.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.kmu.gov.ua/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://epicentrk.ua/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://football.ua/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://klopotenko.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://ukraine.ua/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.uz.gov.ua/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://kino-teatr.ua/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://itc.ua/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://dou.ua/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.radiosvoboda.org/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.epravda.com.ua/",
+      "theme": "news"
+    },
+    {
+      "url": "https://lb.ua/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.moyo.ua/",
+      "theme": "shopping"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

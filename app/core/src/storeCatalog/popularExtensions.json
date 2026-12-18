@@ -1,0 +1,170 @@
+[
+  {
+    "id": "nkbihfbeogaeaoehlefnkodbefgpgknn",
+    "name": "MetaMask",
+    "description": "The world's most trusted crypto wallet",
+    "category": "wallets",
+    "iconUrl": "https://lh3.googleusercontent.com/EQpmNpyWc98Rhu0bDzuPPS8ivQN2xZoc-saVhYHm5394wqS6eCRI5KyQFtxQf1z-OgS5HYVxvnUX8iv3uWy5jM2maw"
+  },
+  {
+    "id": "bfnaelmomeimhlpmgjnjophhpkkoljpa",
+    "name": "Phantom",
+    "description": "A crypto wallet reimagined for DeFi & NFTs",
+    "category": "wallets",
+    "iconUrl": "https://lh3.googleusercontent.com/dXvdD2VjLS-imsW8WG2oB3y7sBHhL9gFlv7KZnqZSA9_MU1VROSHRpJidav8-a77uQT1-8X_zK5ibsAC39IFn5tn"
+  },
+  {
+    "id": "egjidjbpglichdcondbcbdnbeeppgdph",
+    "name": "Trust Wallet",
+    "description": "Secure crypto wallet to access your digital assets across multiple networks.",
+    "category": "wallets",
+    "iconUrl": "https://lh3.googleusercontent.com/np4HOumdAD8htlHsTMiuJz_CyjcWhaG8BUG7WW_GJx7g3nb370MuBYEE8fZbG8bdsBiQZxiX_uJqutp2fn99C7X1uQI"
+  },
+  {
+    "id": "acmacodkjbdgmoleebolmdjonilkdbch",
+    "name": "Rabby Wallet",
+    "description": "Your go-to wallet for Ethereum and EVM",
+    "category": "wallets",
+    "iconUrl": "https://lh3.googleusercontent.com/bPbwQr58ZU2zD7RWbidgw_r8k07S3uALerlklo6jiK3j8ovgS84iScj1i7IcyWAzA8Xq_ygyXfb0tNVLjx-O3_XsK7w"
+  },
+  {
+    "id": "mcohilncbfahbmgdjkbpemcciiolgcge",
+    "name": "OKX Wallet",
+    "description": "Self-custodial multichain crypto wallet for 140+ networks. Connect to DApp, swap, bridge and explore DeFi.",
+    "category": "wallets",
+    "iconUrl": "https://lh3.googleusercontent.com/2bBevW79q6gRZTFdm42CzUetuEKndq4fn41HQGknMpKMF_d-Ae2sJJzgfFUAVb1bJKCBb4ptZ9EAPp-QhWYIvc35yw"
+  },
+  {
+    "id": "hnfanknocfeofbddgcijnmhnfnkdnaad",
+    "name": "Coinbase Wallet extension",
+    "description": "Coinbase Wallet extension is the safest and easiest way to use crypto apps in your browser.",
+    "category": "wallets",
+    "iconUrl": "https://lh3.googleusercontent.com/PweE5alS_JoaRB8IL9R-ZLZso8gt8eSzJ_FSNcZo8lCES2Ux7LISeD4E2AUX9giagvGdMY_NQHrIWl8VADQXgD5PD_0"
+  },
+  {
+    "id": "dmkamcknogkgcdfhhbddcghachkejeap",
+    "name": "Keplr",
+    "description": "Keplr is a browser extension wallet for the Inter blockchain ecosystem.",
+    "category": "wallets",
+    "iconUrl": "https://lh3.googleusercontent.com/w5LmBA37Y7YC97UA6fZIsmuawu-6FWD7pytkkn9Wgjv3rGVGUQxa_yYoBDW5giTA5QXcbKnWOdV2OftyENGJn0KFBlA"
+  },
+  {
+    "id": "ibnejdfjmmkpcnlpebklmnkoeoihofec",
+    "name": "TronLink",
+    "description": "The first and most popular TRON wallet. Recommended by TRON Foundation.",
+    "category": "wallets",
+    "iconUrl": "https://lh3.googleusercontent.com/h-YdzjYXHWor0YasFbJHZ5Y9RsO6_BbSW0EuuguUNiTOlsDfRU_c5u3BJ_uafFRIhU9DtcOM2E5suUm2O-_jkSofVA"
+  },
+  {
+    "id": "nngceckbapebfimnlniiiahkandclblb",
+    "name": "Bitwarden Password Manager",
+    "description": "At home, at work, or on the go, Bitwarden easily secures all your passwords, passkeys, and sensitive information",
+    "category": "passwords",
+    "iconUrl": "https://lh3.googleusercontent.com/J_l8abQyJgx7POjRoDfGaFYWFnYQNpRSy4kH5IlbwSdM-l_gZf2rJlk2NLSQTY8g-U2vrclpb0EZApHyOe6sjzbKcUc"
+  },
+  {
+    "id": "aeblfdkhhhdcdjpifhhbdiojplfjncoa",
+    "name": "1Password – Password Manager",
+    "description": "The best way to experience 1Password in your browser. Easily sign in to sites, generate passwords, and store secure information.",
+    "category": "passwords",
+    "iconUrl": "https://lh3.googleusercontent.com/DftM3biDXufonobNWlKgO74qdJosSFjMay_Ku9aIinJwwmtp-hv3Psof4nxKp2mjf6Lgu-pHWPAaPXz7Rs3Uwzen"
+  },
+  {
+    "id": "hdokiejnpimakedhajhdlcegeplioahd",
+    "name": "LastPass: Free Password Manager",
+    "description": "LastPass is an award-winning password manager for secure credential management on any device.",
+    "category": "passwords",
+    "iconUrl": "https://lh3.googleusercontent.com/2E-kdWD96KmPMAR7_XC6d_zWHio7n7skW8-9S5R42ZQvTX-djSt-qbwhuiM5znQ5Iqj9SWuP4fqfycgt_OD9aLWh"
+  },
+  {
+    "id": "ghmbeldphafepmbegfdlkpapadhbakde",
+    "name": "Proton Pass: Free Password Manager",
+    "description": "Free and fully encrypted password manager to keep your logins and passwords safe.",
+    "category": "passwords",
+    "iconUrl": "https://lh3.googleusercontent.com/YbQD0AodeFpB7drb_652Rf1L_NOCoGp22yFOw--YcspcC-KcCNwk3zY6OOjmPHp6xeH1c6nhaxKPfuJvMRlPU19A"
+  },
+  {
+    "id": "ddkjiahejlhfcafbddmgiahcphecmpfh",
+    "name": "uBlock Origin Lite",
+    "description": "An efficient content blocker. Blocks ads, trackers, miners, and more immediately upon installation.",
+    "category": "privacy",
+    "iconUrl": "https://lh3.googleusercontent.com/lsanoOfx5N_t-7gh5Qg9FGIirVEjdCqalZXyLZYRd5d7Fydm83FQhu4Oq0JmlRyMtyF_LfwuQQZyKRTHs6emnFirsA"
+  },
+  {
+    "id": "bgnkhhnnamicmpeenaelnjfhikgbkllg",
+    "name": "AdGuard AdBlocker",
+    "description": "Free lightweight Adblock & privacy extension for Chrome. Blocks ads on YouTube, Facebook & other social media. Removes pop-ups.",
+    "category": "privacy",
+    "iconUrl": "https://lh3.googleusercontent.com/mOms1zOrTTa6cSy0IlGTsl5EUUff7E9C6O3h-g1ScmaBK6H3WdKXnXQI8oIRTAuf5Uh7Zc3IEFlgfusDIo08khi9"
+  },
+  {
+    "id": "mlomiejdfkolichcflejclcbmpeaniij",
+    "name": "Ghostery AdBlocker for Privacy",
+    "description": "Fast, private, and ad-free browsing you can trust!",
+    "category": "privacy",
+    "iconUrl": "https://lh3.googleusercontent.com/cq9rmt9Qgky6HvDQxvS1BUr1j5pdnpJOVYn0fMOjRxUAJMXBcRi8D-hajtyK1Ztc5ePi_mQUnsvMInpJUG5rpkWM"
+  },
+  {
+    "id": "pkehgijcmpdhfbdbbnkijodmdjhbjlgp",
+    "name": "Privacy Badger",
+    "description": "Automatically learns to block hidden trackers. Made by leading digital rights nonprofit EFF to stop companies from spying on you.",
+    "category": "privacy",
+    "iconUrl": "https://lh3.googleusercontent.com/LzhiFbFNvTwkOM7XX4K3wkwSlTkMj6NLyixs1yLPaYGIzXaiFGsfi6qcwzKzQcLR-6jtIVnFPRlQWUZC-OlnHpROcg"
+  },
+  {
+    "id": "aapbdbdomjkkjkaonfhkkikfgjllcleb",
+    "name": "Google Translate",
+    "description": "View translations easily as you browse the web. By the Google Translate team.",
+    "category": "tools",
+    "iconUrl": "https://lh3.googleusercontent.com/3ZU5aHnsnQUl9ySPrGBqe5LXz_z9DK05DEfk10tpKHv5cvG19elbOr0BdW_k8GjLMFDexT2QHlDwAmW62iLVdek--Q"
+  },
+  {
+    "id": "eimadpbcbfnmbkopoojfekhnkhdbieeh",
+    "name": "Dark Reader",
+    "description": "Dark mode for every website. Take care of your eyes, use dark theme for night and daily browsing.",
+    "category": "tools",
+    "iconUrl": "https://lh3.googleusercontent.com/T66wTLk-gpBBGsMm0SDJJ3VaI8YM0Utr8NaGCSANmXOfb84K-9GmyXORLKoslfxtasKtQ4spDCdq_zlp_t3QQ6SI0A"
+  },
+  {
+    "id": "dhdgffkkebhmkfjojejmpbldmpobfkfo",
+    "name": "Tampermonkey",
+    "description": "Change the web at will with userscripts",
+    "category": "tools",
+    "iconUrl": "https://lh3.googleusercontent.com/zoY8FwoOqPlBgFxcmFdNSK2Q4CcLmv-gw7vTjF2KMR9cEabwBsGNrHBTEMitn0Ba6OmCVJ0NcLnFGu3N97BP8Phu0g"
+  },
+  {
+    "id": "hlkenndednhfkekhgcdicdfddnkalmdm",
+    "name": "Cookie-Editor",
+    "description": "Simple yet powerful Cookie Editor that allow you to quickly create, edit and delete cookies without leaving your tab.",
+    "category": "tools",
+    "iconUrl": "https://lh3.googleusercontent.com/yML5TEO1-N1ngawnIW4MxhsnB7HQr7DMS4RBH8SJGEg-R0P3RDAUoSSgtROcpcsy6l44h-G3urZYL9JEIj8S7ypQ"
+  },
+  {
+    "id": "kbfnbcaeplbcioakkpcpgfkobkghlhen",
+    "name": "Grammarly: AI Writing Assistant and Grammar Checker App",
+    "description": "Grammarly for Chrome helps you write with confidence. Get AI support for grammar, clarity, and tone, from first draft to final edit.",
+    "category": "tools",
+    "iconUrl": "https://lh3.googleusercontent.com/Ywdz5mn9q2Mx76DU45LSH-Pv5OGpqk8QAOY3lT1AWScMTZYQtAhqhVjtY5I2JZK530QIycLZooe2a0k3quGqYUaZ"
+  },
+  {
+    "id": "mnjggcdmjocbbbhaepdhchncahnbgone",
+    "name": "SponsorBlock for YouTube - Skip Sponsorships",
+    "description": "Skip sponsorships, subscription begging and more on YouTube videos. Report sponsors on videos you watch to save others' time.",
+    "category": "tools",
+    "iconUrl": "https://lh3.googleusercontent.com/oSoXDpjLX_iytl11_ROa1thmFI0xPk9pL8ttEtnFkBI8Cie0Ge8KxVFaokgBRscvUR1cXH4bVeG_C_Fl6kBw3A3_"
+  },
+  {
+    "id": "laookkfknpbbblfpciffpaejjkokdgca",
+    "name": "Momentum",
+    "description": "Transform your browser into a beautifully designed tab that helps you feel calm, keep focus, and stay energized.",
+    "category": "tools",
+    "iconUrl": "https://lh3.googleusercontent.com/H9tXckFzG4jZjM5Ag6gvBl0dCm75uQIlextzqmubbZ4stRiSfAyRG6pna-QjMk4S5kOCeShmPMcWxlPPdKlQyDqW"
+  },
+  {
+    "id": "liecbddmkiiihnedobmlmillhodjkdmb",
+    "name": "Loom – Screen Recorder & Screen Capture",
+    "description": "Record your screen and camera with one click. Share that content in an instant with a link.",
+    "category": "tools",
+    "iconUrl": "https://lh3.googleusercontent.com/pnYDTiiZb5vcTWgbPgVS6VXiSZlLFZcxM9WE0qqzVwUoIwctBDWt_90N3y722r9r3wchK07EMfzfpZ0jOr_CbBTlMg"
+  }
+]

@@ -1,0 +1,109 @@
+{
+  "country": "AE",
+  "language": "ar",
+  "searchEngine": "https://www.google.ae/",
+  "searchTerms": [
+    "طقس الغد دبي",
+    "ترتيب دوري أدنوك",
+    "وصفة مجبوس",
+    "مواعيد مترو دبي",
+    "العطلات الرسمية",
+    "أماكن للزيارة في عطلة نهاية الأسبوع",
+    "نتائج المباريات",
+    "جدول البرامج اليوم",
+    "وصفة لقيمات",
+    "أسعار البنزين",
+    "سعر الذهب اليوم"
+  ],
+  "sites": [
+    {
+      "url": "https://www.albayan.ae/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.emaratalyoum.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.alittihad.ae/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.wam.ae/ar",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.khaleejtimes.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://gulfnews.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.ncm.gov.ae/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://ar.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.noon.com/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.amazon.ae/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.kooora.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.visitdubai.com/ar",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.rta.ae/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.aitnews.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.thenationalnews.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.skynewsarabia.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.dubai.ae/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.jumbo.ae/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.fatafeat.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://cookpad.com/ae",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.reelcinemas.com/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.visitabudhabi.ae/ar",
+      "theme": "travel"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

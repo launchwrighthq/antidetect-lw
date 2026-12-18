@@ -1,0 +1,115 @@
+{
+  "country": "AU",
+  "language": "en",
+  "searchEngine": "https://www.google.com.au/",
+  "searchTerms": [
+    "weather sydney tomorrow",
+    "afl ladder",
+    "easy pavlova recipe",
+    "public holidays nsw",
+    "best beaches near me",
+    "how to get rid of possums",
+    "bunnings opening hours",
+    "nrl results",
+    "train timetable melbourne",
+    "movies on this week",
+    "lamington recipe"
+  ],
+  "sites": [
+    {
+      "url": "https://www.abc.net.au/news",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.smh.com.au/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.theage.com.au/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.news.com.au/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.theguardian.com/au",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.sbs.com.au/news",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.bom.gov.au/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.weatherzone.com.au/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://en.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.australia.gov.au/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.jbhifi.com.au/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.afl.com.au/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.nrl.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.foxsports.com.au/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.taste.com.au/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.recipetineats.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.australia.com/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://transportnsw.info/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://iview.abc.net.au/",
+      "theme": "video",
+      "video": true,
+      "videoPath": "/video/"
+    },
+    {
+      "url": "https://www.itnews.com.au/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.9news.com.au/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.delicious.com.au/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.visitnsw.com/",
+      "theme": "travel"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

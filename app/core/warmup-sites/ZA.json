@@ -1,0 +1,113 @@
+{
+  "country": "ZA",
+  "language": "en",
+  "searchEngine": "https://www.google.co.za/",
+  "searchTerms": [
+    "weather johannesburg tomorrow",
+    "loadshedding schedule",
+    "bobotie recipe",
+    "springboks fixtures",
+    "petrol price",
+    "things to do in cape town",
+    "psl log",
+    "how to make vetkoek",
+    "public holidays south africa",
+    "movies at the cinema",
+    "braai ideas"
+  ],
+  "sites": [
+    {
+      "url": "https://www.timeslive.co.za/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.dailymaverick.co.za/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.weathersa.co.za/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://en.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.gov.za/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.makro.co.za/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.woolworths.co.za/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://supersport.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.kickoff.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.southafrica.net/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://techcentral.co.za/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://mg.co.za/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.businesslive.co.za/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.groundup.org.za/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.sahistory.org.za/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.game.co.za/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.incredible.co.za/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.sarugby.co.za/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.cricket.co.za/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.foodandhome.co.za/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.kfm.co.za/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.htxt.co.za/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://stuff.co.za/",
+      "theme": "tech"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

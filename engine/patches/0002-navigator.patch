@@ -1,0 +1,81 @@
+Patch 0002: navigator surface
+Group: navigator (spec section 2.2)
+
+Target files (the Chromium surfaces this group owns):
+  third_party/blink/renderer/core/execution_context/navigator_base.cc
+  third_party/blink/renderer/core/frame/navigator_id.cc
+  third_party/blink/renderer/core/frame/navigator_concurrent_hardware.cc
+  third_party/blink/renderer/core/frame/navigator_device_memory.cc
+  third_party/blink/renderer/core/frame/navigator_language.cc
+  third_party/blink/renderer/core/frame/navigator.cc
+  components/embedder_support/user_agent_utils.cc
+
+Mechanism: Each navigator getter returns the device-profile value instead of the real one.
+Config fields: navigator.userAgent, platform, vendor, hardwareConcurrency, deviceMemory, languages, maxTouchPoints, userAgentData.*
+
+This patch lands the override unit as new files under
+components/antidetect/. The one call-site edit into each target file
+above is marked IMPLEMENT in the .cc, and applied during the rebase
+onto the pinned tag, where the real surrounding lines exist.
+diff --git a/components/antidetect/surfaces/navigator_surface.h b/components/antidetect/surfaces/navigator_surface.h
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/navigator_surface.h
+@@ -0,0 +1,22 @@
++// navigator surface override (spec 2.2). It reads the device profile and returns the
++// faked value. The matching .cc wires it into the Chromium binding.
++
++#ifndef COMPONENTS_ANTIDETECT_SURFACES_NAVIGATOR_SURFACE_H_
++#define COMPONENTS_ANTIDETECT_SURFACES_NAVIGATOR_SURFACE_H_
++
++#include <string>
++#include <vector>
++
++namespace antidetect {
++
++std::string NavigatorUserAgent(const std::string& real);
++std::string NavigatorPlatform(const std::string& real);
++std::string NavigatorVendor(const std::string& real);
++int NavigatorHardwareConcurrency(int real);
++int NavigatorDeviceMemory(int real);
++int NavigatorMaxTouchPoints(int real);
++std::vector<std::string> NavigatorLanguages();
++
++}  // namespace antidetect
++
++#endif  // COMPONENTS_ANTIDETECT_SURFACES_NAVIGATOR_SURFACE_H_
+diff --git a/components/antidetect/surfaces/navigator_surface.cc b/components/antidetect/surfaces/navigator_surface.cc
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/navigator_surface.cc
+@@ -0,0 +1,30 @@
++// navigator_surface surface override (spec 2.2). Each getter reads one field from the device profile.
++
++#include "components/antidetect/surfaces/navigator_surface.h"
++
++#include "components/antidetect/device_profile.h"
++
++namespace antidetect {
++
++std::string NavigatorUserAgent(const std::string& real) {
++  return DeviceProfile::Get().GetString("navigator.userAgent", real);
++}
++
++int NavigatorHardwareConcurrency(int real) {
++  return DeviceProfile::Get().GetInt("navigator.hardwareConcurrency", real);
++}
++
++std::vector<std::string> NavigatorLanguages() {
++  return DeviceProfile::Get().GetStringList("navigator.languages");
++}
++
++// IMPLEMENT:
++// call NavigatorUserAgent from NavigatorBase::userAgent,
++// NavigatorPlatform and NavigatorVendor from NavigatorID,
++// NavigatorHardwareConcurrency from NavigatorConcurrentHardware::
++// hardwareConcurrency, NavigatorDeviceMemory from NavigatorDeviceMemory,
++// NavigatorLanguages from NavigatorLanguage::languages,
++// NavigatorMaxTouchPoints from Navigator::maxTouchPoints, and set
++// userAgentData in GetUserAgentMetadata (user_agent_utils.cc).
++
++}  // namespace antidetect

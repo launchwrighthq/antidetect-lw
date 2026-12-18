@@ -1,0 +1,155 @@
+{
+  "osKey": "android-11-samsung",
+  "label": "Android 11, Samsung",
+  "voices": [
+    {
+      "default": true,
+      "lang": "de_DE",
+      "localService": true,
+      "name": "German Germany",
+      "voiceURI": "German Germany"
+    },
+    {
+      "default": false,
+      "lang": "en_GB",
+      "localService": true,
+      "name": "English United Kingdom",
+      "voiceURI": "English United Kingdom"
+    },
+    {
+      "default": false,
+      "lang": "en_IN",
+      "localService": true,
+      "name": "English India",
+      "voiceURI": "English India"
+    },
+    {
+      "default": false,
+      "lang": "en_US",
+      "localService": true,
+      "name": "English United States",
+      "voiceURI": "English United States"
+    },
+    {
+      "default": false,
+      "lang": "es_ES",
+      "localService": true,
+      "name": "Spanish Spain",
+      "voiceURI": "Spanish Spain"
+    },
+    {
+      "default": false,
+      "lang": "es_MX",
+      "localService": true,
+      "name": "Spanish Mexico",
+      "voiceURI": "Spanish Mexico"
+    },
+    {
+      "default": false,
+      "lang": "fr_FR",
+      "localService": true,
+      "name": "French France",
+      "voiceURI": "French France"
+    },
+    {
+      "default": false,
+      "lang": "hi_IN",
+      "localService": true,
+      "name": "Hindi India",
+      "voiceURI": "Hindi India"
+    },
+    {
+      "default": false,
+      "lang": "it_IT",
+      "localService": true,
+      "name": "Italian Italy",
+      "voiceURI": "Italian Italy"
+    },
+    {
+      "default": false,
+      "lang": "pt_BR",
+      "localService": true,
+      "name": "Portuguese Brazil",
+      "voiceURI": "Portuguese Brazil"
+    },
+    {
+      "default": false,
+      "lang": "ru_RU",
+      "localService": true,
+      "name": "Russian Russia",
+      "voiceURI": "Russian Russia"
+    }
+  ],
+  "firstCallVoiceCount": 0,
+  "voiceTiming": {
+    "charsPerSecond": 17.83
+  },
+  "speakEvents": [
+    "start",
+    "end"
+  ],
+  "emojiFamily": "SamsungColorEmoji",
+  "genericFonts": {
+    "sansSerif": "arial",
+    "serif": "times",
+    "monospace": "sans-serif-monospace",
+    "systemUi": "arial",
+    "cursive": "cursive",
+    "fantasy": "times"
+  },
+  "check": {
+    "emojiShapeHash": "9c7896a5",
+    "fontWidths": "research/browserstack/samsung-galaxy-m32-android11.json"
+  },
+  "sources": {
+    "voices": {
+      "source": "browserstack-automate real device Samsung Galaxy M32 Android 11.0",
+      "host": "BrowserStack real device Samsung Galaxy M32, Android 11.0.0",
+      "chromeVersion": "152.0.7977.54",
+      "date": "2026-11-20",
+      "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+      "file": "research/browserstack/samsung-galaxy-m32-android11.json",
+      "inferred": false,
+      "note": "Every catalog phone of this OS key (Samsung Galaxy M32) gave the same list. Measured with Chrome 152.0.7977.54, the Chrome installed on the phone. The list comes from the Android speech service, not from Chrome."
+    },
+    "firstCallVoiceCount": {
+      "source": "browserstack-automate real device Samsung Galaxy M32 Android 11.0",
+      "host": "BrowserStack real device Samsung Galaxy M32, Android 11.0.0",
+      "chromeVersion": "152.0.7977.54",
+      "date": "2026-11-20",
+      "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+      "file": "research/browserstack/samsung-galaxy-m32-android11.json",
+      "inferred": false
+    },
+    "voiceTiming": {
+      "source": "browserstack-automate real device Samsung Galaxy M32 Android 11.0",
+      "host": "BrowserStack real device Samsung Galaxy M32, Android 11.0.0",
+      "chromeVersion": "152.0.7977.54",
+      "date": "2026-11-20",
+      "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+      "file": "research/browserstack/samsung-galaxy-m32-android11.json",
+      "inferred": false,
+      "note": "Default voice German Germany, the 83-character test sentence, start to end. Android fires start and end only."
+    },
+    "emojiFamily": {
+      "source": "browserstack-automate real device Samsung Galaxy M32 Android 11.0",
+      "host": "BrowserStack real device Samsung Galaxy M32, Android 11.0.0",
+      "chromeVersion": "152.0.7977.54",
+      "date": "2026-11-20",
+      "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+      "file": "research/browserstack/samsung-galaxy-m32-android11.json",
+      "inferred": true,
+      "note": "Chrome on Android matches no emoji face by name. The measured face draws U+1F600 at 56.35 px with the shape hash 9c7896a5. It is the Samsung emoji face, which has no redistributable file. The family is the fontconfig family of SamsungColorEmoji.ttf of One UI 5.1 in the font store (tools/collect-os-fonts.sh, add_phone_fonts). That face draws the probe emoji at 56.35 px with 909 inked pixels at 32 px, so another One UI gives another shape hash."
+    },
+    "genericFonts": {
+      "source": "browserstack-automate real device Samsung Galaxy M32 Android 11.0",
+      "host": "BrowserStack real device Samsung Galaxy M32, Android 11.0.0",
+      "chromeVersion": "152.0.7977.54",
+      "date": "2026-11-20",
+      "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+      "file": "research/browserstack/samsung-galaxy-m32-android11.json",
+      "inferred": false,
+      "note": "The listed fonts.xml aliases that the probe widths matched: sans-serif and system-ui match arial, serif and fantasy match times, monospace matches sans-serif-monospace. Chrome on Android matches no family by the names Roboto, Noto Sans or SamsungOne. The engine resolves a generic family only through a listed family, so the profile names the alias, not the fonts.xml family sans-serif."
+    }
+  }
+}

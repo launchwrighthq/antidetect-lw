@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<head>
+  <title>Sign in</title>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+  <form action="/login" method="post">
+    <input name="email" type="email">
+    <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-action="login" data-cdata="session-42" data-callback="onTurnstile"></div>
+    <button type="submit">Sign in</button>
+  </form>
+</body>
+</html>

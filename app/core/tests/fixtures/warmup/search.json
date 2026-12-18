@@ -1,0 +1,159 @@
+{
+  "pages": {
+    "https://www.search.example/": {
+      "title": "Suche",
+      "elements": [
+        {
+          "ref": "q",
+          "role": "combobox",
+          "name": "Suche",
+          "editable": true,
+          "box": {
+            "x": 400,
+            "y": 260,
+            "width": 480,
+            "height": 40
+          }
+        },
+        {
+          "ref": "feedback",
+          "role": "textbox",
+          "name": "Feedback",
+          "editable": true,
+          "box": {
+            "x": 400,
+            "y": 640,
+            "width": 300,
+            "height": 40
+          },
+          "forbidden": true
+        },
+        {
+          "ref": "lucky",
+          "role": "button",
+          "name": "Auf gut Glueck",
+          "forbidden": true
+        },
+        {
+          "ref": "b-accept",
+          "role": "button",
+          "name": "Alle akzeptieren",
+          "box": {
+            "x": 700,
+            "y": 620,
+            "width": 160,
+            "height": 36
+          }
+        },
+        {
+          "ref": "b-reject",
+          "role": "button",
+          "name": "Alle ablehnen",
+          "box": {
+            "x": 880,
+            "y": 620,
+            "width": 160,
+            "height": 36
+          }
+        },
+        {
+          "ref": "b-settings",
+          "role": "button",
+          "name": "Einstellungen",
+          "box": {
+            "x": 1060,
+            "y": 620,
+            "width": 160,
+            "height": 36
+          },
+          "forbidden": true
+        }
+      ],
+      "searchResults": "https://www.search.example/search?q=term"
+    },
+    "https://www.search.example/search?q=term": {
+      "title": "Ergebnisse",
+      "elements": [
+        {
+          "ref": "q2",
+          "role": "combobox",
+          "name": "Suche",
+          "editable": true,
+          "box": {
+            "x": 200,
+            "y": 20,
+            "width": 480,
+            "height": 40
+          },
+          "forbidden": true
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.ad-shop.example/angebot",
+          "text": "Anzeige: Angebot",
+          "box": {
+            "x": 80,
+            "y": 120,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://www.news.example/politik/artikel-2",
+          "text": "Haushalt - News Beispiel",
+          "box": {
+            "x": 80,
+            "y": 180,
+            "width": 180,
+            "height": 22
+          }
+        },
+        {
+          "href": "https://www.unknown.example/blog",
+          "text": "Ein Blog",
+          "box": {
+            "x": 80,
+            "y": 240,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://www.search.example/bilder?q=term",
+          "text": "Bilder",
+          "box": {
+            "x": 80,
+            "y": 60,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://www.shop.example/produkt/lampe",
+          "text": "Lampe - Shop Beispiel",
+          "box": {
+            "x": 80,
+            "y": 300,
+            "width": 180,
+            "height": 22
+          }
+        },
+        {
+          "href": "https://www.shop.example/kasse",
+          "text": "Zur Kasse - Shop",
+          "box": {
+            "x": 80,
+            "y": 360,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# HTTPS for the team server and the object store, one host name each
+# (spec 2.13). The host names are placeholders until Q1 names the host.
+
+{$TEAM_HOST:team.example.com} {
+	# Docker DNS answers every server replica; Caddy spreads requests over them.
+	reverse_proxy {
+		dynamic a server 8080
+		lb_policy round_robin
+	}
+}
+
+{$S3_HOST:s3.team.example.com} {
+	reverse_proxy minio:9000
+}

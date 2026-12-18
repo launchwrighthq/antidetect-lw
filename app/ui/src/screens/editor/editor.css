@@ -1,0 +1,495 @@
+/* The grouped profile editor (spec section 2.5): a section list on the left and the active
+   group on the right. Tokens only. */
+
+.editor .page-head,
+.editor > .banner {
+  max-width: calc(200px + 40px + var(--form-width));
+}
+
+.eg-shell {
+  display: grid;
+  grid-template-columns: 200px minmax(0, var(--form-width));
+  gap: 40px;
+  align-items: start;
+}
+
+.eg-nav {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.eg-nav-item {
+  display: flex;
+  align-items: center;
+  height: var(--control-md);
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-2);
+  font: var(--type-control);
+  text-align: left;
+  cursor: pointer;
+}
+
+.eg-nav-item:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.eg-nav-item[aria-current="true"] {
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+}
+
+.eg-nav-item:focus-visible {
+  outline-offset: -2px;
+}
+
+.eg-body {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.eg-note {
+  color: var(--ink-2);
+}
+
+.eg-device-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 4px 4px 12px;
+  border-radius: var(--radius-md);
+  background: var(--sunken);
+  color: var(--ink-2);
+}
+
+.eg-device-line > svg {
+  flex: none;
+}
+
+.eg-device-line > span {
+  flex: 1;
+}
+
+.eg-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- profile color ---------- */
+.eg-color {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.eg-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.eg-swatch {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.eg-swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink);
+}
+
+.eg-color-auto {
+  font: var(--type-meta);
+  color: var(--ink-2);
+}
+
+/* ---------- hardware preset gallery ---------- */
+.eg-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: -8px;
+}
+
+.eg-preset {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.eg-preset:hover {
+  border-color: var(--line-strong);
+}
+
+.eg-preset[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.eg-preset-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  color: var(--ink-2);
+}
+
+.eg-preset[aria-pressed="true"] .eg-preset-head {
+  color: var(--accent);
+}
+
+.eg-preset-label {
+  font: var(--type-label-strong);
+}
+
+.eg-preset-spec {
+  font: var(--type-meta);
+  color: var(--ink-2);
+}
+
+/* ---------- advanced overrides ---------- */
+.eg-advanced {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.eg-advanced > summary {
+  cursor: pointer;
+  font: var(--type-label-strong);
+}
+
+.eg-advanced > * + * {
+  margin-top: 16px;
+}
+
+/* ---------- locale, time zone and location ---------- */
+.locale-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 6px;
+}
+
+.locale-status-label {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.locale-status[data-state="match"] .locale-status-text {
+  color: var(--accent-ink);
+}
+
+.locale-status[data-state="mismatch"] .locale-status-text {
+  color: var(--warn);
+}
+
+.locale-facts,
+.eg-effective {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: -6px 0 0;
+}
+
+.locale-facts dt,
+.eg-effective dt {
+  font: var(--type-meta);
+  color: var(--ink-3);
+}
+
+.locale-facts dd,
+.eg-effective dd {
+  margin: 2px 0 0;
+}
+
+.eg-effective {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--sunken);
+}
+
+.eg-effective dd {
+  display: flex;
+  flex-direction: column;
+}
+
+.eg-effective-source {
+  font: var(--type-meta);
+  color: var(--ink-2);
+}
+
+.eg-geo {
+  display: grid;
+  grid-template-columns: 160px 160px auto;
+  align-items: start;
+  gap: 16px;
+}
+
+.eg-geo > .btn {
+  margin-top: 22px;
+}
+
+/* Status, tags, notes and start pages of the Identity group (organisation spec 2.12). */
+.status-select {
+  position: relative;
+  display: block;
+}
+
+.status-select > .dot {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.status-select > select {
+  padding-left: 26px;
+}
+
+.tag-picker-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tag-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--control-md);
+  padding: 5px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.tag-picker:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.tag-picker .tag-picker-input {
+  flex: 1 0 120px;
+  height: 22px;
+  padding: 0 2px;
+  border: 0;
+  outline: none;
+  background: transparent;
+}
+
+.tag-picker-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 20;
+  min-width: 260px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+}
+
+.tag-picker-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--control-md);
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  font: var(--type-control);
+  cursor: pointer;
+}
+
+.tag-picker-option[aria-selected="true"],
+.tag-picker-option:hover {
+  background: var(--hover);
+}
+
+.notes-counter {
+  align-self: flex-end;
+  color: var(--ink-3);
+  font: var(--type-meta);
+}
+
+.notes-counter[data-over] {
+  color: var(--danger);
+}
+
+.start-page-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 860px) {
+  .eg-shell {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .eg-nav {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------- cookies: the editor group and the import and export dialogs ---------- */
+.ck-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.ck-radios {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ck-radio {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  column-gap: 8px;
+  align-items: start;
+  cursor: pointer;
+}
+
+.ck-radio > input {
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+}
+
+.ck-radio-hint {
+  grid-column: 2;
+  font: var(--type-meta);
+  color: var(--ink-3);
+}
+
+.ck-file-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.ck-file input:focus-visible + .btn {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ck-headline {
+  font: var(--type-label-strong);
+  color: var(--ink);
+}
+
+.ck-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ck-meta {
+  font: var(--type-meta);
+  color: var(--ink-3);
+}
+
+.ck-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+}
+
+.ck-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ck-table {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.ck-table td {
+  height: 36px;
+  overflow-wrap: anywhere;
+}
+
+.ck-sites {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ck-sites > li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ck-pending {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--accent-wash);
+}
+/* The Playwright and Puppeteer section (automation-port spec 2.10). */
+.setting-list > .banner {
+  margin: 12px 0;
+}
+
+.eg-cdp-url {
+  word-break: break-all;
+  color: var(--ink);
+}
+
+/* The settings of the Proxy connection sit inside it, under the Connection control. */
+.proxy-source {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}

@@ -1,0 +1,2123 @@
+[
+ {
+  "tool": "click_at+modifiers",
+  "seconds": 0.75,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "BODY",
+    "key": "Shift",
+    "mods": "S",
+    "t": "keydown",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "S",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "buttons": 1,
+    "el": "btn",
+    "mods": "S",
+    "t": "mousedown",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "S",
+    "t": "pointerup",
+    "trusted": true
+   },
+   {
+    "buttons": 0,
+    "el": "btn",
+    "mods": "S",
+    "t": "mouseup",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "S",
+    "t": "click",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "key": "Shift",
+    "mods": "",
+    "t": "keyup",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   33,
+   0
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "double_click_at+modifiers",
+  "seconds": 0.42,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "btn",
+    "key": "Control",
+    "mods": "C",
+    "t": "keydown",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "C",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "buttons": 1,
+    "el": "btn",
+    "mods": "C",
+    "t": "mousedown",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "C",
+    "t": "pointerup",
+    "trusted": true
+   },
+   {
+    "buttons": 0,
+    "el": "btn",
+    "mods": "C",
+    "t": "mouseup",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "C",
+    "t": "click",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "C",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "buttons": 1,
+    "el": "btn",
+    "mods": "C",
+    "t": "mousedown",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "C",
+    "t": "pointerup",
+    "trusted": true
+   },
+   {
+    "buttons": 0,
+    "el": "btn",
+    "mods": "C",
+    "t": "mouseup",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "C",
+    "t": "click",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "C",
+    "t": "dblclick",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "key": "Control",
+    "mods": "",
+    "t": "keyup",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   34,
+   0
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "mouse_drag+via+modifiers",
+  "seconds": 1.43,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "btn",
+    "key": "Alt",
+    "mods": "A",
+    "t": "keydown",
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "A",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "buttons": 1,
+    "el": "pad",
+    "mods": "A",
+    "t": "mousedown",
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "A",
+    "t": "pointerup",
+    "trusted": true
+   },
+   {
+    "buttons": 0,
+    "el": "pad",
+    "mods": "A",
+    "t": "mouseup",
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "A",
+    "t": "click",
+    "trusted": true
+   },
+   {
+    "el": "BODY",
+    "key": "Alt",
+    "mods": "",
+    "t": "keyup",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   104,
+   43
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "locator_click+modifiers",
+  "seconds": 0.51,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "BODY",
+    "key": "Shift",
+    "mods": "S",
+    "t": "keydown",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "S",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "buttons": 1,
+    "el": "btn",
+    "mods": "S",
+    "t": "mousedown",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "S",
+    "t": "pointerup",
+    "trusted": true
+   },
+   {
+    "buttons": 0,
+    "el": "btn",
+    "mods": "S",
+    "t": "mouseup",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "S",
+    "t": "click",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "key": "Shift",
+    "mods": "",
+    "t": "keyup",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   122,
+   43
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "locator_dblclick+modifiers",
+  "seconds": 0.59,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "btn",
+    "key": "Alt",
+    "mods": "A",
+    "t": "keydown",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "A",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "buttons": 1,
+    "el": "btn",
+    "mods": "A",
+    "t": "mousedown",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "A",
+    "t": "pointerup",
+    "trusted": true
+   },
+   {
+    "buttons": 0,
+    "el": "btn",
+    "mods": "A",
+    "t": "mouseup",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "A",
+    "t": "click",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "A",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "buttons": 1,
+    "el": "btn",
+    "mods": "A",
+    "t": "mousedown",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "A",
+    "t": "pointerup",
+    "trusted": true
+   },
+   {
+    "buttons": 0,
+    "el": "btn",
+    "mods": "A",
+    "t": "mouseup",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "A",
+    "t": "click",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "A",
+    "t": "dblclick",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "key": "Alt",
+    "mods": "",
+    "t": "keyup",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   136,
+   43
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "locator_fill(select old value)",
+  "seconds": 1.08,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "field",
+    "mods": "",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "buttons": 1,
+    "el": "field",
+    "mods": "",
+    "t": "mousedown",
+    "trusted": true
+   },
+   {
+    "el": "field",
+    "mods": "",
+    "t": "pointerup",
+    "trusted": true
+   },
+   {
+    "buttons": 0,
+    "el": "field",
+    "mods": "",
+    "t": "mouseup",
+    "trusted": true
+   },
+   {
+    "el": "field",
+    "mods": "",
+    "t": "click",
+    "trusted": true
+   },
+   {
+    "el": "field",
+    "key": "Control",
+    "mods": "C",
+    "t": "keydown",
+    "trusted": true
+   },
+   {
+    "el": "field",
+    "key": "a",
+    "mods": "C",
+    "t": "keydown",
+    "trusted": true
+   },
+   {
+    "el": "field",
+    "key": "a",
+    "mods": "C",
+    "t": "keyup",
+    "trusted": true
+   },
+   {
+    "el": "field",
+    "key": "Control",
+    "mods": "",
+    "t": "keyup",
+    "trusted": true
+   },
+   {
+    "el": "field",
+    "key": "Backspace",
+    "mods": "",
+    "t": "keydown",
+    "trusted": true
+   },
+   {
+    "data": null,
+    "el": "field",
+    "inputType": "deleteContentBackward",
+    "t": "beforeinput",
+    "trusted": true
+   },
+   {
+    "data": null,
+    "el": "field",
+    "inputType": "deleteContentBackward",
+    "t": "input",
+    "trusted": true
+   },
+   {
+    "el": "field",
+    "key": "Backspace",
+    "mods": "",
+    "t": "keyup",
+    "trusted": true
+   },
+   {
+    "el": "field",
+    "key": "n",
+    "mods": "",
+    "t": "keydown",
+    "trusted": true
+   },
+   {
+    "data": "n",
+    "el": "field",
+    "inputType": "insertText",
+    "t": "beforeinput",
+    "trusted": true
+   },
+   {
+    "data": "n",
+    "el": "field",
+    "inputType": "insertText",
+    "t": "input",
+    "trusted": true
+   },
+   {
+    "el": "field",
+    "key": "n",
+    "mods": "",
+    "t": "keyup",
+    "trusted": true
+   },
+   {
+    "el": "field",
+    "key": "e",
+    "mods": "",
+    "t": "keydown",
+    "trusted": true
+   },
+   {
+    "data": "e",
+    "el": "field",
+    "inputType": "insertText",
+    "t": "beforeinput",
+    "trusted": true
+   },
+   {
+    "data": "e",
+    "el": "field",
+    "inputType": "insertText",
+    "t": "input",
+    "trusted": true
+   },
+   {
+    "el": "field",
+    "key": "e",
+    "mods": "",
+    "t": "keyup",
+    "trusted": true
+   },
+   {
+    "el": "field",
+    "key": "w",
+    "mods": "",
+    "t": "keydown",
+    "trusted": true
+   },
+   {
+    "data": "w",
+    "el": "field",
+    "inputType": "insertText",
+    "t": "beforeinput",
+    "trusted": true
+   },
+   {
+    "data": "w",
+    "el": "field",
+    "inputType": "insertText",
+    "t": "input",
+    "trusted": true
+   },
+   {
+    "el": "field",
+    "key": "w",
+    "mods": "",
+    "t": "keyup",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   157,
+   43
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "keyboard_press chord Control+a",
+  "seconds": 0.14,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "field",
+    "key": "Control",
+    "mods": "C",
+    "t": "keydown",
+    "trusted": true
+   },
+   {
+    "el": "field",
+    "key": "a",
+    "mods": "C",
+    "t": "keydown",
+    "trusted": true
+   },
+   {
+    "el": "field",
+    "key": "a",
+    "mods": "C",
+    "t": "keyup",
+    "trusted": true
+   },
+   {
+    "el": "field",
+    "key": "Control",
+    "mods": "",
+    "t": "keyup",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   157,
+   43
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "locator_press chord Shift+Tab",
+  "seconds": 0.09,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "field",
+    "key": "Shift",
+    "mods": "S",
+    "t": "keydown",
+    "trusted": true
+   },
+   {
+    "el": "field",
+    "key": "Tab",
+    "mods": "S",
+    "t": "keydown",
+    "trusted": true
+   },
+   {
+    "el": "BODY",
+    "key": "Tab",
+    "mods": "S",
+    "t": "keyup",
+    "trusted": true
+   },
+   {
+    "el": "BODY",
+    "key": "Shift",
+    "mods": "",
+    "t": "keyup",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   157,
+   43
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "locator_hold 1500 ms",
+  "seconds": 2.07,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "btn",
+    "mods": "",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "buttons": 1,
+    "el": "btn",
+    "mods": "",
+    "t": "mousedown",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "",
+    "t": "pointerup",
+    "trusted": true
+   },
+   {
+    "buttons": 0,
+    "el": "btn",
+    "mods": "",
+    "t": "mouseup",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "",
+    "t": "click",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   183,
+   48
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "mouse_press 25000 ms (A2)",
+  "seconds": 25.6,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "buttons": 1,
+    "el": "pad",
+    "mods": "",
+    "t": "mousedown",
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "pointerup",
+    "trusted": true
+   },
+   {
+    "buttons": 0,
+    "el": "pad",
+    "mods": "",
+    "t": "mouseup",
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "click",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   219,
+   61
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "mouse_down",
+  "seconds": 0.29,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "buttons": 1,
+    "el": "pad",
+    "mods": "",
+    "t": "mousedown",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   233,
+   61
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "mouse_move while held",
+  "seconds": 0.28,
+  "error": null,
+  "value": null,
+  "events": [],
+  "moves": [
+   250,
+   78
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "mouse_up",
+  "seconds": 0.31,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "pointerup",
+    "trusted": true
+   },
+   {
+    "buttons": 0,
+    "el": "pad",
+    "mods": "",
+    "t": "mouseup",
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "click",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   265,
+   93
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "mouse_up not held (expect button_not_held)",
+  "seconds": 0.0,
+  "error": "ButtonNotHeld: button_not_held: the button is not held",
+  "value": null,
+  "events": [],
+  "moves": [
+   265,
+   93
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "mouse_down twice (expect button_held)",
+  "seconds": 0.37,
+  "error": "ButtonHeld: button_held: the button is held already",
+  "value": null,
+  "events": [
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "buttons": 1,
+    "el": "pad",
+    "mods": "",
+    "t": "mousedown",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   285,
+   93
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "mouse_up after double down",
+  "seconds": 0.04,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "pointerup",
+    "trusted": true
+   },
+   {
+    "buttons": 0,
+    "el": "pad",
+    "mods": "",
+    "t": "mouseup",
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "click",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   286,
+   94
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "keyboard_down Shift",
+  "seconds": 0.01,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "BODY",
+    "key": "Shift",
+    "mods": "S",
+    "t": "keydown",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   286,
+   94
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "click with held Shift",
+  "seconds": 0.6,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "btn",
+    "mods": "S",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "buttons": 1,
+    "el": "btn",
+    "mods": "S",
+    "t": "mousedown",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "S",
+    "t": "pointerup",
+    "trusted": true
+   },
+   {
+    "buttons": 0,
+    "el": "btn",
+    "mods": "S",
+    "t": "mouseup",
+    "trusted": true
+   },
+   {
+    "el": "btn",
+    "mods": "S",
+    "t": "click",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   311,
+   94
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "keyboard_up Shift",
+  "seconds": 0.0,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "btn",
+    "key": "Shift",
+    "mods": "",
+    "t": "keyup",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   311,
+   94
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "keyboard_up not held (expect key_not_held)",
+  "seconds": 0.0,
+  "error": "KeyNotHeld: key_not_held: the key Shift is not held",
+  "value": null,
+  "events": [],
+  "moves": [
+   311,
+   94
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "focus field",
+  "seconds": 0.43,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "field",
+    "mods": "",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "buttons": 1,
+    "el": "field",
+    "mods": "",
+    "t": "mousedown",
+    "trusted": true
+   },
+   {
+    "el": "field",
+    "mods": "",
+    "t": "pointerup",
+    "trusted": true
+   },
+   {
+    "buttons": 0,
+    "el": "field",
+    "mods": "",
+    "t": "mouseup",
+    "trusted": true
+   },
+   {
+    "el": "field",
+    "mods": "",
+    "t": "click",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   333,
+   94
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "keyboard_insert_text Tab",
+  "seconds": 0.0,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "data": "Tab",
+    "el": "field",
+    "inputType": "insertText",
+    "t": "beforeinput",
+    "trusted": true
+   },
+   {
+    "data": "Tab",
+    "el": "field",
+    "inputType": "insertText",
+    "t": "input",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   333,
+   94
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "mouse_drag page drop (D10)",
+  "seconds": 0.99,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "src",
+    "mods": "",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "buttons": 1,
+    "el": "src",
+    "mods": "",
+    "t": "mousedown",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "src",
+    "mods": "",
+    "t": "dragstart",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "src",
+    "mods": "",
+    "t": "dragenter",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "src",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "src",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "src",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "src",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "src",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "src",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "src",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragenter",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragenter",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "copy",
+    "el": "dst",
+    "mods": "",
+    "t": "drop",
+    "trusted": true
+   },
+   {
+    "dropEffect": "copy",
+    "el": "src",
+    "mods": "",
+    "t": "dragend",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   358,
+   96
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "locator_drag_to page drop (D10)",
+  "seconds": 0.98,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "src",
+    "mods": "",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "buttons": 1,
+    "el": "src",
+    "mods": "",
+    "t": "mousedown",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "src",
+    "mods": "",
+    "t": "dragstart",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "src",
+    "mods": "",
+    "t": "dragenter",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "src",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "src",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "src",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "src",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "src",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "src",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "src",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "src",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragenter",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "BODY",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragenter",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "none",
+    "el": "dst",
+    "mods": "",
+    "t": "dragover",
+    "trusted": true
+   },
+   {
+    "dropEffect": "copy",
+    "el": "dst",
+    "mods": "",
+    "t": "drop",
+    "trusted": true
+   },
+   {
+    "dropEffect": "copy",
+    "el": "src",
+    "mods": "",
+    "t": "dragend",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   387,
+   98
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "go_back",
+  "seconds": 0.03,
+  "error": null,
+  "value": "data:text/html,<html><body style=\"margin:0;height:3000px\">%0A<div id=\"src\" draggable=\"true\" style=\"position:absolute;left:60px;top:60px;width:120px;height:60px;background:%23cde\">drag me</div>%0A<div id=\"dst\" style=\"position:absolute;left:400px;top:60px;width:200px;height:120px;background:%23edc\">drop here</div>%0A<div id=\"pad\" style=\"position:absolute;left:60px;top:200px;width:300px;height:150px;background:%23eee\">pad</div>%0A<input id=\"field\" value=\"old text\" style=\"position:absolute;left:60px;top:400px;width:300px\">%0A<button id=\"btn\" style=\"position:absolute;left:400px;top:400px;width:160px;height:40px\">button</button>%0A<script>%0Awindow.log = [];%0Aconst kinds = [\"pointerdown\",\"pointerup\",\"mousedown\",\"mouseup\",\"click\",\"dblclick\",\"contextmenu\",%0A  \"keydown\",\"keyup\",\"beforeinput\",\"input\",\"dragstart\",\"dragenter\",\"dragover\",\"drop\",\"dragend\",%0A  \"touchstart\",\"touchend\"];%0Aconst onAny = e => {%0A  if (e.type === \"dragover\" || e.type === \"dragenter\" || e.type === \"drop\") e.preventDefault();%0A  const rec = {t: e.type, el: e.target.id || e.target.tagName, trusted: e.isTrusted};%0A  if (\"shiftKey\" in e) rec.mods = [e.ctrlKey && \"C\", e.shiftKey && \"S\", e.altKey && \"A\", e.metaKey && \"M\"].filter(Boolean).join(\"\");%0A  if (e.key !== undefined) rec.key = e.key;%0A  if (e.inputType !== undefined) { rec.inputType = e.inputType; rec.data = e.data; }%0A  if (e.buttons !== undefined && e.type.startsWith(\"mouse\")) rec.buttons = e.buttons;%0A  if (e.touches !== undefined) rec.touches = e.touches.length;%0A  if (e.dataTransfer) rec.dropEffect = e.dataTransfer.dropEffect;%0A  window.log.push(rec);%0A};%0Akinds.forEach(k => document.addEventListener(k, onAny, true));%0Alet moves = 0, heldMoves = 0;%0Adocument.addEventListener(\"mousemove\", e => { moves++; if (e.buttons) heldMoves++; }, true);%0Awindow.moveCounts = () => [moves, heldMoves];%0Alet tm = 0, tmMax = 0;%0Adocument.addEventListener(\"touchmove\", e => { tm++; tmMax = Math.max(tmMax, e.touches.length); }, true);%0Awindow.touchMoves = () => [tm, tmMax];%0A</script></body></html>",
+  "events": [],
+  "moves": [
+   0,
+   0
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "go_forward",
+  "seconds": 0.03,
+  "error": null,
+  "value": "data:text/html,<html><body style=\"margin:0;height:3000px\">%0A<div id=\"src\" draggable=\"true\" style=\"position:absolute;left:60px;top:60px;width:120px;height:60px;background:%23cde\">drag me</div>%0A<div id=\"dst\" style=\"position:absolute;left:400px;top:60px;width:200px;height:120px;background:%23edc\">drop here</div>%0A<div id=\"pad\" style=\"position:absolute;left:60px;top:200px;width:300px;height:150px;background:%23eee\">pad</div>%0A<input id=\"field\" value=\"old text\" style=\"position:absolute;left:60px;top:400px;width:300px\">%0A<button id=\"btn\" style=\"position:absolute;left:400px;top:400px;width:160px;height:40px\">button</button>%0A<script>%0Awindow.log = [];%0Aconst kinds = [\"pointerdown\",\"pointerup\",\"mousedown\",\"mouseup\",\"click\",\"dblclick\",\"contextmenu\",%0A  \"keydown\",\"keyup\",\"beforeinput\",\"input\",\"dragstart\",\"dragenter\",\"dragover\",\"drop\",\"dragend\",%0A  \"touchstart\",\"touchend\"];%0Aconst onAny = e => {%0A  if (e.type === \"dragover\" || e.type === \"dragenter\" || e.type === \"drop\") e.preventDefault();%0A  const rec = {t: e.type, el: e.target.id || e.target.tagName, trusted: e.isTrusted};%0A  if (\"shiftKey\" in e) rec.mods = [e.ctrlKey && \"C\", e.shiftKey && \"S\", e.altKey && \"A\", e.metaKey && \"M\"].filter(Boolean).join(\"\");%0A  if (e.key !== undefined) rec.key = e.key;%0A  if (e.inputType !== undefined) { rec.inputType = e.inputType; rec.data = e.data; }%0A  if (e.buttons !== undefined && e.type.startsWith(\"mouse\")) rec.buttons = e.buttons;%0A  if (e.touches !== undefined) rec.touches = e.touches.length;%0A  if (e.dataTransfer) rec.dropEffect = e.dataTransfer.dropEffect;%0A  window.log.push(rec);%0A};%0Akinds.forEach(k => document.addEventListener(k, onAny, true));%0Alet moves = 0, heldMoves = 0;%0Adocument.addEventListener(\"mousemove\", e => { moves++; if (e.buttons) heldMoves++; }, true);%0Awindow.moveCounts = () => [moves, heldMoves];%0Alet tm = 0, tmMax = 0;%0Adocument.addEventListener(\"touchmove\", e => { tm++; tmMax = Math.max(tmMax, e.touches.length); }, true);%0Awindow.touchMoves = () => [tm, tmMax];%0A</script><p>second page</p></body></html>",
+  "events": [],
+  "moves": [
+   0,
+   0
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "reload",
+  "seconds": 0.01,
+  "error": null,
+  "value": "data:text/html,<html><body style=\"margin:0;height:3000px\">%0A<div id=\"src\" draggable=\"true\" style=\"position:absolute;left:60px;top:60px;width:120px;height:60px;background:%23cde\">drag me</div>%0A<div id=\"dst\" style=\"position:absolute;left:400px;top:60px;width:200px;height:120px;background:%23edc\">drop here</div>%0A<div id=\"pad\" style=\"position:absolute;left:60px;top:200px;width:300px;height:150px;background:%23eee\">pad</div>%0A<input id=\"field\" value=\"old text\" style=\"position:absolute;left:60px;top:400px;width:300px\">%0A<button id=\"btn\" style=\"position:absolute;left:400px;top:400px;width:160px;height:40px\">button</button>%0A<script>%0Awindow.log = [];%0Aconst kinds = [\"pointerdown\",\"pointerup\",\"mousedown\",\"mouseup\",\"click\",\"dblclick\",\"contextmenu\",%0A  \"keydown\",\"keyup\",\"beforeinput\",\"input\",\"dragstart\",\"dragenter\",\"dragover\",\"drop\",\"dragend\",%0A  \"touchstart\",\"touchend\"];%0Aconst onAny = e => {%0A  if (e.type === \"dragover\" || e.type === \"dragenter\" || e.type === \"drop\") e.preventDefault();%0A  const rec = {t: e.type, el: e.target.id || e.target.tagName, trusted: e.isTrusted};%0A  if (\"shiftKey\" in e) rec.mods = [e.ctrlKey && \"C\", e.shiftKey && \"S\", e.altKey && \"A\", e.metaKey && \"M\"].filter(Boolean).join(\"\");%0A  if (e.key !== undefined) rec.key = e.key;%0A  if (e.inputType !== undefined) { rec.inputType = e.inputType; rec.data = e.data; }%0A  if (e.buttons !== undefined && e.type.startsWith(\"mouse\")) rec.buttons = e.buttons;%0A  if (e.touches !== undefined) rec.touches = e.touches.length;%0A  if (e.dataTransfer) rec.dropEffect = e.dataTransfer.dropEffect;%0A  window.log.push(rec);%0A};%0Akinds.forEach(k => document.addEventListener(k, onAny, true));%0Alet moves = 0, heldMoves = 0;%0Adocument.addEventListener(\"mousemove\", e => { moves++; if (e.buttons) heldMoves++; }, true);%0Awindow.moveCounts = () => [moves, heldMoves];%0Alet tm = 0, tmMax = 0;%0Adocument.addEventListener(\"touchmove\", e => { tm++; tmMax = Math.max(tmMax, e.touches.length); }, true);%0Awindow.touchMoves = () => [tm, tmMax];%0A</script><p>second page</p></body></html>",
+  "events": [],
+  "moves": [
+   0,
+   0
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "go_forward no entry (expect no_history)",
+  "seconds": 0.0,
+  "error": "NoHistory: no_history: the tab has no history entry to go to",
+  "value": null,
+  "events": [],
+  "moves": [
+   0,
+   0
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "touch_pinch on desktop (expect touch_unavailable)",
+  "seconds": 0.0,
+  "error": "TouchUnavailable: touch_unavailable: pinch needs a profile with a touch screen",
+  "value": null,
+  "events": [],
+  "moves": [
+   0,
+   0
+  ],
+  "touchMoves": [
+   0,
+   0
+  ]
+ },
+ {
+  "tool": "touch_pinch scale 2",
+  "seconds": 0.4,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "touchstart",
+    "touches": 1,
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "touchstart",
+    "touches": 2,
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "pointerup",
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "touchend",
+    "touches": 1,
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "pointerup",
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "touchend",
+    "touches": 0,
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "contextmenu",
+    "trusted": true
+   }
+  ],
+  "moves": [
+   1,
+   0
+  ],
+  "touchMoves": [
+   25,
+   2
+  ]
+ },
+ {
+  "tool": "touch_rotate 90",
+  "seconds": 0.4,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "touchstart",
+    "touches": 1,
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "touchstart",
+    "touches": 2,
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "touchend",
+    "touches": 1,
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "touchend",
+    "touches": 0,
+    "trusted": true
+   }
+  ],
+  "moves": [
+   1,
+   0
+  ],
+  "touchMoves": [
+   50,
+   2
+  ]
+ },
+ {
+  "tool": "double_click_at on touch (double tap)",
+  "seconds": 0.63,
+  "error": null,
+  "value": null,
+  "events": [
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "touchstart",
+    "touches": 1,
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "pointerup",
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "touchend",
+    "touches": 0,
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "touchstart",
+    "touches": 1,
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "pointerup",
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "touchend",
+    "touches": 0,
+    "trusted": true
+   }
+  ],
+  "moves": [
+   1,
+   0
+  ],
+  "touchMoves": [
+   50,
+   2
+  ]
+ },
+ {
+  "tool": "mouse_down/up on touch",
+  "seconds": 0.36,
+  "error": null,
+  "value": "(None, None)",
+  "events": [
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "pointerdown",
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "touchstart",
+    "touches": 1,
+    "trusted": true
+   },
+   {
+    "el": "pad",
+    "mods": "",
+    "t": "touchend",
+    "touches": 0,
+    "trusted": true
+   }
+  ],
+  "moves": [
+   1,
+   0
+  ],
+  "touchMoves": [
+   61,
+   2
+  ]
+ }
+]

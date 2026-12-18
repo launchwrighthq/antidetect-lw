@@ -1,0 +1,75 @@
+Patch 0009: fonts surface
+Group: fonts (spec section 2.2)
+
+Target files (the Chromium surfaces this group owns):
+  third_party/blink/renderer/platform/fonts/font_cache.cc
+  third_party/blink/renderer/platform/fonts/win/font_cache_skia_win.cc
+  third_party/blink/renderer/platform/fonts/mac/font_cache_mac.mm
+  third_party/blink/renderer/platform/fonts/linux/font_cache_linux.cc
+  third_party/blink/renderer/modules/font_access/font_access.cc
+
+Mechanism: The renderer exposes only the device-profile font list, and reports a metric only for a font in that list, matched to the claimed OS.
+Config fields: fonts, emojiFamily, genericFonts
+Built in the tree by engine/build/integrate.py: integrate_fonts (hardware-leaks
+spec D4, D6). The renderer allowlist, the generic families, system-ui, emoji
+and Local Font Access are in platform/antidetect/font_policy.cc. The browser
+reads --antidetect-font-set in content/browser/antidetect/font_set.cc. Linux
+resolves instance families in the font service, Windows serves the set through
+the DirectWrite proxy, and macOS registers it in each renderer.
+
+This patch lands the override unit as new files under
+components/antidetect/. The one call-site edit into each target file
+above is marked IMPLEMENT in the .cc, and applied during the rebase
+onto the pinned tag, where the real surrounding lines exist.
+diff --git a/components/antidetect/surfaces/fonts_surface.h b/components/antidetect/surfaces/fonts_surface.h
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/fonts_surface.h
+@@ -0,0 +1,17 @@
++// fonts surface override (spec 2.2). It reads the device profile and returns the
++// faked value. The matching .cc wires it into the Chromium binding.
++
++#ifndef COMPONENTS_ANTIDETECT_SURFACES_FONTS_SURFACE_H_
++#define COMPONENTS_ANTIDETECT_SURFACES_FONTS_SURFACE_H_
++
++#include <string>
++#include <vector>
++
++namespace antidetect {
++
++bool FontAllowed(const std::string& family);
++std::vector<std::string> FontList();
++
++}  // namespace antidetect
++
++#endif  // COMPONENTS_ANTIDETECT_SURFACES_FONTS_SURFACE_H_
+diff --git a/components/antidetect/surfaces/fonts_surface.cc b/components/antidetect/surfaces/fonts_surface.cc
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/fonts_surface.cc
+@@ -0,0 +1,25 @@
++// fonts_surface surface override (spec 2.2). A font is visible only when the device-profile list holds it.
++
++#include "components/antidetect/surfaces/fonts_surface.h"
++
++#include "components/antidetect/device_profile.h"
++
++namespace antidetect {
++
++std::vector<std::string> FontList() {
++  return DeviceProfile::Get().GetStringList("fonts");
++}
++
++bool FontAllowed(const std::string& family) {
++  for (const std::string& name : FontList()) {
++    if (name == family) return true;
++  }
++  return false;
++}
++
++// IMPLEMENT:
++// gate FontCache::GetFontData and the platform caches (DirectWrite, CoreText,
++// fontconfig) on FontAllowed, and return FontList from the Font Access API
++// (font_access.cc), so a probe reads only the claimed font set.
++
++}  // namespace antidetect

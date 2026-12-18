@@ -1,0 +1,45 @@
+[project]
+name = "antidetect-lw"
+version = "0.9.0"
+description = "A sync Python client for the Antidetect LW core daemon HTTP API."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.27,<1",
+]
+
+[project.urls]
+Source = "https://github.com/launchwrighthq/antidetect-lw"
+
+[project.scripts]
+antidetect-lw = "antidetect_client_python.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.25,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/antidetect_client_python"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<9",
+    "ruff>=0.9,<1",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["python", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not daemon and not wheel'"
+markers = [
+    "daemon: the contract suite against a core daemon on the fake engine (needs node and pnpm)",
+    "wheel: builds the release wheel with the build script and installs it in a clean venv",
+    "scenario(id): the conformance scenario id from contracts/conformance/scenarios.json",
+]

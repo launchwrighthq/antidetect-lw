@@ -1,0 +1,451 @@
+/* The Sync screen (window-synchronizer spec 2.14). Tokens only. */
+
+.sync-screen {
+  max-width: 1440px;
+}
+
+.sync-note {
+  font: var(--type-meta);
+  color: var(--ink-2);
+}
+
+.sync-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sync-banner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sync-banner-start {
+  justify-content: flex-start;
+}
+
+/* A neutral notice: the kit banner on the sunken surface with a grey icon. */
+.sync-info .banner {
+  background: var(--sunken);
+}
+
+.sync-info .banner > svg {
+  color: var(--ink-2);
+}
+
+/* ---------- setup ---------- */
+.sync-setup {
+  display: grid;
+  grid-template-columns: minmax(0, 760px) minmax(240px, 1fr);
+  gap: 24px 48px;
+  align-items: start;
+}
+
+.sync-setup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.sync-setup-form .search-select {
+  max-width: 420px;
+}
+
+.sync-setup-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+}
+
+.sync-delay {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sync-delay .input-num {
+  width: 110px;
+}
+
+.sync-lockstep {
+  font: var(--type-meta);
+  color: var(--warn);
+}
+
+.sync-display {
+  width: 220px;
+}
+
+.sync-aside {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--sunken);
+}
+
+.sync-aside ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sync-aside li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ink-2);
+}
+
+.sync-aside li > svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.sync-followers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sync-followers-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+}
+
+.sync-followers .sync-followers-head {
+  margin-bottom: 8px;
+}
+
+.sync-picker,
+.sync-rows,
+.sync-variants {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sync-picker {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.sync-picker-row {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.3fr) minmax(120px, 1fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.sync-picker-row:first-child {
+  border-top: 0;
+}
+
+.sync-picker-row[data-disabled="true"] .sync-person {
+  color: var(--ink-3);
+}
+
+.sync-picker-row label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.sync-picker-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.sync-person {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sync-person-name {
+  font: var(--type-label-strong);
+  overflow-wrap: anywhere;
+}
+
+.sync-person-device {
+  font: var(--type-meta);
+  color: var(--ink-2);
+}
+
+.sync-picker-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sync-person .sync-picker-chips {
+  margin-top: 6px;
+}
+
+.sync-row-note {
+  font: var(--type-meta);
+  color: var(--ink-2);
+  text-align: right;
+}
+
+.sync-row-note[data-tone="danger"] {
+  color: var(--danger);
+}
+
+/* ---------- run ---------- */
+.sync-run-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.sync-run-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.sync-run-title .sync-note {
+  font: var(--type-body);
+}
+
+.sync-run {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 440px);
+  gap: 24px 32px;
+  align-items: start;
+}
+
+.sync-run-followers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.sync-rows {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.sync-row {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr) 300px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.sync-row:first-child {
+  border-top: 0;
+}
+
+.sync-row-who {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sync-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sync-row-reason {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sync-reason-problem {
+  color: var(--danger);
+}
+
+.sync-picture {
+  display: block;
+  width: 160px;
+  max-width: 320px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top left;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--sunken);
+}
+
+.sync-picture-none {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: var(--type-meta);
+  color: var(--ink-3);
+}
+
+.menu.sync-arrange {
+  left: 0;
+  right: auto;
+  min-width: 220px;
+}
+
+.menu .sync-arrange-item {
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+  justify-content: center;
+  height: auto;
+  padding: 8px 10px;
+}
+
+.sync-arrange-label {
+  font: var(--type-label-strong);
+}
+
+.sync-add .search-select {
+  width: max-content;
+  min-width: 180px;
+}
+
+.sync-add .search-select-pop {
+  right: auto;
+  min-width: 320px;
+}
+
+.sync-add-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sync-ended {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------- send text ---------- */
+.sync-send {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sync-send-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.sync-send-text {
+  height: auto;
+  min-height: 64px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.sync-variant {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sync-variant-name {
+  font: var(--type-meta);
+  color: var(--ink-2);
+}
+
+.sync-variant-text {
+  overflow-wrap: anywhere;
+}
+
+.sync-variant-result {
+  font: var(--type-meta);
+  color: var(--accent-ink);
+}
+
+.sync-variant-result[data-tone="danger"] {
+  color: var(--danger);
+}
+
+.sync-send-actions {
+  justify-content: flex-end;
+}
+
+/* The sidebar and the side panel leave the follower list under 900 px at a 1440 px window,
+   too narrow for four columns. The name and the reason then stack beside the picture. */
+@container (max-width: 900px) {
+  .sync-row {
+    grid-template-columns: 120px minmax(0, 1fr);
+    grid-template-areas: "picture who" "picture reason" "actions actions";
+    gap: 8px 16px;
+  }
+
+  .sync-row > .sync-picture {
+    grid-area: picture;
+    width: 120px;
+  }
+
+  .sync-row-who {
+    grid-area: who;
+  }
+
+  .sync-row-reason {
+    grid-area: reason;
+  }
+
+  .sync-row-actions {
+    grid-area: actions;
+  }
+}
+
+@media (max-width: 1100px) {
+  .sync-setup,
+  .sync-run {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sync-row {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+
+  .sync-row-actions {
+    grid-column: 1 / -1;
+  }
+
+  .sync-picture {
+    width: 120px;
+  }
+}

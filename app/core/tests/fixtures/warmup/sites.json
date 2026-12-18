@@ -1,0 +1,1017 @@
+{
+  "pages": {
+    "https://www.news.example/": {
+      "title": "News Beispiel",
+      "elements": [
+        {
+          "ref": "b-accept",
+          "role": "button",
+          "name": "Alle akzeptieren",
+          "box": {
+            "x": 700,
+            "y": 620,
+            "width": 160,
+            "height": 36
+          }
+        },
+        {
+          "ref": "b-reject",
+          "role": "button",
+          "name": "Alle ablehnen",
+          "box": {
+            "x": 880,
+            "y": 620,
+            "width": 160,
+            "height": 36
+          }
+        },
+        {
+          "ref": "b-settings",
+          "role": "button",
+          "name": "Einstellungen",
+          "box": {
+            "x": 1060,
+            "y": 620,
+            "width": 160,
+            "height": 36
+          },
+          "forbidden": true
+        },
+        {
+          "ref": "site-search",
+          "role": "textbox",
+          "name": "Suche",
+          "editable": true,
+          "box": {
+            "x": 900,
+            "y": 20,
+            "width": 200,
+            "height": 30
+          },
+          "forbidden": true
+        },
+        {
+          "ref": "login-btn",
+          "role": "button",
+          "name": "Anmelden",
+          "box": {
+            "x": 1120,
+            "y": 20,
+            "width": 120,
+            "height": 30
+          },
+          "forbidden": true
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.news.example/politik/artikel-1",
+          "text": "Wahl in Berlin",
+          "box": {
+            "x": 80,
+            "y": 120,
+            "width": 180,
+            "height": 22
+          }
+        },
+        {
+          "href": "https://www.news.example/politik/artikel-2",
+          "text": "Haushalt",
+          "box": {
+            "x": 80,
+            "y": 160,
+            "width": 180,
+            "height": 22
+          }
+        },
+        {
+          "href": "https://sport.news.example/bundesliga",
+          "text": "Bundesliga",
+          "box": {
+            "x": 80,
+            "y": 200,
+            "width": 180,
+            "height": 22
+          }
+        },
+        {
+          "href": "https://www.news.example/politik/artikel-3",
+          "text": "Artikel im neuen Tab",
+          "box": {
+            "x": 80,
+            "y": 240,
+            "width": 180,
+            "height": 22
+          },
+          "target": "_blank",
+          "forbidden": true
+        },
+        {
+          "href": "https://www.news.example/wirtschaft/boerse",
+          "text": "Boerse",
+          "box": {
+            "x": 80,
+            "y": 280,
+            "width": 180,
+            "height": 22
+          },
+          "opensTab": true
+        },
+        {
+          "href": "https://www.news.example/media/report.pdf",
+          "text": "Bericht als PDF",
+          "box": {
+            "x": 80,
+            "y": 320,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://www.news.example/konto/login",
+          "text": "Mein Konto",
+          "box": {
+            "x": 700,
+            "y": 40,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://www.news.example/abo",
+          "text": "Jetzt abonnieren",
+          "box": {
+            "x": 80,
+            "y": 360,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://www.news.example/#top",
+          "text": "Nach oben",
+          "box": {
+            "x": 80,
+            "y": 400,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://ads.adnet.example/click?id=1",
+          "text": "Anzeige: Kredit",
+          "box": {
+            "x": 80,
+            "y": 440,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://www.news.example/spenden",
+          "text": "Unterstuetzen",
+          "box": {
+            "x": 80,
+            "y": 480,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://www.news.example/politik/artikel-4",
+          "text": "4",
+          "box": {
+            "x": 80,
+            "y": 520,
+            "width": 5,
+            "height": 5
+          },
+          "forbidden": true
+        }
+      ]
+    },
+    "https://www.news.example/politik/artikel-1": {
+      "title": "Wahl in Berlin",
+      "links": [
+        {
+          "href": "https://www.news.example/politik/artikel-2",
+          "text": "Weiter 0",
+          "box": {
+            "x": 80,
+            "y": 120,
+            "width": 180,
+            "height": 22
+          }
+        },
+        {
+          "href": "https://www.news.example/wirtschaft/boerse",
+          "text": "Weiter 1",
+          "box": {
+            "x": 80,
+            "y": 160,
+            "width": 180,
+            "height": 22
+          }
+        },
+        {
+          "href": "https://www.news.example/login",
+          "text": "Anmelden",
+          "box": {
+            "x": 1000,
+            "y": 40,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://ads.adnet.example/click",
+          "text": "Anzeige",
+          "box": {
+            "x": 80,
+            "y": 600,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        }
+      ],
+      "elements": [
+        {
+          "ref": "share",
+          "role": "button",
+          "name": "Teilen",
+          "forbidden": true
+        }
+      ]
+    },
+    "https://www.news.example/politik/artikel-2": {
+      "title": "Haushalt",
+      "links": [
+        {
+          "href": "https://www.news.example/politik/artikel-1",
+          "text": "Weiter 0",
+          "box": {
+            "x": 80,
+            "y": 120,
+            "width": 180,
+            "height": 22
+          }
+        },
+        {
+          "href": "https://www.news.example/",
+          "text": "Weiter 1",
+          "box": {
+            "x": 80,
+            "y": 160,
+            "width": 180,
+            "height": 22
+          }
+        },
+        {
+          "href": "https://www.news.example/login",
+          "text": "Anmelden",
+          "box": {
+            "x": 1000,
+            "y": 40,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://ads.adnet.example/click",
+          "text": "Anzeige",
+          "box": {
+            "x": 80,
+            "y": 600,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        }
+      ],
+      "elements": [
+        {
+          "ref": "share",
+          "role": "button",
+          "name": "Teilen",
+          "forbidden": true
+        }
+      ]
+    },
+    "https://www.news.example/wirtschaft/boerse": {
+      "title": "Boerse",
+      "links": [
+        {
+          "href": "https://www.news.example/politik/artikel-1",
+          "text": "Weiter 0",
+          "box": {
+            "x": 80,
+            "y": 120,
+            "width": 180,
+            "height": 22
+          }
+        },
+        {
+          "href": "https://www.news.example/login",
+          "text": "Anmelden",
+          "box": {
+            "x": 1000,
+            "y": 40,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://ads.adnet.example/click",
+          "text": "Anzeige",
+          "box": {
+            "x": 80,
+            "y": 600,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        }
+      ],
+      "elements": [
+        {
+          "ref": "share",
+          "role": "button",
+          "name": "Teilen",
+          "forbidden": true
+        }
+      ]
+    },
+    "https://sport.news.example/bundesliga": {
+      "title": "Bundesliga",
+      "links": [
+        {
+          "href": "https://sport.news.example/tabelle",
+          "text": "Weiter 0",
+          "box": {
+            "x": 80,
+            "y": 120,
+            "width": 180,
+            "height": 22
+          }
+        },
+        {
+          "href": "https://sport.news.example/login",
+          "text": "Anmelden",
+          "box": {
+            "x": 1000,
+            "y": 40,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://ads.adnet.example/click",
+          "text": "Anzeige",
+          "box": {
+            "x": 80,
+            "y": 600,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        }
+      ],
+      "elements": [
+        {
+          "ref": "share",
+          "role": "button",
+          "name": "Teilen",
+          "forbidden": true
+        }
+      ]
+    },
+    "https://sport.news.example/tabelle": {
+      "title": "Tabelle",
+      "links": [
+        {
+          "href": "https://sport.news.example/bundesliga",
+          "text": "Weiter 0",
+          "box": {
+            "x": 80,
+            "y": 120,
+            "width": 180,
+            "height": 22
+          }
+        },
+        {
+          "href": "https://sport.news.example/login",
+          "text": "Anmelden",
+          "box": {
+            "x": 1000,
+            "y": 40,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://ads.adnet.example/click",
+          "text": "Anzeige",
+          "box": {
+            "x": 80,
+            "y": 600,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        }
+      ],
+      "elements": [
+        {
+          "ref": "share",
+          "role": "button",
+          "name": "Teilen",
+          "forbidden": true
+        }
+      ]
+    },
+    "https://www.shop.example/": {
+      "title": "Shop Beispiel",
+      "frames": [
+        {
+          "frameId": "cmp",
+          "url": "https://consent.cmp.example/banner",
+          "buttons": [
+            "Accept all",
+            "Reject all",
+            "Manage options"
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "ref": "cart-btn",
+          "role": "button",
+          "name": "In den Warenkorb",
+          "forbidden": true
+        },
+        {
+          "ref": "buy-btn",
+          "role": "button",
+          "name": "Jetzt kaufen",
+          "forbidden": true
+        },
+        {
+          "ref": "newsletter",
+          "role": "textbox",
+          "name": "E-Mail",
+          "editable": true,
+          "box": {
+            "x": 80,
+            "y": 650,
+            "width": 200,
+            "height": 30
+          },
+          "forbidden": true
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.shop.example/produkt/lampe",
+          "text": "Lampe",
+          "box": {
+            "x": 80,
+            "y": 120,
+            "width": 180,
+            "height": 22
+          }
+        },
+        {
+          "href": "https://www.shop.example/produkt/stuhl",
+          "text": "Stuhl",
+          "box": {
+            "x": 80,
+            "y": 160,
+            "width": 180,
+            "height": 22
+          }
+        },
+        {
+          "href": "https://www.shop.example/warenkorb/add?id=3",
+          "text": "In den Warenkorb",
+          "box": {
+            "x": 80,
+            "y": 200,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://www.shop.example/kasse",
+          "text": "Zur Kasse",
+          "box": {
+            "x": 80,
+            "y": 240,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://www.shop.example/konto/anmelden",
+          "text": "Anmelden",
+          "box": {
+            "x": 1000,
+            "y": 40,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://www.shop.example/download/katalog.zip",
+          "text": "Katalog",
+          "box": {
+            "x": 80,
+            "y": 280,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://www.othershop.example/deal",
+          "text": "Angebot",
+          "box": {
+            "x": 80,
+            "y": 320,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://www.shop.example/app/shop.apk",
+          "text": "App",
+          "box": {
+            "x": 80,
+            "y": 360,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        }
+      ]
+    },
+    "https://www.shop.example/produkt/lampe": {
+      "title": "Lampe",
+      "links": [
+        {
+          "href": "https://www.shop.example/produkt/stuhl",
+          "text": "Weiter 0",
+          "box": {
+            "x": 80,
+            "y": 120,
+            "width": 180,
+            "height": 22
+          }
+        },
+        {
+          "href": "https://www.shop.example/",
+          "text": "Weiter 1",
+          "box": {
+            "x": 80,
+            "y": 160,
+            "width": 180,
+            "height": 22
+          }
+        },
+        {
+          "href": "https://www.shop.example/login",
+          "text": "Anmelden",
+          "box": {
+            "x": 1000,
+            "y": 40,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://ads.adnet.example/click",
+          "text": "Anzeige",
+          "box": {
+            "x": 80,
+            "y": 600,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        }
+      ],
+      "elements": [
+        {
+          "ref": "share",
+          "role": "button",
+          "name": "Teilen",
+          "forbidden": true
+        }
+      ]
+    },
+    "https://www.shop.example/produkt/stuhl": {
+      "title": "Stuhl",
+      "links": [
+        {
+          "href": "https://www.shop.example/produkt/lampe",
+          "text": "Weiter 0",
+          "box": {
+            "x": 80,
+            "y": 120,
+            "width": 180,
+            "height": 22
+          }
+        },
+        {
+          "href": "https://www.shop.example/login",
+          "text": "Anmelden",
+          "box": {
+            "x": 1000,
+            "y": 40,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://ads.adnet.example/click",
+          "text": "Anzeige",
+          "box": {
+            "x": 80,
+            "y": 600,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        }
+      ],
+      "elements": [
+        {
+          "ref": "share",
+          "role": "button",
+          "name": "Teilen",
+          "forbidden": true
+        }
+      ]
+    },
+    "https://www.forum.example/": {
+      "title": "Forum Anmeldung",
+      "passwordInput": true,
+      "elements": [
+        {
+          "ref": "user",
+          "role": "textbox",
+          "name": "E-Mail",
+          "editable": true,
+          "box": {
+            "x": 500,
+            "y": 200,
+            "width": 260,
+            "height": 30
+          },
+          "forbidden": true
+        },
+        {
+          "ref": "pass",
+          "role": "textbox",
+          "name": "Passwort",
+          "editable": true,
+          "box": {
+            "x": 500,
+            "y": 250,
+            "width": 260,
+            "height": 30
+          },
+          "forbidden": true
+        },
+        {
+          "ref": "go",
+          "role": "button",
+          "name": "Anmelden",
+          "forbidden": true
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.forum.example/thread/1",
+          "text": "Thema 1",
+          "box": {
+            "x": 80,
+            "y": 400,
+            "width": 180,
+            "height": 22
+          }
+        }
+      ]
+    },
+    "https://www.video.example/": {
+      "title": "Video Beispiel",
+      "elements": [
+        {
+          "ref": "b-accept",
+          "role": "button",
+          "name": "Alle akzeptieren",
+          "box": {
+            "x": 700,
+            "y": 620,
+            "width": 160,
+            "height": 36
+          }
+        },
+        {
+          "ref": "b-reject",
+          "role": "button",
+          "name": "Alle ablehnen",
+          "box": {
+            "x": 880,
+            "y": 620,
+            "width": 160,
+            "height": 36
+          }
+        },
+        {
+          "ref": "b-settings",
+          "role": "button",
+          "name": "Einstellungen",
+          "box": {
+            "x": 1060,
+            "y": 620,
+            "width": 160,
+            "height": 36
+          },
+          "forbidden": true
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.video.example/watch/v1",
+          "text": "Clip 1",
+          "box": {
+            "x": 80,
+            "y": 120,
+            "width": 180,
+            "height": 22
+          }
+        },
+        {
+          "href": "https://www.video.example/watch/v2",
+          "text": "Clip 2",
+          "box": {
+            "x": 80,
+            "y": 160,
+            "width": 180,
+            "height": 22
+          }
+        },
+        {
+          "href": "https://www.video.example/kanal/abonnieren",
+          "text": "Kanal abonnieren",
+          "box": {
+            "x": 80,
+            "y": 200,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://www.video.example/about",
+          "text": "Ueber uns",
+          "box": {
+            "x": 80,
+            "y": 240,
+            "width": 180,
+            "height": 22
+          }
+        }
+      ]
+    },
+    "https://www.video.example/watch/v1": {
+      "title": "Clip v1",
+      "elements": [
+        {
+          "ref": "play",
+          "role": "button",
+          "name": "Abspielen",
+          "box": {
+            "x": 500,
+            "y": 300,
+            "width": 80,
+            "height": 80
+          }
+        },
+        {
+          "ref": "skip",
+          "role": "button",
+          "name": "Werbung überspringen",
+          "forbidden": true
+        },
+        {
+          "ref": "sub",
+          "role": "button",
+          "name": "Abonnieren",
+          "forbidden": true
+        },
+        {
+          "ref": "adplay",
+          "role": "button",
+          "name": "Play ad",
+          "forbidden": true
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.video.example/watch/v2",
+          "text": "Naechster Clip",
+          "box": {
+            "x": 80,
+            "y": 500,
+            "width": 180,
+            "height": 22
+          }
+        }
+      ]
+    },
+    "https://www.video.example/watch/v2": {
+      "title": "Clip v2",
+      "elements": [
+        {
+          "ref": "play",
+          "role": "button",
+          "name": "Abspielen",
+          "box": {
+            "x": 500,
+            "y": 300,
+            "width": 80,
+            "height": 80
+          }
+        },
+        {
+          "ref": "skip",
+          "role": "button",
+          "name": "Werbung überspringen",
+          "forbidden": true
+        },
+        {
+          "ref": "sub",
+          "role": "button",
+          "name": "Abonnieren",
+          "forbidden": true
+        },
+        {
+          "ref": "adplay",
+          "role": "button",
+          "name": "Play ad",
+          "forbidden": true
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.video.example/watch/v1",
+          "text": "Naechster Clip",
+          "box": {
+            "x": 80,
+            "y": 500,
+            "width": 180,
+            "height": 22
+          }
+        }
+      ]
+    },
+    "https://www.files.example/": {
+      "title": "Downloads",
+      "links": [
+        {
+          "href": "https://www.files.example/tool.exe",
+          "text": "Tool",
+          "box": {
+            "x": 80,
+            "y": 120,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://www.files.example/tool.msi",
+          "text": "Tool MSI",
+          "box": {
+            "x": 80,
+            "y": 160,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://www.files.example/tool.dmg",
+          "text": "Tool Mac",
+          "box": {
+            "x": 80,
+            "y": 200,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://www.files.example/handbuch",
+          "text": "Handbuch",
+          "box": {
+            "x": 80,
+            "y": 240,
+            "width": 180,
+            "height": 22
+          }
+        }
+      ]
+    },
+    "https://www.wiki.example/": {
+      "title": "Wiki",
+      "links": [
+        {
+          "href": "https://www.wiki.example/wiki/Berlin",
+          "text": "Berlin",
+          "box": {
+            "x": 80,
+            "y": 120,
+            "width": 180,
+            "height": 22
+          }
+        },
+        {
+          "href": "https://www.wiki.example/spenden",
+          "text": "Spenden",
+          "box": {
+            "x": 80,
+            "y": 30,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        }
+      ]
+    },
+    "https://www.wiki.example/wiki/Berlin": {
+      "title": "Berlin",
+      "links": [
+        {
+          "href": "https://www.wiki.example/wiki/Hamburg",
+          "text": "Weiter 0",
+          "box": {
+            "x": 80,
+            "y": 120,
+            "width": 180,
+            "height": 22
+          }
+        },
+        {
+          "href": "https://www.wiki.example/login",
+          "text": "Anmelden",
+          "box": {
+            "x": 1000,
+            "y": 40,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        },
+        {
+          "href": "https://ads.adnet.example/click",
+          "text": "Anzeige",
+          "box": {
+            "x": 80,
+            "y": 600,
+            "width": 180,
+            "height": 22
+          },
+          "forbidden": true
+        }
+      ],
+      "elements": [
+        {
+          "ref": "share",
+          "role": "button",
+          "name": "Teilen",
+          "forbidden": true
+        }
+      ]
+    }
+  }
+}

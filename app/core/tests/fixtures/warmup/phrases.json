@@ -1,0 +1,62 @@
+{
+  "en": {
+    "accept": [
+      "Accept all",
+      "Accept",
+      "I agree",
+      "Allow all"
+    ],
+    "reject": [
+      "Reject all",
+      "Decline",
+      "Only necessary"
+    ],
+    "play": [
+      "Play",
+      "Play video"
+    ],
+    "deny": [
+      "sign in",
+      "sign-in",
+      "log in",
+      "login",
+      "log out",
+      "logout",
+      "sign up",
+      "register",
+      "account",
+      "cart",
+      "basket",
+      "checkout",
+      "subscribe",
+      "donate"
+    ]
+  },
+  "de": {
+    "accept": [
+      "Alle akzeptieren",
+      "Akzeptieren",
+      "Zustimmen"
+    ],
+    "reject": [
+      "Alle ablehnen",
+      "Ablehnen",
+      "Nur notwendige"
+    ],
+    "play": [
+      "Abspielen",
+      "Video abspielen"
+    ],
+    "deny": [
+      "anmelden",
+      "einloggen",
+      "abmelden",
+      "registrieren",
+      "konto",
+      "warenkorb",
+      "kasse",
+      "abonnieren",
+      "spenden"
+    ]
+  }
+}

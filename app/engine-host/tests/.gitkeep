@@ -1,0 +1,2 @@
+# The engine-host subsystem tests land here. They drive the reference fake
+# engine over its socket.

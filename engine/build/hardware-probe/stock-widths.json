@@ -1,0 +1,30 @@
+{
+ "windows-": {
+  "Franklin Gothic Medium": {
+   "file": "framd.ttf",
+   "sha256": "bac844bd41f847cf138737026d41c983387a1065535c32e78aa22c48708b52ad",
+   "referenceDrew": "a Franklin Gothic face that a stock Windows 11 does not ship",
+   "widths": [651.3046875, 1197.140625]
+  }
+ },
+ "macos-": {
+  "PingFang HK": {
+   "file": "PingFang.ttc",
+   "sha256": "6bccdb1a967b2ae7e856927eb559591b2ce05656b0d4ad2764b9c9429f12c0b7",
+   "referenceDrew": "PingFangUI.ttc (macOS 26, hvgl outlines)",
+   "widths": [650.784, 1297.872]
+  },
+  "PingFang SC": {
+   "file": "PingFang.ttc",
+   "sha256": "6bccdb1a967b2ae7e856927eb559591b2ce05656b0d4ad2764b9c9429f12c0b7",
+   "referenceDrew": "PingFangUI.ttc (macOS 26, hvgl outlines)",
+   "widths": [650.784, 1297.872]
+  },
+  "PingFang TC": {
+   "file": "PingFang.ttc",
+   "sha256": "6bccdb1a967b2ae7e856927eb559591b2ce05656b0d4ad2764b9c9429f12c0b7",
+   "referenceDrew": "PingFangUI.ttc (macOS 26, hvgl outlines)",
+   "widths": [650.784, 1297.872]
+  }
+ }
+}

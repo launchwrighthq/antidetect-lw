@@ -1,0 +1,38 @@
+# The publish-audit gate reads this file. Each workflow below checks the publish-audit commit
+# status in the first step of each publish job, with tools/check-publish-audit.sh.
+agent_read = true
+publish_workflows = [
+  ".github/workflows/app-build.yml",
+  ".github/workflows/clients-release.yml",
+  ".github/workflows/core-bundle.yml",
+  ".github/workflows/engine-build.yml",
+  ".github/workflows/fonts-release.yml",
+  ".github/workflows/images.yml",
+]
+# Facts the owner made public on purpose. The reader prompt states them.
+accepted = [
+  "The repository owner launchwrighthq is public: its name, the com.launchwright identifiers and the ghcr.io/launchwrighthq images.",
+  "The agent harness of the owner is public: its ah and lw commands, the lw-gap markers and the devbox name.",
+  "The old product name Antidetect VP is public, with the avp_ token prefix and the .antidetect-vp data folder.",
+  "The device catalog under packages/device-catalog publishes measured hardware and its sources on purpose.",
+  "The device catalog keeps all of its research on purpose: the captures of the machines it measured under packages/device-catalog/research, their voice lists and language packs (the two voices of a Russian language pack), the en-GB system language of the measured Mac, the Ubuntu-based distribution of the measured Linux laptop, and the source fields that name them.",
+  "The MetaMask wallet in the extension-automation screenshots is a local test wallet with no funds.",
+  "A test host named by role, such as windows-desktop, or by hardware class, such as a host with an Intel and an NVIDIA GPU, names no machine.",
+  "The engine bakes in the Google API key of engine/args/google-api-key on purpose.",
+  "The catalog devices, such as dell-xps-15-9530-win11 and macbook-pro-14-m3-2023-macos15, are public presets. Their configs and their readings from live test sites under engine/build/hardware-probe/results and tools/leak-test name no operator machine.",
+  "A reading that gives only counts or limits, such as WebGL extension counts or MAX_TEXTURE_SIZE, names no machine.",
+  "Spec text that names a test host by role, such as a Windows host, a KDE Plasma host, a GNOME machine, a remote desktop session or a 144 Hz monitor, names no machine.",
+  "Branch names, CI run numbers and commit hashes of this repository are public.",
+  "The proxy providers IPRoyal, Webshare and DataImpulse and the captcha services that the app supports are products. Naming one names no account.",
+  "Profile names, group names, shop names, customer rows and domains under .example in the spec boards are invented samples. antidetect.lw is a placeholder domain for schema ids.",
+]
+# Binaries that no reader can see: the fonts, the icon files and an encrypted test archive whose
+# test checks its content. They pass without a read.
+opaque_paths = [
+  "app/profiles/tests/fixtures/format2-passphrase.adprofile",
+  "app/ui/src/fonts/*.woff2",
+  "app/shell/src-tauri/icons/*.ico",
+  "app/shell/src-tauri/icons/*.icns",
+  "engine/branding/**/*.ico",
+  "engine/branding/**/*.icns",
+]

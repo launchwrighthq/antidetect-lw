@@ -1,0 +1,175 @@
+name: engine-release-watch
+
+# Release routine of docs/specs/2026-11-22-engine-version-updates.md section 2.3.
+# A scheduled run does nothing unless the repository variable ENGINE_RELEASE_SCHEDULE is
+# on (amendment A2); a manual run always works.
+# Daily: detect a new Chrome stable version, open its branch and issue, run the apply check,
+# report it in the issue and dispatch one engine build. A push to an engine-release branch
+# reruns the apply check, the report and the build. No step merges, pushes to main, or
+# closes the issue of its own version.
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - 'engine-release/**'
+
+concurrency:
+  group: engine-release-watch
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  detect:
+    if: github.event_name != 'schedule' || vars.ENGINE_RELEASE_SCHEDULE == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      version: ${{ steps.watch.outputs.version }}
+    env:
+      GIT_AUTHOR_NAME: github-actions[bot]
+      GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+      GIT_COMMITTER_NAME: github-actions[bot]
+      GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Detect
+        if: github.event_name != 'push'
+        run: python3 engine/build/release_watch.py plan
+
+      - name: Branch and issue
+        id: watch
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = push ]; then
+            python3 engine/build/release_watch.py watch --version "${GITHUB_REF_NAME#engine-release/}"
+          else
+            python3 engine/build/release_watch.py watch
+          fi
+
+  apply-check:
+    needs: detect
+    if: needs.detect.outputs.version != ''
+    runs-on: ubicloud-standard-30
+    timeout-minutes: 120
+    outputs:
+      result: ${{ steps.apply.outputs.result }}
+      commit: ${{ steps.apply.outputs.commit }}
+    env:
+      ANTIDETECT_TARGET: linux-x64
+    steps:
+      - name: Checkout the release branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.sha || format('engine-release/{0}', needs.detect.outputs.version) }}
+
+      # Outside the repo checkout, as in engine-build.yml.
+      - name: Work paths outside the checkout
+        run: |
+          echo "CHROMIUM_SRC=$HOME/chromium/src" >> "$GITHUB_ENV"
+          echo "DEPOT_TOOLS_DIR=$HOME/depot_tools" >> "$GITHUB_ENV"
+
+      - name: Base packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git curl python3 python3-venv lsb-release file
+
+      - name: Git identity for gclient
+        run: |
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+
+      - name: Fetch depot_tools
+        run: bash engine/build/fetch-depot-tools.sh
+
+      - name: Put depot_tools on PATH
+        run: echo "$DEPOT_TOOLS_DIR" >> "$GITHUB_PATH"
+
+      - name: Shallow sync of the tag
+        env:
+          GCLIENT_JOBS: "4"
+          SHALLOW: "1"
+        run: |
+          ok=0
+          for attempt in 1 2 3; do
+            echo "sync attempt $attempt of 3"
+            if bash engine/build/sync-chromium.sh; then
+              ok=1
+              break
+            fi
+            sleep 60
+          done
+          test "$ok" = 1
+
+      - name: Install Chromium build deps
+        run: sudo "$CHROMIUM_SRC/build/install-build-deps.sh" --no-prompt
+
+      - name: Apply check
+        id: apply
+        run: |
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          rm -f rebase-report.json
+          result=pass
+          bash engine/build/apply-series.sh --report rebase-report.json || result=fail
+          python3 engine/build/integrate.py --report rebase-report.json || result=fail
+          if [ "$result" = pass ]; then
+            { python3 engine/build/brand.py --check && bash engine/build/gn-gen.sh linux-x64; } \
+              > apply-check.log 2>&1 || result=fail
+            cat apply-check.log
+          fi
+          test -f rebase-report.json || echo '[]' > rebase-report.json
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rebase-report
+          path: |
+            rebase-report.json
+            apply-check.log
+          if-no-files-found: warn
+          retention-days: 30
+
+  report-and-build:
+    needs: [detect, apply-check]
+    if: always() && needs.detect.outputs.version != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download the report
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: rebase-report
+
+      - name: Report in the issue and dispatch the build
+        env:
+          VERSION: ${{ needs.detect.outputs.version }}
+          APPLY_RESULT: ${{ needs.apply-check.outputs.result }}
+          APPLY_COMMIT: ${{ needs.apply-check.outputs.commit }}
+        run: |
+          args=(--version "$VERSION")
+          if [ -f rebase-report.json ]; then args+=(--report rebase-report.json); fi
+          if [ "$APPLY_RESULT" = pass ]; then
+            args+=(--apply-check pass --commit "$APPLY_COMMIT")
+          else
+            args+=(--apply-check fail)
+            if [ -f apply-check.log ]; then args+=(--compile-log apply-check.log); fi
+          fi
+          python3 engine/build/release_watch.py watch "${args[@]}"

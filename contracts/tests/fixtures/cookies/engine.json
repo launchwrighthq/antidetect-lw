@@ -1,0 +1,20 @@
+[
+  { "name": "auth", "value": "t1", "domain": "shop.example.de", "path": "/", "expires": -1, "httpOnly": true, "secure": true, "sameSite": "Strict" },
+  {
+    "name": "lang",
+    "value": "de",
+    "domain": ".example.de",
+    "path": "/",
+    "expires": 1999999999,
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "Lax",
+    "size": 6,
+    "priority": "Medium",
+    "sameParty": false,
+    "sourceScheme": "Secure",
+    "sourcePort": 443,
+    "partitionKey": "https://example.de"
+  },
+  { "name": "viaUrl", "value": "u", "url": "https://api.example.com/v1/", "expires": 1999999999, "sameSite": "none" }
+]

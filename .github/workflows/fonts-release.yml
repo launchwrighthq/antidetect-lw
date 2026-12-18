@@ -1,0 +1,112 @@
+name: fonts-release
+
+# Publishes the font store as the release fonts-<STORE_COMMIT> (public open-source spec 2.5, D6).
+# It unpacks the fonts commit that engine/fonts/STORE_COMMIT pins, packs it with
+# tools/font-store.py release-pack into parts under 2 GB, checks a full round trip, and uploads
+# the parts, fonts-<commit>.json and SHA256SUMS. The input source names the git URL that holds the
+# commit, and the optional secret FONTS_SOURCE_TOKEN reads it when that URL needs a token. Only a
+# manual run starts it, so a fork never sees the secret.
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Git URL of the repository that holds the fonts commit. Empty uses this repository.
+        type: string
+        default: ""
+      replace:
+        description: Upload again when the release already holds SHA256SUMS.
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  statuses: read
+
+concurrency:
+  group: fonts-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE: ${{ inputs.source }}
+      REPLACE: ${{ inputs.replace }}
+    steps:
+      - name: Check the publish-audit status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          gh api -H "Accept: application/vnd.github.raw+json" "repos/$REPO/contents/tools/check-publish-audit.sh?ref=$SHA" \
+            > "$RUNNER_TEMP/check-publish-audit.sh"
+          bash "$RUNNER_TEMP/check-publish-audit.sh" "$REPO" "$SHA"
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Plan
+        id: plan
+        run: |
+          commit=$(tr -d '[:space:]' < engine/fonts/STORE_COMMIT)
+          if ! [[ "$commit" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::engine/fonts/STORE_COMMIT holds '$commit', not a full commit id"
+            exit 1
+          fi
+          tag="fonts-$commit"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          done=false
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx SHA256SUMS; then
+            if [ "$REPLACE" != "true" ]; then done=true; fi
+          fi
+          echo "done=$done" >> "$GITHUB_OUTPUT"
+          echo "fonts-release: $tag, already released: $done" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Free disk space
+        if: steps.plan.outputs.done == 'false'
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          df -h .
+
+      - name: Unpack the fonts commit
+        if: steps.plan.outputs.done == 'false'
+        env:
+          FETCH_TOKEN: ${{ secrets.FONTS_SOURCE_TOKEN || github.token }}
+          COMMIT: ${{ steps.plan.outputs.commit }}
+        run: |
+          git config --global url."https://x-access-token:${FETCH_TOKEN}@github.com/".insteadOf "https://github.com/"
+          python3 tools/font-store.py unpack "$COMMIT" "$RUNNER_TEMP/store" --remote "${SOURCE:-origin}"
+          du -sh "$RUNNER_TEMP/store"
+
+      - name: Pack the release parts
+        if: steps.plan.outputs.done == 'false'
+        env:
+          TAG: ${{ steps.plan.outputs.tag }}
+        run: |
+          python3 tools/font-store.py release-pack "$RUNNER_TEMP/store" "$RUNNER_TEMP/parts" --name "$TAG"
+          ls -la "$RUNNER_TEMP/parts"
+          cat "$RUNNER_TEMP/parts/SHA256SUMS"
+
+      - name: Check the round trip
+        if: steps.plan.outputs.done == 'false'
+        env:
+          TAG: ${{ steps.plan.outputs.tag }}
+        run: |
+          python3 tools/font-store.py release-unpack "$RUNNER_TEMP/parts" "$RUNNER_TEMP/check" --name "$TAG"
+          diff -r -q "$RUNNER_TEMP/store" "$RUNNER_TEMP/check"
+          rm -rf "$RUNNER_TEMP/check"
+
+      - name: Upload to the release
+        if: steps.plan.outputs.done == 'false'
+        env:
+          TAG: ${{ steps.plan.outputs.tag }}
+        run: |
+          python3 tools/font-store.py release-upload "$RUNNER_TEMP/parts" "$TAG" --name "$TAG" --repo "$GITHUB_REPOSITORY"
+          echo "uploaded $(wc -l < "$RUNNER_TEMP/parts/SHA256SUMS") files to $TAG" >> "$GITHUB_STEP_SUMMARY"

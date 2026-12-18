@@ -1,0 +1,160 @@
+{
+ "rows": [
+  {
+   "name": "User Agent",
+   "state": "failed",
+   "value": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.0.0 Safari/537.36"
+  },
+  {
+   "name": "WebDriver",
+   "state": "passed",
+   "value": "missing (passed)"
+  },
+  {
+   "name": "WebDriver Advanced",
+   "state": "passed",
+   "value": "passed"
+  },
+  {
+   "name": "Chrome",
+   "state": "passed",
+   "value": "present (passed)"
+  },
+  {
+   "name": "Permissions",
+   "state": "passed",
+   "value": "prompt"
+  },
+  {
+   "name": "Plugins Length",
+   "state": "passed",
+   "value": "5"
+  },
+  {
+   "name": "Plugins is of type PluginArray",
+   "state": "passed",
+   "value": "passed"
+  },
+  {
+   "name": "Languages",
+   "state": "passed",
+   "value": "en-US,en"
+  },
+  {
+   "name": "WebGL Vendor",
+   "state": "failed",
+   "value": "Canvas has no webgl context"
+  },
+  {
+   "name": "WebGL Renderer",
+   "state": "failed",
+   "value": "Canvas has no webgl context"
+  },
+  {
+   "name": "Broken Image Dimensions",
+   "state": "passed",
+   "value": "16x16"
+  },
+  {
+   "name": "PHANTOM_UA",
+   "state": "passed",
+   "value": "ok"
+  },
+  {
+   "name": "PHANTOM_PROPERTIES",
+   "state": "passed",
+   "value": "ok"
+  },
+  {
+   "name": "PHANTOM_ETSL",
+   "state": "passed",
+   "value": "ok"
+  },
+  {
+   "name": "PHANTOM_LANGUAGE",
+   "state": "passed",
+   "value": "ok"
+  },
+  {
+   "name": "PHANTOM_WEBSOCKET",
+   "state": "passed",
+   "value": "ok"
+  },
+  {
+   "name": "MQ_SCREEN",
+   "state": "passed",
+   "value": "ok"
+  },
+  {
+   "name": "PHANTOM_OVERFLOW",
+   "state": "passed",
+   "value": "ok"
+  },
+  {
+   "name": "PHANTOM_WINDOW_HEIGHT",
+   "state": "passed",
+   "value": "ok"
+  },
+  {
+   "name": "HEADCHR_UA",
+   "state": "failed",
+   "value": "FAIL"
+  },
+  {
+   "name": "HEADCHR_CHROME_OBJ",
+   "state": "passed",
+   "value": "ok"
+  },
+  {
+   "name": "HEADCHR_PERMISSIONS",
+   "state": "passed",
+   "value": "ok"
+  },
+  {
+   "name": "HEADCHR_PLUGINS",
+   "state": "passed",
+   "value": "ok"
+  },
+  {
+   "name": "HEADCHR_IFRAME",
+   "state": "passed",
+   "value": "ok"
+  },
+  {
+   "name": "CHR_DEBUG_TOOLS",
+   "state": "passed",
+   "value": "ok"
+  },
+  {
+   "name": "SELENIUM_DRIVER",
+   "state": "passed",
+   "value": "ok"
+  },
+  {
+   "name": "CHR_BATTERY",
+   "state": "passed",
+   "value": "ok"
+  },
+  {
+   "name": "CHR_MEMORY",
+   "state": "failed",
+   "value": "FAIL"
+  },
+  {
+   "name": "TRANSPARENT_PIXEL",
+   "state": "passed",
+   "value": "ok"
+  },
+  {
+   "name": "SEQUENTUM",
+   "state": "passed",
+   "value": "ok"
+  },
+  {
+   "name": "VIDEO_CODECS",
+   "state": "passed",
+   "value": "ok"
+  }
+ ],
+ "fpScannerRows": 20
+}

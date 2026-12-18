@@ -1,0 +1,164 @@
+{
+  "turnstile": {
+    "frames": [
+      { "frameId": "main", "url": "https://shop.example/login", "html": "turnstile.html" },
+      { "frameId": "ts", "parentFrameId": "main", "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/if/ov2/av0/rcv/fx1ab/1x00000000000000000000AA/light/fbE/new/normal/auto/", "box": { "x": 20, "y": 300, "width": 300, "height": 65 } }
+    ]
+  },
+  "turnstile-explicit": {
+    "frames": [
+      { "frameId": "main", "url": "https://shop.example/contact", "html": "turnstile-explicit.html" },
+      { "frameId": "ts", "parentFrameId": "main", "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/if/ov2/av0/rcv/fx1ab/1x00000000000000000000AA/light/fbE/new/normal/auto/", "box": { "x": 20, "y": 120, "width": 300, "height": 65 } }
+    ]
+  },
+  "turnstile-two": {
+    "frames": [
+      { "frameId": "main", "url": "https://shop.example/two", "html": "turnstile-two.html" },
+      { "frameId": "ts-b", "parentFrameId": "main", "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/if/ov2/av0/rcv/fx1ab/2x00000000000000000000AB/light/fbE/new/normal/auto/", "box": { "x": 20, "y": 100, "width": 300, "height": 65 } },
+      { "frameId": "ts-a", "parentFrameId": "main", "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/if/ov2/av0/rcv/fx1ab/1x00000000000000000000AA/light/fbE/new/normal/auto/", "box": { "x": 20, "y": 200, "width": 300, "height": 65 } }
+    ]
+  },
+  "turnstile-embed": {
+    "frames": [
+      { "frameId": "main", "url": "https://news.example/", "html": "turnstile-embed-outer.html" },
+      { "frameId": "embed", "parentFrameId": "main", "url": "https://forms.example/embed", "html": "turnstile-embed-inner.html", "box": { "x": 100, "y": 400, "width": 400, "height": 200 } },
+      { "frameId": "ts", "parentFrameId": "embed", "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/if/ov2/av0/rcv/fx1ab/1x00000000000000000000AA/light/fbE/new/normal/auto/", "box": { "x": 110, "y": 420, "width": 300, "height": 65 } }
+    ]
+  },
+  "turnstile-hidden": {
+    "frames": [
+      { "frameId": "main", "url": "https://shop.example/login", "html": "turnstile.html" },
+      { "frameId": "ts", "parentFrameId": "main", "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/if/ov2/av0/rcv/fx1ab/1x00000000000000000000AA/light/fbE/new/normal/auto/", "visible": false }
+    ]
+  },
+  "turnstile-shadow": {
+    "frames": [
+      { "frameId": "main", "url": "https://shop.example/login", "html": "turnstile.html" },
+      { "frameId": "ts", "parentFrameId": "main", "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/if/ov2/av0/rcv/fx1ab/1x00000000000000000000AA/light/fbE/new/normal/auto/", "visible": false, "box": { "x": 29, "y": 400, "width": 294, "height": 64 } }
+    ]
+  },
+  "cf-challenge": {
+    "title": "Just a moment...",
+    "frames": [
+      { "frameId": "main", "url": "https://shop.example/", "html": "cf-challenge.html" },
+      { "frameId": "cf-widget", "parentFrameId": "main", "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/if/ov2/av0/rcv0/0/fx2cd/1x00000000000000000000AA/auto/fbE/new/normal/auto/", "box": { "x": 610, "y": 260, "width": 300, "height": 65 } }
+    ]
+  },
+  "cf-challenge-loading": {
+    "title": "Just a moment...",
+    "frames": [
+      { "frameId": "main", "url": "https://shop.example/", "html": "cf-challenge.html" }
+    ]
+  },
+  "just-a-moment-post": {
+    "title": "Just a moment...",
+    "frames": [
+      { "frameId": "main", "url": "https://blog.example/posts/wait", "html": "just-a-moment-post.html" }
+    ]
+  },
+  "recaptcha": {
+    "frames": [
+      { "frameId": "main", "url": "https://demo.example/recaptcha", "html": "recaptcha.html" },
+      { "frameId": "anchor", "parentFrameId": "main", "url": "https://www.google.com/recaptcha/api2/anchor?ar=1&k=6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI&co=aHR0cHM6Ly9kZW1vLmV4YW1wbGU6NDQz&hl=en&v=fixture&size=normal&cb=fixturecb", "box": { "x": 40, "y": 180, "width": 304, "height": 78 } }
+    ]
+  },
+  "recaptcha-invisible-idle": {
+    "frames": [
+      { "frameId": "main", "url": "https://demo.example/invisible", "html": "recaptcha-invisible.html" },
+      { "frameId": "anchor", "parentFrameId": "main", "url": "https://www.google.com/recaptcha/api2/anchor?ar=1&k=6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI&co=aHR0cHM6Ly9kZW1vLmV4YW1wbGU6NDQz&hl=en&v=fixture&size=invisible&cb=fixturecb", "box": { "x": 1000, "y": 640, "width": 256, "height": 60 } },
+      { "frameId": "grid", "parentFrameId": "main", "url": "https://www.google.com/recaptcha/api2/bframe?hl=en&v=fixture&k=6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI", "visible": false }
+    ]
+  },
+  "recaptcha-invisible-grid": {
+    "frames": [
+      { "frameId": "main", "url": "https://demo.example/invisible", "html": "recaptcha-invisible.html" },
+      { "frameId": "anchor", "parentFrameId": "main", "url": "https://www.google.com/recaptcha/api2/anchor?ar=1&k=6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI&co=aHR0cHM6Ly9kZW1vLmV4YW1wbGU6NDQz&hl=en&v=fixture&size=invisible&cb=fixturecb", "visible": false },
+      { "frameId": "grid", "parentFrameId": "main", "url": "https://www.google.com/recaptcha/api2/bframe?hl=en&v=fixture&k=6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI", "box": { "x": 480, "y": 100, "width": 400, "height": 580 } }
+    ]
+  },
+  "recaptcha-enterprise": {
+    "frames": [
+      { "frameId": "main", "url": "https://bank.example/login", "html": "recaptcha-enterprise.html" },
+      { "frameId": "anchor", "parentFrameId": "main", "url": "https://www.recaptcha.net/recaptcha/enterprise/anchor?ar=1&k=6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI&co=aHR0cHM6Ly9iYW5rLmV4YW1wbGU6NDQz&hl=en&v=fixture&size=normal&cb=fixturecb", "box": { "x": 40, "y": 260, "width": 304, "height": 78 } }
+    ]
+  },
+  "hcaptcha": {
+    "frames": [
+      { "frameId": "main", "url": "https://forum.example/signup", "html": "hcaptcha.html" },
+      { "frameId": "hc-box", "parentFrameId": "main", "url": "https://newassets.hcaptcha.com/captcha/v1/fixture/static/hcaptcha.html#frame=checkbox&id=0fixture&host=forum.example&sentry=true&hl=en&sitekey=10000000-ffff-ffff-ffff-000000000001&theme=light", "box": { "x": 40, "y": 300, "width": 303, "height": 78 } },
+      { "frameId": "hc-grid", "parentFrameId": "main", "url": "https://newassets.hcaptcha.com/captcha/v1/fixture/static/hcaptcha.html#frame=challenge&id=0fixture&host=forum.example&sitekey=10000000-ffff-ffff-ffff-000000000001", "box": { "x": 400, "y": 100, "width": 400, "height": 600 } }
+    ]
+  },
+  "hcaptcha-invisible-idle": {
+    "frames": [
+      { "frameId": "main", "url": "https://forum.example/login", "html": "hcaptcha.html" },
+      { "frameId": "hc-invisible", "parentFrameId": "main", "url": "https://newassets.hcaptcha.com/captcha/v1/fixture/static/hcaptcha.html#frame=checkbox-invisible&id=0fixture&host=forum.example&sentry=true&hl=en&sitekey=10000000-ffff-ffff-ffff-000000000001", "visible": false },
+      { "frameId": "hc-grid", "parentFrameId": "main", "url": "https://newassets.hcaptcha.com/captcha/v1/fixture/static/hcaptcha.html#frame=challenge&id=0fixture&host=forum.example&sitekey=10000000-ffff-ffff-ffff-000000000001", "visible": false },
+      { "frameId": "hc-plain", "parentFrameId": "main", "url": "https://newassets.hcaptcha.com/captcha/v1/fixture/static/hcaptcha.html", "visible": false }
+    ]
+  },
+  "hcaptcha-invisible-grid": {
+    "frames": [
+      { "frameId": "main", "url": "https://forum.example/login", "html": "hcaptcha.html" },
+      { "frameId": "hc-invisible", "parentFrameId": "main", "url": "https://newassets.hcaptcha.com/captcha/v1/fixture/static/hcaptcha.html#frame=checkbox-invisible&id=0fixture&host=forum.example&sentry=true&hl=en&sitekey=10000000-ffff-ffff-ffff-000000000001", "visible": false },
+      { "frameId": "hc-grid", "parentFrameId": "main", "url": "https://newassets.hcaptcha.com/captcha/v1/fixture/static/hcaptcha.html#frame=challenge&id=0fixture&host=forum.example&sitekey=10000000-ffff-ffff-ffff-000000000001", "box": { "x": 400, "y": 100, "width": 520, "height": 570 } },
+      { "frameId": "hc-plain", "parentFrameId": "main", "url": "https://newassets.hcaptcha.com/captcha/v1/fixture/static/hcaptcha.html", "visible": false }
+    ]
+  },
+  "arkose": {
+    "frames": [
+      { "frameId": "main", "url": "https://social.example/account/access", "html": "arkose.html" },
+      { "frameId": "ark", "parentFrameId": "main", "url": "https://client-api.arkoselabs.com/v2/476068BF-9607-4799-B53D-966BE98E2B81/enforcement.fixture.html#476068BF-9607-4799-B53D-966BE98E2B81&data%5Bblob%5D=fixture-blob-1", "box": { "x": 300, "y": 120, "width": 400, "height": 450 } },
+      { "frameId": "ark-game", "parentFrameId": "ark", "url": "https://client-api.arkoselabs.com/fc/gc/?token=fixture", "box": { "x": 300, "y": 120, "width": 400, "height": 450 } }
+    ]
+  },
+  "arkose-pk": {
+    "frames": [
+      { "frameId": "main", "url": "https://code.example/signup", "html": "arkose.html" },
+      { "frameId": "ark", "parentFrameId": "main", "url": "https://github-api.arkoselabs.com/fc/api/nojs/?pk=747B83EC-2CA3-43AD-A7DF-701F286FBABA", "box": { "x": 300, "y": 120, "width": 400, "height": 450 } }
+    ]
+  },
+  "arkose-path": {
+    "frames": [
+      { "frameId": "main", "url": "https://login.example/", "html": "arkose.html" },
+      { "frameId": "ark", "parentFrameId": "main", "url": "https://iframe.arkoselabs.com/B7D8911C-5CC8-A9A3-35B0-554ACEE604DA/index.html?mkt=en", "box": { "x": 300, "y": 120, "width": 400, "height": 450 } }
+    ]
+  },
+  "instagram-image": {
+    "frames": [
+      { "frameId": "main", "url": "https://www.instagram.com/challenge/?next=%2F", "html": "instagram-image.html" }
+    ]
+  },
+  "facebook-image-localized": {
+    "frames": [
+      { "frameId": "main", "url": "https://www.facebook.com/checkpoint/", "html": "facebook-image-localized.html" }
+    ]
+  },
+  "image-in-frame": {
+    "frames": [
+      { "frameId": "main", "url": "https://partner.example/", "html": "plain.html" },
+      { "frameId": "fb", "parentFrameId": "main", "url": "https://www.facebook.com/checkpoint/", "html": "facebook-image-localized.html", "box": { "x": 50, "y": 60, "width": 800, "height": 600 } }
+    ]
+  },
+  "image-lookalike": {
+    "frames": [
+      { "frameId": "main", "url": "https://forum.example/verify", "html": "image-lookalike.html" }
+    ]
+  },
+  "unsupported": {
+    "frames": [
+      { "frameId": "main", "url": "https://store.example/", "html": "unsupported.html" },
+      { "frameId": "dd", "parentFrameId": "main", "url": "https://geo.captcha-delivery.com/captcha/?initialCid=fixture&hash=FIXTUREHASH&cid=fixture&t=fe&referer=https%3A%2F%2Fstore.example%2F&s=1", "box": { "x": 0, "y": 0, "width": 1280, "height": 720 } }
+    ]
+  },
+  "unsupported-dom": {
+    "frames": [
+      { "frameId": "main", "url": "https://store.example/", "html": "unsupported.html" }
+    ]
+  },
+  "plain": {
+    "frames": [
+      { "frameId": "main", "url": "https://plain.example/", "html": "plain.html" }
+    ]
+  }
+}

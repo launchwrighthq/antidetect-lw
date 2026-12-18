@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Consent</title>
+<style>body{font:14px sans-serif;margin:12px}button{margin-right:8px;padding:8px 14px}</style>
+</head>
+<body>
+<p id="text">We use cookies to run this site and to measure visits.</p>
+<button type="button" data-choice="accept">Accept all</button>
+<button type="button" data-choice="reject">Reject all</button>
+<button type="button" data-choice="settings">Manage options</button>
+<script>
+for (const button of document.querySelectorAll("button")) {
+  button.addEventListener("click", () => {
+    fetch("/consent/" + button.dataset.choice, { method: "POST" });
+    document.getElementById("text").textContent = "Saved: " + button.dataset.choice;
+  });
+}
+</script>
+</body>
+</html>

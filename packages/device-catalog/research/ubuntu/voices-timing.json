@@ -1,0 +1,211 @@
+{
+ "source": "linux-laptop-arc",
+ "host": "Linux laptop, an Ubuntu 24.04 based distribution (noble base)",
+ "chromeVersion": "149.0.7827.196",
+ "method": "voices.html in headless Google Chrome, --autoplay-policy=no-user-gesture-required",
+ "date": "2026-11-20",
+ "collectedAt": "2026-11-20T13:01:06.063Z",
+ "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.0.0 Safari/537.36",
+ "firstCall": 0,
+ "events": [
+  {
+   "ms": 2,
+   "length": 19
+  }
+ ],
+ "polls": [
+  {
+   "ms": 1,
+   "length": 0
+  },
+  {
+   "ms": 101,
+   "length": 19
+  }
+ ],
+ "gpu": [
+  {
+   "label": "t0",
+   "ms": 144,
+   "adapter": null
+  },
+  {
+   "label": "t3s",
+   "ms": 3006,
+   "adapter": null
+  }
+ ],
+ "voices": [
+  {
+   "name": "Google Deutsch",
+   "lang": "de-DE",
+   "localService": false,
+   "default": true,
+   "voiceURI": "Google Deutsch"
+  },
+  {
+   "name": "Google US English",
+   "lang": "en-US",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google US English"
+  },
+  {
+   "name": "Google UK English Female",
+   "lang": "en-GB",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google UK English Female"
+  },
+  {
+   "name": "Google UK English Male",
+   "lang": "en-GB",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google UK English Male"
+  },
+  {
+   "name": "Google español",
+   "lang": "es-ES",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google español"
+  },
+  {
+   "name": "Google español de Estados Unidos",
+   "lang": "es-US",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google español de Estados Unidos"
+  },
+  {
+   "name": "Google français",
+   "lang": "fr-FR",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google français"
+  },
+  {
+   "name": "Google हिन्दी",
+   "lang": "hi-IN",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google हिन्दी"
+  },
+  {
+   "name": "Google Bahasa Indonesia",
+   "lang": "id-ID",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google Bahasa Indonesia"
+  },
+  {
+   "name": "Google italiano",
+   "lang": "it-IT",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google italiano"
+  },
+  {
+   "name": "Google 日本語",
+   "lang": "ja-JP",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google 日本語"
+  },
+  {
+   "name": "Google 한국의",
+   "lang": "ko-KR",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google 한국의"
+  },
+  {
+   "name": "Google Nederlands",
+   "lang": "nl-NL",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google Nederlands"
+  },
+  {
+   "name": "Google polski",
+   "lang": "pl-PL",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google polski"
+  },
+  {
+   "name": "Google português do Brasil",
+   "lang": "pt-BR",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google português do Brasil"
+  },
+  {
+   "name": "Google русский",
+   "lang": "ru-RU",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google русский"
+  },
+  {
+   "name": "Google 普通话（中国大陆）",
+   "lang": "zh-CN",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google 普通话（中国大陆）"
+  },
+  {
+   "name": "Google 粤語（香港）",
+   "lang": "zh-HK",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google 粤語（香港）"
+  },
+  {
+   "name": "Google 國語（臺灣）",
+   "lang": "zh-TW",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google 國語（臺灣）"
+  }
+ ],
+ "speak": [
+  {
+   "text": "Hardware probe check.",
+   "events": [
+    {
+     "type": "start",
+     "ms": 368,
+     "charIndex": 0,
+     "error": null
+    },
+    {
+     "type": "end",
+     "ms": 1712,
+     "charIndex": 0,
+     "error": null
+    }
+   ],
+   "timedOut": false
+  },
+  {
+   "text": "The quick brown fox jumps over the lazy dog while seven wizards quietly box jumping zebras.",
+   "events": [
+    {
+     "type": "start",
+     "ms": 240,
+     "charIndex": 0,
+     "error": null
+    },
+    {
+     "type": "end",
+     "ms": 6299,
+     "charIndex": 0,
+     "error": null
+    }
+   ],
+   "timedOut": false
+  }
+ ]
+}

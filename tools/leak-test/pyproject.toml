@@ -1,0 +1,39 @@
+[project]
+name = "leak-test"
+version = "0.1.0"
+description = "Runs hidden Antidetect LW profiles through public fingerprint check sites and judges each signal."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "antidetect-lw",
+    "httpx>=0.27,<1",
+]
+
+[project.scripts]
+leak-test = "leak_test.cli:main"
+
+[tool.uv.sources]
+antidetect-lw = { path = "../../packages/antidetect-client-python", editable = true }
+
+[build-system]
+requires = ["hatchling>=1.25,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/leak_test"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<9",
+    "ruff>=0.9,<1",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

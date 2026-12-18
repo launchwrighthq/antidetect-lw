@@ -1,0 +1,320 @@
+{
+  "id": "asus-rog-strix-g16-g614jv-win11",
+  "label": "ASUS ROG Strix G16 G614JV (i7-13650HX, RTX 4060 Laptop)",
+  "class": "desktop",
+  "platform": "Windows",
+  "source": "research: https://rog.asus.com/laptops/rog-strix/rog-strix-g16-2023-series/spec/ ; https://en.wikipedia.org/wiki/Raptor_Lake ; https://web3dsurvey.com/webgl/vendors/Google%20Inc.%20(NVIDIA) ; https://learn.microsoft.com/en-us/microsoft-edge/web-platform/how-to-detect-win11 ; https://textslashplain.com/2021/09/21/determining-os-platform-version/ (+ browserstack Windows 11 Chrome 141 (fonts, platformVersion 19.0.0, brands)); webgl MAX_VERTEX_UNIFORM_VECTORS 4095 from the GPU profile run (research/chrome141/windows-11-rtx4090-laptop.json)",
+  "device": {
+    "navigator": {
+      "platform": "Win32",
+      "vendor": "Google Inc.",
+      "hardwareConcurrency": 20,
+      "deviceMemory": 8,
+      "languages": [
+        "en-US",
+        "en"
+      ],
+      "maxTouchPoints": 0,
+      "userAgentData": {
+        "mobile": false,
+        "model": "",
+        "platform": "Windows",
+        "platformVersion": "15.0.0",
+        "architecture": "x86",
+        "bitness": "64",
+        "wow64": false
+      }
+    },
+    "screen": {
+      "width": 1536,
+      "height": 960,
+      "availWidth": 1536,
+      "availHeight": 912,
+      "colorDepth": 24,
+      "pixelDepth": 24,
+      "devicePixelRatio": 1.25,
+      "orientation": {
+        "type": "landscape-primary",
+        "angle": 0
+      }
+    },
+    "webgl": {
+      "unmaskedVendor": "Google Inc. (NVIDIA)",
+      "unmaskedRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "parameters": {
+        "MAX_TEXTURE_SIZE": 16384,
+        "MAX_RENDERBUFFER_SIZE": 16384,
+        "MAX_VIEWPORT_DIMS": [
+          32767,
+          32767
+        ],
+        "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+        "MAX_VERTEX_ATTRIBS": 16,
+        "MAX_VERTEX_UNIFORM_VECTORS": 4095,
+        "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+        "MAX_VARYING_VECTORS": 30,
+        "MAX_TEXTURE_IMAGE_UNITS": 16,
+        "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 16,
+        "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 32,
+        "ALIASED_LINE_WIDTH_RANGE": [
+          1,
+          1
+        ],
+        "ALIASED_POINT_SIZE_RANGE": [
+          1,
+          1024
+        ],
+        "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+        "MAX_3D_TEXTURE_SIZE": 2048,
+        "MAX_ARRAY_TEXTURE_LAYERS": 2048,
+        "MAX_COLOR_ATTACHMENTS": 8,
+        "MAX_DRAW_BUFFERS": 8,
+        "VERSION": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+        "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+        "VENDOR": "WebKit",
+        "RENDERER": "WebKit WebGL"
+      },
+      "extensions": [
+        "ANGLE_instanced_arrays",
+        "EXT_blend_minmax",
+        "EXT_clip_control",
+        "EXT_color_buffer_half_float",
+        "EXT_depth_clamp",
+        "EXT_disjoint_timer_query",
+        "EXT_float_blend",
+        "EXT_frag_depth",
+        "EXT_polygon_offset_clamp",
+        "EXT_shader_texture_lod",
+        "EXT_texture_compression_bptc",
+        "EXT_texture_compression_rgtc",
+        "EXT_texture_filter_anisotropic",
+        "EXT_texture_mirror_clamp_to_edge",
+        "EXT_sRGB",
+        "KHR_parallel_shader_compile",
+        "OES_element_index_uint",
+        "OES_fbo_render_mipmap",
+        "OES_standard_derivatives",
+        "OES_texture_float",
+        "OES_texture_float_linear",
+        "OES_texture_half_float",
+        "OES_texture_half_float_linear",
+        "OES_vertex_array_object",
+        "WEBGL_blend_func_extended",
+        "WEBGL_color_buffer_float",
+        "WEBGL_compressed_texture_s3tc",
+        "WEBGL_compressed_texture_s3tc_srgb",
+        "WEBGL_debug_renderer_info",
+        "WEBGL_debug_shaders",
+        "WEBGL_depth_texture",
+        "WEBGL_draw_buffers",
+        "WEBGL_lose_context",
+        "WEBGL_multi_draw",
+        "WEBGL_polygon_mode"
+      ],
+      "shaderPrecision": {
+        "VERTEX_SHADER.LOW_FLOAT": {
+          "rangeMin": 127,
+          "rangeMax": 127,
+          "precision": 23
+        },
+        "VERTEX_SHADER.MEDIUM_FLOAT": {
+          "rangeMin": 127,
+          "rangeMax": 127,
+          "precision": 23
+        },
+        "VERTEX_SHADER.HIGH_FLOAT": {
+          "rangeMin": 127,
+          "rangeMax": 127,
+          "precision": 23
+        },
+        "VERTEX_SHADER.LOW_INT": {
+          "rangeMin": 31,
+          "rangeMax": 30,
+          "precision": 0
+        },
+        "VERTEX_SHADER.MEDIUM_INT": {
+          "rangeMin": 31,
+          "rangeMax": 30,
+          "precision": 0
+        },
+        "VERTEX_SHADER.HIGH_INT": {
+          "rangeMin": 31,
+          "rangeMax": 30,
+          "precision": 0
+        },
+        "FRAGMENT_SHADER.LOW_FLOAT": {
+          "rangeMin": 127,
+          "rangeMax": 127,
+          "precision": 23
+        },
+        "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+          "rangeMin": 127,
+          "rangeMax": 127,
+          "precision": 23
+        },
+        "FRAGMENT_SHADER.HIGH_FLOAT": {
+          "rangeMin": 127,
+          "rangeMax": 127,
+          "precision": 23
+        },
+        "FRAGMENT_SHADER.LOW_INT": {
+          "rangeMin": 31,
+          "rangeMax": 30,
+          "precision": 0
+        },
+        "FRAGMENT_SHADER.MEDIUM_INT": {
+          "rangeMin": 31,
+          "rangeMax": 30,
+          "precision": 0
+        },
+        "FRAGMENT_SHADER.HIGH_INT": {
+          "rangeMin": 31,
+          "rangeMax": 30,
+          "precision": 0
+        }
+      }
+    },
+    "noiseSeeds": {
+      "canvas": "ede5ceff19cde71e",
+      "audio": "bfedea85540fd0c0",
+      "webgl": "6d43e0c28f6cf3f4",
+      "rects": "54c9da4078904d89"
+    },
+    "fonts": [
+      "Arial",
+      "Arial Black",
+      "Bahnschrift",
+      "Calibri",
+      "Calibri Light",
+      "Cambria",
+      "Cambria Math",
+      "Candara",
+      "Candara Light",
+      "Cascadia Code",
+      "Cascadia Mono",
+      "Comic Sans MS",
+      "Consolas",
+      "Constantia",
+      "Corbel",
+      "Corbel Light",
+      "Courier New",
+      "Ebrima",
+      "Franklin Gothic Medium",
+      "Gabriola",
+      "Gadugi",
+      "Georgia",
+      "Impact",
+      "Ink Free",
+      "Javanese Text",
+      "Leelawadee UI",
+      "Lucida Console",
+      "Lucida Sans Unicode",
+      "Malgun Gothic",
+      "Marlett",
+      "Microsoft Himalaya",
+      "Microsoft JhengHei",
+      "Microsoft JhengHei Light",
+      "Microsoft JhengHei UI",
+      "Microsoft New Tai Lue",
+      "Microsoft PhagsPa",
+      "Microsoft Sans Serif",
+      "Microsoft Tai Le",
+      "Microsoft YaHei",
+      "Microsoft YaHei Light",
+      "Microsoft YaHei UI",
+      "Microsoft Yi Baiti",
+      "MingLiU-ExtB",
+      "PMingLiU-ExtB",
+      "MingLiU_HKSCS-ExtB",
+      "Mongolian Baiti",
+      "MS Gothic",
+      "MS PGothic",
+      "MS UI Gothic",
+      "MV Boli",
+      "Myanmar Text",
+      "Nirmala UI",
+      "Palatino Linotype",
+      "Segoe Print",
+      "Segoe Script",
+      "Segoe UI",
+      "Segoe UI Black",
+      "Segoe UI Emoji",
+      "Segoe UI Historic",
+      "Segoe UI Light",
+      "Segoe UI Semibold",
+      "Segoe UI Symbol",
+      "Segoe UI Variable Display",
+      "Segoe UI Variable Small",
+      "Segoe UI Variable Text",
+      "SimSun",
+      "NSimSun",
+      "SimSun-ExtB",
+      "Sitka Banner",
+      "Sitka Display",
+      "Sitka Heading",
+      "Sitka Small",
+      "Sitka Subheading",
+      "Sitka Text",
+      "Sylfaen",
+      "Symbol",
+      "Tahoma",
+      "Times New Roman",
+      "Trebuchet MS",
+      "Verdana",
+      "Webdings",
+      "Wingdings",
+      "Yu Gothic",
+      "Yu Gothic Light",
+      "Yu Gothic Medium",
+      "Yu Gothic UI",
+      "Yu Gothic UI Light",
+      "Yu Gothic UI Semibold",
+      "Helvetica",
+      "Times",
+      "HoloLens MDL2 Assets",
+      "Segoe MDL2 Assets",
+      "Segoe Fluent Icons"
+    ],
+    "timezone": "America/New_York",
+    "locale": "en-US",
+    "firstDayOfWeek": 0,
+    "mediaDevices": [
+      {
+        "kind": "audioinput",
+        "label": "",
+        "groupId": ""
+      },
+      {
+        "kind": "videoinput",
+        "label": "",
+        "groupId": ""
+      },
+      {
+        "kind": "audiooutput",
+        "label": "",
+        "groupId": ""
+      }
+    ],
+    "networkInfo": {
+      "effectiveType": "4g",
+      "saveData": false,
+      "downlink": 10,
+      "rtt": 100
+    },
+    "sensors": {
+      "available": false,
+      "sampleRateHz": 0,
+      "deviceMotion": false,
+      "deviceOrientation": false,
+      "accelerometer": false,
+      "gyroscope": false,
+      "magnetometer": false
+    },
+    "battery": {
+      "charging": true,
+      "level": 1,
+      "chargingTime": 0,
+      "dischargingTime": 0
+    }
+  }
+}

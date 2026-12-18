@@ -1,0 +1,58 @@
+# verify-hardware.sh on a macOS host, on the rebuilt mac-arm64 release build of engine 141.0.7390.54
+#   (is_official_build = true, symbol_level = 1, mac_deployment_target 12.0).
+# Verdict: PASS. 47 of 47 catalog devices and the synthetic desktop touch case PASS headless, 0 FAIL. No headful run.
+# The macOS input checks of verify_automation_mac.py ran headless on the same build: 9 of 9 PASS.
+#
+verify-hardware: host record of the core probe (headless runs)
+  Chrome/141.0.7390.54, default backend: WebGL MAX_TEXTURE_SIZE 16384, 39 WebGL1 and 36 WebGL2 extensions, WebGPU 18 features, maxTextureDimension2D 16384
+
+=> asus-rog-strix-g16-g614jv-win11-headless: hostfit 6, info 6, ok 346
+=> asus-zenbook-14-oled-ux3402za-win11-headless: hostfit 6, info 6, ok 346
+=> custom-desktop-7800x3d-rtx4070s-win11-headless: hostfit 6, info 6, ok 346
+=> dell-inspiron-15-3520-win11-headless: hostfit 6, info 6, ok 346
+=> dell-latitude-5440-win10-headless: hostfit 6, info 6, ok 346
+=> dell-xps-15-9530-win11-headless: hostfit 6, info 6, ok 346
+=> desktop-touch-synthetic-headless: hostfit 6, info 6, ok 346
+=> google-pixel-10-android16-headless: hostfit 14, info 7, ok 342
+=> google-pixel-10-pro-android16-headless: hostfit 14, info 7, ok 342
+=> google-pixel-10-pro-xl-android16-headless: hostfit 14, info 7, ok 342
+=> google-pixel-6-android12-headless: hostfit 8, info 7, ok 348
+=> google-pixel-7-android13-headless: hostfit 8, info 7, ok 348
+=> google-pixel-7-pro-android13-headless: hostfit 8, info 7, ok 348
+=> google-pixel-8-android14-headless: hostfit 16, info 7, ok 340
+=> google-pixel-8-pro-android14-headless: hostfit 16, info 7, ok 340
+=> google-pixel-9-android15-headless: hostfit 16, info 7, ok 340
+=> google-pixel-9-pro-android15-headless: hostfit 16, info 7, ok 340
+=> google-pixel-9-pro-xl-android15-headless: hostfit 16, info 7, ok 340
+=> hp-elitebook-840-g9-win11-headless: hostfit 6, info 6, ok 346
+=> hp-omen-16-wf0-win11-headless: hostfit 6, info 6, ok 346
+=> hp-pavilion-15-eg0-win10-headless: hostfit 6, info 6, ok 346
+=> imac-24-m1-2021-macos14-headless: info 6, nodata 3, ok 352
+=> imac-24-m3-2023-macos15-headless: info 6, nodata 3, ok 352
+=> lenovo-legion-5-16irx9-win11-headless: hostfit 6, info 6, ok 346
+=> lenovo-thinkpad-t14-gen4-intel-win11-headless: hostfit 6, info 6, ok 346
+=> mac-mini-m2-2023-macos15-headless: info 6, nodata 3, ok 352
+=> macbook-air-15-m3-2024-macos14-headless: info 6, nodata 3, ok 352
+=> macbook-air-m1-2020-macos12-headless: info 6, nodata 3, ok 352
+=> macbook-air-m2-2022-macos13-headless: info 6, nodata 3, ok 352
+=> macbook-pro-14-m1-pro-2021-macos14-headless: info 6, nodata 3, ok 352
+=> macbook-pro-14-m2-pro-2023-macos15-headless: info 6, nodata 3, ok 352
+=> macbook-pro-14-m3-2023-macos15-headless: info 6, nodata 3, ok 352
+=> macbook-pro-14-m4-2024-macos15-headless: info 6, nodata 3, ok 352
+=> motorola-moto-g71-5g-android11-headless: hostfit 6, info 7, ok 342
+=> oneplus-11r-android13-headless: accepted 4, hostfit 6, info 7, ok 346
+=> oneplus-12r-android14-headless: accepted 4, hostfit 6, info 7, ok 346
+=> oneplus-13r-android15-headless: accepted 4, hostfit 6, info 7, ok 344
+=> samsung-galaxy-m32-android11-headless: accepted 1, hostfit 8, info 7, ok 339
+=> samsung-galaxy-s21-android12-headless: hostfit 12, info 7, ok 344
+=> samsung-galaxy-s22-android12-headless: hostfit 6, info 7, ok 342
+=> samsung-galaxy-s22-plus-android12-headless: hostfit 6, info 7, ok 342
+=> samsung-galaxy-s22-ultra-android12-headless: hostfit 6, info 7, ok 342
+=> samsung-galaxy-s23-android13-headless: hostfit 6, info 7, ok 350
+=> samsung-galaxy-s23-ultra-android13-headless: hostfit 6, info 7, ok 350
+=> samsung-galaxy-s24-android14-headless: accepted 5, hostfit 8, info 7, ok 335
+=> samsung-galaxy-s24-ultra-android14-headless: accepted 5, hostfit 6, info 7, ok 343
+=> samsung-galaxy-s25-android15-headless: accepted 5, hostfit 6, info 7, ok 343
+=> samsung-galaxy-s25-ultra-android15-headless: accepted 5, hostfit 6, info 7, ok 343
+
+TOTALS {"PASS": 47, "FAIL": 0} devices with accepted rows: 8

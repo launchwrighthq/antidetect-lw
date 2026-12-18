@@ -1,0 +1,67 @@
+Patch 0010: timezone and locale surface
+Group: timezone-icu (spec section 2.2)
+
+Target files (the Chromium surfaces this group owns):
+  third_party/blink/renderer/core/timezone/timezone_controller.cc
+  base/i18n/icu_util.cc
+  v8 Isolate::DateTimeConfigurationChangeNotification
+
+Mechanism: The ICU default timezone and the locale read the device profile before the first script, so Date, Intl and toLocaleString agree.
+Config fields: timezone, locale, firstDayOfWeek
+
+This patch lands the override unit as new files under
+components/antidetect/. The one call-site edit into each target file
+above is marked IMPLEMENT in the .cc, and applied during the rebase
+onto the pinned tag, where the real surrounding lines exist.
+diff --git a/components/antidetect/surfaces/timezone_surface.h b/components/antidetect/surfaces/timezone_surface.h
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/timezone_surface.h
+@@ -0,0 +1,18 @@
++// timezone and locale surface override (spec 2.2). It reads the device profile and returns the
++// faked value. The matching .cc wires it into the Chromium binding.
++
++#ifndef COMPONENTS_ANTIDETECT_SURFACES_TIMEZONE_SURFACE_H_
++#define COMPONENTS_ANTIDETECT_SURFACES_TIMEZONE_SURFACE_H_
++
++#include <string>
++#include <vector>
++
++namespace antidetect {
++
++std::string TimezoneId(const std::string& real);
++std::string LocaleId(const std::string& real);
++int FirstDayOfWeek(int real);
++
++}  // namespace antidetect
++
++#endif  // COMPONENTS_ANTIDETECT_SURFACES_TIMEZONE_SURFACE_H_
+diff --git a/components/antidetect/surfaces/timezone_surface.cc b/components/antidetect/surfaces/timezone_surface.cc
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/timezone_surface.cc
+@@ -0,0 +1,24 @@
++// timezone_surface surface override (spec 2.2). The ICU timezone and locale read the device profile.
++
++#include "components/antidetect/surfaces/timezone_surface.h"
++
++#include "components/antidetect/device_profile.h"
++
++namespace antidetect {
++
++std::string TimezoneId(const std::string& real) {
++  return DeviceProfile::Get().GetString("timezone", real);
++}
++
++std::string LocaleId(const std::string& real) {
++  return DeviceProfile::Get().GetString("locale", real);
++}
++
++// IMPLEMENT:
++// set the ICU default time zone from TimezoneId in
++// TimeZoneController, then call
++// Isolate::DateTimeConfigurationChangeNotification so v8 Date picks it up;
++// set the ICU default locale from LocaleId in icu_util.cc; and feed
++// FirstDayOfWeek to the Intl first-day-of-week read.
++
++}  // namespace antidetect

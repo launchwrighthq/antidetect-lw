@@ -1,0 +1,31 @@
+Pixelscan run on a Linux host, after the masking fix (spec docs/specs/2026-11-20-hardware-leaks.md, row R8)
+
+SETUP
+- Engine: the round 5 build with the flat-area noise rule.
+- Launch: the core launch arguments of a profile (font set, profile name and colour, window size 1280x752),
+  --ozone-platform=x11, remote debugging on port 9323 so that no user profile port was taken. No proxy.
+- Configs: dell-xps-15-9530-win11 and macbook-pro-14-m3-2023-macos15, rendered from the device catalog at Chrome 141.
+- Page: https://pixelscan.net/fingerprint-check, read after the scan finished.
+
+RESULT
+| Profile | Masking card | Browser card | Fonts | Verdict |
+|---|---|---|---|---|
+| dell-xps-15-9530-win11 | No masking detected | Chrome 141.0.0.0 on Windows | font hash c29ed6e33ca3a58de471b0c4daf45f65, Arial, Calibri, Cambria Math, Cambria, Candara, Comic Sans MS, Consolas, +50 more | inconsistent |
+| macbook-pro-14-m3-2023-macos15 | No masking detected | Chrome 141.0.0.0 on Mac OS | font hash 1faf67d1276390195ff7fffd8d102ba0, Al Bayan, Al Nile, Al Tarikh, American Typewriter, Andale Mono, Apple Braille, Apple Chancery, +135 more | inconsistent |
+
+Both profiles show "No automated behavior detected" on the bot card.
+
+Pixelscan masking sub-checks (both profiles, identical):
+platformConsistent true, localeConsistent true, hardwareSane true, fonts true, os true, noNoise true,
+canvasTest true, jsModifyDetected true, clearNavigatorObject true, identicalUserAgents true, identicalCH true,
+webglStatus true.
+
+noNoise (the exact hash of a solid red WebGL quad) and canvasTest (14 solid 2D blocks read back exact) are the two
+checks that flagged masking before the flat-area noise rule. Both pass now.
+
+The "inconsistent" verdict comes only from the "Timezone spoofed" and "Proxy detected" cards. The configs carry
+America/New_York, and the run used no proxy, so the exit time zone differs. A profile with a proxy takes its time zone
+from the proxy exit (spec of the antidetect app, D41).
+
+Earlier run for comparison: docs/specs/2026-11-20-agent-control-real-engine.md records the "masking" flag on a build
+before the flat-area noise rule.

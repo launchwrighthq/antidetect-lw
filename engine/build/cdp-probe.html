@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>cdp probe</title>
+<!--
+  The probe page of verify-cdp-port.sh (automation-port spec 3.3). It writes
+  its report as JSON into #report, so a reader in an isolated world reads it
+  with no page global: navigator.webdriver, whether a stack getter on an Error
+  passed to console.debug ran (a DevTools client with Runtime.enable reads it
+  for the console preview), the cdc_ and __playwright globals, and every
+  mousemove, mousedown, mouseup, keydown and keyup with its time and target.
+-->
+<style>
+body { margin: 0; height: 1400px; font: 14px sans-serif; }
+#field { position: absolute; left: 100px; top: 100px; width: 220px; height: 32px; box-sizing: border-box; }
+#target { position: absolute; left: 420px; top: 300px; width: 140px; height: 60px; background: #2e8b57; }
+#second { position: absolute; left: 120px; top: 420px; width: 140px; height: 60px; background: #4169e1; }
+#report { position: absolute; left: 0; top: 700px; white-space: pre-wrap; font-size: 10px; }
+</style>
+</head>
+<body>
+<input id="field" aria-label="Probe field">
+<div id="target" role="button" tabindex="0" aria-label="Probe target"></div>
+<div id="second" role="button" tabindex="0" aria-label="Second target"></div>
+<pre id="report"></pre>
+<script>
+(() => {
+  const events = [];
+  let stackGetterCalled = false;
+  const report = document.getElementById("report");
+
+  function automationGlobals() {
+    const names = Object.getOwnPropertyNames(window).concat(Object.getOwnPropertyNames(document));
+    return names.filter((name) => /^\$?cdc_/.test(name) || name.startsWith("__playwright") || name.startsWith("__pw"));
+  }
+
+  function write() {
+    report.textContent = JSON.stringify({
+      webdriver: navigator.webdriver,
+      stackGetterCalled,
+      automationGlobals: automationGlobals(),
+      events,
+    });
+  }
+
+  function record(event) {
+    const target = event.target && event.target.id ? event.target.id : event.target === document ? "document" : "page";
+    const entry = { type: event.type, t: event.timeStamp, trusted: event.isTrusted, target };
+    if (event.key !== undefined) entry.key = event.key;
+    events.push(entry);
+    write();
+  }
+
+  for (const type of ["mousemove", "mousedown", "mouseup", "keydown", "keyup"]) {
+    window.addEventListener(type, record, true);
+  }
+
+  // Only an inspector session with Runtime.enable reads stack for the console
+  // preview (spec D13). V8 141 skips an own getter from page script
+  // (getErrorProperty in value-mirror.cc), so the getter sits on the prototype.
+  // Blink reads name and message with no client, so those prove nothing.
+  // Measured 2026-11-23 on Chrome 149: called with Playwright, not without.
+  const stackProbe = Object.create(Error.prototype);
+  Object.defineProperty(stackProbe, "stack", {
+    get() {
+      stackGetterCalled = true;
+      write();
+      return "";
+    },
+  });
+
+  function logProbeError() {
+    const error = new Error("cdp probe");
+    delete error.stack;
+    Object.setPrototypeOf(error, stackProbe);
+    console.debug(error);
+  }
+
+  write();
+  setInterval(() => {
+    logProbeError();
+    write();
+  }, 250);
+})();
+</script>
+</body>
+</html>

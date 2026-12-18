@@ -1,0 +1,152 @@
+Home Page
+IP Address
+JavaScript
+WebRTC Leak Test
+Canvas Fingerprint
+WebGL Report
+Font Fingerprinting
+Geolocation API
+Features Detection
+TLS Client Test
+Content Filters
+More Tools
+Settings
+WebGL Browser Report
+
+WebGL is a JavaScript API used to render 3D graphics within a web browser by utilizing the device's GPU. This makes it possible for websites to gather detailed information about a user's graphics card, which can be used to create a unique browser fingerprint.
+
+Your Web Browser
+HTTP User-Agent	Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+WebGL Support Detection
+This browser supports WebGL	
+✔
+True
+This browser supports WebGL 2	
+✔
+True
+WebGL Fingerprint
+WebGL Report Hash	
+60C4EFF410BE07991283A2D1962E53BD
+Pretty-print
+
+WebGL Image Hash	3576063F319EB7DBA58783C0E9816713
+WebGL Image	
+WebGL Context Info
+raw keys
+
+Supported Context Name(s)	webgl2, webgl
+GL Version	WebGL 2.0 (OpenGL ES 3.0 Chromium)
+Shading Language Version	WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)
+Vendor	WebKit
+Renderer	WebKit WebGL
+Debug Renderer Info
+Unmasked Vendor	
+!
+Google Inc. (Apple)
+Unmasked Renderer	
+!
+ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)
+Context Attributes
+Alpha Buffer	true
+Depth Buffer	true
+Stencil Buffer	false
+Desynchronized	false
+Anti-Aliasing	true
+Major Performance Caveat	false
+Power Preference	default
+Pre-multiplied Alpha	true
+Preserve Drawing Buffer	false
+XR Compatible	false
+Drawing Buffer Color Space	srgb
+Unpack Color Space	srgb
+Vertex Shader
+Max Vertex Attributes	16
+Max Vertex Uniform Vectors	1024
+Max Vertex Texture Image Units	16
+Max Varying Vectors	30
+Best Float Precision	[-2^127,2^127](23)
+Max Vertex Uniform Components	4096
+Max Vertex Uniform Blocks	12
+Max Vertex Output Components	120
+Max Varying Components	120
+Transform Feedback
+Max Interleaved Components	128
+Max Separate Attribs	4
+Max Separate Components	4
+Rasterizer
+Aliased Line Width Range	[1,1]
+Aliased Point Size Range	[1,511]
+Fragment Shader
+Max Fragment Uniform Vectors	1024
+Max Texture Image Units	16
+Float/Int Precision	highp/highp
+Best Float Precision	[-2^127,2^127](23)
+Max Fragment Uniform Components	4096
+Max Fragment Uniform Blocks	12
+Max Fragment Input Components	120
+Min Program Texel Offset	-8
+Max Program Texel Offset	7
+Framebuffer
+Max Draw Buffers	8
+Max Color Attachments	8
+Max Samples	4
+Max Color Buffers	undefined
+Max Render Buffer Size	16384
+Max Viewport Dimensions	[16384,16384]
+Red Bits	8
+Green Bits	8
+Blue Bits	8
+Alpha Bits	8
+Depth Bits	24
+Stencil Bits	0
+Textures
+Max Texture Size	16384
+Max Cube Map Texture Size	16384
+Max Combined Texture Image Units	32
+Max Anisotropy	16
+Max 3D Texture Size	2048
+Max Array Texture Layers	2048
+Max Texture LOD Bias	15
+Uniform Buffers
+Max Uniform Buffer Bindings	24
+Max Uniform Block Size	16384
+Uniform Buffer Offset Alignment	16
+Max Combined Uniform Blocks	24
+Max Combined Vertex Uniform
+Components	53248
+Max Combined Fragment Uniform
+Components	53248
+WebGL 2 Extensions
+Supported WebGL Extensions	EXT_clip_control
+WEBGL_stencil_texturing
+WEBGL_polygon_mode
+WEBGL_multi_draw
+WEBGL_lose_context
+WEBGL_debug_shaders
+WEBGL_debug_renderer_info
+WEBGL_compressed_texture_s3tc_srgb
+WEBGL_compressed_texture_s3tc
+WEBGL_compressed_texture_etc1
+WEBGL_compressed_texture_etc
+WEBGL_compressed_texture_astc
+WEBGL_clip_cull_distance
+OES_texture_float_linear
+OES_shader_multisample_interpolation
+OES_sample_variables
+OES_draw_buffers_indexed
+NV_shader_noperspective_interpolation
+EXT_texture_mirror_clamp_to_edge
+EXT_texture_filter_anisotropic
+EXT_texture_compression_rgtc
+EXT_texture_compression_bptc
+EXT_polygon_offset_clamp
+EXT_float_blend
+EXT_depth_clamp
+EXT_conservative_depth
+EXT_color_buffer_half_float
+EXT_color_buffer_float
+How to Disable WebGL in Your Web Browser
+Further Reading
+Leave a Comment (67)
+BrowserLeaks © 2011-2026 All Rights Reserved
+moc.skaelresworb@tcatnoc:otliam

@@ -1,0 +1,227 @@
+FP ID: <fp-id>
+Fuzzy: <fuzzy-hash>
+256.30 ms
+WebRTC2900b71c
+host connection:
+candidate:1111111111 1 udp 2113937151 <mdns-name>.local 37877 typ host generation 0 ufrag +/RJ network-cost 999
+foundation/ip:
+type & base ip: 1111111111
+ip: <public-ip>
+sdp capabilities: 979f41d7
+stun connection:
+candidate:2222222222 1 udp 1677729535 <public-ip> 53216 typ srflx raddr 0.0.0.0 rport 0 generation 0 ufrag +/RJ network-cost 999
+devices (3):
+mic, audio, webcam
+11.30ms
+Timezoned7dab170
+Eastern Standard Time
+America, New York
+-27028667038000
+300
+4.10ms
+Intl23d22f8d
+en-US
+July at Eastern Daylight Time
+American English
+21 million
+next year
+0 or 1
+one
+7.50ms
+Headlessb96a4bee
+chromium: true
+38% like headless: 5ff09d0d
+0% headless: 52defe05
+0% stealth: 0c019315
+platform hints:
+Arial
+0:73:100:91:91
+
+0.40ms
+Resistanceeb6b354a
+privacy: unknown
+security: unknown
+mode: unknown
+extension: unknown
+179.80ms
+ServiceWorkerGlobalScope
+Worker57a01fe9
+lang/timezone:
+en-US (1 US dollar)
+America/New_York (300)
+confidence: moderate
+gpu:
+Google Inc. (Intel)
+ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)
+userAgent:
+ua reduction
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+device:
+Windows (Win32)
+Windows 10 (64-bit)
+cores: 20, ram: 8
+userAgentData:
+Google Chrome 141 (141.0.7390.54)
+Windows 11 [15.0.0] x86_64
+88.00ms
+WebGLec2c5968
+images:f4fbff22
+pixels:2514577c
+params (78): ee49e404
+exts (58): 9d272238
+gpu:
+confidence: moderate
+Google Inc. (Intel)
+ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)
+0.20ms
+Screen7f8f6323
+...screen: 1280 x 800
+....avail: 1280 x 752
+touch: false
+depth: 24|24
+viewport:
+1280
+1272
+1257
+752
+661
+661
+browser
+landscape
+landscape-primary
+1.5
+34.70ms
+Canvas 2d39d72c96
+data: fb8e006e
+rendering: 16% rgba noise            
+textMetrics:
+0.010073626708984375
+😀🤵‍♂️♨...▪❣❄
+22.60ms
+Fontscdecc41f
+load (12/51): Like Windows 11
+apps: unsupported
+Bahnschrift, Cambria Math, Gadugi, Ink Free, Javanese Text, Leelawadee UI, Lucida Console, Myanmar Text, Nirmala UI, Segoe Fluent Icons, Segoe MDL2 Assets, Segoe UI Emoji
+
+0.02369484
+😀👨‍👩‍👧‍👦©™◼
+3.10ms
+DOMRect49923236
+elems A: 0.24583372172851561
+elems B: 0.2458337207097721
+range A: 0.24583372172851561
+range B: 0.24583372172851561
+0.023718509063720705
+😀👨‍👩‍👧‍👦©™◼
+7.50ms
+SVGRect43f113b0
+bBox: 0.0707875
+char: 0.033860069274902344
+subs: 0.027460067749023438
+text: 0.027460067749023438
+0.010394303741455078
+😀👨‍👩‍👧‍👦©™◼
+25.20ms
+Audioa681564f
+sum: 124.04431180336542
+gain: -20.538288116455078
+freq: 164537.64796829224
+time: 502.5999283068122
+trap: 2.6009682468908224e-7
+unique: 5000
+data:6ccd25f5
+copy:6ccd25f5
+values: dfc44fc6
+0.40ms
+Speech77bd6c70
+local (3): bf481691
+remote (19): 036f6dce
+lang (18): d185f3e1
+default:
+Microsoft David - English (United States) [en-US]
+0.80ms
+Mediacbbc5686
+mimes (9/12): c6f564ad
+3.90ms
+Features: 113-115+
+JS/DOM: df08a511 (v114-115)
+CSS: 379baeb6 (v114-115)
+Window: 3e4205d3 (v113-115)
+4.30ms
+CSS Media Queriesaada1350
+@media: c42eb58a
+matchMedia: c42eb58a
+touch device: unknown
+screen query: 1280 x 800
+17.50ms
+Computed Style412311a7
+keys (1275): 4ba46965
+system styles: 3628d046
+0.30ms
+Math54cd8264
+results: details
+0.30ms
+Error92b51d39
+results: details
+0.80ms
+Window25c516ee
+keys (1192): details
+0.00ms
+HTMLElementa66c201c
+keys (337): details
+5.70ms
+Navigatorc1ca2788
+properties (79): c3ff6655
+dnt: null
+gpc: unsupported
+lang: en-US, en (en-US)
+mimeTypes (2): 11003d7c
+permissions (6): b02221aa
+plugins (5): 6488a554
+vendor: Google Inc.
+webgpu: 50cc3689
+userAgentData:
+Google Chrome 141 (141.0.7390.54)
+Windows 11 [15.0.0] x86_64
+device:
+Windows (Win32)
+Windows 10 (64-bit)
+cores: 20, ram: 8, touch: 0
+ua parsed: Chrome 141
+userAgent:
+ua reduction
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+appVersion:
+5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+Status21087530
+network:
+rtt: 100, downlink: 10
+effectiveType: 4g
+saveData: false
+battery:
+level: 100%
+charging: true
+charge time: fully charged
+discharge time: 0 min.
+available:
+storage: <quota>
+memory: 4GB
+[4294705152]
+timing res:
+0.09999996423721313
+0.10000002384185791
+stack: 17866
+Tests
+Workers
+Iframes
+Fonts
+Timezone
+Window Version
+Screen
+Prototype
+DOMRect
+Emojis
+Math
+Machine
+Chrome Extensions
+JS Proxy

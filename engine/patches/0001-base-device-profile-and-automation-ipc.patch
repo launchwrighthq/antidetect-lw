@@ -1,0 +1,337 @@
+Patch 0001: device profile loader, config switch, and the private automation IPC endpoint
+Group: base-device-profile-and-automation-ipc (spec section 2.2)
+
+Target files (the Chromium surfaces this group owns):
+  components/antidetect/ (new component)
+  content/browser/BUILD.gn (add the dep)
+  third_party/blink/renderer/core/BUILD.gn (add the dep)
+  chrome/browser/chrome_browser_main.cc (start the automation endpoint, see integrate.py)
+  content/browser/child_process_launcher_helper.cc (pass the switch to children)
+
+Mechanism: The engine host passes the device config JSON in --antidetect-device-config, and the browser forwards it to each child. DeviceProfile::Load parses it once before the first navigation. The automation endpoint serves the engineIpc contract over the --antidetect-ipc-socket path; its code is in engine/overrides and integrate.py wires it in (see the IMPLEMENT comment).
+Config fields: the whole device config; the automation endpoint reads none
+
+This patch lands the override unit as new files under
+components/antidetect/. The one call-site edit into each target file
+above is marked IMPLEMENT in the .cc, and applied during the rebase
+onto the pinned tag, where the real surrounding lines exist.
+diff --git a/components/antidetect/device_profile.h b/components/antidetect/device_profile.h
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/device_profile.h
+@@ -0,0 +1,47 @@
++// Antidetect LW device profile. The single source of truth for every faked
++// surface in one process (spec 2.2). The browser process receives the config
++// in the launch IPC and passes it to each child through the
++// --antidetect-device-config switch. Each surface patch reads its field here.
++
++#ifndef COMPONENTS_ANTIDETECT_DEVICE_PROFILE_H_
++#define COMPONENTS_ANTIDETECT_DEVICE_PROFILE_H_
++
++#include <string>
++#include <string_view>
++#include <vector>
++
++#include "base/values.h"
++
++namespace antidetect {
++
++// One parsed device config, read before the first navigation. Get() returns the
++// process-global instance. Load() parses the JSON once at process start.
++class DeviceProfile {
++ public:
++  static DeviceProfile& Get();
++
++  // Load parses the config JSON from the switch. It runs once per process,
++  // before the first script. A malformed config fails fast; the engine refuses
++  // to present a half-faked surface.
++  bool Load(const std::string& json);
++  bool loaded() const { return loaded_; }
++
++  // The whole config as a read-only dictionary. A surface reads its field by
++  // dotted path. The typed helpers cover the common reads. The noiseSeeds are
++  // read by the readback surfaces and never returned by readFingerprint.
++  const base::Value::Dict& config() const { return config_; }
++
++  std::string GetString(std::string_view path, const std::string& fallback) const;
++  int GetInt(std::string_view path, int fallback) const;
++  double GetDouble(std::string_view path, double fallback) const;
++  bool GetBool(std::string_view path, bool fallback) const;
++  std::vector<std::string> GetStringList(std::string_view path) const;
++
++ private:
++  bool loaded_ = false;
++  base::Value::Dict config_;
++};
++
++}  // namespace antidetect
++
++#endif  // COMPONENTS_ANTIDETECT_DEVICE_PROFILE_H_
+diff --git a/components/antidetect/device_profile.cc b/components/antidetect/device_profile.cc
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/device_profile.cc
+@@ -0,0 +1,82 @@
++// Device profile loader (spec 2.2). It parses the config JSON once and answers
++// typed reads by dotted path.
++
++#include "components/antidetect/device_profile.h"
++
++#include <optional>
++
++#include "base/json/json_reader.h"
++#include "base/no_destructor.h"
++#include "base/strings/string_split.h"
++
++namespace antidetect {
++
++DeviceProfile& DeviceProfile::Get() {
++  static base::NoDestructor<DeviceProfile> instance;
++  return *instance;
++}
++
++bool DeviceProfile::Load(const std::string& json) {
++  std::optional<base::Value> parsed = base::JSONReader::Read(json);
++  if (!parsed || !parsed->is_dict()) {
++    loaded_ = false;
++    return false;
++  }
++  config_ = std::move(*parsed).TakeDict();
++  loaded_ = true;
++  return true;
++}
++
++namespace {
++
++const base::Value* FollowPath(const base::Value::Dict& root, std::string_view path) {
++  const base::Value::Dict* node = &root;
++  const base::Value* value = nullptr;
++  std::vector<std::string_view> parts = base::SplitStringPiece(
++      path, ".", base::TRIM_WHITESPACE, base::SPLIT_WANT_NONEMPTY);
++  for (size_t i = 0; i < parts.size(); ++i) {
++    value = node->Find(parts[i]);
++    if (!value) return nullptr;
++    if (i + 1 < parts.size()) {
++      node = value->GetIfDict();
++      if (!node) return nullptr;
++    }
++  }
++  return value;
++}
++
++}  // namespace
++
++std::string DeviceProfile::GetString(std::string_view path, const std::string& fallback) const {
++  const base::Value* value = FollowPath(config_, path);
++  const std::string* str = value ? value->GetIfString() : nullptr;
++  return str ? *str : fallback;
++}
++
++int DeviceProfile::GetInt(std::string_view path, int fallback) const {
++  const base::Value* value = FollowPath(config_, path);
++  return value ? value->GetIfInt().value_or(fallback) : fallback;
++}
++
++double DeviceProfile::GetDouble(std::string_view path, double fallback) const {
++  const base::Value* value = FollowPath(config_, path);
++  return value ? value->GetIfDouble().value_or(fallback) : fallback;
++}
++
++bool DeviceProfile::GetBool(std::string_view path, bool fallback) const {
++  const base::Value* value = FollowPath(config_, path);
++  return value ? value->GetIfBool().value_or(fallback) : fallback;
++}
++
++std::vector<std::string> DeviceProfile::GetStringList(std::string_view path) const {
++  std::vector<std::string> out;
++  const base::Value* value = FollowPath(config_, path);
++  const base::Value::List* list = value ? value->GetIfList() : nullptr;
++  if (!list) return out;
++  for (const base::Value& item : *list) {
++    if (const std::string* str = item.GetIfString()) out.push_back(*str);
++  }
++  return out;
++}
++
++}  // namespace antidetect
+diff --git a/components/antidetect/switches.h b/components/antidetect/switches.h
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/switches.h
+@@ -0,0 +1,18 @@
++// The command-line switch that carries the device config to a child process
++// (spec 2.2). The browser process sets it; each child reads it before the
++// first navigation in DeviceProfile::Load.
++
++#ifndef COMPONENTS_ANTIDETECT_SWITCHES_H_
++#define COMPONENTS_ANTIDETECT_SWITCHES_H_
++
++namespace antidetect {
++namespace switches {
++
++// Value: a path to the device config JSON document. The browser process writes
++// the file; the child reads it.
++extern const char kAntidetectDeviceConfig[];
++
++}  // namespace switches
++}  // namespace antidetect
++
++#endif  // COMPONENTS_ANTIDETECT_SWITCHES_H_
+diff --git a/components/antidetect/switches.cc b/components/antidetect/switches.cc
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/switches.cc
+@@ -0,0 +1,11 @@
++// The device config switch name (spec 2.2).
++
++#include "components/antidetect/switches.h"
++
++namespace antidetect {
++namespace switches {
++
++const char kAntidetectDeviceConfig[] = "antidetect-device-config";
++
++}  // namespace switches
++}  // namespace antidetect
+diff --git a/components/antidetect/BUILD.gn b/components/antidetect/BUILD.gn
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/BUILD.gn
+@@ -0,0 +1,52 @@
++# The antidetect component (spec 2.2 and 2.7). It holds the device profile
++# loader, the switch, the private automation endpoint and the per-surface
++# overrides. The browser and renderer targets depend on it.
++
++import("//build/config/features.gni")
++
++source_set("antidetect") {
++  sources = [
++    "automation/automation_endpoint.cc",
++    "automation/automation_endpoint.h",
++    "device_profile.cc",
++    "device_profile.h",
++    "surfaces/navigator_surface.cc",
++    "surfaces/navigator_surface.h",
++    "surfaces/client_hints_surface.cc",
++    "surfaces/client_hints_surface.h",
++    "surfaces/screen_surface.cc",
++    "surfaces/screen_surface.h",
++    "surfaces/webgl_surface.cc",
++    "surfaces/webgl_surface.h",
++    "surfaces/canvas_surface.cc",
++    "surfaces/canvas_surface.h",
++    "surfaces/audio_surface.cc",
++    "surfaces/audio_surface.h",
++    "surfaces/rects_surface.cc",
++    "surfaces/rects_surface.h",
++    "surfaces/fonts_surface.cc",
++    "surfaces/fonts_surface.h",
++    "surfaces/timezone_surface.cc",
++    "surfaces/timezone_surface.h",
++    "surfaces/media_devices_surface.cc",
++    "surfaces/media_devices_surface.h",
++    "surfaces/net_info_surface.cc",
++    "surfaces/net_info_surface.h",
++    "surfaces/sensors_surface.cc",
++    "surfaces/sensors_surface.h",
++    "surfaces/misc_surface.cc",
++    "surfaces/misc_surface.h",
++    "surfaces/tls_h2_surface.cc",
++    "surfaces/tls_h2_surface.h",
++    "surfaces/automation_hardening_surface.cc",
++    "surfaces/automation_hardening_surface.h",
++    "switches.cc",
++    "switches.h",
++  ]
++  deps = [ "//base" ]
++}
++
++# IMPLEMENT: add //components/antidetect to the deps of the content browser and
++# renderer targets so the surfaces link:
++#   content/browser/BUILD.gn
++#   third_party/blink/renderer/core/BUILD.gn
+diff --git a/components/antidetect/DEPS b/components/antidetect/DEPS
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/DEPS
+@@ -0,0 +1,4 @@
++include_rules = [
++  "+base",
++  "+components/antidetect",
++]
+diff --git a/components/antidetect/automation/automation_endpoint.h b/components/antidetect/automation/automation_endpoint.h
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/automation/automation_endpoint.h
+@@ -0,0 +1,30 @@
++// The private automation IPC endpoint (spec 2.7). The core service connects to
++// it over a local unix socket or named pipe. The page cannot reach it. It is
++// not the public CDP endpoint. The wire format is line-delimited JSON, one
++// EngineRequest per line, one EngineResponse per line (contracts engine-ipc.md).
++
++#ifndef COMPONENTS_ANTIDETECT_AUTOMATION_AUTOMATION_ENDPOINT_H_
++#define COMPONENTS_ANTIDETECT_AUTOMATION_AUTOMATION_ENDPOINT_H_
++
++#include <string>
++
++namespace antidetect {
++
++// One endpoint per engine process. The methods match EngineRequestMap in
++// contracts/src/engineIpc.ts, so the real engine and the fake engine answer the
++// same calls.
++class AutomationEndpoint {
++ public:
++  explicit AutomationEndpoint(std::string socket_path);
++  ~AutomationEndpoint();
++
++  // Listen opens the socket and accepts the core service connection.
++  bool Listen();
++
++ private:
++  std::string socket_path_;
++};
++
++}  // namespace antidetect
++
++#endif  // COMPONENTS_ANTIDETECT_AUTOMATION_AUTOMATION_ENDPOINT_H_
+diff --git a/components/antidetect/automation/automation_endpoint.cc b/components/antidetect/automation/automation_endpoint.cc
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/automation/automation_endpoint.cc
+@@ -0,0 +1,36 @@
++// The private automation IPC endpoint (spec 2.7). It speaks the engineIpc
++// contract. The skeleton holds the socket; the method dispatch is IMPLEMENT.
++
++#include "components/antidetect/automation/automation_endpoint.h"
++
++#include <utility>
++
++namespace antidetect {
++
++AutomationEndpoint::AutomationEndpoint(std::string socket_path)
++    : socket_path_(std::move(socket_path)) {}
++
++AutomationEndpoint::~AutomationEndpoint() = default;
++
++bool AutomationEndpoint::Listen() {
++  // IMPLEMENT: the compiled endpoint does not live in this skeleton. It lives
++  // in the engine overrides, which engine/build/integrate.py copies into the
++  // tree in integrate_automation_endpoint():
++  //   engine/overrides/chrome/browser/antidetect/automation/
++  //     the endpoint, the socket transport, and one handler function per
++  //     method of ENGINE_METHODS (automation_methods.cc maps the names)
++  //   engine/overrides/content/browser/antidetect/automation_bridge.cc
++  //     the per-frame accessibility snapshot and the script run in a world
++  // integrate.py starts it in ChromeBrowserMainParts::PostBrowserStart
++  // (chrome/browser/chrome_browser_main.cc) when --antidetect-ipc-socket is
++  // set, and stops it in PostMainMessageLoopRun.
++  // Rules that keep rule 7 (no automation signal):
++  //   no DevTools agent and no CDP; every read uses browser-side observers.
++  //   evaluate runs in a reserved isolated world unless world is "main", and
++  //   marks the result kind "script".
++  //   readFingerprint returns the loaded device config minus noiseSeeds.
++  //   launch compares its deviceConfig with the loaded one: config_mismatch.
++  return false;
++}
++
++}  // namespace antidetect

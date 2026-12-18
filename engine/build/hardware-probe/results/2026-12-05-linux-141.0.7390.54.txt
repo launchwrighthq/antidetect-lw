@@ -1,0 +1,67 @@
+# verify-hardware.sh on a Linux host, on the release build of engine 141.0.7390.54
+#   (is_official_build = true, is_component_build = false, symbol_level = 1), with the baked
+#   Google API key and the AnalyserNode audio noise.
+# Verdict: PASS. 47 of 47 catalog devices PASS headless, 5 spec devices PASS headful in Xvfb,
+#   and the synthetic desktop touch case passes in both runs.
+
+===== headless =====
+=> asus-rog-strix-g16-g614jv-win11-headless: hostfit 13, info 6, ok 339
+=> asus-zenbook-14-oled-ux3402za-win11-headless: hostfit 13, info 6, ok 339
+=> custom-desktop-7800x3d-rtx4070s-win11-headless: hostfit 13, info 6, ok 339
+=> dell-inspiron-15-3520-win11-headless: hostfit 13, info 6, ok 339
+=> dell-latitude-5440-win10-headless: hostfit 13, info 6, ok 339
+=> dell-xps-15-9530-win11-headless: hostfit 13, info 6, ok 339
+=> desktop-touch-synthetic-headless: hostfit 13, info 6, ok 339
+=> google-pixel-10-android16-headless: hostfit 16, info 7, ok 340
+=> google-pixel-10-pro-android16-headless: hostfit 16, info 7, ok 340
+=> google-pixel-10-pro-xl-android16-headless: hostfit 16, info 7, ok 340
+=> google-pixel-6-android12-headless: hostfit 10, info 7, ok 346
+=> google-pixel-7-android13-headless: hostfit 10, info 7, ok 346
+=> google-pixel-7-pro-android13-headless: hostfit 10, info 7, ok 346
+=> google-pixel-8-android14-headless: hostfit 18, info 7, ok 338
+=> google-pixel-8-pro-android14-headless: hostfit 18, info 7, ok 338
+=> google-pixel-9-android15-headless: hostfit 18, info 7, ok 338
+=> google-pixel-9-pro-android15-headless: hostfit 18, info 7, ok 338
+=> google-pixel-9-pro-xl-android15-headless: hostfit 18, info 7, ok 338
+=> hp-elitebook-840-g9-win11-headless: hostfit 13, info 6, ok 339
+=> hp-omen-16-wf0-win11-headless: hostfit 13, info 6, ok 339
+=> hp-pavilion-15-eg0-win10-headless: hostfit 13, info 6, ok 339
+=> imac-24-m1-2021-macos14-headless: hostfit 9, info 6, nodata 3, ok 343
+=> imac-24-m3-2023-macos15-headless: hostfit 9, info 6, nodata 3, ok 343
+=> lenovo-legion-5-16irx9-win11-headless: hostfit 13, info 6, ok 339
+=> lenovo-thinkpad-t14-gen4-intel-win11-headless: hostfit 13, info 6, ok 339
+=> macbook-air-15-m3-2024-macos14-headless: hostfit 9, info 6, nodata 3, ok 343
+=> macbook-air-m1-2020-macos12-headless: hostfit 9, info 6, nodata 3, ok 343
+=> macbook-air-m2-2022-macos13-headless: hostfit 9, info 6, nodata 3, ok 343
+=> macbook-pro-14-m1-pro-2021-macos14-headless: hostfit 9, info 6, nodata 3, ok 343
+=> macbook-pro-14-m2-pro-2023-macos15-headless: hostfit 9, info 6, nodata 3, ok 343
+=> macbook-pro-14-m3-2023-macos15-headless: hostfit 9, info 6, nodata 3, ok 343
+=> macbook-pro-14-m4-2024-macos15-headless: hostfit 9, info 6, nodata 3, ok 343
+=> mac-mini-m2-2023-macos15-headless: hostfit 9, info 6, nodata 3, ok 343
+=> motorola-moto-g71-5g-android11-headless: info 7, ok 348
+=> oneplus-11r-android13-headless: accepted 4, hostfit 8, info 7, ok 344
+=> oneplus-12r-android14-headless: accepted 4, hostfit 8, info 7, ok 344
+=> oneplus-13r-android15-headless: accepted 4, hostfit 8, info 7, ok 342
+=> samsung-galaxy-m32-android11-headless: accepted 1, hostfit 2, info 7, ok 345
+=> samsung-galaxy-s21-android12-headless: hostfit 20, info 7, ok 336
+=> samsung-galaxy-s22-android12-headless: hostfit 6, info 7, ok 342
+=> samsung-galaxy-s22-plus-android12-headless: hostfit 6, info 7, ok 342
+=> samsung-galaxy-s22-ultra-android12-headless: hostfit 6, info 7, ok 342
+=> samsung-galaxy-s23-android13-headless: hostfit 8, info 7, ok 348
+=> samsung-galaxy-s23-ultra-android13-headless: hostfit 8, info 7, ok 348
+=> samsung-galaxy-s24-android14-headless: accepted 5, hostfit 8, info 7, ok 335
+=> samsung-galaxy-s24-ultra-android14-headless: accepted 5, hostfit 8, info 7, ok 341
+=> samsung-galaxy-s25-android15-headless: accepted 5, hostfit 8, info 7, ok 341
+=> samsung-galaxy-s25-ultra-android15-headless: accepted 5, hostfit 8, info 7, ok 341
+verify-hardware: PASS
+
+===== headful =====
+=> dell-xps-15-9530-win11-headful: hostfit 13, info 4, ok 348
+=> desktop-touch-synthetic-headful: hostfit 13, info 4, ok 348
+=> imac-24-m1-2021-macos14-headful: hostfit 9, info 4, nodata 3, ok 352
+=> lenovo-legion-5-16irx9-win11-headful: hostfit 13, info 4, ok 348
+=> macbook-pro-14-m3-2023-macos15-headful: hostfit 9, info 4, nodata 3, ok 352
+=> samsung-galaxy-s24-android14-headful: accepted 5, hostfit 18, info 5, ok 334
+verify-hardware: PASS
+
+TOTALS {"PASS": 47, "FAIL": 0} devices with accepted rows: 8

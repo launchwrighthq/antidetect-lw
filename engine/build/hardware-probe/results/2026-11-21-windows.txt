@@ -1,0 +1,155 @@
+Hardware check on a Windows host (spec docs/specs/2026-11-20-hardware-leaks.md, R5)
+
+VERDICT
+47 of 47 complete devices PASS. No row fails.
+- 39 devices pass every row.
+- 8 devices pass with "accepted" vendor-face rows (spec A6): samsung-galaxy-s24-android14,
+  samsung-galaxy-s24-ultra-android14, samsung-galaxy-s25-android15, samsung-galaxy-s25-ultra-android15,
+  oneplus-11r-android13, oneplus-12r-android14, oneplus-13r-android15 and samsung-galaxy-m32-android11
+  (sans-serif-thin widths).
+- KNOWN_GAP_FAMILIES and KNOWN_GAP_EMOJI_SHAPES are empty in checks.py, and no row reads
+  "known gap".
+- The speak() row passes on every device: start at 171 to 2161 ms, and on the 10 macOS devices at 2011
+  to 2161 ms. The probe limit is 6 s.
+
+Rerun of M32, S21, S22, S22+ and S22 Ultra, with the S23 as a control, on the committed fallback
+order of app/core/src/fontSet.ts: all 6 PASS. M32: accepted 1, ok 297. S21: ok 302. S22, S22+ and
+S22 Ultra: ok 300. S23: ok 308.
+
+ACCEPTED ROWS (spec A6, listed apart; none fails a run)
+- Samsung S24, S24 Ultra, S25 and S25 Ultra: "accepted gap: vendor face, spec A6" for the page, the
+  cross-site iframe, the worker and the widths: want [], got ["sec"] (SamsungOne). All four also have the
+  emoji shape row (S24: want 941, got 904).
+- OnePlus 11R, 12R and 13R: the same 4 rows, got ["sys-sans-en"] (OnePlus Sans).
+- samsung-galaxy-m32-android11: the widths row, got ["sans-serif-thin"].
+- In all: 7 page, 7 cross-site iframe, 7 worker, 8 widths and 4 emoji shape rows.
+
+PER DEVICE (verdict, compare.py tally, speak start; accepted rows; no FAIL rows)
+dell-xps-15-9530-win11 (OS key windows-11): PASS (info 6, nodata 7, ok 315; speak start 808 ms)
+
+macbook-pro-14-m3-2023-macos15 (OS key macos-15): PASS (hostfit 9, info 6, nodata 10, ok 306; speak start 2064 ms)
+
+samsung-galaxy-s24-android14 (OS key android-14-samsung): PASS (accepted 5, hostfit 16, info 7, nodata 6, ok 293; speak start 233 ms)
+  accepted fonts | accepted gap: vendor face, spec A6 (page) | want [] | got ["sec"]
+  accepted fonts | accepted gap: vendor face, spec A6 (cross-site iframe) | want [] | got ["sec"]
+  accepted fonts | accepted gap: vendor face, spec A6 (worker) | want [] | got ["sec"]
+  accepted fonts | accepted gap: vendor face, spec A6 (widths) | want [] | got ["sec"]
+  accepted emoji | accepted gap: vendor face, spec A6 (emoji shape) | want 941 | got 904
+
+asus-rog-strix-g16-g614jv-win11 (OS key windows-11): PASS (info 6, nodata 7, ok 315; speak start 1150 ms)
+
+asus-zenbook-14-oled-ux3402za-win11 (OS key windows-11): PASS (info 6, nodata 7, ok 315; speak start 753 ms)
+
+custom-desktop-7800x3d-rtx4070s-win11 (OS key windows-11): PASS (info 6, nodata 7, ok 315; speak start 1181 ms)
+
+dell-inspiron-15-3520-win11 (OS key windows-11): PASS (info 6, nodata 7, ok 315; speak start 752 ms)
+
+dell-latitude-5440-win10 (OS key windows-10): PASS (info 6, nodata 7, ok 315; speak start 719 ms)
+
+google-pixel-10-android16 (OS key android-16): PASS (hostfit 22, info 7, nodata 6, ok 300; speak start 257 ms)
+
+google-pixel-10-pro-android16 (OS key android-16): PASS (hostfit 22, info 7, nodata 6, ok 300; speak start 234 ms)
+
+google-pixel-10-pro-xl-android16 (OS key android-16): PASS (hostfit 22, info 7, nodata 6, ok 300; speak start 241 ms)
+
+google-pixel-6-android12 (OS key android-12): PASS (hostfit 16, info 7, nodata 6, ok 306; speak start 217 ms)
+
+google-pixel-7-android13 (OS key android-13): PASS (hostfit 16, info 7, nodata 6, ok 306; speak start 224 ms)
+
+google-pixel-7-pro-android13 (OS key android-13): PASS (hostfit 16, info 7, nodata 6, ok 306; speak start 218 ms)
+
+google-pixel-8-android14 (OS key android-14): PASS (hostfit 24, info 7, nodata 6, ok 298; speak start 222 ms)
+
+google-pixel-8-pro-android14 (OS key android-14): PASS (hostfit 24, info 7, nodata 6, ok 298; speak start 206 ms)
+
+google-pixel-9-android15 (OS key android-15): PASS (hostfit 24, info 7, nodata 6, ok 298; speak start 222 ms)
+
+google-pixel-9-pro-android15 (OS key android-15): PASS (hostfit 24, info 7, nodata 6, ok 298; speak start 223 ms)
+
+google-pixel-9-pro-xl-android15 (OS key android-15): PASS (hostfit 24, info 7, nodata 6, ok 298; speak start 231 ms)
+
+hp-elitebook-840-g9-win11 (OS key windows-11): PASS (info 6, nodata 7, ok 315; speak start 771 ms)
+
+hp-omen-16-wf0-win11 (OS key windows-11): PASS (info 6, nodata 7, ok 315; speak start 1186 ms)
+
+hp-pavilion-15-eg0-win10 (OS key windows-10): PASS (info 6, nodata 7, ok 315; speak start 729 ms)
+
+imac-24-m1-2021-macos14 (OS key macos-14): PASS (hostfit 9, info 6, nodata 10, ok 306; speak start 2049 ms)
+
+imac-24-m3-2023-macos15 (OS key macos-15): PASS (hostfit 9, info 6, nodata 10, ok 306; speak start 2041 ms)
+
+lenovo-legion-5-16irx9-win11 (OS key windows-11): PASS (info 6, nodata 7, ok 315; speak start 1159 ms)
+
+lenovo-thinkpad-t14-gen4-intel-win11 (OS key windows-11): PASS (info 6, nodata 7, ok 315; speak start 808 ms)
+
+mac-mini-m2-2023-macos15 (OS key macos-15): PASS (hostfit 9, info 6, nodata 10, ok 306; speak start 2011 ms)
+
+macbook-air-15-m3-2024-macos14 (OS key macos-14): PASS (hostfit 9, info 6, nodata 10, ok 306; speak start 2012 ms)
+
+macbook-air-m1-2020-macos12 (OS key macos-12): PASS (hostfit 9, info 6, nodata 10, ok 306; speak start 2032 ms)
+
+macbook-air-m2-2022-macos13 (OS key macos-13): PASS (hostfit 9, info 6, nodata 10, ok 306; speak start 2027 ms)
+
+macbook-pro-14-m1-pro-2021-macos14 (OS key macos-14): PASS (hostfit 9, info 6, nodata 10, ok 306; speak start 2037 ms)
+
+macbook-pro-14-m2-pro-2023-macos15 (OS key macos-15): PASS (hostfit 9, info 6, nodata 10, ok 306; speak start 2071 ms)
+
+macbook-pro-14-m4-2024-macos15 (OS key macos-15): PASS (hostfit 9, info 6, nodata 10, ok 306; speak start 2161 ms)
+
+motorola-moto-g71-5g-android11 (OS key android-11): PASS (hostfit 14, info 7, nodata 6, ok 300; speak start 177 ms)
+
+oneplus-11r-android13 (OS key android-13-oneplus): PASS (accepted 4, hostfit 14, info 7, nodata 6, ok 304; speak start 208 ms)
+  accepted fonts | accepted gap: vendor face, spec A6 (page) | want [] | got ["sys-sans-en"]
+  accepted fonts | accepted gap: vendor face, spec A6 (cross-site iframe) | want [] | got ["sys-sans-en"]
+  accepted fonts | accepted gap: vendor face, spec A6 (worker) | want [] | got ["sys-sans-en"]
+  accepted fonts | accepted gap: vendor face, spec A6 (widths) | want [] | got ["sys-sans-en"]
+
+oneplus-12r-android14 (OS key android-14-oneplus): PASS (accepted 4, hostfit 14, info 7, nodata 6, ok 304; speak start 226 ms)
+  accepted fonts | accepted gap: vendor face, spec A6 (page) | want [] | got ["sys-sans-en"]
+  accepted fonts | accepted gap: vendor face, spec A6 (cross-site iframe) | want [] | got ["sys-sans-en"]
+  accepted fonts | accepted gap: vendor face, spec A6 (worker) | want [] | got ["sys-sans-en"]
+  accepted fonts | accepted gap: vendor face, spec A6 (widths) | want [] | got ["sys-sans-en"]
+
+oneplus-13r-android15 (OS key android-15-oneplus): PASS (accepted 4, hostfit 14, info 7, nodata 6, ok 302; speak start 190 ms)
+  accepted fonts | accepted gap: vendor face, spec A6 (page) | want [] | got ["sys-sans-en"]
+  accepted fonts | accepted gap: vendor face, spec A6 (cross-site iframe) | want [] | got ["sys-sans-en"]
+  accepted fonts | accepted gap: vendor face, spec A6 (worker) | want [] | got ["sys-sans-en"]
+  accepted fonts | accepted gap: vendor face, spec A6 (widths) | want [] | got ["sys-sans-en"]
+
+samsung-galaxy-m32-android11 (OS key android-11-samsung): PASS (accepted 1, hostfit 16, info 7, nodata 6, ok 297; speak start 194 ms)
+  accepted fonts | accepted gap: vendor face, spec A6 (widths) | want [] | got ["sans-serif-thin"]
+
+samsung-galaxy-s21-android12 (OS key android-12-samsung): PASS (hostfit 20, info 7, nodata 6, ok 302; speak start 171 ms)
+
+samsung-galaxy-s22-android12 (OS key android-12-samsung): PASS (hostfit 14, info 7, nodata 6, ok 300; speak start 475 ms)
+
+samsung-galaxy-s22-plus-android12 (OS key android-12-samsung): PASS (hostfit 14, info 7, nodata 6, ok 300; speak start 244 ms)
+
+samsung-galaxy-s22-ultra-android12 (OS key android-12-samsung): PASS (hostfit 14, info 7, nodata 6, ok 300; speak start 254 ms)
+
+samsung-galaxy-s23-android13 (OS key android-13-samsung): PASS (hostfit 14, info 7, nodata 6, ok 308; speak start 217 ms)
+
+samsung-galaxy-s23-ultra-android13 (OS key android-13-samsung): PASS (hostfit 14, info 7, nodata 6, ok 308; speak start 247 ms)
+
+samsung-galaxy-s24-ultra-android14 (OS key android-14-samsung): PASS (accepted 5, hostfit 14, info 7, nodata 6, ok 301; speak start 225 ms)
+  accepted fonts | accepted gap: vendor face, spec A6 (page) | want [] | got ["sec"]
+  accepted fonts | accepted gap: vendor face, spec A6 (cross-site iframe) | want [] | got ["sec"]
+  accepted fonts | accepted gap: vendor face, spec A6 (worker) | want [] | got ["sec"]
+  accepted fonts | accepted gap: vendor face, spec A6 (widths) | want [] | got ["sec"]
+  accepted emoji | accepted gap: vendor face, spec A6 (emoji shape) | want 941 | got 904
+
+samsung-galaxy-s25-android15 (OS key android-15-samsung): PASS (accepted 5, hostfit 14, info 7, nodata 6, ok 301; speak start 242 ms)
+  accepted fonts | accepted gap: vendor face, spec A6 (page) | want [] | got ["sec"]
+  accepted fonts | accepted gap: vendor face, spec A6 (cross-site iframe) | want [] | got ["sec"]
+  accepted fonts | accepted gap: vendor face, spec A6 (worker) | want [] | got ["sec"]
+  accepted fonts | accepted gap: vendor face, spec A6 (widths) | want [] | got ["sec"]
+  accepted emoji | accepted gap: vendor face, spec A6 (emoji shape) | want 941 | got 904
+
+samsung-galaxy-s25-ultra-android15 (OS key android-15-samsung): PASS (accepted 5, hostfit 14, info 7, nodata 6, ok 301; speak start 212 ms)
+  accepted fonts | accepted gap: vendor face, spec A6 (page) | want [] | got ["sec"]
+  accepted fonts | accepted gap: vendor face, spec A6 (cross-site iframe) | want [] | got ["sec"]
+  accepted fonts | accepted gap: vendor face, spec A6 (worker) | want [] | got ["sec"]
+  accepted fonts | accepted gap: vendor face, spec A6 (widths) | want [] | got ["sec"]
+  accepted emoji | accepted gap: vendor face, spec A6 (emoji shape) | want 941 | got 904
+
+TOTALS {"PASS": 47, "FAIL": 0} devices with accepted rows 8

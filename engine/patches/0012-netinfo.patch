@@ -1,0 +1,64 @@
+Patch 0012: network information surface
+Group: netinfo (spec section 2.2)
+
+Target files (the Chromium surfaces this group owns):
+  third_party/blink/renderer/modules/netinfo/network_information.cc
+  net/nqe/network_quality_estimator.cc
+
+Mechanism: The NetworkInformation getters return the device-profile effectiveType, downlink, rtt and saveData.
+Config fields: networkInfo.effectiveType, downlink, rtt, saveData
+
+This patch lands the override unit as new files under
+components/antidetect/. The one call-site edit into each target file
+above is marked IMPLEMENT in the .cc, and applied during the rebase
+onto the pinned tag, where the real surrounding lines exist.
+diff --git a/components/antidetect/surfaces/net_info_surface.h b/components/antidetect/surfaces/net_info_surface.h
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/net_info_surface.h
+@@ -0,0 +1,19 @@
++// network information surface override (spec 2.2). It reads the device profile and returns the
++// faked value. The matching .cc wires it into the Chromium binding.
++
++#ifndef COMPONENTS_ANTIDETECT_SURFACES_NET_INFO_SURFACE_H_
++#define COMPONENTS_ANTIDETECT_SURFACES_NET_INFO_SURFACE_H_
++
++#include <string>
++#include <vector>
++
++namespace antidetect {
++
++std::string NetInfoEffectiveType(const std::string& real);
++double NetInfoDownlink(double real);
++int NetInfoRtt(int real);
++bool NetInfoSaveData(bool real);
++
++}  // namespace antidetect
++
++#endif  // COMPONENTS_ANTIDETECT_SURFACES_NET_INFO_SURFACE_H_
+diff --git a/components/antidetect/surfaces/net_info_surface.cc b/components/antidetect/surfaces/net_info_surface.cc
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/net_info_surface.cc
+@@ -0,0 +1,21 @@
++// net_info_surface surface override (spec 2.2). Each NetInfo getter reads one field from the device profile.
++
++#include "components/antidetect/surfaces/net_info_surface.h"
++
++#include "components/antidetect/device_profile.h"
++
++namespace antidetect {
++
++std::string NetInfoEffectiveType(const std::string& real) {
++  return DeviceProfile::Get().GetString("networkInfo.effectiveType", real);
++}
++
++double NetInfoDownlink(double real) {
++  return DeviceProfile::Get().GetDouble("networkInfo.downlink", real);
++}
++
++// IMPLEMENT:
++// return these from NetworkInformation::effectiveType, downlink, rtt and
++// saveData, so the NetInfo API matches the device profile.
++
++}  // namespace antidetect

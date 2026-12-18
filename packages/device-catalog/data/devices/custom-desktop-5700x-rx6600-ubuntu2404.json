@@ -1,0 +1,263 @@
+{
+  "id": "custom-desktop-5700x-rx6600-ubuntu2404",
+  "label": "Custom desktop (Ryzen 7 5700X, Radeon RX 6600), Ubuntu 24.04",
+  "class": "desktop",
+  "platform": "Linux",
+  "source": "research: https://en.wikipedia.org/wiki/List_of_AMD_Ryzen_processors ; https://web3dsurvey.com/webgl/vendors/Google%20Inc.%20(AMD) (+ local Chrome probe on Ubuntu 24.04 (ANGLE GL renderer format, Mesa limits, extensions, fonts))",
+  "device": {
+    "navigator": {
+      "platform": "Linux x86_64",
+      "vendor": "Google Inc.",
+      "hardwareConcurrency": 16,
+      "deviceMemory": 8,
+      "languages": [
+        "en-US",
+        "en"
+      ],
+      "maxTouchPoints": 0,
+      "userAgentData": {
+        "mobile": false,
+        "model": "",
+        "platform": "Linux",
+        "platformVersion": "",
+        "architecture": "x86",
+        "bitness": "64",
+        "wow64": false
+      }
+    },
+    "screen": {
+      "width": 2560,
+      "height": 1440,
+      "availWidth": 2560,
+      "availHeight": 1440,
+      "colorDepth": 24,
+      "pixelDepth": 24,
+      "devicePixelRatio": 1,
+      "orientation": {
+        "type": "landscape-primary",
+        "angle": 0
+      }
+    },
+    "webgl": {
+      "unmaskedVendor": "Google Inc. (AMD)",
+      "unmaskedRenderer": "ANGLE (AMD, AMD Radeon RX 6600 (radeonsi navi23 LLVM 19.1.1), OpenGL 4.6)",
+      "parameters": {
+        "MAX_TEXTURE_SIZE": 16384,
+        "MAX_RENDERBUFFER_SIZE": 16384,
+        "MAX_VIEWPORT_DIMS": [
+          16384,
+          16384
+        ],
+        "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+        "MAX_VERTEX_ATTRIBS": 16,
+        "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+        "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+        "MAX_VARYING_VECTORS": 32,
+        "MAX_TEXTURE_IMAGE_UNITS": 32,
+        "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+        "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 64,
+        "ALIASED_LINE_WIDTH_RANGE": [
+          1,
+          7.375
+        ],
+        "ALIASED_POINT_SIZE_RANGE": [
+          1,
+          255
+        ],
+        "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+        "MAX_3D_TEXTURE_SIZE": 2048,
+        "MAX_ARRAY_TEXTURE_LAYERS": 2048,
+        "MAX_COLOR_ATTACHMENTS": 8,
+        "MAX_DRAW_BUFFERS": 8,
+        "VERSION": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+        "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+        "VENDOR": "WebKit",
+        "RENDERER": "WebKit WebGL"
+      },
+      "extensions": [
+        "ANGLE_instanced_arrays",
+        "EXT_blend_minmax",
+        "EXT_clip_control",
+        "EXT_color_buffer_half_float",
+        "EXT_depth_clamp",
+        "EXT_disjoint_timer_query",
+        "EXT_float_blend",
+        "EXT_frag_depth",
+        "EXT_polygon_offset_clamp",
+        "EXT_shader_texture_lod",
+        "EXT_texture_compression_bptc",
+        "EXT_texture_compression_rgtc",
+        "EXT_texture_filter_anisotropic",
+        "EXT_texture_mirror_clamp_to_edge",
+        "EXT_sRGB",
+        "KHR_parallel_shader_compile",
+        "OES_element_index_uint",
+        "OES_fbo_render_mipmap",
+        "OES_standard_derivatives",
+        "OES_texture_float",
+        "OES_texture_float_linear",
+        "OES_texture_half_float",
+        "OES_texture_half_float_linear",
+        "OES_vertex_array_object",
+        "WEBGL_blend_func_extended",
+        "WEBGL_color_buffer_float",
+        "WEBGL_compressed_texture_etc",
+        "WEBGL_compressed_texture_etc1",
+        "WEBGL_compressed_texture_s3tc",
+        "WEBGL_compressed_texture_s3tc_srgb",
+        "WEBGL_debug_renderer_info",
+        "WEBGL_debug_shaders",
+        "WEBGL_depth_texture",
+        "WEBGL_draw_buffers",
+        "WEBGL_lose_context",
+        "WEBGL_multi_draw",
+        "WEBGL_polygon_mode"
+      ],
+      "shaderPrecision": {
+        "VERTEX_SHADER.LOW_FLOAT": {
+          "rangeMin": 127,
+          "rangeMax": 127,
+          "precision": 23
+        },
+        "VERTEX_SHADER.MEDIUM_FLOAT": {
+          "rangeMin": 127,
+          "rangeMax": 127,
+          "precision": 23
+        },
+        "VERTEX_SHADER.HIGH_FLOAT": {
+          "rangeMin": 127,
+          "rangeMax": 127,
+          "precision": 23
+        },
+        "VERTEX_SHADER.LOW_INT": {
+          "rangeMin": 31,
+          "rangeMax": 30,
+          "precision": 0
+        },
+        "VERTEX_SHADER.MEDIUM_INT": {
+          "rangeMin": 31,
+          "rangeMax": 30,
+          "precision": 0
+        },
+        "VERTEX_SHADER.HIGH_INT": {
+          "rangeMin": 31,
+          "rangeMax": 30,
+          "precision": 0
+        },
+        "FRAGMENT_SHADER.LOW_FLOAT": {
+          "rangeMin": 127,
+          "rangeMax": 127,
+          "precision": 23
+        },
+        "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+          "rangeMin": 127,
+          "rangeMax": 127,
+          "precision": 23
+        },
+        "FRAGMENT_SHADER.HIGH_FLOAT": {
+          "rangeMin": 127,
+          "rangeMax": 127,
+          "precision": 23
+        },
+        "FRAGMENT_SHADER.LOW_INT": {
+          "rangeMin": 31,
+          "rangeMax": 30,
+          "precision": 0
+        },
+        "FRAGMENT_SHADER.MEDIUM_INT": {
+          "rangeMin": 31,
+          "rangeMax": 30,
+          "precision": 0
+        },
+        "FRAGMENT_SHADER.HIGH_INT": {
+          "rangeMin": 31,
+          "rangeMax": 30,
+          "precision": 0
+        }
+      }
+    },
+    "noiseSeeds": {
+      "canvas": "8a81cabcc1303672",
+      "audio": "4e8387c6c5f0bea5",
+      "webgl": "213ff8f889805a42",
+      "rects": "ddafca2de0c77bd9"
+    },
+    "fonts": [
+      "Arial",
+      "Courier New",
+      "Helvetica",
+      "Times",
+      "Times New Roman",
+      "MS Gothic",
+      "MS PGothic",
+      "SimSun",
+      "DejaVu Sans",
+      "DejaVu Sans Mono",
+      "DejaVu Serif",
+      "Liberation Sans",
+      "Liberation Serif",
+      "Liberation Mono",
+      "Liberation Sans Narrow",
+      "Ubuntu",
+      "Ubuntu Mono",
+      "Ubuntu Sans",
+      "Ubuntu Sans Mono",
+      "Noto Mono",
+      "Noto Color Emoji",
+      "Noto Sans CJK JP",
+      "Noto Sans CJK SC",
+      "Noto Sans CJK TC",
+      "Noto Sans CJK KR",
+      "Noto Serif CJK JP",
+      "FreeSans",
+      "FreeSerif",
+      "FreeMono",
+      "Nimbus Sans",
+      "Nimbus Roman",
+      "Nimbus Mono PS",
+      "URW Gothic",
+      "URW Bookman",
+      "C059",
+      "P052",
+      "Z003",
+      "D050000L",
+      "Standard Symbols PS"
+    ],
+    "timezone": "America/New_York",
+    "locale": "en-US",
+    "firstDayOfWeek": 0,
+    "mediaDevices": [
+      {
+        "kind": "audioinput",
+        "label": "",
+        "groupId": ""
+      },
+      {
+        "kind": "audiooutput",
+        "label": "",
+        "groupId": ""
+      }
+    ],
+    "networkInfo": {
+      "effectiveType": "4g",
+      "saveData": false,
+      "downlink": 10,
+      "rtt": 50
+    },
+    "sensors": {
+      "available": false,
+      "sampleRateHz": 0,
+      "deviceMotion": false,
+      "deviceOrientation": false,
+      "accelerometer": false,
+      "gyroscope": false,
+      "magnetometer": false
+    },
+    "battery": {
+      "charging": true,
+      "level": 1,
+      "chargingTime": 0,
+      "dischargingTime": 0
+    }
+  }
+}

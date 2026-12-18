@@ -1,0 +1,145 @@
+BrowserLeaks
+
+        Home Page
+        IP Address
+        JavaScript
+        WebRTC Leak Test
+        Canvas Fingerprint
+        WebGL Report
+        Font Fingerprinting
+        Geolocation API
+        Features Detection
+        TLS Client Test
+        Content Filters
+        More Tools
+        Settings
+
+WebGL Browser Report
+
+WebGL is a JavaScript API used to render 3D graphics within a web browser by utilizing the device's GPU. This makes it possible for websites to gather detailed information about a user's graphics card, which can be used to create a unique browser fingerprint.
+
+  Your Web Browser
+  HTTP User-AgentMozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+
+  WebGL Support Detection
+  This browser supports WebGL✔ True
+  This browser supports WebGL 2✔ True
+
+WebGL Fingerprint
+  WebGL Report Hash60c4eff410be07991283a2d1962e53bdPretty-print
+
+  WebGL Image Hash3576063f319eb7dba58783c0e9816713
+  WebGL Image
+  WebGL Context Inforaw keys
+  Supported Context Name(s)webgl2, webgl
+  GL VersionWebGL 2.0 (OpenGL ES 3.0 Chromium)
+  Shading Language VersionWebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)
+  VendorWebKit
+  RendererWebKit WebGL
+  Debug Renderer Info
+  Unmasked Vendor! Google Inc. (Apple)
+  Unmasked Renderer! ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)
+  Context Attributes
+  Alpha Buffertrue
+  Depth Buffertrue
+  Stencil Bufferfalse
+  Desynchronizedfalse
+  Anti-Aliasingtrue
+  Major Performance Caveatfalse
+  Power Preferencedefault
+  Pre-multiplied Alphatrue
+  Preserve Drawing Bufferfalse
+  XR Compatiblefalse
+  Drawing Buffer Color Spacesrgb
+  Unpack Color Spacesrgb
+  Vertex Shader
+  Max Vertex Attributes16
+  Max Vertex Uniform Vectors1024
+  Max Vertex Texture Image Units16
+  Max Varying Vectors30
+  Best Float Precision[-2^127,2^127](23)
+  Max Vertex Uniform Components4096
+  Max Vertex Uniform Blocks12
+  Max Vertex Output Components120
+  Max Varying Components120
+  Transform Feedback
+  Max Interleaved Components128
+  Max Separate Attribs4
+  Max Separate Components4
+  Rasterizer
+  Aliased Line Width Range[1,1]
+  Aliased Point Size Range[1,511]
+  Fragment Shader
+  Max Fragment Uniform Vectors1024
+  Max Texture Image Units16
+  Float/Int Precisionhighp/highp
+  Best Float Precision[-2^127,2^127](23)
+  Max Fragment Uniform Components4096
+  Max Fragment Uniform Blocks12
+  Max Fragment Input Components120
+  Min Program Texel Offset-8
+  Max Program Texel Offset7
+  Framebuffer
+  Max Draw Buffers8
+  Max Color Attachments8
+  Max Samples4
+  Max Color Buffersundefined
+  Max Render Buffer Size16384
+  Max Viewport Dimensions[16384,16384]
+  Red Bits8
+  Green Bits8
+  Blue Bits8
+  Alpha Bits8
+  Depth Bits24
+  Stencil Bits0
+  Textures
+  Max Texture Size16384
+  Max Cube Map Texture Size16384
+  Max Combined Texture Image Units32
+  Max Anisotropy16
+  Max 3D Texture Size2048
+  Max Array Texture Layers2048
+  Max Texture LOD Bias15
+  Uniform Buffers
+  Max Uniform Buffer Bindings24
+  Max Uniform Block Size16384
+  Uniform Buffer Offset Alignment16
+  Max Combined Uniform Blocks24
+  Max Combined Vertex Uniform Components53248
+  Max Combined Fragment Uniform Components53248
+
+  WebGL 2 Extensions
+  Supported WebGL ExtensionsEXT_clip_controlWEBGL_stencil_texturingWEBGL_polygon_modeWEBGL_multi_drawWEBGL_lose_contextWEBGL_debug_shadersWEBGL_debug_renderer_infoWEBGL_compressed_texture_s3tc_srgbWEBGL_compressed_texture_s3tcWEBGL_compressed_texture_etc1WEBGL_compressed_texture_etcWEBGL_compressed_texture_astcWEBGL_clip_cull_distanceOES_texture_float_linearOES_shader_multisample_interpolationOES_sample_variablesOES_draw_buffers_indexedNV_shader_noperspective_interpolationEXT_texture_mirror_clamp_to_edgeEXT_texture_filter_anisotropicEXT_texture_compression_rgtcEXT_texture_compression_bptcEXT_polygon_offset_clampEXT_float_blendEXT_depth_clampEXT_conservative_depthEXT_color_buffer_half_floatEXT_color_buffer_float
+
+How to Disable WebGL in Your Web Browser
+
+  WebGL in Chrome
+
+    To disable WebGL in Chrome, start the program with one of this command-line options:
+    --disable-webgl or --disable-3d-apis
+    This is valid for all Chromium-based web browsers.
+
+  WebGL in Firefox
+
+    To disable WebGL in Mozilla Firefox:
+
+      Type about:config in the address bar and press Enter.
+      In the search bar, type webgl.disabled and double-click the preference to set its value to true.
+
+    There is also few interesting properties that you can play with:
+
+      webgl.enable-debug-renderer-info
+      webgl.sanitize-unmasked-renderer
+      webgl.override-unmasked-renderer
+      webgl.override-unmasked-vendor
+
+Further Reading
+
+  WebGL Specifications – Khronos
+  WebGL Public Wiki – Khronos
+  WebGL: 2D and 3D graphics for the web – MDN
+
+Leave a Comment (67)
+
+BrowserLeaks © 2011-2026 All Rights Reservedmoc.skaelresworb@tcatnoc:otliam
+

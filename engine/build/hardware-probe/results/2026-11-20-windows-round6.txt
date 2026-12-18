@@ -1,0 +1,120 @@
+Hardware check on a Windows host, round 6 (spec docs/specs/2026-11-20-hardware-leaks.md, row R5)
+
+VERDICT
+47 of 47 complete devices pass. 37 pass every row. The 10 macOS devices pass every row apart from the 4
+PingFang "known gap" rows each, which the spec expects (listed apart below). No row fails for any other
+reason, and the speak() row passes on every device.
+
+KNOWN GAP ROWS (expected, 4 per macOS device, 40 in all)
+"known gap: no readable source" for the page, the cross-site iframe, the worker and the widths: want [],
+got ["PingFang HK", "PingFang SC", "PingFang TC"]. macOS 26 ships PingFang only in hvgl outlines, which
+Chromium 141 cannot read (engine/fonts/README.md, Known gaps). With the round 6 font set builder, the three
+families are now absent on Windows, as on Linux. In the last report they read as present with 4.17 px
+widths.
+
+PER DEVICE (verdict, compare.py tally, speak start; FAIL rows other than the known gap)
+dell-xps-15-9530-win11 (OS key windows-11): PASS (info 6, nodata 7, ok 311; speak start 803 ms)
+
+macbook-pro-14-m3-2023-macos15 (OS key macos-15): PASS apart from the known gap (FAIL 4, hostfit 9, info 6, nodata 10, ok 298; speak start 1795 ms)
+  known gap rows: 4 (known gap: no readable source (page), known gap: no readable source (cross-site iframe), known gap: no readable source (worker), known gap: no readable source (widths))
+
+samsung-galaxy-s24-android14 (OS key android-14-samsung): PASS (hostfit 16, info 7, nodata 11, ok 290; speak start 218 ms)
+
+asus-rog-strix-g16-g614jv-win11 (OS key windows-11): PASS (info 6, nodata 7, ok 311; speak start 1178 ms)
+
+asus-zenbook-14-oled-ux3402za-win11 (OS key windows-11): PASS (info 6, nodata 7, ok 311; speak start 810 ms)
+
+custom-desktop-7800x3d-rtx4070s-win11 (OS key windows-11): PASS (info 6, nodata 7, ok 311; speak start 1193 ms)
+
+dell-inspiron-15-3520-win11 (OS key windows-11): PASS (info 6, nodata 7, ok 311; speak start 832 ms)
+
+dell-latitude-5440-win10 (OS key windows-10): PASS (info 6, nodata 7, ok 311; speak start 730 ms)
+
+google-pixel-10-android16 (OS key android-16): PASS (hostfit 22, info 7, nodata 11, ok 292; speak start 222 ms)
+
+google-pixel-10-pro-android16 (OS key android-16): PASS (hostfit 22, info 7, nodata 11, ok 292; speak start 223 ms)
+
+google-pixel-10-pro-xl-android16 (OS key android-16): PASS (hostfit 22, info 7, nodata 11, ok 292; speak start 219 ms)
+
+google-pixel-6-android12 (OS key android-12): PASS (hostfit 16, info 7, nodata 11, ok 298; speak start 185 ms)
+
+google-pixel-7-android13 (OS key android-13): PASS (hostfit 16, info 7, nodata 11, ok 298; speak start 203 ms)
+
+google-pixel-7-pro-android13 (OS key android-13): PASS (hostfit 16, info 7, nodata 11, ok 298; speak start 208 ms)
+
+google-pixel-8-android14 (OS key android-14): PASS (hostfit 24, info 7, nodata 11, ok 290; speak start 188 ms)
+
+google-pixel-8-pro-android14 (OS key android-14): PASS (hostfit 24, info 7, nodata 11, ok 290; speak start 211 ms)
+
+google-pixel-9-android15 (OS key android-15): PASS (hostfit 24, info 7, nodata 11, ok 290; speak start 224 ms)
+
+google-pixel-9-pro-android15 (OS key android-15): PASS (hostfit 24, info 7, nodata 11, ok 290; speak start 244 ms)
+
+google-pixel-9-pro-xl-android15 (OS key android-15): PASS (hostfit 24, info 7, nodata 11, ok 290; speak start 222 ms)
+
+hp-elitebook-840-g9-win11 (OS key windows-11): PASS (info 6, nodata 7, ok 311; speak start 809 ms)
+
+hp-omen-16-wf0-win11 (OS key windows-11): PASS (info 6, nodata 7, ok 311; speak start 1185 ms)
+
+hp-pavilion-15-eg0-win10 (OS key windows-10): PASS (info 6, nodata 7, ok 311; speak start 961 ms)
+
+imac-24-m1-2021-macos14 (OS key macos-14): PASS apart from the known gap (FAIL 4, hostfit 9, info 6, nodata 10, ok 298; speak start 1558 ms)
+  known gap rows: 4 (known gap: no readable source (page), known gap: no readable source (cross-site iframe), known gap: no readable source (worker), known gap: no readable source (widths))
+
+imac-24-m3-2023-macos15 (OS key macos-15): PASS apart from the known gap (FAIL 4, hostfit 9, info 6, nodata 10, ok 298; speak start 1780 ms)
+  known gap rows: 4 (known gap: no readable source (page), known gap: no readable source (cross-site iframe), known gap: no readable source (worker), known gap: no readable source (widths))
+
+lenovo-legion-5-16irx9-win11 (OS key windows-11): PASS (info 6, nodata 7, ok 311; speak start 1202 ms)
+
+lenovo-thinkpad-t14-gen4-intel-win11 (OS key windows-11): PASS (info 6, nodata 7, ok 311; speak start 804 ms)
+
+mac-mini-m2-2023-macos15 (OS key macos-15): PASS apart from the known gap (FAIL 4, hostfit 9, info 6, nodata 10, ok 298; speak start 1755 ms)
+  known gap rows: 4 (known gap: no readable source (page), known gap: no readable source (cross-site iframe), known gap: no readable source (worker), known gap: no readable source (widths))
+
+macbook-air-15-m3-2024-macos14 (OS key macos-14): PASS apart from the known gap (FAIL 4, hostfit 9, info 6, nodata 10, ok 298; speak start 1737 ms)
+  known gap rows: 4 (known gap: no readable source (page), known gap: no readable source (cross-site iframe), known gap: no readable source (worker), known gap: no readable source (widths))
+
+macbook-air-m1-2020-macos12 (OS key macos-12): PASS apart from the known gap (FAIL 4, hostfit 9, info 6, nodata 10, ok 298; speak start 1599 ms)
+  known gap rows: 4 (known gap: no readable source (page), known gap: no readable source (cross-site iframe), known gap: no readable source (worker), known gap: no readable source (widths))
+
+macbook-air-m2-2022-macos13 (OS key macos-13): PASS apart from the known gap (FAIL 4, hostfit 9, info 6, nodata 10, ok 298; speak start 1639 ms)
+  known gap rows: 4 (known gap: no readable source (page), known gap: no readable source (cross-site iframe), known gap: no readable source (worker), known gap: no readable source (widths))
+
+macbook-pro-14-m1-pro-2021-macos14 (OS key macos-14): PASS apart from the known gap (FAIL 4, hostfit 9, info 6, nodata 10, ok 298; speak start 1583 ms)
+  known gap rows: 4 (known gap: no readable source (page), known gap: no readable source (cross-site iframe), known gap: no readable source (worker), known gap: no readable source (widths))
+
+macbook-pro-14-m2-pro-2023-macos15 (OS key macos-15): PASS apart from the known gap (FAIL 4, hostfit 9, info 6, nodata 10, ok 298; speak start 1643 ms)
+  known gap rows: 4 (known gap: no readable source (page), known gap: no readable source (cross-site iframe), known gap: no readable source (worker), known gap: no readable source (widths))
+
+macbook-pro-14-m4-2024-macos15 (OS key macos-15): PASS apart from the known gap (FAIL 4, hostfit 9, info 6, nodata 10, ok 298; speak start 1734 ms)
+  known gap rows: 4 (known gap: no readable source (page), known gap: no readable source (cross-site iframe), known gap: no readable source (worker), known gap: no readable source (widths))
+
+motorola-moto-g71-5g-android11 (OS key android-11): PASS (hostfit 14, info 7, nodata 11, ok 292; speak start 170 ms)
+
+oneplus-11r-android13 (OS key android-13): PASS (hostfit 14, info 7, nodata 11, ok 300; speak start 171 ms)
+
+oneplus-12r-android14 (OS key android-14-oneplus): PASS (hostfit 14, info 7, nodata 11, ok 300; speak start 200 ms)
+
+oneplus-13r-android15 (OS key android-15-oneplus): PASS (hostfit 14, info 7, nodata 11, ok 298; speak start 199 ms)
+
+samsung-galaxy-m32-android11 (OS key android-11-samsung): PASS (hostfit 16, info 7, nodata 11, ok 290; speak start 198 ms)
+
+samsung-galaxy-s21-android12 (OS key android-12-samsung): PASS (hostfit 20, info 7, nodata 11, ok 294; speak start 143 ms)
+
+samsung-galaxy-s22-android12 (OS key android-12-samsung): PASS (hostfit 14, info 7, nodata 11, ok 292; speak start 201 ms)
+
+samsung-galaxy-s22-plus-android12 (OS key android-12-samsung): PASS (hostfit 14, info 7, nodata 11, ok 292; speak start 221 ms)
+
+samsung-galaxy-s22-ultra-android12 (OS key android-12-samsung): PASS (hostfit 14, info 7, nodata 11, ok 292; speak start 215 ms)
+
+samsung-galaxy-s23-android13 (OS key android-13-samsung): PASS (hostfit 14, info 7, nodata 11, ok 300; speak start 353 ms)
+
+samsung-galaxy-s23-ultra-android13 (OS key android-13-samsung): PASS (hostfit 14, info 7, nodata 11, ok 300; speak start 179 ms)
+
+samsung-galaxy-s24-ultra-android14 (OS key android-14-samsung): PASS (hostfit 14, info 7, nodata 11, ok 298; speak start 192 ms)
+
+samsung-galaxy-s25-android15 (OS key android-15-samsung): PASS (hostfit 14, info 7, nodata 11, ok 298; speak start 214 ms)
+
+samsung-galaxy-s25-ultra-android15 (OS key android-15-samsung): PASS (hostfit 14, info 7, nodata 11, ok 298; speak start 207 ms)
+
+TOTALS {"PASS": 37, "FAIL": 0, "PASS apart from the known gap": 10}

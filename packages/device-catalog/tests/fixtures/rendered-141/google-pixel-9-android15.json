@@ -1,0 +1,1041 @@
+{
+  "chromeVersion": "141.0.7390.54",
+  "navigator": {
+    "platform": "Linux armv81",
+    "vendor": "Google Inc.",
+    "hardwareConcurrency": 8,
+    "deviceMemory": 8,
+    "languages": [
+      "en-US",
+      "en"
+    ],
+    "maxTouchPoints": 5,
+    "userAgentData": {
+      "mobile": true,
+      "model": "Pixel 9",
+      "platform": "Android",
+      "platformVersion": "15.0.0",
+      "architecture": "",
+      "bitness": "",
+      "wow64": false,
+      "brands": [
+        {
+          "brand": "Google Chrome",
+          "version": "141"
+        },
+        {
+          "brand": "Not?A_Brand",
+          "version": "8"
+        },
+        {
+          "brand": "Chromium",
+          "version": "141"
+        }
+      ],
+      "fullVersionList": [
+        {
+          "brand": "Google Chrome",
+          "version": "141.0.7390.54"
+        },
+        {
+          "brand": "Not?A_Brand",
+          "version": "8.0.0.0"
+        },
+        {
+          "brand": "Chromium",
+          "version": "141.0.7390.54"
+        }
+      ]
+    },
+    "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36",
+    "appVersion": "5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36"
+  },
+  "screen": {
+    "width": 412,
+    "height": 924,
+    "availWidth": 412,
+    "availHeight": 924,
+    "colorDepth": 24,
+    "pixelDepth": 24,
+    "devicePixelRatio": 2.625,
+    "orientation": {
+      "angle": 0,
+      "type": "portrait-primary"
+    },
+    "refreshRate": 60
+  },
+  "webgl": {
+    "unmaskedVendor": "ARM",
+    "unmaskedRenderer": "Mali-G715",
+    "parameters": {
+      "ALIASED_LINE_WIDTH_RANGE": [
+        1,
+        4095.9375
+      ],
+      "ALIASED_POINT_SIZE_RANGE": [
+        1,
+        1024
+      ],
+      "ALPHA_BITS": 8,
+      "BLUE_BITS": 8,
+      "DEPTH_BITS": 24,
+      "GREEN_BITS": 8,
+      "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 64,
+      "MAX_CUBE_MAP_TEXTURE_SIZE": 8192,
+      "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+      "MAX_RENDERBUFFER_SIZE": 32768,
+      "MAX_TEXTURE_IMAGE_UNITS": 32,
+      "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+      "MAX_TEXTURE_SIZE": 8192,
+      "MAX_VARYING_VECTORS": 31,
+      "MAX_VERTEX_ATTRIBS": 16,
+      "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+      "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+      "MAX_VIEWPORT_DIMS": [
+        65536,
+        65536
+      ],
+      "RED_BITS": 8,
+      "SAMPLES": 4,
+      "SAMPLE_BUFFERS": 1,
+      "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+      "STENCIL_BITS": 0,
+      "SUBPIXEL_BITS": 4,
+      "VERSION": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "MAX_3D_TEXTURE_SIZE": 8192,
+      "MAX_ARRAY_TEXTURE_LAYERS": 4096,
+      "MAX_COLOR_ATTACHMENTS": 8,
+      "MAX_COMBINED_UNIFORM_BLOCKS": 60,
+      "MAX_DRAW_BUFFERS": 8,
+      "MAX_ELEMENT_INDEX": 2147483647,
+      "MAX_FRAGMENT_UNIFORM_COMPONENTS": 4096,
+      "MAX_SAMPLES": 4,
+      "MAX_SERVER_WAIT_TIMEOUT": 0,
+      "MAX_TEXTURE_LOD_BIAS": 126.99609375,
+      "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS": 4,
+      "MAX_UNIFORM_BLOCK_SIZE": 65536,
+      "MAX_UNIFORM_BUFFER_BINDINGS": 72,
+      "MAX_VARYING_COMPONENTS": 124,
+      "MAX_VERTEX_UNIFORM_COMPONENTS": 4096,
+      "RENDERER": "WebKit WebGL",
+      "VENDOR": "WebKit"
+    },
+    "extensions": [
+      "ANGLE_instanced_arrays",
+      "EXT_blend_minmax",
+      "EXT_clip_control",
+      "EXT_color_buffer_half_float",
+      "EXT_float_blend",
+      "EXT_polygon_offset_clamp",
+      "EXT_texture_filter_anisotropic",
+      "EXT_sRGB",
+      "OES_element_index_uint",
+      "OES_fbo_render_mipmap",
+      "OES_standard_derivatives",
+      "OES_texture_float",
+      "OES_texture_float_linear",
+      "OES_texture_half_float",
+      "OES_texture_half_float_linear",
+      "OES_vertex_array_object",
+      "WEBGL_color_buffer_float",
+      "WEBGL_compressed_texture_astc",
+      "WEBGL_compressed_texture_etc",
+      "WEBGL_compressed_texture_etc1",
+      "WEBGL_debug_renderer_info",
+      "WEBGL_debug_shaders",
+      "WEBGL_depth_texture",
+      "WEBGL_lose_context",
+      "WEBGL_multi_draw"
+    ],
+    "shaderPrecision": {
+      "FRAGMENT_SHADER.HIGH_FLOAT": {
+        "precision": 23,
+        "rangeMax": 127,
+        "rangeMin": 127
+      },
+      "FRAGMENT_SHADER.HIGH_INT": {
+        "precision": 0,
+        "rangeMax": 30,
+        "rangeMin": 31
+      },
+      "FRAGMENT_SHADER.LOW_FLOAT": {
+        "precision": 10,
+        "rangeMax": 15,
+        "rangeMin": 15
+      },
+      "FRAGMENT_SHADER.LOW_INT": {
+        "precision": 0,
+        "rangeMax": 14,
+        "rangeMin": 15
+      },
+      "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+        "precision": 10,
+        "rangeMax": 15,
+        "rangeMin": 15
+      },
+      "FRAGMENT_SHADER.MEDIUM_INT": {
+        "precision": 0,
+        "rangeMax": 14,
+        "rangeMin": 15
+      },
+      "VERTEX_SHADER.HIGH_FLOAT": {
+        "precision": 23,
+        "rangeMax": 127,
+        "rangeMin": 127
+      },
+      "VERTEX_SHADER.HIGH_INT": {
+        "precision": 0,
+        "rangeMax": 30,
+        "rangeMin": 31
+      },
+      "VERTEX_SHADER.LOW_FLOAT": {
+        "precision": 10,
+        "rangeMax": 15,
+        "rangeMin": 15
+      },
+      "VERTEX_SHADER.LOW_INT": {
+        "precision": 0,
+        "rangeMax": 14,
+        "rangeMin": 15
+      },
+      "VERTEX_SHADER.MEDIUM_FLOAT": {
+        "precision": 10,
+        "rangeMax": 15,
+        "rangeMin": 15
+      },
+      "VERTEX_SHADER.MEDIUM_INT": {
+        "precision": 0,
+        "rangeMax": 14,
+        "rangeMin": 15
+      }
+    }
+  },
+  "noiseSeeds": {
+    "canvas": "7646884932641e88",
+    "audio": "e6af021633516ab8",
+    "webgl": "a2043898557a9fd7",
+    "rects": "8be3706044ae90d0"
+  },
+  "fonts": [
+    "arial",
+    "helvetica",
+    "tahoma",
+    "verdana",
+    "sans-serif-thin",
+    "sans-serif-light",
+    "sans-serif-medium",
+    "sans-serif-black",
+    "sans-serif-condensed",
+    "sans-serif-condensed-light",
+    "sans-serif-condensed-medium",
+    "times",
+    "times new roman",
+    "palatino",
+    "georgia",
+    "baskerville",
+    "goudy",
+    "ITC Stone Serif",
+    "sans-serif-monospace",
+    "monaco",
+    "serif-monospace",
+    "courier",
+    "courier new",
+    "casual",
+    "cursive",
+    "sans-serif-smallcaps",
+    "source-sans-pro",
+    "source-sans-pro-semi-bold",
+    "roboto-flex"
+  ],
+  "timezone": "America/New_York",
+  "locale": "en-US",
+  "firstDayOfWeek": 0,
+  "mediaDevices": [
+    {
+      "kind": "audioinput",
+      "label": "",
+      "groupId": ""
+    },
+    {
+      "kind": "videoinput",
+      "label": "",
+      "groupId": ""
+    },
+    {
+      "kind": "audiooutput",
+      "label": "",
+      "groupId": ""
+    }
+  ],
+  "networkInfo": {
+    "effectiveType": "4g",
+    "downlink": 10,
+    "rtt": 50,
+    "saveData": false
+  },
+  "sensors": {
+    "available": true,
+    "sampleRateHz": 62.5,
+    "deviceMotion": true,
+    "deviceOrientation": true,
+    "accelerometer": true,
+    "gyroscope": true,
+    "magnetometer": false
+  },
+  "plugins": [],
+  "mimeTypes": [],
+  "battery": {
+    "charging": false,
+    "level": 0.66,
+    "chargingTime": 0,
+    "dischargingTime": 18584
+  },
+  "tls": {
+    "templateId": "chrome-141-android-arm64"
+  },
+  "webgl2": {
+    "parameters": {
+      "ALIASED_LINE_WIDTH_RANGE": [
+        1,
+        4095.9375
+      ],
+      "ALIASED_POINT_SIZE_RANGE": [
+        1,
+        1024
+      ],
+      "ALPHA_BITS": 8,
+      "BLUE_BITS": 8,
+      "DEPTH_BITS": 24,
+      "GREEN_BITS": 8,
+      "MAX_3D_TEXTURE_SIZE": 8192,
+      "MAX_ARRAY_TEXTURE_LAYERS": 4096,
+      "MAX_CLIENT_WAIT_TIMEOUT_WEBGL": 0,
+      "MAX_COLOR_ATTACHMENTS": 8,
+      "MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS": 1207975936,
+      "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 64,
+      "MAX_COMBINED_UNIFORM_BLOCKS": 60,
+      "MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS": 1207975936,
+      "MAX_CUBE_MAP_TEXTURE_SIZE": 8192,
+      "MAX_DRAW_BUFFERS": 8,
+      "MAX_ELEMENTS_INDICES": 16777216,
+      "MAX_ELEMENTS_VERTICES": 16777216,
+      "MAX_ELEMENT_INDEX": 2147483647,
+      "MAX_FRAGMENT_INPUT_COMPONENTS": 124,
+      "MAX_FRAGMENT_UNIFORM_BLOCKS": 16,
+      "MAX_FRAGMENT_UNIFORM_COMPONENTS": 4096,
+      "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+      "MAX_PROGRAM_TEXEL_OFFSET": 7,
+      "MAX_RENDERBUFFER_SIZE": 32768,
+      "MAX_SAMPLES": 4,
+      "MAX_SERVER_WAIT_TIMEOUT": 0,
+      "MAX_TEXTURE_IMAGE_UNITS": 32,
+      "MAX_TEXTURE_LOD_BIAS": 126.99609375,
+      "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+      "MAX_TEXTURE_SIZE": 8192,
+      "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS": 64,
+      "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS": 4,
+      "MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS": 4,
+      "MAX_UNIFORM_BLOCK_SIZE": 65536,
+      "MAX_UNIFORM_BUFFER_BINDINGS": 72,
+      "MAX_VARYING_COMPONENTS": 124,
+      "MAX_VARYING_VECTORS": 31,
+      "MAX_VERTEX_ATTRIBS": 16,
+      "MAX_VERTEX_OUTPUT_COMPONENTS": 128,
+      "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+      "MAX_VERTEX_UNIFORM_BLOCKS": 16,
+      "MAX_VERTEX_UNIFORM_COMPONENTS": 4096,
+      "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+      "MAX_VIEWPORT_DIMS": [
+        65536,
+        65536
+      ],
+      "MIN_PROGRAM_TEXEL_OFFSET": -8,
+      "RED_BITS": 8,
+      "RENDERER": "WebKit WebGL",
+      "SAMPLES": 4,
+      "SAMPLE_BUFFERS": 1,
+      "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "STENCIL_BITS": 0,
+      "SUBPIXEL_BITS": 4,
+      "UNIFORM_BUFFER_OFFSET_ALIGNMENT": 16,
+      "VENDOR": "WebKit",
+      "VERSION": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "extensions": [
+      "EXT_clip_control",
+      "EXT_color_buffer_float",
+      "EXT_color_buffer_half_float",
+      "EXT_float_blend",
+      "EXT_polygon_offset_clamp",
+      "EXT_texture_filter_anisotropic",
+      "OES_draw_buffers_indexed",
+      "OES_sample_variables",
+      "OES_shader_multisample_interpolation",
+      "OES_texture_float_linear",
+      "WEBGL_compressed_texture_astc",
+      "WEBGL_compressed_texture_etc",
+      "WEBGL_compressed_texture_etc1",
+      "WEBGL_debug_renderer_info",
+      "WEBGL_debug_shaders",
+      "WEBGL_lose_context",
+      "WEBGL_multi_draw",
+      "WEBGL_stencil_texturing"
+    ],
+    "shaderPrecision": {
+      "FRAGMENT_SHADER.HIGH_FLOAT": {
+        "precision": 23,
+        "rangeMax": 127,
+        "rangeMin": 127
+      },
+      "FRAGMENT_SHADER.HIGH_INT": {
+        "precision": 0,
+        "rangeMax": 30,
+        "rangeMin": 31
+      },
+      "FRAGMENT_SHADER.LOW_FLOAT": {
+        "precision": 10,
+        "rangeMax": 15,
+        "rangeMin": 15
+      },
+      "FRAGMENT_SHADER.LOW_INT": {
+        "precision": 0,
+        "rangeMax": 14,
+        "rangeMin": 15
+      },
+      "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+        "precision": 10,
+        "rangeMax": 15,
+        "rangeMin": 15
+      },
+      "FRAGMENT_SHADER.MEDIUM_INT": {
+        "precision": 0,
+        "rangeMax": 14,
+        "rangeMin": 15
+      },
+      "VERTEX_SHADER.HIGH_FLOAT": {
+        "precision": 23,
+        "rangeMax": 127,
+        "rangeMin": 127
+      },
+      "VERTEX_SHADER.HIGH_INT": {
+        "precision": 0,
+        "rangeMax": 30,
+        "rangeMin": 31
+      },
+      "VERTEX_SHADER.LOW_FLOAT": {
+        "precision": 10,
+        "rangeMax": 15,
+        "rangeMin": 15
+      },
+      "VERTEX_SHADER.LOW_INT": {
+        "precision": 0,
+        "rangeMax": 14,
+        "rangeMin": 15
+      },
+      "VERTEX_SHADER.MEDIUM_FLOAT": {
+        "precision": 10,
+        "rangeMax": 15,
+        "rangeMin": 15
+      },
+      "VERTEX_SHADER.MEDIUM_INT": {
+        "precision": 0,
+        "rangeMax": 14,
+        "rangeMin": 15
+      }
+    }
+  },
+  "webgpu": {
+    "info": {
+      "vendor": "arm",
+      "architecture": "valhall",
+      "device": "",
+      "description": "",
+      "subgroupMinSize": 16,
+      "subgroupMaxSize": 16,
+      "isFallbackAdapter": false
+    },
+    "features": [
+      "bgra8unorm-storage",
+      "core-features-and-limits",
+      "depth-clip-control",
+      "depth32float-stencil8",
+      "dual-source-blending",
+      "float32-filterable",
+      "indirect-first-instance",
+      "rg11b10ufloat-renderable",
+      "shader-f16",
+      "subgroups",
+      "texture-compression-astc",
+      "texture-compression-astc-sliced-3d",
+      "texture-compression-etc2",
+      "timestamp-query"
+    ],
+    "limits": {
+      "maxBindGroups": 4,
+      "maxBindGroupsPlusVertexBuffers": 24,
+      "maxBindingsPerBindGroup": 1000,
+      "maxBufferSize": 4294967292,
+      "maxColorAttachmentBytesPerSample": 128,
+      "maxColorAttachments": 8,
+      "maxComputeInvocationsPerWorkgroup": 1024,
+      "maxComputeWorkgroupSizeX": 1024,
+      "maxComputeWorkgroupSizeY": 1024,
+      "maxComputeWorkgroupSizeZ": 64,
+      "maxComputeWorkgroupStorageSize": 32768,
+      "maxComputeWorkgroupsPerDimension": 65535,
+      "maxDynamicStorageBuffersPerPipelineLayout": 8,
+      "maxDynamicUniformBuffersPerPipelineLayout": 10,
+      "maxInterStageShaderVariables": 28,
+      "maxSampledTexturesPerShaderStage": 48,
+      "maxSamplersPerShaderStage": 16,
+      "maxStorageBufferBindingSize": 2147483644,
+      "maxStorageBuffersPerShaderStage": 16,
+      "maxStorageTexturesPerShaderStage": 8,
+      "maxTextureArrayLayers": 2048,
+      "maxTextureDimension1D": 16384,
+      "maxTextureDimension2D": 16384,
+      "maxTextureDimension3D": 2048,
+      "maxUniformBufferBindingSize": 65536,
+      "maxUniformBuffersPerShaderStage": 12,
+      "maxVertexAttributes": 30,
+      "maxVertexBufferArrayStride": 2048,
+      "maxVertexBuffers": 8,
+      "minStorageBufferOffsetAlignment": 256,
+      "minUniformBufferOffsetAlignment": 256
+    }
+  },
+  "voices": [
+    {
+      "default": true,
+      "lang": "bg_BG",
+      "localService": true,
+      "name": "Bulgarian Bulgaria",
+      "voiceURI": "Bulgarian Bulgaria"
+    },
+    {
+      "default": false,
+      "lang": "bn_BD",
+      "localService": true,
+      "name": "Bangla Bangladesh",
+      "voiceURI": "Bangla Bangladesh"
+    },
+    {
+      "default": false,
+      "lang": "bn_IN",
+      "localService": true,
+      "name": "Bangla India",
+      "voiceURI": "Bangla India"
+    },
+    {
+      "default": false,
+      "lang": "bs_BA_#Cyrl",
+      "localService": true,
+      "name": "Bosnian Bosnia & Herzegovina",
+      "voiceURI": "Bosnian Bosnia & Herzegovina"
+    },
+    {
+      "default": false,
+      "lang": "bs_BA_#Latn",
+      "localService": true,
+      "name": "Bosnian Bosnia & Herzegovina",
+      "voiceURI": "Bosnian Bosnia & Herzegovina"
+    },
+    {
+      "default": false,
+      "lang": "ca_ES",
+      "localService": true,
+      "name": "Catalan Spain",
+      "voiceURI": "Catalan Spain"
+    },
+    {
+      "default": false,
+      "lang": "cs_CZ",
+      "localService": true,
+      "name": "Czech Czechia",
+      "voiceURI": "Czech Czechia"
+    },
+    {
+      "default": false,
+      "lang": "cy_GB",
+      "localService": true,
+      "name": "Welsh United Kingdom",
+      "voiceURI": "Welsh United Kingdom"
+    },
+    {
+      "default": false,
+      "lang": "da_DK",
+      "localService": true,
+      "name": "Danish Denmark",
+      "voiceURI": "Danish Denmark"
+    },
+    {
+      "default": false,
+      "lang": "de_DE",
+      "localService": true,
+      "name": "German Germany",
+      "voiceURI": "German Germany"
+    },
+    {
+      "default": false,
+      "lang": "el_GR",
+      "localService": true,
+      "name": "Greek Greece",
+      "voiceURI": "Greek Greece"
+    },
+    {
+      "default": false,
+      "lang": "en_AU",
+      "localService": true,
+      "name": "English Australia",
+      "voiceURI": "English Australia"
+    },
+    {
+      "default": false,
+      "lang": "en_GB",
+      "localService": true,
+      "name": "English United Kingdom",
+      "voiceURI": "English United Kingdom"
+    },
+    {
+      "default": false,
+      "lang": "en_IN",
+      "localService": true,
+      "name": "English India",
+      "voiceURI": "English India"
+    },
+    {
+      "default": false,
+      "lang": "en_NG",
+      "localService": true,
+      "name": "English Nigeria",
+      "voiceURI": "English Nigeria"
+    },
+    {
+      "default": false,
+      "lang": "en_US",
+      "localService": true,
+      "name": "English United States",
+      "voiceURI": "English United States"
+    },
+    {
+      "default": false,
+      "lang": "es_ES",
+      "localService": true,
+      "name": "Spanish Spain",
+      "voiceURI": "Spanish Spain"
+    },
+    {
+      "default": false,
+      "lang": "es_US",
+      "localService": true,
+      "name": "Spanish United States",
+      "voiceURI": "Spanish United States"
+    },
+    {
+      "default": false,
+      "lang": "et_EE",
+      "localService": true,
+      "name": "Estonian Estonia",
+      "voiceURI": "Estonian Estonia"
+    },
+    {
+      "default": false,
+      "lang": "fi_FI",
+      "localService": true,
+      "name": "Finnish Finland",
+      "voiceURI": "Finnish Finland"
+    },
+    {
+      "default": false,
+      "lang": "fil_PH",
+      "localService": true,
+      "name": "Filipino Philippines",
+      "voiceURI": "Filipino Philippines"
+    },
+    {
+      "default": false,
+      "lang": "fr_CA",
+      "localService": true,
+      "name": "French Canada",
+      "voiceURI": "French Canada"
+    },
+    {
+      "default": false,
+      "lang": "fr_FR",
+      "localService": true,
+      "name": "French France",
+      "voiceURI": "French France"
+    },
+    {
+      "default": false,
+      "lang": "gu_IN",
+      "localService": true,
+      "name": "Gujarati India",
+      "voiceURI": "Gujarati India"
+    },
+    {
+      "default": false,
+      "lang": "he_IL",
+      "localService": true,
+      "name": "Hebrew Israel",
+      "voiceURI": "Hebrew Israel"
+    },
+    {
+      "default": false,
+      "lang": "hi_IN",
+      "localService": true,
+      "name": "Hindi India",
+      "voiceURI": "Hindi India"
+    },
+    {
+      "default": false,
+      "lang": "hi_IN_#Latn",
+      "localService": true,
+      "name": "Hindi India",
+      "voiceURI": "Hindi India"
+    },
+    {
+      "default": false,
+      "lang": "hr_HR",
+      "localService": true,
+      "name": "Croatian Croatia",
+      "voiceURI": "Croatian Croatia"
+    },
+    {
+      "default": false,
+      "lang": "hu_HU",
+      "localService": true,
+      "name": "Hungarian Hungary",
+      "voiceURI": "Hungarian Hungary"
+    },
+    {
+      "default": false,
+      "lang": "id_ID",
+      "localService": true,
+      "name": "Indonesian Indonesia",
+      "voiceURI": "Indonesian Indonesia"
+    },
+    {
+      "default": false,
+      "lang": "is_IS",
+      "localService": true,
+      "name": "Icelandic Iceland",
+      "voiceURI": "Icelandic Iceland"
+    },
+    {
+      "default": false,
+      "lang": "it_IT",
+      "localService": true,
+      "name": "Italian Italy",
+      "voiceURI": "Italian Italy"
+    },
+    {
+      "default": false,
+      "lang": "ja_JP",
+      "localService": true,
+      "name": "Japanese Japan",
+      "voiceURI": "Japanese Japan"
+    },
+    {
+      "default": false,
+      "lang": "jv_ID",
+      "localService": true,
+      "name": "Javanese Indonesia",
+      "voiceURI": "Javanese Indonesia"
+    },
+    {
+      "default": false,
+      "lang": "km_KH",
+      "localService": true,
+      "name": "Khmer Cambodia",
+      "voiceURI": "Khmer Cambodia"
+    },
+    {
+      "default": false,
+      "lang": "kn_IN",
+      "localService": true,
+      "name": "Kannada India",
+      "voiceURI": "Kannada India"
+    },
+    {
+      "default": false,
+      "lang": "ko_KR",
+      "localService": true,
+      "name": "Korean South Korea",
+      "voiceURI": "Korean South Korea"
+    },
+    {
+      "default": false,
+      "lang": "lt_LT",
+      "localService": true,
+      "name": "Lithuanian Lithuania",
+      "voiceURI": "Lithuanian Lithuania"
+    },
+    {
+      "default": false,
+      "lang": "lv_LV",
+      "localService": true,
+      "name": "Latvian Latvia",
+      "voiceURI": "Latvian Latvia"
+    },
+    {
+      "default": false,
+      "lang": "ml_IN",
+      "localService": true,
+      "name": "Malayalam India",
+      "voiceURI": "Malayalam India"
+    },
+    {
+      "default": false,
+      "lang": "mr_IN",
+      "localService": true,
+      "name": "Marathi India",
+      "voiceURI": "Marathi India"
+    },
+    {
+      "default": false,
+      "lang": "ms_MY",
+      "localService": true,
+      "name": "Malay Malaysia",
+      "voiceURI": "Malay Malaysia"
+    },
+    {
+      "default": false,
+      "lang": "nb_NO",
+      "localService": true,
+      "name": "Norwegian Bokmål Norway",
+      "voiceURI": "Norwegian Bokmål Norway"
+    },
+    {
+      "default": false,
+      "lang": "ne_NP",
+      "localService": true,
+      "name": "Nepali Nepal",
+      "voiceURI": "Nepali Nepal"
+    },
+    {
+      "default": false,
+      "lang": "nl_BE",
+      "localService": true,
+      "name": "Dutch Belgium",
+      "voiceURI": "Dutch Belgium"
+    },
+    {
+      "default": false,
+      "lang": "nl_NL",
+      "localService": true,
+      "name": "Dutch Netherlands",
+      "voiceURI": "Dutch Netherlands"
+    },
+    {
+      "default": false,
+      "lang": "pa_IN_#Guru",
+      "localService": true,
+      "name": "Punjabi India",
+      "voiceURI": "Punjabi India"
+    },
+    {
+      "default": false,
+      "lang": "pl_PL",
+      "localService": true,
+      "name": "Polish Poland",
+      "voiceURI": "Polish Poland"
+    },
+    {
+      "default": false,
+      "lang": "pt_BR",
+      "localService": true,
+      "name": "Portuguese Brazil",
+      "voiceURI": "Portuguese Brazil"
+    },
+    {
+      "default": false,
+      "lang": "pt_PT",
+      "localService": true,
+      "name": "Portuguese Portugal",
+      "voiceURI": "Portuguese Portugal"
+    },
+    {
+      "default": false,
+      "lang": "ro_RO",
+      "localService": true,
+      "name": "Romanian Romania",
+      "voiceURI": "Romanian Romania"
+    },
+    {
+      "default": false,
+      "lang": "ru_RU",
+      "localService": true,
+      "name": "Russian Russia",
+      "voiceURI": "Russian Russia"
+    },
+    {
+      "default": false,
+      "lang": "si_LK",
+      "localService": true,
+      "name": "Sinhala Sri Lanka",
+      "voiceURI": "Sinhala Sri Lanka"
+    },
+    {
+      "default": false,
+      "lang": "sk_SK",
+      "localService": true,
+      "name": "Slovak Slovakia",
+      "voiceURI": "Slovak Slovakia"
+    },
+    {
+      "default": false,
+      "lang": "sq_AL",
+      "localService": true,
+      "name": "Albanian Albania",
+      "voiceURI": "Albanian Albania"
+    },
+    {
+      "default": false,
+      "lang": "su_ID_#Latn",
+      "localService": true,
+      "name": "Sundanese Indonesia",
+      "voiceURI": "Sundanese Indonesia"
+    },
+    {
+      "default": false,
+      "lang": "sv_SE",
+      "localService": true,
+      "name": "Swedish Sweden",
+      "voiceURI": "Swedish Sweden"
+    },
+    {
+      "default": false,
+      "lang": "sw_KE",
+      "localService": true,
+      "name": "Swahili Kenya",
+      "voiceURI": "Swahili Kenya"
+    },
+    {
+      "default": false,
+      "lang": "ta_IN",
+      "localService": true,
+      "name": "Tamil India",
+      "voiceURI": "Tamil India"
+    },
+    {
+      "default": false,
+      "lang": "te_IN",
+      "localService": true,
+      "name": "Telugu India",
+      "voiceURI": "Telugu India"
+    },
+    {
+      "default": false,
+      "lang": "th_TH",
+      "localService": true,
+      "name": "Thai Thailand",
+      "voiceURI": "Thai Thailand"
+    },
+    {
+      "default": false,
+      "lang": "tr_TR",
+      "localService": true,
+      "name": "Turkish Türkiye",
+      "voiceURI": "Turkish Türkiye"
+    },
+    {
+      "default": false,
+      "lang": "uk_UA",
+      "localService": true,
+      "name": "Ukrainian Ukraine",
+      "voiceURI": "Ukrainian Ukraine"
+    },
+    {
+      "default": false,
+      "lang": "ur_PK",
+      "localService": true,
+      "name": "Urdu Pakistan",
+      "voiceURI": "Urdu Pakistan"
+    },
+    {
+      "default": false,
+      "lang": "vi_VN",
+      "localService": true,
+      "name": "Vietnamese Vietnam",
+      "voiceURI": "Vietnamese Vietnam"
+    },
+    {
+      "default": false,
+      "lang": "yue_HK_#Hant",
+      "localService": true,
+      "name": "Cantonese Hong Kong",
+      "voiceURI": "Cantonese Hong Kong"
+    },
+    {
+      "default": false,
+      "lang": "zh_CN_#Hans",
+      "localService": true,
+      "name": "Chinese China",
+      "voiceURI": "Chinese China"
+    },
+    {
+      "default": false,
+      "lang": "zh_HK_#Hans",
+      "localService": true,
+      "name": "Chinese Hong Kong",
+      "voiceURI": "Chinese Hong Kong"
+    },
+    {
+      "default": false,
+      "lang": "zh_MO_#Hans",
+      "localService": true,
+      "name": "Chinese Macao",
+      "voiceURI": "Chinese Macao"
+    },
+    {
+      "default": false,
+      "lang": "zh_SG_#Hans",
+      "localService": true,
+      "name": "Chinese Singapore",
+      "voiceURI": "Chinese Singapore"
+    },
+    {
+      "default": false,
+      "lang": "zh_HK_#Hant",
+      "localService": true,
+      "name": "Chinese Hong Kong",
+      "voiceURI": "Chinese Hong Kong"
+    },
+    {
+      "default": false,
+      "lang": "zh_MO_#Hant",
+      "localService": true,
+      "name": "Chinese Macao",
+      "voiceURI": "Chinese Macao"
+    },
+    {
+      "default": false,
+      "lang": "zh_TW_#Hant",
+      "localService": true,
+      "name": "Chinese Taiwan",
+      "voiceURI": "Chinese Taiwan"
+    }
+  ],
+  "voiceTiming": {
+    "charsPerSecond": 15.95
+  },
+  "emojiFamily": "Noto Color Emoji",
+  "genericFonts": {
+    "sansSerif": "arial",
+    "serif": "times",
+    "monospace": "sans-serif-monospace",
+    "systemUi": "arial",
+    "cursive": "cursive",
+    "fantasy": "times"
+  },
+  "storage": {
+    "capacityGB": [
+      128,
+      256
+    ]
+  },
+  "bluetooth": {
+    "adapterPresent": true
+  }
+}

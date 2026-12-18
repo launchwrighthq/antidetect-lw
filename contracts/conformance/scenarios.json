@@ -1,0 +1,326 @@
+[
+  {
+    "id": "core.navigate_returns_the_url",
+    "title": "navigate returns the committed url"
+  },
+  {
+    "id": "core.snapshot_lists_elements_with_refs",
+    "title": "snapshot lists the page elements with their refs"
+  },
+  {
+    "id": "core.screenshot_returns_png_bytes",
+    "title": "screenshot returns PNG bytes"
+  },
+  {
+    "id": "core.input_actions_return_none",
+    "title": "click, double click, hover, type, press, scroll, mouse move, click at and wait for return nothing"
+  },
+  {
+    "id": "core.unknown_ref_raises_no_such_ref",
+    "title": "an unknown ref raises NoSuchRef"
+  },
+  {
+    "id": "core.click_at_outside_the_viewport_raises",
+    "title": "click at a point outside the viewport raises an error"
+  },
+  {
+    "id": "core.evaluate_returns_the_json_value",
+    "title": "evaluate returns the JSON value of the script"
+  },
+  {
+    "id": "core.reads_return_lists",
+    "title": "read console, read network and get cookies return lists"
+  },
+  {
+    "id": "core.closed_session_refuses_calls",
+    "title": "a second close does nothing, and a closed session refuses calls with NotLaunched"
+  },
+  {
+    "id": "core.context_manager_closes_the_session",
+    "title": "the scoped session closes when its scope ends"
+  },
+  {
+    "id": "core.input_value_reads_a_hidden_input",
+    "title": "input value reads a hidden input"
+  },
+  {
+    "id": "core.count_survives_a_quote_in_the_selector",
+    "title": "count works with a quote in the selector"
+  },
+  {
+    "id": "core.inner_text_reads_the_body",
+    "title": "inner text reads the body text"
+  },
+  {
+    "id": "core.click_at_on_the_widget_fills_the_token",
+    "title": "click at on the challenge widget fills the token field"
+  },
+  {
+    "id": "captcha.captcha_state_of_a_page_with_no_captcha_is_empty",
+    "title": "captcha state of a page with no captcha is empty"
+  },
+  {
+    "id": "captcha.solve_captcha_with_no_captcha_answers_gone",
+    "title": "solve captcha on a page with no captcha answers gone"
+  },
+  {
+    "id": "captcha.a_tab_reads_its_own_captchas",
+    "title": "a tab reads the captchas of its own page"
+  },
+  {
+    "id": "cookie_file.import_and_export_on_a_running_profile",
+    "title": "a cookie file imports into and exports from a running profile"
+  },
+  {
+    "id": "cookie_file.import_into_a_stopped_profile_waits_for_its_start",
+    "title": "a cookie file import into a stopped profile waits for its next start"
+  },
+  {
+    "id": "ephemeral_daemon.close_deletes_the_ephemeral_profile_and_its_folder",
+    "title": "close deletes an ephemeral profile and its data folder"
+  },
+  {
+    "id": "ephemeral_daemon.close_keeps_a_saved_profile",
+    "title": "close keeps a saved profile"
+  },
+  {
+    "id": "ephemeral_daemon.a_listed_phone_opens_as_an_ephemeral_profile",
+    "title": "devices lists a phone, and that phone opens as an ephemeral profile"
+  },
+  {
+    "id": "flow.register_form_with_a_response_check",
+    "title": "a register form fills, submits and checks the response it caused"
+  },
+  {
+    "id": "flow.hidden_checkbox_checks_through_its_label",
+    "title": "a hidden checkbox checks through its label"
+  },
+  {
+    "id": "flow.label_placeholder_and_exact_selectors",
+    "title": "label, placeholder and exact text selectors find their elements"
+  },
+  {
+    "id": "flow.far_button_scrolls_into_view",
+    "title": "a button below the fold scrolls into view"
+  },
+  {
+    "id": "flow.drag_slider",
+    "title": "a slider moves by a drag"
+  },
+  {
+    "id": "flow.dialog_is_answered_and_recorded",
+    "title": "a dialog is accepted by the policy and recorded"
+  },
+  {
+    "id": "flow.link_click_navigates",
+    "title": "a link click navigates and expect navigation returns the url"
+  },
+  {
+    "id": "flow.capture_holds_bodies_and_sources",
+    "title": "a capture holds the response bodies and the request sources"
+  },
+  {
+    "id": "flow.cross_origin_captcha_frame",
+    "title": "a cross-origin captcha frame is found by url, evaluates and takes a screenshot"
+  },
+  {
+    "id": "locator.reads_find_each_element",
+    "title": "the locator reads find each element"
+  },
+  {
+    "id": "locator.bounding_box_is_the_element_box",
+    "title": "bounding box is the box of the element"
+  },
+  {
+    "id": "locator.locator_evaluate_runs_with_the_element",
+    "title": "locator evaluate runs the script with the element"
+  },
+  {
+    "id": "locator.actions_on_a_visible_element_return_none",
+    "title": "locator actions on a visible element return nothing"
+  },
+  {
+    "id": "locator.fill_type_and_press_change_the_value",
+    "title": "fill, type and press change the field value"
+  },
+  {
+    "id": "locator.no_match_raises_timeout",
+    "title": "a locator action with no match raises TimeoutError"
+  },
+  {
+    "id": "locator.wait_for_hidden_and_detached_of_an_absent_element",
+    "title": "wait for hidden and wait for detached of an absent element return nothing"
+  },
+  {
+    "id": "locator.nth_first_last_and_filter_narrow_the_match",
+    "title": "nth, first, last and filter narrow the match"
+  },
+  {
+    "id": "locator.upload_bytes_by_ref_and_by_locator",
+    "title": "file bytes upload by ref and by locator under the given name"
+  },
+  {
+    "id": "locator.upload_to_a_hidden_input_with_no_label_names_the_fix",
+    "title": "an upload to a hidden input with no label fails with invalid_argument and names the fix"
+  },
+  {
+    "id": "network.expect_response_returns_the_response_the_action_caused",
+    "title": "expect response returns the response that the action caused"
+  },
+  {
+    "id": "network.expect_response_miss_raises_timeout",
+    "title": "expect response with no matching response raises TimeoutError"
+  },
+  {
+    "id": "network.capture_lists_requests_and_bodies",
+    "title": "a capture lists the requests and their bodies"
+  },
+  {
+    "id": "network.wire_headers_carry_cookie_and_set_cookie",
+    "title": "the wire headers carry Cookie and Set-Cookie"
+  },
+  {
+    "id": "network.graphql_request_fields_on_the_fake",
+    "title": "a GraphQL request gives its headers, form fields and wire headers"
+  },
+  {
+    "id": "page.navigate_returns_url_and_status",
+    "title": "navigate returns the url and the HTTP status"
+  },
+  {
+    "id": "page.url_title_and_content",
+    "title": "url, title and content read the page"
+  },
+  {
+    "id": "page.load_state_counts_navigations",
+    "title": "load state counts the navigations"
+  },
+  {
+    "id": "page.wait_for_url",
+    "title": "wait for url returns when the url matches"
+  },
+  {
+    "id": "page.wait_for_load_state_timeout_is_http_408",
+    "title": "a wait for load state timeout is HTTP 408"
+  },
+  {
+    "id": "page.screenshot_clips_to_a_box_and_to_a_frame",
+    "title": "screenshot clips to a box and to a frame"
+  },
+  {
+    "id": "page.wait_for_function_returns_the_truthy_value",
+    "title": "wait for function returns the truthy value"
+  },
+  {
+    "id": "page.evaluate_takes_a_json_argument_and_a_frame",
+    "title": "evaluate takes a JSON argument and a frame"
+  },
+  {
+    "id": "page.frames_list_the_main_frame_and_find_by_url",
+    "title": "frames list the main frame, and a frame is found by url"
+  },
+  {
+    "id": "page.frame_events_follow_navigation",
+    "title": "frame events follow a navigation"
+  },
+  {
+    "id": "page.keyboard_and_mouse_return_none",
+    "title": "keyboard and mouse actions return nothing"
+  },
+  {
+    "id": "page.history_goes_back_forward_and_reloads",
+    "title": "history goes back, goes forward and reloads"
+  },
+  {
+    "id": "page.phase_one_input_returns_none",
+    "title": "mouse, keyboard and locator input with modifiers returns nothing"
+  },
+  {
+    "id": "page.keyboard_types_into_the_focused_field",
+    "title": "the keyboard types into the focused field"
+  },
+  {
+    "id": "page.cookies_round_trip",
+    "title": "a cookie is added, read back and cleared"
+  },
+  {
+    "id": "page.cookie_without_url_or_domain_is_refused",
+    "title": "a cookie with no url and no domain is refused"
+  },
+  {
+    "id": "page.dialog_policy_and_history",
+    "title": "the dialog policy answers a dialog, the history records it, and a bad delay range is refused"
+  },
+  {
+    "id": "page.saved_profile_lifecycle",
+    "title": "a saved profile is created, opened, closed and deleted"
+  },
+  {
+    "id": "proxy.a_fresh_profile_lists_no_proxy",
+    "title": "a fresh profile lists no proxy, and a clear changes nothing"
+  },
+  {
+    "id": "proxy.a_dead_proxy_is_refused_and_changes_nothing",
+    "title": "a dead proxy raises ProxyUnreachable on a tab, a domain and a new tab, and changes nothing"
+  },
+  {
+    "id": "proxy.a_bad_domain_and_a_bad_proxy_are_refused",
+    "title": "a bad domain and a bad proxy line are refused with no login in the message"
+  },
+  {
+    "id": "proxy.a_saved_domain_rule_is_listed_and_cleared",
+    "title": "a saved domain rule is listed with no login and cleared domain by domain"
+  },
+  {
+    "id": "page.show_and_hide_move_a_running_profile",
+    "title": "show and hide move a running profile and return its display"
+  },
+  {
+    "id": "tab.a_fresh_profile_lists_one_default_tab",
+    "title": "a fresh profile lists one default tab"
+  },
+  {
+    "id": "tab.new_tab_loads_its_url_and_becomes_the_default",
+    "title": "new tab loads its url and becomes the default tab"
+  },
+  {
+    "id": "tab.session_calls_stay_on_the_session_tab_after_new_tab",
+    "title": "session calls stay on the session tab after new tab"
+  },
+  {
+    "id": "tab.session_calls_raise_no_such_tab_after_the_session_tab_closes",
+    "title": "session calls raise NoSuchTab after the session tab closes"
+  },
+  {
+    "id": "tab.a_background_tab_leaves_the_default",
+    "title": "a background tab leaves the default tab as it is"
+  },
+  {
+    "id": "tab.actions_on_a_tab_do_not_reach_the_first_tab",
+    "title": "actions on a tab do not reach the first tab"
+  },
+  {
+    "id": "tab.a_target_blank_click_inside_expect_popup_returns_the_new_tab",
+    "title": "a target blank click inside expect popup returns the new tab"
+  },
+  {
+    "id": "tab.a_tab_waits_for_its_own_popup",
+    "title": "a tab waits for its own popup"
+  },
+  {
+    "id": "tab.expect_popup_raises_timeout_error_when_no_tab_opens",
+    "title": "expect popup raises TimeoutError when no tab opens"
+  },
+  {
+    "id": "tab.close_removes_the_tab",
+    "title": "close removes the tab"
+  },
+  {
+    "id": "tab.the_last_tab_gives_last_tab",
+    "title": "closing the last tab gives last_tab"
+  },
+  {
+    "id": "tab.a_call_on_a_closed_tab_gives_no_such_tab",
+    "title": "a call on a closed tab gives NoSuchTab"
+  }
+]

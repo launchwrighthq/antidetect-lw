@@ -1,0 +1,6036 @@
+{
+ "source": "macos-desktop-m4",
+ "host": "Apple M4 desktop Mac, macOS 26.5",
+ "chromeVersion": "157.0.8103.79",
+ "method": "probe.html auto mode, headless Chrome started as a LaunchAgent in the gui/501 domain, no autoplay flag",
+ "gpuReachable": true,
+ "date": "2026-11-20",
+ "probeVersion": 2,
+ "collectedAt": "2026-11-20T12:18:16.571Z",
+ "url": "http://127.0.0.1:18765/?auto=1&name=macos-desktop-m4-gui-headless",
+ "navigator": {
+  "hardwareConcurrency": 10,
+  "deviceMemory": 16,
+  "platform": "MacIntel",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "appVersion": "5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "vendor": "Google Inc.",
+  "languages": [
+   "en-GB",
+   "en-US",
+   "en"
+  ],
+  "maxTouchPoints": 0,
+  "webdriver": false,
+  "uaPlatform": "macOS",
+  "uaMobile": false,
+  "uaBrands": [
+   "Not-A.Brand/99",
+   "Google Chrome/157",
+   "Chromium/157"
+  ],
+  "timezone": "UTC"
+ },
+ "high": {
+  "architecture": "arm",
+  "bitness": "64",
+  "brands": [
+   {
+    "brand": "Not-A.Brand",
+    "version": "99"
+   },
+   {
+    "brand": "Google Chrome",
+    "version": "157"
+   },
+   {
+    "brand": "Chromium",
+    "version": "157"
+   }
+  ],
+  "formFactors": [
+   "Desktop"
+  ],
+  "fullVersionList": [
+   {
+    "brand": "Not-A.Brand",
+    "version": "99.0.0.0"
+   },
+   {
+    "brand": "Google Chrome",
+    "version": "157.0.8103.79"
+   },
+   {
+    "brand": "Chromium",
+    "version": "157.0.8103.79"
+   }
+  ],
+  "mobile": false,
+  "model": "",
+  "platform": "macOS",
+  "platformVersion": "26.5.2",
+  "wow64": false
+ },
+ "screen": {
+  "width": 800,
+  "height": 600,
+  "availWidth": 800,
+  "availHeight": 600,
+  "availLeft": 0,
+  "availTop": 0,
+  "colorDepth": 24,
+  "pixelDepth": 24,
+  "orientation": "landscape-primary",
+  "dpr": 1,
+  "innerWidth": 756,
+  "innerHeight": 469,
+  "outerWidth": 756,
+  "outerHeight": 556,
+  "screenX": 22,
+  "screenY": 22,
+  "visualViewport": [
+   756,
+   469
+  ],
+  "mqDeviceWidth": 800,
+  "mqDeviceHeight": 600,
+  "mqWidth": 756,
+  "mqResolution": 1,
+  "pointer": "fine",
+  "hover": "hover",
+  "colorGamut": "srgb"
+ },
+ "plugins": {
+  "plugins": [
+   "PDF Viewer",
+   "Chrome PDF Viewer",
+   "Chromium PDF Viewer",
+   "Microsoft Edge PDF Viewer",
+   "WebKit built-in PDF"
+  ],
+  "mimeTypes": [
+   "application/pdf",
+   "text/pdf"
+  ],
+  "pdfViewerEnabled": true
+ },
+ "localFontAccess": {
+  "queryLocalFonts": "function",
+  "permission": "prompt"
+ },
+ "fonts": {
+  "presence": {
+   "Academy Engraved LET": true,
+   "Al Bayan": true,
+   "Al Nile": true,
+   "Al Tarikh": true,
+   "American Typewriter": true,
+   "Andale Mono": true,
+   "Apple Chancery": true,
+   "Apple Color Emoji": true,
+   "Apple LiGothic": false,
+   "Apple LiSung": false,
+   "Apple SD Gothic Neo": true,
+   "Apple Symbols": true,
+   "AppleGothic": true,
+   "AppleMyungjo": true,
+   "Arial": true,
+   "Arial Black": true,
+   "Arial Hebrew": true,
+   "Arial Narrow": true,
+   "Arial Rounded MT Bold": true,
+   "Arial Unicode MS": true,
+   "Athelas": true,
+   "Avenir": true,
+   "Avenir Next": true,
+   "Avenir Next Condensed": true,
+   "Ayuthaya": true,
+   "Baghdad": true,
+   "Bahnschrift": false,
+   "Bangla MN": true,
+   "Bangla Sangam MN": true,
+   "Baskerville": true,
+   "Beirut": true,
+   "Big Caslon": true,
+   "Bodoni 72": true,
+   "Bodoni 72 Oldstyle": true,
+   "Bodoni 72 Smallcaps": true,
+   "Bodoni Ornaments": true,
+   "Bradley Hand": true,
+   "Brush Script MT": true,
+   "C059": false,
+   "Calibri": false,
+   "Calibri Light": false,
+   "Cambria": false,
+   "Cambria Math": false,
+   "Candara": false,
+   "Candara Light": false,
+   "Cascadia Code": false,
+   "Cascadia Mono": false,
+   "Chalkboard": true,
+   "Chalkboard SE": true,
+   "Chalkduster": true,
+   "Charter": true,
+   "Cochin": true,
+   "Comic Sans MS": true,
+   "Consolas": false,
+   "Constantia": false,
+   "Copperplate": true,
+   "Corbel": false,
+   "Corbel Light": false,
+   "Corsiva Hebrew": true,
+   "Courier New": true,
+   "D050000L": false,
+   "DIN Alternate": true,
+   "DIN Condensed": true,
+   "Damascus": true,
+   "DecoType Naskh": true,
+   "DejaVu Sans": false,
+   "DejaVu Sans Mono": false,
+   "DejaVu Serif": false,
+   "Devanagari MT": true,
+   "Devanagari Sangam MN": true,
+   "Didot": true,
+   "Diwan Kufi": true,
+   "Diwan Thuluth": true,
+   "Ebrima": false,
+   "Euphemia UCAS": true,
+   "Farah": true,
+   "Farisi": true,
+   "Franklin Gothic Medium": false,
+   "FreeMono": false,
+   "FreeSans": false,
+   "FreeSerif": false,
+   "Futura": true,
+   "Gabriola": false,
+   "Gadugi": false,
+   "Galvji": true,
+   "Geeza Pro": true,
+   "Geneva": true,
+   "Georgia": true,
+   "Gill Sans": true,
+   "Grantha Sangam MN": true,
+   "Gujarati MT": true,
+   "Gujarati Sangam MN": true,
+   "Gurmukhi MN": true,
+   "Gurmukhi MT": true,
+   "Gurmukhi Sangam MN": true,
+   "Heiti SC": true,
+   "Heiti TC": true,
+   "Helvetica": true,
+   "Helvetica Neue": true,
+   "Herculanum": true,
+   "Hiragino Kaku Gothic Pro": true,
+   "Hiragino Kaku Gothic ProN": true,
+   "Hiragino Maru Gothic Pro": true,
+   "Hiragino Mincho ProN": true,
+   "Hiragino Sans": true,
+   "Hiragino Sans GB": true,
+   "Hoefler Text": true,
+   "HoloLens MDL2 Assets": false,
+   "ITC Stone Serif": false,
+   "ITF Devanagari": true,
+   "Impact": true,
+   "InaiMathi": true,
+   "Ink Free": false,
+   "Iowan Old Style": true,
+   "Javanese Text": false,
+   "Kannada MN": true,
+   "Kannada Sangam MN": true,
+   "Kefa": true,
+   "Khmer MN": true,
+   "Khmer Sangam MN": true,
+   "Kohinoor Bangla": true,
+   "Kohinoor Devanagari": true,
+   "Kohinoor Telugu": true,
+   "Krungthep": true,
+   "KufiStandardGK": true,
+   "Lao MN": true,
+   "Lao Sangam MN": true,
+   "Leelawadee UI": false,
+   "Liberation Mono": false,
+   "Liberation Sans": false,
+   "Liberation Sans Narrow": false,
+   "Liberation Serif": false,
+   "Lucida Console": false,
+   "Lucida Grande": true,
+   "Lucida Sans Unicode": false,
+   "Luminari": true,
+   "MS Gothic": false,
+   "MS PGothic": false,
+   "MS UI Gothic": false,
+   "MV Boli": false,
+   "Malayalam MN": true,
+   "Malayalam Sangam MN": true,
+   "Malgun Gothic": false,
+   "Marion": true,
+   "Marker Felt": true,
+   "Marlett": false,
+   "Menlo": true,
+   "Microsoft Himalaya": false,
+   "Microsoft JhengHei": false,
+   "Microsoft JhengHei Light": false,
+   "Microsoft JhengHei UI": false,
+   "Microsoft New Tai Lue": false,
+   "Microsoft PhagsPa": false,
+   "Microsoft Sans Serif": true,
+   "Microsoft Tai Le": false,
+   "Microsoft YaHei": false,
+   "Microsoft YaHei Light": false,
+   "Microsoft YaHei UI": false,
+   "Microsoft Yi Baiti": false,
+   "MingLiU-ExtB": false,
+   "MingLiU_HKSCS-ExtB": false,
+   "Mishafi": true,
+   "Mishafi Gold": true,
+   "Monaco": true,
+   "Mongolian Baiti": false,
+   "Mshtakan": true,
+   "Mukta Mahee": true,
+   "Muna": true,
+   "Myanmar MN": true,
+   "Myanmar Sangam MN": true,
+   "Myanmar Text": false,
+   "NSimSun": false,
+   "Nadeem": true,
+   "New Peninim MT": true,
+   "Nimbus Mono PS": false,
+   "Nimbus Roman": false,
+   "Nimbus Sans": false,
+   "Nirmala UI": false,
+   "Noteworthy": true,
+   "Noto Color Emoji": false,
+   "Noto Mono": false,
+   "Noto Nastaliq Urdu": true,
+   "Noto Sans CJK JP": false,
+   "Noto Sans CJK KR": false,
+   "Noto Sans CJK SC": false,
+   "Noto Sans CJK TC": false,
+   "Noto Sans Kannada": true,
+   "Noto Sans Myanmar": true,
+   "Noto Sans Oriya": true,
+   "Noto Serif CJK JP": false,
+   "Noto Serif Myanmar": true,
+   "Optima": true,
+   "Oriya MN": true,
+   "Oriya Sangam MN": true,
+   "P052": false,
+   "PMingLiU-ExtB": false,
+   "PT Mono": true,
+   "PT Sans": true,
+   "PT Sans Caption": true,
+   "PT Sans Narrow": true,
+   "PT Serif": true,
+   "PT Serif Caption": true,
+   "Palatino": true,
+   "Palatino Linotype": false,
+   "Papyrus": true,
+   "Party LET": true,
+   "Phosphate": true,
+   "PingFang HK": true,
+   "PingFang SC": true,
+   "PingFang TC": true,
+   "Plantagenet Cherokee": true,
+   "Raanana": true,
+   "Rockwell": true,
+   "STIX Two Math": true,
+   "STIX Two Text": true,
+   "STIXGeneral": true,
+   "Sana": true,
+   "Sathu": true,
+   "Savoye LET": true,
+   "Segoe Fluent Icons": false,
+   "Segoe MDL2 Assets": false,
+   "Segoe Print": false,
+   "Segoe Script": false,
+   "Segoe UI": false,
+   "Segoe UI Black": false,
+   "Segoe UI Emoji": false,
+   "Segoe UI Historic": false,
+   "Segoe UI Light": false,
+   "Segoe UI Semibold": false,
+   "Segoe UI Symbol": false,
+   "Segoe UI Variable Display": false,
+   "Segoe UI Variable Small": false,
+   "Segoe UI Variable Text": false,
+   "Seravek": true,
+   "Shree Devanagari 714": true,
+   "SignPainter": true,
+   "Silom": true,
+   "SimSun": false,
+   "SimSun-ExtB": false,
+   "SimSun-ExtG": false,
+   "Sinhala MN": true,
+   "Sinhala Sangam MN": true,
+   "Sitka Banner": false,
+   "Sitka Display": false,
+   "Sitka Heading": false,
+   "Sitka Small": false,
+   "Sitka Subheading": false,
+   "Sitka Text": false,
+   "Skia": true,
+   "Snell Roundhand": true,
+   "Songti SC": true,
+   "Songti TC": true,
+   "Standard Symbols PS": false,
+   "Sukhumvit Set": true,
+   "Superclarendon": true,
+   "Sylfaen": false,
+   "Symbol": true,
+   "Tahoma": true,
+   "Tamil MN": true,
+   "Tamil Sangam MN": true,
+   "Telugu MN": true,
+   "Telugu Sangam MN": true,
+   "Thonburi": true,
+   "Times": true,
+   "Times New Roman": true,
+   "Trattatello": true,
+   "Trebuchet MS": true,
+   "URW Bookman": false,
+   "URW Gothic": false,
+   "Ubuntu": false,
+   "Ubuntu Mono": false,
+   "Ubuntu Sans": false,
+   "Ubuntu Sans Mono": false,
+   "Verdana": true,
+   "Waseem": true,
+   "Webdings": true,
+   "Wingdings": true,
+   "Wingdings 2": true,
+   "Wingdings 3": true,
+   "Yu Gothic": false,
+   "Yu Gothic Light": false,
+   "Yu Gothic Medium": false,
+   "Yu Gothic UI": false,
+   "Yu Gothic UI Light": false,
+   "Yu Gothic UI Semibold": false,
+   "Z003": false,
+   "Zapf Dingbats": true,
+   "Zapfino": true,
+   "arial": true,
+   "baskerville": true,
+   "casual": false,
+   "courier": true,
+   "courier new": true,
+   "cursive": true,
+   "georgia": true,
+   "goudy": false,
+   "helvetica": true,
+   "monaco": true,
+   "palatino": true,
+   "roboto-flex": false,
+   "roboto-num3l": false,
+   "roboto-num3r": false,
+   "sans-serif-black": false,
+   "sans-serif-condensed": false,
+   "sans-serif-condensed-light": false,
+   "sans-serif-condensed-medium": false,
+   "sans-serif-light": false,
+   "sans-serif-medium": false,
+   "sans-serif-monospace": false,
+   "sans-serif-smallcaps": false,
+   "sans-serif-thin": false,
+   "sec": false,
+   "sec-roboto-condensed": false,
+   "sec-roboto-condensed-light": false,
+   "sec-roboto-light": false,
+   "serif-monospace": false,
+   "source-sans-pro": false,
+   "source-sans-pro-semi-bold": false,
+   "sys-sans-en": false,
+   "tahoma": true,
+   "times": true,
+   "times new roman": true,
+   "verdana": true,
+   "Cantarell": false,
+   "Roboto": false,
+   "Noto Sans": false,
+   "Droid Sans": false,
+   "SamsungOne": false,
+   "Google Sans": false
+  },
+  "otherOs": {
+   "windows": [
+    "Segoe UI",
+    "Calibri",
+    "Consolas",
+    "Cambria",
+    "Segoe UI Emoji",
+    "MS Gothic"
+   ],
+   "mac": [
+    "Helvetica Neue",
+    "Menlo",
+    "Apple Color Emoji",
+    "Avenir",
+    "Geneva",
+    "Lucida Grande"
+   ],
+   "linux": [
+    "DejaVu Sans",
+    "Liberation Sans",
+    "Ubuntu",
+    "Cantarell",
+    "Nimbus Sans",
+    "Liberation Mono"
+   ],
+   "android": [
+    "Roboto",
+    "Noto Sans",
+    "Droid Sans",
+    "Noto Color Emoji",
+    "SamsungOne",
+    "Google Sans"
+   ]
+  },
+  "widths": {
+   "Academy Engraved LET": [
+    652.171875,
+    1170.0703125
+   ],
+   "Al Bayan": [
+    611.0270385742188,
+    1107.52490234375
+   ],
+   "Al Nile": [
+    599.3150634765625,
+    1071.4287109375
+   ],
+   "Al Tarikh": [
+    599.296875,
+    1047.984375
+   ],
+   "American Typewriter": [
+    697.871826171875,
+    1330.1275634765625
+   ],
+   "Andale Mono": [
+    547.2890625,
+    1555.453125
+   ],
+   "Apple Chancery": [
+    618.3046875,
+    1134.421875
+   ],
+   "Apple Color Emoji": [
+    670.875,
+    1693.125
+   ],
+   "Apple LiGothic": [
+    622.875,
+    1129.125
+   ],
+   "Apple LiSung": [
+    622.875,
+    1129.125
+   ],
+   "Apple SD Gothic Neo": [
+    606.0478515625,
+    1173.11962890625
+   ],
+   "Apple Symbols": [
+    485.953125,
+    1022.7421875
+   ],
+   "AppleGothic": [
+    691.43994140625,
+    1333.295654296875
+   ],
+   "AppleMyungjo": [
+    663.102294921875,
+    1315.012451171875
+   ],
+   "Arial": [
+    648.609375,
+    1230.09375
+   ],
+   "Arial Black": [
+    757.8515625,
+    1504.7109375
+   ],
+   "Arial Hebrew": [
+    625.0349731445312,
+    1135.4609375
+   ],
+   "Arial Narrow": [
+    531.8671875,
+    1008.8203125
+   ],
+   "Arial Rounded MT Bold": [
+    685.21875,
+    1320.515625
+   ],
+   "Arial Unicode MS": [
+    648.609375,
+    1230.09375
+   ],
+   "Athelas": [
+    634.6558227539062,
+    1113.935546875
+   ],
+   "Avenir": [
+    654.431884765625,
+    1241.2794189453125
+   ],
+   "Avenir Next": [
+    673.871826171875,
+    1268.4957275390625
+   ],
+   "Avenir Next Condensed": [
+    532.7999267578125,
+    975.2158203125
+   ],
+   "Ayuthaya": [
+    547.1997680664062,
+    1552.525146484375
+   ],
+   "Baghdad": [
+    608.953125,
+    1133.1328125
+   ],
+   "Bahnschrift": [
+    622.875,
+    1129.125
+   ],
+   "Bangla MN": [
+    799.8131713867188,
+    1452.50634765625
+   ],
+   "Bangla Sangam MN": [
+    631.1484375,
+    1169.5546875
+   ],
+   "Baskerville": [
+    638.5546875,
+    1122.0703125
+   ],
+   "Beirut": [
+    592.8984375,
+    1024.6171875
+   ],
+   "Big Caslon": [
+    637.0559692382812,
+    1101.5035400390625
+   ],
+   "Bodoni 72": [
+    584.1598510742188,
+    1060.1275634765625
+   ],
+   "Bodoni 72 Oldstyle": [
+    573.83984375,
+    1024.799560546875
+   ],
+   "Bodoni 72 Smallcaps": [
+    507.4079284667969,
+    1064.83154296875
+   ],
+   "Bodoni Ornaments": [
+    995.807861328125,
+    2338.03173828125
+   ],
+   "Bradley Hand": [
+    679.583984375,
+    1232.20751953125
+   ],
+   "Brush Script MT": [
+    476.53125,
+    902.203125
+   ],
+   "C059": [
+    622.875,
+    1129.125
+   ],
+   "Calibri": [
+    622.875,
+    1129.125
+   ],
+   "Calibri Light": [
+    622.875,
+    1129.125
+   ],
+   "Cambria": [
+    622.875,
+    1129.125
+   ],
+   "Cambria Math": [
+    622.875,
+    1129.125
+   ],
+   "Candara": [
+    622.875,
+    1129.125
+   ],
+   "Candara Light": [
+    622.875,
+    1129.125
+   ],
+   "Cascadia Code": [
+    622.875,
+    1129.125
+   ],
+   "Cascadia Mono": [
+    622.875,
+    1129.125
+   ],
+   "Chalkboard": [
+    618.3246459960938,
+    1263.1688232421875
+   ],
+   "Chalkboard SE": [
+    627.818603515625,
+    1272.6627197265625
+   ],
+   "Chalkduster": [
+    803.5887451171875,
+    1607.548828125
+   ],
+   "Charter": [
+    666.1640625,
+    1225.0078125
+   ],
+   "Cochin": [
+    620.6878662109375,
+    1155.0238037109375
+   ],
+   "Comic Sans MS": [
+    642.7734375,
+    1300.359375
+   ],
+   "Consolas": [
+    622.875,
+    1129.125
+   ],
+   "Constantia": [
+    622.875,
+    1129.125
+   ],
+   "Copperplate": [
+    620.6878051757812,
+    1414.65576171875
+   ],
+   "Corbel": [
+    622.875,
+    1129.125
+   ],
+   "Corbel Light": [
+    622.875,
+    1129.125
+   ],
+   "Corsiva Hebrew": [
+    613.171875,
+    1081.078125
+   ],
+   "Courier New": [
+    547.2890625,
+    1555.453125
+   ],
+   "D050000L": [
+    622.875,
+    1129.125
+   ],
+   "DIN Alternate": [
+    630.0234375,
+    1133.484375
+   ],
+   "DIN Condensed": [
+    457.0559387207031,
+    848.15966796875
+   ],
+   "Damascus": [
+    622.875,
+    1132.921875
+   ],
+   "DecoType Naskh": [
+    604.3079833984375,
+    1113.02392578125
+   ],
+   "DejaVu Sans": [
+    622.875,
+    1129.125
+   ],
+   "DejaVu Sans Mono": [
+    622.875,
+    1129.125
+   ],
+   "DejaVu Serif": [
+    622.875,
+    1129.125
+   ],
+   "Devanagari MT": [
+    629.578125,
+    1167.984375
+   ],
+   "Devanagari Sangam MN": [
+    631.1484375,
+    1169.5546875
+   ],
+   "Didot": [
+    680.6878662109375,
+    1235.18359375
+   ],
+   "Diwan Kufi": [
+    604.8984375,
+    1026.2109375
+   ],
+   "Diwan Thuluth": [
+    586.6640625,
+    917.5546875
+   ],
+   "Ebrima": [
+    622.875,
+    1129.125
+   ],
+   "Euphemia UCAS": [
+    677.15625,
+    1263.796875
+   ],
+   "Farah": [
+    595.359375,
+    988.1953125
+   ],
+   "Farisi": [
+    593.0625,
+    1003.1015625
+   ],
+   "Franklin Gothic Medium": [
+    622.875,
+    1129.125
+   ],
+   "FreeMono": [
+    622.875,
+    1129.125
+   ],
+   "FreeSans": [
+    622.875,
+    1129.125
+   ],
+   "FreeSerif": [
+    622.875,
+    1129.125
+   ],
+   "Futura": [
+    645.9375,
+    1283.953125
+   ],
+   "Gabriola": [
+    622.875,
+    1129.125
+   ],
+   "Gadugi": [
+    622.875,
+    1129.125
+   ],
+   "Galvji": [
+    707.90625,
+    1358.4609375
+   ],
+   "Geeza Pro": [
+    622.875,
+    1155.8809814453125
+   ],
+   "Geneva": [
+    684.375,
+    1382.0625
+   ],
+   "Georgia": [
+    677.0625,
+    1218.984375
+   ],
+   "Gill Sans": [
+    621.6796875,
+    1134.7265625
+   ],
+   "Grantha Sangam MN": [
+    634.546875,
+    1214.671875
+   ],
+   "Gujarati MT": [
+    629.578125,
+    1202.7890625
+   ],
+   "Gujarati Sangam MN": [
+    775.865478515625,
+    1437.723388671875
+   ],
+   "Gurmukhi MN": [
+    702.9609375,
+    1276.6171875
+   ],
+   "Gurmukhi MT": [
+    623.34375,
+    1158.703125
+   ],
+   "Gurmukhi Sangam MN": [
+    631.1484375,
+    1169.5546875
+   ],
+   "Heiti SC": [
+    706.0318603515625,
+    1299.74365234375
+   ],
+   "Heiti TC": [
+    706.0318603515625,
+    1299.74365234375
+   ],
+   "Helvetica": [
+    648.609375,
+    1230.09375
+   ],
+   "Helvetica Neue": [
+    644.3519287109375,
+    1243.0074462890625
+   ],
+   "Herculanum": [
+    720.671875,
+    1394.1116943359375
+   ],
+   "Hiragino Kaku Gothic Pro": [
+    711.7918090820312,
+    1406.399658203125
+   ],
+   "Hiragino Kaku Gothic ProN": [
+    711.7918090820312,
+    1406.399658203125
+   ],
+   "Hiragino Maru Gothic Pro": [
+    685.4878540039062,
+    1386.095703125
+   ],
+   "Hiragino Mincho ProN": [
+    697.8718872070312,
+    1330.0797119140625
+   ],
+   "Hiragino Sans": [
+    728.5918579101562,
+    1444.9437255859375
+   ],
+   "Hiragino Sans GB": [
+    711.7918090820312,
+    1406.399658203125
+   ],
+   "Hoefler Text": [
+    655.055908203125,
+    1154.7835693359375
+   ],
+   "HoloLens MDL2 Assets": [
+    622.875,
+    1129.125
+   ],
+   "ITC Stone Serif": [
+    622.875,
+    1129.125
+   ],
+   "ITF Devanagari": [
+    622.010986328125,
+    1106.0848388671875
+   ],
+   "Impact": [
+    588.046875,
+    1105.6640625
+   ],
+   "InaiMathi": [
+    567.743896484375,
+    1096.36767578125
+   ],
+   "Ink Free": [
+    622.875,
+    1129.125
+   ],
+   "Iowan Old Style": [
+    694.171875,
+    1243.9921875
+   ],
+   "Javanese Text": [
+    622.875,
+    1129.125
+   ],
+   "Kannada MN": [
+    702.9609375,
+    1377.8671875
+   ],
+   "Kannada Sangam MN": [
+    631.1484375,
+    1260.890625
+   ],
+   "Kefa": [
+    626.3038940429688,
+    1135.9677734375
+   ],
+   "Khmer MN": [
+    593.5546875,
+    1111.7109375
+   ],
+   "Khmer Sangam MN": [
+    618.3515625,
+    1212.6328125
+   ],
+   "Kohinoor Bangla": [
+    659.951904296875,
+    1224.4315185546875
+   ],
+   "Kohinoor Devanagari": [
+    659.951904296875,
+    1224.4315185546875
+   ],
+   "Kohinoor Telugu": [
+    658.7518920898438,
+    1216.07958984375
+   ],
+   "Krungthep": [
+    764.0249633789062,
+    1489.1058349609375
+   ],
+   "KufiStandardGK": [
+    619.125,
+    1129.125
+   ],
+   "Lao MN": [
+    702.9609375,
+    1274.484375
+   ],
+   "Lao Sangam MN": [
+    631.1484375,
+    1166.34375
+   ],
+   "Leelawadee UI": [
+    622.875,
+    1129.125
+   ],
+   "Liberation Mono": [
+    622.875,
+    1129.125
+   ],
+   "Liberation Sans": [
+    622.875,
+    1129.125
+   ],
+   "Liberation Sans Narrow": [
+    622.875,
+    1129.125
+   ],
+   "Liberation Serif": [
+    622.875,
+    1129.125
+   ],
+   "Lucida Console": [
+    622.875,
+    1129.125
+   ],
+   "Lucida Grande": [
+    703.4765625,
+    1377.9609375
+   ],
+   "Lucida Sans Unicode": [
+    622.875,
+    1129.125
+   ],
+   "Luminari": [
+    681.35986328125,
+    1236.671630859375
+   ],
+   "MS Gothic": [
+    622.875,
+    1129.125
+   ],
+   "MS PGothic": [
+    622.875,
+    1129.125
+   ],
+   "MS UI Gothic": [
+    622.875,
+    1129.125
+   ],
+   "MV Boli": [
+    622.875,
+    1129.125
+   ],
+   "Malayalam MN": [
+    702.9609375,
+    1276.6171875
+   ],
+   "Malayalam Sangam MN": [
+    631.1484375,
+    1169.5546875
+   ],
+   "Malgun Gothic": [
+    622.875,
+    1129.125
+   ],
+   "Marion": [
+    622.2719116210938,
+    1122.5277099609375
+   ],
+   "Marker Felt": [
+    568.3198852539062,
+    1135.103759765625
+   ],
+   "Marlett": [
+    622.875,
+    1129.125
+   ],
+   "Menlo": [
+    549.0703125,
+    1560.515625
+   ],
+   "Microsoft Himalaya": [
+    622.875,
+    1129.125
+   ],
+   "Microsoft JhengHei": [
+    622.875,
+    1129.125
+   ],
+   "Microsoft JhengHei Light": [
+    622.875,
+    1129.125
+   ],
+   "Microsoft JhengHei UI": [
+    622.875,
+    1129.125
+   ],
+   "Microsoft New Tai Lue": [
+    622.875,
+    1129.125
+   ],
+   "Microsoft PhagsPa": [
+    622.875,
+    1129.125
+   ],
+   "Microsoft Sans Serif": [
+    649.453125,
+    1225.6640625
+   ],
+   "Microsoft Tai Le": [
+    622.875,
+    1129.125
+   ],
+   "Microsoft YaHei": [
+    622.875,
+    1129.125
+   ],
+   "Microsoft YaHei Light": [
+    622.875,
+    1129.125
+   ],
+   "Microsoft YaHei UI": [
+    622.875,
+    1129.125
+   ],
+   "Microsoft Yi Baiti": [
+    622.875,
+    1129.125
+   ],
+   "MingLiU-ExtB": [
+    622.875,
+    1129.125
+   ],
+   "MingLiU_HKSCS-ExtB": [
+    622.875,
+    1129.125
+   ],
+   "Mishafi": [
+    587.6015625,
+    942.0703125
+   ],
+   "Mishafi Gold": [
+    587.6015625,
+    955.9921875
+   ],
+   "Monaco": [
+    547.2890625,
+    1555.453125
+   ],
+   "Mongolian Baiti": [
+    622.875,
+    1129.125
+   ],
+   "Mshtakan": [
+    622.875,
+    1237.125
+   ],
+   "Mukta Mahee": [
+    625.247802734375,
+    1122.767578125
+   ],
+   "Muna": [
+    599.7421875,
+    1096.8984375
+   ],
+   "Myanmar MN": [
+    702.9609375,
+    1276.6171875
+   ],
+   "Myanmar Sangam MN": [
+    631.1484375,
+    1169.5546875
+   ],
+   "Myanmar Text": [
+    622.875,
+    1129.125
+   ],
+   "NSimSun": [
+    622.875,
+    1129.125
+   ],
+   "Nadeem": [
+    603.2578125,
+    1132.921875
+   ],
+   "New Peninim MT": [
+    618.5625,
+    1088.34375
+   ],
+   "Nimbus Mono PS": [
+    622.875,
+    1129.125
+   ],
+   "Nimbus Roman": [
+    622.875,
+    1129.125
+   ],
+   "Nimbus Sans": [
+    622.875,
+    1129.125
+   ],
+   "Nirmala UI": [
+    622.875,
+    1129.125
+   ],
+   "Noteworthy": [
+    532.3199462890625,
+    1115.9395751953125
+   ],
+   "Noto Color Emoji": [
+    622.875,
+    1129.125
+   ],
+   "Noto Mono": [
+    622.875,
+    1129.125
+   ],
+   "Noto Nastaliq Urdu": [
+    625.4669799804688,
+    1104.0689697265625
+   ],
+   "Noto Sans CJK JP": [
+    622.875,
+    1129.125
+   ],
+   "Noto Sans CJK KR": [
+    622.875,
+    1129.125
+   ],
+   "Noto Sans CJK SC": [
+    622.875,
+    1129.125
+   ],
+   "Noto Sans CJK TC": [
+    622.875,
+    1129.125
+   ],
+   "Noto Sans Kannada": [
+    633.3389892578125,
+    1180.100830078125
+   ],
+   "Noto Sans Myanmar": [
+    622.875,
+    1133.44482421875
+   ],
+   "Noto Sans Oriya": [
+    633.65625,
+    1241.4140625
+   ],
+   "Noto Serif CJK JP": [
+    622.875,
+    1129.125
+   ],
+   "Noto Serif Myanmar": [
+    622.875,
+    1160.22900390625
+   ],
+   "Optima": [
+    654.287841796875,
+    1214.5435791015625
+   ],
+   "Oriya MN": [
+    702.9609375,
+    1293.4921875
+   ],
+   "Oriya Sangam MN": [
+    739.8922729492188,
+    1371.0631103515625
+   ],
+   "P052": [
+    622.875,
+    1129.125
+   ],
+   "PMingLiU-ExtB": [
+    622.875,
+    1129.125
+   ],
+   "PT Mono": [
+    547.1997680664062,
+    1555.1993408203125
+   ],
+   "PT Sans": [
+    644.7359008789062,
+    1194.1435546875
+   ],
+   "PT Sans Caption": [
+    736.847900390625,
+    1362.815673828125
+   ],
+   "PT Sans Narrow": [
+    518.8798217773438,
+    966.1436157226562
+   ],
+   "PT Serif": [
+    680.3519287109375,
+    1219.871826171875
+   ],
+   "PT Serif Caption": [
+    761.5198974609375,
+    1373.615478515625
+   ],
+   "Palatino": [
+    677.671875,
+    1216.4296875
+   ],
+   "Palatino Linotype": [
+    622.875,
+    1129.125
+   ],
+   "Papyrus": [
+    560.484375,
+    1195.453125
+   ],
+   "Party LET": [
+    393.5859375,
+    757.1015625
+   ],
+   "Phosphate": [
+    614.015869140625,
+    1294.7515869140625
+   ],
+   "PingFang HK": [
+    655.576904296875,
+    1308.42431640625
+   ],
+   "PingFang SC": [
+    655.576904296875,
+    1308.42431640625
+   ],
+   "PingFang TC": [
+    655.576904296875,
+    1308.42431640625
+   ],
+   "Plantagenet Cherokee": [
+    684.8638916015625,
+    1188.959716796875
+   ],
+   "Raanana": [
+    627.2109375,
+    1102.9921875
+   ],
+   "Rockwell": [
+    735.0703125,
+    1372.8984375
+   ],
+   "STIX Two Math": [
+    665.0399169921875,
+    1158.81591796875
+   ],
+   "STIX Two Text": [
+    658.847900390625,
+    1158.81591796875
+   ],
+   "STIXGeneral": [
+    622.9918823242188,
+    1121.615966796875
+   ],
+   "Sana": [
+    593.109375,
+    1017.046875
+   ],
+   "Sathu": [
+    684.3201904296875,
+    1320.941650390625
+   ],
+   "Savoye LET": [
+    427.5234375,
+    678.046875
+   ],
+   "Segoe Fluent Icons": [
+    622.875,
+    1129.125
+   ],
+   "Segoe MDL2 Assets": [
+    622.875,
+    1129.125
+   ],
+   "Segoe Print": [
+    622.875,
+    1129.125
+   ],
+   "Segoe Script": [
+    622.875,
+    1129.125
+   ],
+   "Segoe UI": [
+    622.875,
+    1129.125
+   ],
+   "Segoe UI Black": [
+    622.875,
+    1129.125
+   ],
+   "Segoe UI Emoji": [
+    622.875,
+    1129.125
+   ],
+   "Segoe UI Historic": [
+    622.875,
+    1129.125
+   ],
+   "Segoe UI Light": [
+    622.875,
+    1129.125
+   ],
+   "Segoe UI Semibold": [
+    622.875,
+    1129.125
+   ],
+   "Segoe UI Symbol": [
+    622.875,
+    1129.125
+   ],
+   "Segoe UI Variable Display": [
+    622.875,
+    1129.125
+   ],
+   "Segoe UI Variable Small": [
+    622.875,
+    1129.125
+   ],
+   "Segoe UI Variable Text": [
+    622.875,
+    1129.125
+   ],
+   "Seravek": [
+    655.5357666015625,
+    1155.8397216796875
+   ],
+   "Shree Devanagari 714": [
+    671.70166015625,
+    1301.3065185546875
+   ],
+   "SignPainter": [
+    446.4478759765625,
+    854.543701171875
+   ],
+   "Silom": [
+    763.9679565429688,
+    1492.4637451171875
+   ],
+   "SimSun": [
+    622.875,
+    1129.125
+   ],
+   "SimSun-ExtB": [
+    622.875,
+    1129.125
+   ],
+   "SimSun-ExtG": [
+    622.875,
+    1129.125
+   ],
+   "Sinhala MN": [
+    703.0078125,
+    1274.7421875
+   ],
+   "Sinhala Sangam MN": [
+    631.078125,
+    1166.4609375
+   ],
+   "Sitka Banner": [
+    622.875,
+    1129.125
+   ],
+   "Sitka Display": [
+    622.875,
+    1129.125
+   ],
+   "Sitka Heading": [
+    622.875,
+    1129.125
+   ],
+   "Sitka Small": [
+    622.875,
+    1129.125
+   ],
+   "Sitka Subheading": [
+    622.875,
+    1129.125
+   ],
+   "Sitka Text": [
+    622.875,
+    1129.125
+   ],
+   "Skia": [
+    674.71875,
+    1222.640625
+   ],
+   "Snell Roundhand": [
+    541.5838623046875,
+    1037.27978515625
+   ],
+   "Songti SC": [
+    628.9918823242188,
+    1112.879638671875
+   ],
+   "Songti TC": [
+    628.9918823242188,
+    1112.879638671875
+   ],
+   "Standard Symbols PS": [
+    622.875,
+    1129.125
+   ],
+   "Sukhumvit Set": [
+    614.9279174804688,
+    1204.1275634765625
+   ],
+   "Superclarendon": [
+    812.5918579101562,
+    1556.975830078125
+   ],
+   "Sylfaen": [
+    622.875,
+    1129.125
+   ],
+   "Symbol": [
+    622.875,
+    1129.125
+   ],
+   "Tahoma": [
+    650.578125,
+    1232.71875
+   ],
+   "Tamil MN": [
+    702.9609375,
+    1276.6171875
+   ],
+   "Tamil Sangam MN": [
+    634.546875,
+    1214.671875
+   ],
+   "Telugu MN": [
+    699.0234375,
+    1237.2421875
+   ],
+   "Telugu Sangam MN": [
+    680.3114624023438,
+    1260.656494140625
+   ],
+   "Thonburi": [
+    684.3936157226562,
+    1381.4246826171875
+   ],
+   "Times": [
+    622.875,
+    1129.125
+   ],
+   "Times New Roman": [
+    622.875,
+    1129.125
+   ],
+   "Trattatello": [
+    534.3839111328125,
+    965.8076782226562
+   ],
+   "Trebuchet MS": [
+    634.9921875,
+    1235.2265625
+   ],
+   "URW Bookman": [
+    622.875,
+    1129.125
+   ],
+   "URW Gothic": [
+    622.875,
+    1129.125
+   ],
+   "Ubuntu": [
+    622.875,
+    1129.125
+   ],
+   "Ubuntu Mono": [
+    622.875,
+    1129.125
+   ],
+   "Ubuntu Sans": [
+    622.875,
+    1129.125
+   ],
+   "Ubuntu Sans Mono": [
+    622.875,
+    1129.125
+   ],
+   "Verdana": [
+    744.3046875,
+    1412.3671875
+   ],
+   "Waseem": [
+    601.265625,
+    965.015625
+   ],
+   "Webdings": [
+    677.90625,
+    2354.8125
+   ],
+   "Wingdings": [
+    872.6953125,
+    2412.84375
+   ],
+   "Wingdings 2": [
+    826.6875,
+    2420.3203125
+   ],
+   "Wingdings 3": [
+    638.0625,
+    2095.8515625
+   ],
+   "Yu Gothic": [
+    622.875,
+    1129.125
+   ],
+   "Yu Gothic Light": [
+    622.875,
+    1129.125
+   ],
+   "Yu Gothic Medium": [
+    622.875,
+    1129.125
+   ],
+   "Yu Gothic UI": [
+    622.875,
+    1129.125
+   ],
+   "Yu Gothic UI Light": [
+    622.875,
+    1129.125
+   ],
+   "Yu Gothic UI Semibold": [
+    622.875,
+    1129.125
+   ],
+   "Z003": [
+    622.875,
+    1129.125
+   ],
+   "Zapf Dingbats": [
+    622.875,
+    1141.1484375
+   ],
+   "Zapfino": [
+    903.599853515625,
+    1686.599853515625
+   ],
+   "arial": [
+    648.609375,
+    1230.09375
+   ],
+   "baskerville": [
+    638.5546875,
+    1122.0703125
+   ],
+   "casual": [
+    622.875,
+    1129.125
+   ],
+   "courier": [
+    547.2890625,
+    1555.453125
+   ],
+   "courier new": [
+    547.2890625,
+    1555.453125
+   ],
+   "cursive": [
+    618.3046875,
+    1134.421875
+   ],
+   "georgia": [
+    677.0625,
+    1218.984375
+   ],
+   "goudy": [
+    622.875,
+    1129.125
+   ],
+   "helvetica": [
+    648.609375,
+    1230.09375
+   ],
+   "monaco": [
+    547.2890625,
+    1555.453125
+   ],
+   "palatino": [
+    677.671875,
+    1216.4296875
+   ],
+   "roboto-flex": [
+    622.875,
+    1129.125
+   ],
+   "roboto-num3l": [
+    622.875,
+    1129.125
+   ],
+   "roboto-num3r": [
+    622.875,
+    1129.125
+   ],
+   "sans-serif-black": [
+    622.875,
+    1129.125
+   ],
+   "sans-serif-condensed": [
+    622.875,
+    1129.125
+   ],
+   "sans-serif-condensed-light": [
+    622.875,
+    1129.125
+   ],
+   "sans-serif-condensed-medium": [
+    622.875,
+    1129.125
+   ],
+   "sans-serif-light": [
+    622.875,
+    1129.125
+   ],
+   "sans-serif-medium": [
+    622.875,
+    1129.125
+   ],
+   "sans-serif-monospace": [
+    622.875,
+    1129.125
+   ],
+   "sans-serif-smallcaps": [
+    622.875,
+    1129.125
+   ],
+   "sans-serif-thin": [
+    622.875,
+    1129.125
+   ],
+   "sec": [
+    622.875,
+    1129.125
+   ],
+   "sec-roboto-condensed": [
+    622.875,
+    1129.125
+   ],
+   "sec-roboto-condensed-light": [
+    622.875,
+    1129.125
+   ],
+   "sec-roboto-light": [
+    622.875,
+    1129.125
+   ],
+   "serif-monospace": [
+    622.875,
+    1129.125
+   ],
+   "source-sans-pro": [
+    622.875,
+    1129.125
+   ],
+   "source-sans-pro-semi-bold": [
+    622.875,
+    1129.125
+   ],
+   "sys-sans-en": [
+    622.875,
+    1129.125
+   ],
+   "tahoma": [
+    650.578125,
+    1232.71875
+   ],
+   "times": [
+    622.875,
+    1129.125
+   ],
+   "times new roman": [
+    622.875,
+    1129.125
+   ],
+   "verdana": [
+    744.3046875,
+    1412.3671875
+   ]
+  },
+  "generics": {
+   "sans-serif": {
+    "widths": [
+     648.609375,
+     1230.09375
+    ],
+    "matches": [
+     "Arial",
+     "Arial Unicode MS",
+     "Helvetica",
+     "arial",
+     "helvetica"
+    ]
+   },
+   "serif": {
+    "widths": [
+     622.875,
+     1129.125
+    ],
+    "matches": [
+     "Symbol",
+     "Times",
+     "Times New Roman",
+     "times",
+     "times new roman"
+    ]
+   },
+   "monospace": {
+    "widths": [
+     549.0703125,
+     1560.515625
+    ],
+    "matches": [
+     "Menlo"
+    ]
+   },
+   "system-ui": {
+    "widths": [
+     624.375,
+     1186.828125
+    ],
+    "matches": []
+   },
+   "cursive": {
+    "widths": [
+     618.3046875,
+     1134.421875
+    ],
+    "matches": [
+     "Apple Chancery",
+     "cursive"
+    ]
+   },
+   "fantasy": {
+    "widths": [
+     560.484375,
+     1195.453125
+    ],
+    "matches": [
+     "Papyrus"
+    ]
+   }
+  },
+  "testStrings": [
+   "mmmmmmmmmmlli1WQ@#&",
+   "The quick brown fox jumps over the lazy dog 0123456789"
+  ]
+ },
+ "emoji": {
+  "emoji": [
+   "😀",
+   "👍🏽",
+   "👨‍👩‍👧",
+   "🇺🇸",
+   "❤️",
+   "🫠",
+   "🥲",
+   "☺",
+   "✌️",
+   "🧑‍💻"
+  ],
+  "widths": [
+   48,
+   48,
+   48,
+   48,
+   48,
+   48,
+   48,
+   35.3671875,
+   48,
+   48
+  ],
+  "presence": {
+   "Apple Color Emoji": true,
+   "Segoe UI Emoji": false,
+   "Noto Color Emoji": false,
+   "Samsung Color Emoji": false,
+   "Twemoji Mozilla": false,
+   "Android Emoji": false,
+   "EmojiOne Color": false
+  },
+  "resolvesTo": [
+   "Apple Color Emoji"
+  ],
+  "shape": {
+   "hash": "f94f493a",
+   "inked": 661
+  }
+ },
+ "webgl": {
+  "parameters": {
+   "ALIASED_LINE_WIDTH_RANGE": [
+    1,
+    1
+   ],
+   "ALIASED_POINT_SIZE_RANGE": [
+    1,
+    511
+   ],
+   "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 32,
+   "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+   "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+   "MAX_RENDERBUFFER_SIZE": 16384,
+   "MAX_TEXTURE_IMAGE_UNITS": 16,
+   "MAX_TEXTURE_SIZE": 16384,
+   "MAX_VARYING_VECTORS": 30,
+   "MAX_VERTEX_ATTRIBS": 16,
+   "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 16,
+   "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+   "MAX_VIEWPORT_DIMS": [
+    16384,
+    16384
+   ],
+   "RED_BITS": 8,
+   "GREEN_BITS": 8,
+   "BLUE_BITS": 8,
+   "ALPHA_BITS": 8,
+   "DEPTH_BITS": 24,
+   "STENCIL_BITS": 0,
+   "SUBPIXEL_BITS": 4,
+   "SAMPLES": 4,
+   "SAMPLE_BUFFERS": 1,
+   "VERSION": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+   "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+   "VENDOR": "WebKit",
+   "RENDERER": "WebKit WebGL",
+   "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+   "MAX_DRAW_BUFFERS": 8,
+   "MAX_COLOR_ATTACHMENTS": 8,
+   "UNMASKED_VENDOR_WEBGL": "Google Inc. (Apple)",
+   "UNMASKED_RENDERER_WEBGL": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+  },
+  "extensions": [
+   "ANGLE_instanced_arrays",
+   "EXT_blend_minmax",
+   "EXT_clip_control",
+   "EXT_color_buffer_half_float",
+   "EXT_depth_clamp",
+   "EXT_disjoint_timer_query",
+   "EXT_float_blend",
+   "EXT_frag_depth",
+   "EXT_polygon_offset_clamp",
+   "EXT_shader_texture_lod",
+   "EXT_texture_compression_bptc",
+   "EXT_texture_compression_rgtc",
+   "EXT_texture_filter_anisotropic",
+   "EXT_texture_mirror_clamp_to_edge",
+   "EXT_sRGB",
+   "KHR_parallel_shader_compile",
+   "OES_element_index_uint",
+   "OES_fbo_render_mipmap",
+   "OES_standard_derivatives",
+   "OES_texture_float",
+   "OES_texture_float_linear",
+   "OES_texture_half_float",
+   "OES_texture_half_float_linear",
+   "OES_vertex_array_object",
+   "WEBGL_blend_func_extended",
+   "WEBGL_color_buffer_float",
+   "WEBGL_compressed_texture_astc",
+   "WEBGL_compressed_texture_etc",
+   "WEBGL_compressed_texture_etc1",
+   "WEBGL_compressed_texture_pvrtc",
+   "WEBGL_compressed_texture_s3tc",
+   "WEBGL_compressed_texture_s3tc_srgb",
+   "WEBGL_debug_renderer_info",
+   "WEBGL_debug_shaders",
+   "WEBGL_depth_texture",
+   "WEBGL_draw_buffers",
+   "WEBGL_lose_context",
+   "WEBGL_multi_draw",
+   "WEBGL_polygon_mode"
+  ],
+  "shaderPrecision": {
+   "VERTEX_SHADER.LOW_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "VERTEX_SHADER.MEDIUM_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "VERTEX_SHADER.HIGH_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "VERTEX_SHADER.LOW_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   },
+   "VERTEX_SHADER.MEDIUM_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   },
+   "VERTEX_SHADER.HIGH_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   },
+   "FRAGMENT_SHADER.LOW_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "FRAGMENT_SHADER.HIGH_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "FRAGMENT_SHADER.LOW_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   },
+   "FRAGMENT_SHADER.MEDIUM_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   },
+   "FRAGMENT_SHADER.HIGH_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   }
+  },
+  "limits": {
+   "MAX_TEXTURE_SIZE": {
+    "limit": 16384,
+    "atLimit": "NO_ERROR",
+    "aboveLimit": "INVALID_VALUE"
+   },
+   "MAX_RENDERBUFFER_SIZE": {
+    "limit": 16384,
+    "atLimit": "NO_ERROR",
+    "aboveLimit": "INVALID_VALUE"
+   },
+   "MAX_VIEWPORT_DIMS": {
+    "limit": [
+     16384,
+     16384
+    ],
+    "clampedTo": [
+     16384,
+     16384
+    ]
+   },
+   "MAX_VERTEX_ATTRIBS": {
+    "limit": 16,
+    "atLimit": "NO_ERROR",
+    "aboveLimit": "INVALID_VALUE"
+   },
+   "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+    "limit": 32,
+    "atLimit": "NO_ERROR",
+    "aboveLimit": "INVALID_ENUM"
+   },
+   "MAX_VERTEX_UNIFORM_VECTORS": {
+    "limit": 1024,
+    "aboveLimitLinks": false
+   }
+  }
+ },
+ "webgl2": {
+  "parameters": {
+   "ALIASED_LINE_WIDTH_RANGE": [
+    1,
+    1
+   ],
+   "ALIASED_POINT_SIZE_RANGE": [
+    1,
+    511
+   ],
+   "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 32,
+   "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+   "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+   "MAX_RENDERBUFFER_SIZE": 16384,
+   "MAX_TEXTURE_IMAGE_UNITS": 16,
+   "MAX_TEXTURE_SIZE": 16384,
+   "MAX_VARYING_VECTORS": 30,
+   "MAX_VERTEX_ATTRIBS": 16,
+   "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 16,
+   "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+   "MAX_VIEWPORT_DIMS": [
+    16384,
+    16384
+   ],
+   "RED_BITS": 8,
+   "GREEN_BITS": 8,
+   "BLUE_BITS": 8,
+   "ALPHA_BITS": 8,
+   "DEPTH_BITS": 24,
+   "STENCIL_BITS": 0,
+   "SUBPIXEL_BITS": 4,
+   "SAMPLES": 4,
+   "SAMPLE_BUFFERS": 1,
+   "VERSION": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+   "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+   "VENDOR": "WebKit",
+   "RENDERER": "WebKit WebGL",
+   "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+   "MAX_DRAW_BUFFERS": 8,
+   "MAX_COLOR_ATTACHMENTS": 8,
+   "MAX_3D_TEXTURE_SIZE": 2048,
+   "MAX_ARRAY_TEXTURE_LAYERS": 2048,
+   "MAX_CLIENT_WAIT_TIMEOUT_WEBGL": 0,
+   "MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS": 69632,
+   "MAX_COMBINED_UNIFORM_BLOCKS": 32,
+   "MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS": 69632,
+   "MAX_ELEMENT_INDEX": 4294967294,
+   "MAX_ELEMENTS_INDICES": 2147483647,
+   "MAX_ELEMENTS_VERTICES": 2147483647,
+   "MAX_FRAGMENT_INPUT_COMPONENTS": 120,
+   "MAX_FRAGMENT_UNIFORM_BLOCKS": 16,
+   "MAX_FRAGMENT_UNIFORM_COMPONENTS": 4096,
+   "MAX_PROGRAM_TEXEL_OFFSET": 7,
+   "MIN_PROGRAM_TEXEL_OFFSET": -8,
+   "MAX_SAMPLES": 4,
+   "MAX_SERVER_WAIT_TIMEOUT": 0,
+   "MAX_TEXTURE_LOD_BIAS": 15,
+   "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS": 128,
+   "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS": 4,
+   "MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS": 4,
+   "MAX_UNIFORM_BLOCK_SIZE": 16384,
+   "MAX_UNIFORM_BUFFER_BINDINGS": 32,
+   "MAX_VARYING_COMPONENTS": 120,
+   "MAX_VERTEX_OUTPUT_COMPONENTS": 120,
+   "MAX_VERTEX_UNIFORM_BLOCKS": 16,
+   "MAX_VERTEX_UNIFORM_COMPONENTS": 4096,
+   "UNIFORM_BUFFER_OFFSET_ALIGNMENT": 16,
+   "UNMASKED_VENDOR_WEBGL": "Google Inc. (Apple)",
+   "UNMASKED_RENDERER_WEBGL": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+  },
+  "extensions": [
+   "EXT_clip_control",
+   "EXT_color_buffer_float",
+   "EXT_color_buffer_half_float",
+   "EXT_conservative_depth",
+   "EXT_depth_clamp",
+   "EXT_disjoint_timer_query_webgl2",
+   "EXT_float_blend",
+   "EXT_polygon_offset_clamp",
+   "EXT_render_snorm",
+   "EXT_texture_compression_bptc",
+   "EXT_texture_compression_rgtc",
+   "EXT_texture_filter_anisotropic",
+   "EXT_texture_mirror_clamp_to_edge",
+   "EXT_texture_norm16",
+   "KHR_parallel_shader_compile",
+   "NV_shader_noperspective_interpolation",
+   "OES_draw_buffers_indexed",
+   "OES_sample_variables",
+   "OES_shader_multisample_interpolation",
+   "OES_texture_float_linear",
+   "WEBGL_blend_func_extended",
+   "WEBGL_clip_cull_distance",
+   "WEBGL_compressed_texture_astc",
+   "WEBGL_compressed_texture_etc",
+   "WEBGL_compressed_texture_etc1",
+   "WEBGL_compressed_texture_pvrtc",
+   "WEBGL_compressed_texture_s3tc",
+   "WEBGL_compressed_texture_s3tc_srgb",
+   "WEBGL_debug_renderer_info",
+   "WEBGL_debug_shaders",
+   "WEBGL_lose_context",
+   "WEBGL_multi_draw",
+   "WEBGL_polygon_mode",
+   "WEBGL_provoking_vertex",
+   "WEBGL_render_shared_exponent",
+   "WEBGL_stencil_texturing"
+  ],
+  "shaderPrecision": {
+   "VERTEX_SHADER.LOW_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "VERTEX_SHADER.MEDIUM_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "VERTEX_SHADER.HIGH_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "VERTEX_SHADER.LOW_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   },
+   "VERTEX_SHADER.MEDIUM_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   },
+   "VERTEX_SHADER.HIGH_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   },
+   "FRAGMENT_SHADER.LOW_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "FRAGMENT_SHADER.HIGH_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "FRAGMENT_SHADER.LOW_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   },
+   "FRAGMENT_SHADER.MEDIUM_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   },
+   "FRAGMENT_SHADER.HIGH_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   }
+  },
+  "limits": {
+   "MAX_TEXTURE_SIZE": {
+    "limit": 16384,
+    "atLimit": "NO_ERROR",
+    "aboveLimit": "INVALID_VALUE"
+   },
+   "MAX_RENDERBUFFER_SIZE": {
+    "limit": 16384,
+    "atLimit": "NO_ERROR",
+    "aboveLimit": "INVALID_VALUE"
+   },
+   "MAX_VIEWPORT_DIMS": {
+    "limit": [
+     16384,
+     16384
+    ],
+    "clampedTo": [
+     16384,
+     16384
+    ]
+   },
+   "MAX_VERTEX_ATTRIBS": {
+    "limit": 16,
+    "atLimit": "NO_ERROR",
+    "aboveLimit": "INVALID_VALUE"
+   },
+   "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+    "limit": 32,
+    "atLimit": "NO_ERROR",
+    "aboveLimit": "INVALID_ENUM"
+   },
+   "MAX_VERTEX_UNIFORM_VECTORS": {
+    "limit": 1024,
+    "aboveLimitLinks": false
+   },
+   "MAX_3D_TEXTURE_SIZE": {
+    "limit": 2048,
+    "atLimit": "NO_ERROR",
+    "aboveLimit": "INVALID_VALUE"
+   },
+   "MAX_UNIFORM_BUFFER_BINDINGS": {
+    "limit": 32,
+    "atLimit": "NO_ERROR",
+    "aboveLimit": "INVALID_VALUE"
+   }
+  }
+ },
+ "webgpu": {
+  "present": true,
+  "adapter": {
+   "info": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "",
+    "description": "",
+    "subgroupMinSize": 32,
+    "subgroupMaxSize": 32,
+    "isFallbackAdapter": false
+   },
+   "features": [
+    "atomic-vec2u-min-max",
+    "bgra8unorm-storage",
+    "clip-distances",
+    "core-features-and-limits",
+    "depth-clip-control",
+    "depth32float-stencil8",
+    "dual-source-blending",
+    "float32-blendable",
+    "float32-filterable",
+    "indirect-first-instance",
+    "primitive-index",
+    "rg11b10ufloat-renderable",
+    "shader-f16",
+    "subgroup-size-control",
+    "subgroups",
+    "texture-component-swizzle",
+    "texture-compression-astc",
+    "texture-compression-astc-sliced-3d",
+    "texture-compression-bc",
+    "texture-compression-bc-sliced-3d",
+    "texture-compression-etc2",
+    "texture-compression-unaligned",
+    "texture-formats-tier1",
+    "texture-formats-tier2",
+    "timestamp-query"
+   ],
+   "limits": {
+    "maxTextureDimension1D": 16384,
+    "maxTextureDimension2D": 16384,
+    "maxTextureDimension3D": 2048,
+    "maxTextureArrayLayers": 2048,
+    "maxBindGroups": 4,
+    "maxBindGroupsPlusVertexBuffers": 24,
+    "maxBindingsPerBindGroup": 1000,
+    "maxDynamicUniformBuffersPerPipelineLayout": 10,
+    "maxDynamicStorageBuffersPerPipelineLayout": 8,
+    "maxSampledTexturesPerShaderStage": 48,
+    "maxSamplersPerShaderStage": 16,
+    "maxStorageBuffersPerShaderStage": 10,
+    "maxStorageTexturesPerShaderStage": 8,
+    "maxUniformBuffersPerShaderStage": 12,
+    "maxUniformBufferBindingSize": 65536,
+    "maxStorageBufferBindingSize": 4294967292,
+    "minUniformBufferOffsetAlignment": 256,
+    "minStorageBufferOffsetAlignment": 256,
+    "maxVertexBuffers": 8,
+    "maxBufferSize": 4294967292,
+    "maxVertexAttributes": 30,
+    "maxVertexBufferArrayStride": 2048,
+    "maxInterStageShaderVariables": 28,
+    "maxColorAttachments": 8,
+    "maxColorAttachmentBytesPerSample": 128,
+    "maxComputeWorkgroupStorageSize": 32768,
+    "maxComputeInvocationsPerWorkgroup": 1024,
+    "maxComputeWorkgroupSizeX": 1024,
+    "maxComputeWorkgroupSizeY": 1024,
+    "maxComputeWorkgroupSizeZ": 64,
+    "maxComputeWorkgroupsPerDimension": 65535,
+    "maxImmediateSize": 64,
+    "maxStorageBuffersInFragmentStage": 10,
+    "maxStorageTexturesInFragmentStage": 8,
+    "maxStorageBuffersInVertexStage": 10,
+    "maxStorageTexturesInVertexStage": 8
+   }
+  },
+  "deviceAtLimit": "ok",
+  "deviceAboveLimit": "OperationError",
+  "missingFeature": null,
+  "deviceMissingFeature": null
+ },
+ "canvasHash": "9b376e00",
+ "audioHash": "172.671651544115",
+ "battery": {
+  "charging": true,
+  "level": 1
+ },
+ "mediaDevices": [
+  "audiooutput"
+ ],
+ "iframe": {
+  "navigator": {
+   "hardwareConcurrency": 10,
+   "deviceMemory": 16,
+   "platform": "MacIntel",
+   "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "appVersion": "5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "vendor": "Google Inc.",
+   "languages": [
+    "en-GB",
+    "en-US",
+    "en"
+   ],
+   "maxTouchPoints": 0,
+   "webdriver": false,
+   "uaPlatform": "macOS",
+   "uaMobile": false,
+   "uaBrands": [
+    "Not-A.Brand/99",
+    "Google Chrome/157",
+    "Chromium/157"
+   ],
+   "timezone": "UTC"
+  },
+  "screen": {
+   "width": 800,
+   "height": 600,
+   "availWidth": 800,
+   "availHeight": 600,
+   "availLeft": 0,
+   "availTop": 0,
+   "colorDepth": 24,
+   "pixelDepth": 24,
+   "orientation": "landscape-primary",
+   "dpr": 1,
+   "innerWidth": 300,
+   "innerHeight": 150,
+   "outerWidth": 756,
+   "outerHeight": 556,
+   "screenX": 22,
+   "screenY": 22,
+   "visualViewport": [
+    300,
+    150
+   ],
+   "mqDeviceWidth": 800,
+   "mqDeviceHeight": 600,
+   "mqWidth": 300,
+   "mqResolution": 1,
+   "pointer": "fine",
+   "hover": "hover",
+   "colorGamut": "srgb"
+  },
+  "webgl": {
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+   "MAX_TEXTURE_SIZE": 16384,
+   "extensionCount": 39,
+   "extensionHash": "8f5ce0c4"
+  },
+  "webgl2": {
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+   "MAX_TEXTURE_SIZE": 16384,
+   "extensionCount": 36,
+   "extensionHash": "5b269104"
+  },
+  "plugins": 5,
+  "fonts": {
+   "presence": {
+    "Academy Engraved LET": true,
+    "Al Bayan": true,
+    "Al Nile": true,
+    "Al Tarikh": true,
+    "American Typewriter": true,
+    "Andale Mono": true,
+    "Apple Chancery": true,
+    "Apple Color Emoji": true,
+    "Apple LiGothic": false,
+    "Apple LiSung": false,
+    "Apple SD Gothic Neo": true,
+    "Apple Symbols": true,
+    "AppleGothic": true,
+    "AppleMyungjo": true,
+    "Arial": true,
+    "Arial Black": true,
+    "Arial Hebrew": true,
+    "Arial Narrow": true,
+    "Arial Rounded MT Bold": true,
+    "Arial Unicode MS": true,
+    "Athelas": true,
+    "Avenir": true,
+    "Avenir Next": true,
+    "Avenir Next Condensed": true,
+    "Ayuthaya": true,
+    "Baghdad": true,
+    "Bahnschrift": false,
+    "Bangla MN": true,
+    "Bangla Sangam MN": true,
+    "Baskerville": true,
+    "Beirut": true,
+    "Big Caslon": true,
+    "Bodoni 72": true,
+    "Bodoni 72 Oldstyle": true,
+    "Bodoni 72 Smallcaps": true,
+    "Bodoni Ornaments": true,
+    "Bradley Hand": true,
+    "Brush Script MT": true,
+    "C059": false,
+    "Calibri": false,
+    "Calibri Light": false,
+    "Cambria": false,
+    "Cambria Math": false,
+    "Candara": false,
+    "Candara Light": false,
+    "Cascadia Code": false,
+    "Cascadia Mono": false,
+    "Chalkboard": true,
+    "Chalkboard SE": true,
+    "Chalkduster": true,
+    "Charter": true,
+    "Cochin": true,
+    "Comic Sans MS": true,
+    "Consolas": false,
+    "Constantia": false,
+    "Copperplate": true,
+    "Corbel": false,
+    "Corbel Light": false,
+    "Corsiva Hebrew": true,
+    "Courier New": true,
+    "D050000L": false,
+    "DIN Alternate": true,
+    "DIN Condensed": true,
+    "Damascus": true,
+    "DecoType Naskh": true,
+    "DejaVu Sans": false,
+    "DejaVu Sans Mono": false,
+    "DejaVu Serif": false,
+    "Devanagari MT": true,
+    "Devanagari Sangam MN": true,
+    "Didot": true,
+    "Diwan Kufi": true,
+    "Diwan Thuluth": true,
+    "Ebrima": false,
+    "Euphemia UCAS": true,
+    "Farah": true,
+    "Farisi": true,
+    "Franklin Gothic Medium": false,
+    "FreeMono": false,
+    "FreeSans": false,
+    "FreeSerif": false,
+    "Futura": true,
+    "Gabriola": false,
+    "Gadugi": false,
+    "Galvji": true,
+    "Geeza Pro": true,
+    "Geneva": true,
+    "Georgia": true,
+    "Gill Sans": true,
+    "Grantha Sangam MN": true,
+    "Gujarati MT": true,
+    "Gujarati Sangam MN": true,
+    "Gurmukhi MN": true,
+    "Gurmukhi MT": true,
+    "Gurmukhi Sangam MN": true,
+    "Heiti SC": true,
+    "Heiti TC": true,
+    "Helvetica": true,
+    "Helvetica Neue": true,
+    "Herculanum": true,
+    "Hiragino Kaku Gothic Pro": true,
+    "Hiragino Kaku Gothic ProN": true,
+    "Hiragino Maru Gothic Pro": true,
+    "Hiragino Mincho ProN": true,
+    "Hiragino Sans": true,
+    "Hiragino Sans GB": true,
+    "Hoefler Text": true,
+    "HoloLens MDL2 Assets": false,
+    "ITC Stone Serif": false,
+    "ITF Devanagari": true,
+    "Impact": true,
+    "InaiMathi": true,
+    "Ink Free": false,
+    "Iowan Old Style": true,
+    "Javanese Text": false,
+    "Kannada MN": true,
+    "Kannada Sangam MN": true,
+    "Kefa": true,
+    "Khmer MN": true,
+    "Khmer Sangam MN": true,
+    "Kohinoor Bangla": true,
+    "Kohinoor Devanagari": true,
+    "Kohinoor Telugu": true,
+    "Krungthep": true,
+    "KufiStandardGK": true,
+    "Lao MN": true,
+    "Lao Sangam MN": true,
+    "Leelawadee UI": false,
+    "Liberation Mono": false,
+    "Liberation Sans": false,
+    "Liberation Sans Narrow": false,
+    "Liberation Serif": false,
+    "Lucida Console": false,
+    "Lucida Grande": true,
+    "Lucida Sans Unicode": false,
+    "Luminari": true,
+    "MS Gothic": false,
+    "MS PGothic": false,
+    "MS UI Gothic": false,
+    "MV Boli": false,
+    "Malayalam MN": true,
+    "Malayalam Sangam MN": true,
+    "Malgun Gothic": false,
+    "Marion": true,
+    "Marker Felt": true,
+    "Marlett": false,
+    "Menlo": true,
+    "Microsoft Himalaya": false,
+    "Microsoft JhengHei": false,
+    "Microsoft JhengHei Light": false,
+    "Microsoft JhengHei UI": false,
+    "Microsoft New Tai Lue": false,
+    "Microsoft PhagsPa": false,
+    "Microsoft Sans Serif": true,
+    "Microsoft Tai Le": false,
+    "Microsoft YaHei": false,
+    "Microsoft YaHei Light": false,
+    "Microsoft YaHei UI": false,
+    "Microsoft Yi Baiti": false,
+    "MingLiU-ExtB": false,
+    "MingLiU_HKSCS-ExtB": false,
+    "Mishafi": true,
+    "Mishafi Gold": true,
+    "Monaco": true,
+    "Mongolian Baiti": false,
+    "Mshtakan": true,
+    "Mukta Mahee": true,
+    "Muna": true,
+    "Myanmar MN": true,
+    "Myanmar Sangam MN": true,
+    "Myanmar Text": false,
+    "NSimSun": false,
+    "Nadeem": true,
+    "New Peninim MT": true,
+    "Nimbus Mono PS": false,
+    "Nimbus Roman": false,
+    "Nimbus Sans": false,
+    "Nirmala UI": false,
+    "Noteworthy": true,
+    "Noto Color Emoji": false,
+    "Noto Mono": false,
+    "Noto Nastaliq Urdu": true,
+    "Noto Sans CJK JP": false,
+    "Noto Sans CJK KR": false,
+    "Noto Sans CJK SC": false,
+    "Noto Sans CJK TC": false,
+    "Noto Sans Kannada": true,
+    "Noto Sans Myanmar": true,
+    "Noto Sans Oriya": true,
+    "Noto Serif CJK JP": false,
+    "Noto Serif Myanmar": true,
+    "Optima": true,
+    "Oriya MN": true,
+    "Oriya Sangam MN": true,
+    "P052": false,
+    "PMingLiU-ExtB": false,
+    "PT Mono": true,
+    "PT Sans": true,
+    "PT Sans Caption": true,
+    "PT Sans Narrow": true,
+    "PT Serif": true,
+    "PT Serif Caption": true,
+    "Palatino": true,
+    "Palatino Linotype": false,
+    "Papyrus": true,
+    "Party LET": true,
+    "Phosphate": true,
+    "PingFang HK": true,
+    "PingFang SC": true,
+    "PingFang TC": true,
+    "Plantagenet Cherokee": true,
+    "Raanana": true,
+    "Rockwell": true,
+    "STIX Two Math": true,
+    "STIX Two Text": true,
+    "STIXGeneral": true,
+    "Sana": true,
+    "Sathu": true,
+    "Savoye LET": true,
+    "Segoe Fluent Icons": false,
+    "Segoe MDL2 Assets": false,
+    "Segoe Print": false,
+    "Segoe Script": false,
+    "Segoe UI": false,
+    "Segoe UI Black": false,
+    "Segoe UI Emoji": false,
+    "Segoe UI Historic": false,
+    "Segoe UI Light": false,
+    "Segoe UI Semibold": false,
+    "Segoe UI Symbol": false,
+    "Segoe UI Variable Display": false,
+    "Segoe UI Variable Small": false,
+    "Segoe UI Variable Text": false,
+    "Seravek": true,
+    "Shree Devanagari 714": true,
+    "SignPainter": true,
+    "Silom": true,
+    "SimSun": false,
+    "SimSun-ExtB": false,
+    "SimSun-ExtG": false,
+    "Sinhala MN": true,
+    "Sinhala Sangam MN": true,
+    "Sitka Banner": false,
+    "Sitka Display": false,
+    "Sitka Heading": false,
+    "Sitka Small": false,
+    "Sitka Subheading": false,
+    "Sitka Text": false,
+    "Skia": true,
+    "Snell Roundhand": true,
+    "Songti SC": true,
+    "Songti TC": true,
+    "Standard Symbols PS": false,
+    "Sukhumvit Set": true,
+    "Superclarendon": true,
+    "Sylfaen": false,
+    "Symbol": true,
+    "Tahoma": true,
+    "Tamil MN": true,
+    "Tamil Sangam MN": true,
+    "Telugu MN": true,
+    "Telugu Sangam MN": true,
+    "Thonburi": true,
+    "Times": true,
+    "Times New Roman": true,
+    "Trattatello": true,
+    "Trebuchet MS": true,
+    "URW Bookman": false,
+    "URW Gothic": false,
+    "Ubuntu": false,
+    "Ubuntu Mono": false,
+    "Ubuntu Sans": false,
+    "Ubuntu Sans Mono": false,
+    "Verdana": true,
+    "Waseem": true,
+    "Webdings": true,
+    "Wingdings": true,
+    "Wingdings 2": true,
+    "Wingdings 3": true,
+    "Yu Gothic": false,
+    "Yu Gothic Light": false,
+    "Yu Gothic Medium": false,
+    "Yu Gothic UI": false,
+    "Yu Gothic UI Light": false,
+    "Yu Gothic UI Semibold": false,
+    "Z003": false,
+    "Zapf Dingbats": true,
+    "Zapfino": true,
+    "arial": true,
+    "baskerville": true,
+    "casual": false,
+    "courier": true,
+    "courier new": true,
+    "cursive": true,
+    "georgia": true,
+    "goudy": false,
+    "helvetica": true,
+    "monaco": true,
+    "palatino": true,
+    "roboto-flex": false,
+    "roboto-num3l": false,
+    "roboto-num3r": false,
+    "sans-serif-black": false,
+    "sans-serif-condensed": false,
+    "sans-serif-condensed-light": false,
+    "sans-serif-condensed-medium": false,
+    "sans-serif-light": false,
+    "sans-serif-medium": false,
+    "sans-serif-monospace": false,
+    "sans-serif-smallcaps": false,
+    "sans-serif-thin": false,
+    "sec": false,
+    "sec-roboto-condensed": false,
+    "sec-roboto-condensed-light": false,
+    "sec-roboto-light": false,
+    "serif-monospace": false,
+    "source-sans-pro": false,
+    "source-sans-pro-semi-bold": false,
+    "sys-sans-en": false,
+    "tahoma": true,
+    "times": true,
+    "times new roman": true,
+    "verdana": true,
+    "Cantarell": false,
+    "Roboto": false,
+    "Noto Sans": false,
+    "Droid Sans": false,
+    "SamsungOne": false,
+    "Google Sans": false
+   },
+   "otherOs": {
+    "windows": [
+     "Segoe UI",
+     "Calibri",
+     "Consolas",
+     "Cambria",
+     "Segoe UI Emoji",
+     "MS Gothic"
+    ],
+    "mac": [
+     "Helvetica Neue",
+     "Menlo",
+     "Apple Color Emoji",
+     "Avenir",
+     "Geneva",
+     "Lucida Grande"
+    ],
+    "linux": [
+     "DejaVu Sans",
+     "Liberation Sans",
+     "Ubuntu",
+     "Cantarell",
+     "Nimbus Sans",
+     "Liberation Mono"
+    ],
+    "android": [
+     "Roboto",
+     "Noto Sans",
+     "Droid Sans",
+     "Noto Color Emoji",
+     "SamsungOne",
+     "Google Sans"
+    ]
+   }
+  }
+ },
+ "crossSiteIframe": {
+  "navigator": {
+   "hardwareConcurrency": 10,
+   "deviceMemory": 16,
+   "platform": "MacIntel",
+   "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "appVersion": "5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "vendor": "Google Inc.",
+   "languages": [
+    "en-GB",
+    "en-US",
+    "en"
+   ],
+   "maxTouchPoints": 0,
+   "webdriver": false,
+   "uaPlatform": "macOS",
+   "uaMobile": false,
+   "uaBrands": [
+    "Not-A.Brand/99",
+    "Google Chrome/157",
+    "Chromium/157"
+   ],
+   "timezone": "UTC"
+  },
+  "screen": {
+   "width": 800,
+   "height": 600,
+   "availWidth": 800,
+   "availHeight": 600,
+   "availLeft": 0,
+   "availTop": 0,
+   "colorDepth": 24,
+   "pixelDepth": 24,
+   "orientation": "landscape-primary",
+   "dpr": 1,
+   "innerWidth": 300,
+   "innerHeight": 150,
+   "outerWidth": 756,
+   "outerHeight": 556,
+   "screenX": 22,
+   "screenY": 22,
+   "visualViewport": [
+    300,
+    150
+   ],
+   "mqDeviceWidth": 800,
+   "mqDeviceHeight": 600,
+   "mqWidth": 300,
+   "mqResolution": 1,
+   "pointer": "fine",
+   "hover": "hover",
+   "colorGamut": "srgb"
+  },
+  "webgl": {
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+   "MAX_TEXTURE_SIZE": 16384,
+   "extensionCount": 39,
+   "extensionHash": "8f5ce0c4"
+  },
+  "webgl2": {
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+   "MAX_TEXTURE_SIZE": 16384,
+   "extensionCount": 36,
+   "extensionHash": "5b269104"
+  },
+  "plugins": 5,
+  "fonts": {
+   "presence": {
+    "Academy Engraved LET": true,
+    "Al Bayan": true,
+    "Al Nile": true,
+    "Al Tarikh": true,
+    "American Typewriter": true,
+    "Andale Mono": true,
+    "Apple Chancery": true,
+    "Apple Color Emoji": true,
+    "Apple LiGothic": false,
+    "Apple LiSung": false,
+    "Apple SD Gothic Neo": true,
+    "Apple Symbols": true,
+    "AppleGothic": true,
+    "AppleMyungjo": true,
+    "Arial": true,
+    "Arial Black": true,
+    "Arial Hebrew": true,
+    "Arial Narrow": true,
+    "Arial Rounded MT Bold": true,
+    "Arial Unicode MS": true,
+    "Athelas": true,
+    "Avenir": true,
+    "Avenir Next": true,
+    "Avenir Next Condensed": true,
+    "Ayuthaya": true,
+    "Baghdad": true,
+    "Bahnschrift": false,
+    "Bangla MN": true,
+    "Bangla Sangam MN": true,
+    "Baskerville": true,
+    "Beirut": true,
+    "Big Caslon": true,
+    "Bodoni 72": true,
+    "Bodoni 72 Oldstyle": true,
+    "Bodoni 72 Smallcaps": true,
+    "Bodoni Ornaments": true,
+    "Bradley Hand": true,
+    "Brush Script MT": true,
+    "C059": false,
+    "Calibri": false,
+    "Calibri Light": false,
+    "Cambria": false,
+    "Cambria Math": false,
+    "Candara": false,
+    "Candara Light": false,
+    "Cascadia Code": false,
+    "Cascadia Mono": false,
+    "Chalkboard": true,
+    "Chalkboard SE": true,
+    "Chalkduster": true,
+    "Charter": true,
+    "Cochin": true,
+    "Comic Sans MS": true,
+    "Consolas": false,
+    "Constantia": false,
+    "Copperplate": true,
+    "Corbel": false,
+    "Corbel Light": false,
+    "Corsiva Hebrew": true,
+    "Courier New": true,
+    "D050000L": false,
+    "DIN Alternate": true,
+    "DIN Condensed": true,
+    "Damascus": true,
+    "DecoType Naskh": true,
+    "DejaVu Sans": false,
+    "DejaVu Sans Mono": false,
+    "DejaVu Serif": false,
+    "Devanagari MT": true,
+    "Devanagari Sangam MN": true,
+    "Didot": true,
+    "Diwan Kufi": true,
+    "Diwan Thuluth": true,
+    "Ebrima": false,
+    "Euphemia UCAS": true,
+    "Farah": true,
+    "Farisi": true,
+    "Franklin Gothic Medium": false,
+    "FreeMono": false,
+    "FreeSans": false,
+    "FreeSerif": false,
+    "Futura": true,
+    "Gabriola": false,
+    "Gadugi": false,
+    "Galvji": true,
+    "Geeza Pro": true,
+    "Geneva": true,
+    "Georgia": true,
+    "Gill Sans": true,
+    "Grantha Sangam MN": true,
+    "Gujarati MT": true,
+    "Gujarati Sangam MN": true,
+    "Gurmukhi MN": true,
+    "Gurmukhi MT": true,
+    "Gurmukhi Sangam MN": true,
+    "Heiti SC": true,
+    "Heiti TC": true,
+    "Helvetica": true,
+    "Helvetica Neue": true,
+    "Herculanum": true,
+    "Hiragino Kaku Gothic Pro": true,
+    "Hiragino Kaku Gothic ProN": true,
+    "Hiragino Maru Gothic Pro": true,
+    "Hiragino Mincho ProN": true,
+    "Hiragino Sans": true,
+    "Hiragino Sans GB": true,
+    "Hoefler Text": true,
+    "HoloLens MDL2 Assets": false,
+    "ITC Stone Serif": false,
+    "ITF Devanagari": true,
+    "Impact": true,
+    "InaiMathi": true,
+    "Ink Free": false,
+    "Iowan Old Style": true,
+    "Javanese Text": false,
+    "Kannada MN": true,
+    "Kannada Sangam MN": true,
+    "Kefa": true,
+    "Khmer MN": true,
+    "Khmer Sangam MN": true,
+    "Kohinoor Bangla": true,
+    "Kohinoor Devanagari": true,
+    "Kohinoor Telugu": true,
+    "Krungthep": true,
+    "KufiStandardGK": true,
+    "Lao MN": true,
+    "Lao Sangam MN": true,
+    "Leelawadee UI": false,
+    "Liberation Mono": false,
+    "Liberation Sans": false,
+    "Liberation Sans Narrow": false,
+    "Liberation Serif": false,
+    "Lucida Console": false,
+    "Lucida Grande": true,
+    "Lucida Sans Unicode": false,
+    "Luminari": true,
+    "MS Gothic": false,
+    "MS PGothic": false,
+    "MS UI Gothic": false,
+    "MV Boli": false,
+    "Malayalam MN": true,
+    "Malayalam Sangam MN": true,
+    "Malgun Gothic": false,
+    "Marion": true,
+    "Marker Felt": true,
+    "Marlett": false,
+    "Menlo": true,
+    "Microsoft Himalaya": false,
+    "Microsoft JhengHei": false,
+    "Microsoft JhengHei Light": false,
+    "Microsoft JhengHei UI": false,
+    "Microsoft New Tai Lue": false,
+    "Microsoft PhagsPa": false,
+    "Microsoft Sans Serif": true,
+    "Microsoft Tai Le": false,
+    "Microsoft YaHei": false,
+    "Microsoft YaHei Light": false,
+    "Microsoft YaHei UI": false,
+    "Microsoft Yi Baiti": false,
+    "MingLiU-ExtB": false,
+    "MingLiU_HKSCS-ExtB": false,
+    "Mishafi": true,
+    "Mishafi Gold": true,
+    "Monaco": true,
+    "Mongolian Baiti": false,
+    "Mshtakan": true,
+    "Mukta Mahee": true,
+    "Muna": true,
+    "Myanmar MN": true,
+    "Myanmar Sangam MN": true,
+    "Myanmar Text": false,
+    "NSimSun": false,
+    "Nadeem": true,
+    "New Peninim MT": true,
+    "Nimbus Mono PS": false,
+    "Nimbus Roman": false,
+    "Nimbus Sans": false,
+    "Nirmala UI": false,
+    "Noteworthy": true,
+    "Noto Color Emoji": false,
+    "Noto Mono": false,
+    "Noto Nastaliq Urdu": true,
+    "Noto Sans CJK JP": false,
+    "Noto Sans CJK KR": false,
+    "Noto Sans CJK SC": false,
+    "Noto Sans CJK TC": false,
+    "Noto Sans Kannada": true,
+    "Noto Sans Myanmar": true,
+    "Noto Sans Oriya": true,
+    "Noto Serif CJK JP": false,
+    "Noto Serif Myanmar": true,
+    "Optima": true,
+    "Oriya MN": true,
+    "Oriya Sangam MN": true,
+    "P052": false,
+    "PMingLiU-ExtB": false,
+    "PT Mono": true,
+    "PT Sans": true,
+    "PT Sans Caption": true,
+    "PT Sans Narrow": true,
+    "PT Serif": true,
+    "PT Serif Caption": true,
+    "Palatino": true,
+    "Palatino Linotype": false,
+    "Papyrus": true,
+    "Party LET": true,
+    "Phosphate": true,
+    "PingFang HK": true,
+    "PingFang SC": true,
+    "PingFang TC": true,
+    "Plantagenet Cherokee": true,
+    "Raanana": true,
+    "Rockwell": true,
+    "STIX Two Math": true,
+    "STIX Two Text": true,
+    "STIXGeneral": true,
+    "Sana": true,
+    "Sathu": true,
+    "Savoye LET": true,
+    "Segoe Fluent Icons": false,
+    "Segoe MDL2 Assets": false,
+    "Segoe Print": false,
+    "Segoe Script": false,
+    "Segoe UI": false,
+    "Segoe UI Black": false,
+    "Segoe UI Emoji": false,
+    "Segoe UI Historic": false,
+    "Segoe UI Light": false,
+    "Segoe UI Semibold": false,
+    "Segoe UI Symbol": false,
+    "Segoe UI Variable Display": false,
+    "Segoe UI Variable Small": false,
+    "Segoe UI Variable Text": false,
+    "Seravek": true,
+    "Shree Devanagari 714": true,
+    "SignPainter": true,
+    "Silom": true,
+    "SimSun": false,
+    "SimSun-ExtB": false,
+    "SimSun-ExtG": false,
+    "Sinhala MN": true,
+    "Sinhala Sangam MN": true,
+    "Sitka Banner": false,
+    "Sitka Display": false,
+    "Sitka Heading": false,
+    "Sitka Small": false,
+    "Sitka Subheading": false,
+    "Sitka Text": false,
+    "Skia": true,
+    "Snell Roundhand": true,
+    "Songti SC": true,
+    "Songti TC": true,
+    "Standard Symbols PS": false,
+    "Sukhumvit Set": true,
+    "Superclarendon": true,
+    "Sylfaen": false,
+    "Symbol": true,
+    "Tahoma": true,
+    "Tamil MN": true,
+    "Tamil Sangam MN": true,
+    "Telugu MN": true,
+    "Telugu Sangam MN": true,
+    "Thonburi": true,
+    "Times": true,
+    "Times New Roman": true,
+    "Trattatello": true,
+    "Trebuchet MS": true,
+    "URW Bookman": false,
+    "URW Gothic": false,
+    "Ubuntu": false,
+    "Ubuntu Mono": false,
+    "Ubuntu Sans": false,
+    "Ubuntu Sans Mono": false,
+    "Verdana": true,
+    "Waseem": true,
+    "Webdings": true,
+    "Wingdings": true,
+    "Wingdings 2": true,
+    "Wingdings 3": true,
+    "Yu Gothic": false,
+    "Yu Gothic Light": false,
+    "Yu Gothic Medium": false,
+    "Yu Gothic UI": false,
+    "Yu Gothic UI Light": false,
+    "Yu Gothic UI Semibold": false,
+    "Z003": false,
+    "Zapf Dingbats": true,
+    "Zapfino": true,
+    "arial": true,
+    "baskerville": true,
+    "casual": false,
+    "courier": true,
+    "courier new": true,
+    "cursive": true,
+    "georgia": true,
+    "goudy": false,
+    "helvetica": true,
+    "monaco": true,
+    "palatino": true,
+    "roboto-flex": false,
+    "roboto-num3l": false,
+    "roboto-num3r": false,
+    "sans-serif-black": false,
+    "sans-serif-condensed": false,
+    "sans-serif-condensed-light": false,
+    "sans-serif-condensed-medium": false,
+    "sans-serif-light": false,
+    "sans-serif-medium": false,
+    "sans-serif-monospace": false,
+    "sans-serif-smallcaps": false,
+    "sans-serif-thin": false,
+    "sec": false,
+    "sec-roboto-condensed": false,
+    "sec-roboto-condensed-light": false,
+    "sec-roboto-light": false,
+    "serif-monospace": false,
+    "source-sans-pro": false,
+    "source-sans-pro-semi-bold": false,
+    "sys-sans-en": false,
+    "tahoma": true,
+    "times": true,
+    "times new roman": true,
+    "verdana": true,
+    "Cantarell": false,
+    "Roboto": false,
+    "Noto Sans": false,
+    "Droid Sans": false,
+    "SamsungOne": false,
+    "Google Sans": false
+   },
+   "otherOs": {
+    "windows": [
+     "Segoe UI",
+     "Calibri",
+     "Consolas",
+     "Cambria",
+     "Segoe UI Emoji",
+     "MS Gothic"
+    ],
+    "mac": [
+     "Helvetica Neue",
+     "Menlo",
+     "Apple Color Emoji",
+     "Avenir",
+     "Geneva",
+     "Lucida Grande"
+    ],
+    "linux": [
+     "DejaVu Sans",
+     "Liberation Sans",
+     "Ubuntu",
+     "Cantarell",
+     "Nimbus Sans",
+     "Liberation Mono"
+    ],
+    "android": [
+     "Roboto",
+     "Noto Sans",
+     "Droid Sans",
+     "Noto Color Emoji",
+     "SamsungOne",
+     "Google Sans"
+    ]
+   }
+  }
+ },
+ "dedicatedWorker": {
+  "navigator": {
+   "hardwareConcurrency": 10,
+   "deviceMemory": 16,
+   "platform": "MacIntel",
+   "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "appVersion": "5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "languages": [
+    "en-GB",
+    "en-US",
+    "en"
+   ],
+   "uaPlatform": "macOS",
+   "uaMobile": false,
+   "uaBrands": [
+    "Not-A.Brand/99",
+    "Google Chrome/157",
+    "Chromium/157"
+   ],
+   "timezone": "UTC"
+  },
+  "high": {
+   "architecture": "arm",
+   "bitness": "64",
+   "brands": [
+    {
+     "brand": "Not-A.Brand",
+     "version": "99"
+    },
+    {
+     "brand": "Google Chrome",
+     "version": "157"
+    },
+    {
+     "brand": "Chromium",
+     "version": "157"
+    }
+   ],
+   "formFactors": [
+    "Desktop"
+   ],
+   "fullVersionList": [
+    {
+     "brand": "Not-A.Brand",
+     "version": "99.0.0.0"
+    },
+    {
+     "brand": "Google Chrome",
+     "version": "157.0.8103.79"
+    },
+    {
+     "brand": "Chromium",
+     "version": "157.0.8103.79"
+    }
+   ],
+   "mobile": false,
+   "model": "",
+   "platform": "macOS",
+   "platformVersion": "26.5.2",
+   "wow64": false
+  },
+  "webgl": {
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+   "MAX_TEXTURE_SIZE": 16384,
+   "extensionCount": 39,
+   "extensionHash": "8f5ce0c4"
+  },
+  "webgl2": {
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+   "MAX_TEXTURE_SIZE": 16384,
+   "extensionCount": 36,
+   "extensionHash": "5b269104"
+  },
+  "webglFull": {
+   "parameters": {
+    "ALIASED_LINE_WIDTH_RANGE": [
+     1,
+     1
+    ],
+    "ALIASED_POINT_SIZE_RANGE": [
+     1,
+     511
+    ],
+    "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 32,
+    "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+    "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+    "MAX_RENDERBUFFER_SIZE": 16384,
+    "MAX_TEXTURE_IMAGE_UNITS": 16,
+    "MAX_TEXTURE_SIZE": 16384,
+    "MAX_VARYING_VECTORS": 30,
+    "MAX_VERTEX_ATTRIBS": 16,
+    "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 16,
+    "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+    "MAX_VIEWPORT_DIMS": [
+     16384,
+     16384
+    ],
+    "RED_BITS": 8,
+    "GREEN_BITS": 8,
+    "BLUE_BITS": 8,
+    "ALPHA_BITS": 8,
+    "DEPTH_BITS": 24,
+    "STENCIL_BITS": 0,
+    "SUBPIXEL_BITS": 4,
+    "SAMPLES": 4,
+    "SAMPLE_BUFFERS": 1,
+    "VERSION": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+    "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+    "VENDOR": "WebKit",
+    "RENDERER": "WebKit WebGL",
+    "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+    "MAX_DRAW_BUFFERS": 8,
+    "MAX_COLOR_ATTACHMENTS": 8,
+    "UNMASKED_VENDOR_WEBGL": "Google Inc. (Apple)",
+    "UNMASKED_RENDERER_WEBGL": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+   },
+   "extensions": [
+    "ANGLE_instanced_arrays",
+    "EXT_blend_minmax",
+    "EXT_clip_control",
+    "EXT_color_buffer_half_float",
+    "EXT_depth_clamp",
+    "EXT_disjoint_timer_query",
+    "EXT_float_blend",
+    "EXT_frag_depth",
+    "EXT_polygon_offset_clamp",
+    "EXT_shader_texture_lod",
+    "EXT_texture_compression_bptc",
+    "EXT_texture_compression_rgtc",
+    "EXT_texture_filter_anisotropic",
+    "EXT_texture_mirror_clamp_to_edge",
+    "EXT_sRGB",
+    "KHR_parallel_shader_compile",
+    "OES_element_index_uint",
+    "OES_fbo_render_mipmap",
+    "OES_standard_derivatives",
+    "OES_texture_float",
+    "OES_texture_float_linear",
+    "OES_texture_half_float",
+    "OES_texture_half_float_linear",
+    "OES_vertex_array_object",
+    "WEBGL_blend_func_extended",
+    "WEBGL_color_buffer_float",
+    "WEBGL_compressed_texture_astc",
+    "WEBGL_compressed_texture_etc",
+    "WEBGL_compressed_texture_etc1",
+    "WEBGL_compressed_texture_pvrtc",
+    "WEBGL_compressed_texture_s3tc",
+    "WEBGL_compressed_texture_s3tc_srgb",
+    "WEBGL_debug_renderer_info",
+    "WEBGL_debug_shaders",
+    "WEBGL_depth_texture",
+    "WEBGL_draw_buffers",
+    "WEBGL_lose_context",
+    "WEBGL_multi_draw",
+    "WEBGL_polygon_mode"
+   ],
+   "shaderPrecision": {
+    "VERTEX_SHADER.LOW_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "VERTEX_SHADER.MEDIUM_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "VERTEX_SHADER.HIGH_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "VERTEX_SHADER.LOW_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    },
+    "VERTEX_SHADER.MEDIUM_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    },
+    "VERTEX_SHADER.HIGH_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    },
+    "FRAGMENT_SHADER.LOW_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "FRAGMENT_SHADER.HIGH_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "FRAGMENT_SHADER.LOW_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    },
+    "FRAGMENT_SHADER.MEDIUM_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    },
+    "FRAGMENT_SHADER.HIGH_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    }
+   },
+   "limits": {
+    "MAX_TEXTURE_SIZE": {
+     "limit": 16384,
+     "atLimit": "NO_ERROR",
+     "aboveLimit": "INVALID_VALUE"
+    },
+    "MAX_RENDERBUFFER_SIZE": {
+     "limit": 16384,
+     "atLimit": "NO_ERROR",
+     "aboveLimit": "INVALID_VALUE"
+    },
+    "MAX_VIEWPORT_DIMS": {
+     "limit": [
+      16384,
+      16384
+     ],
+     "clampedTo": [
+      16384,
+      16384
+     ]
+    },
+    "MAX_VERTEX_ATTRIBS": {
+     "limit": 16,
+     "atLimit": "NO_ERROR",
+     "aboveLimit": "INVALID_VALUE"
+    },
+    "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+     "limit": 32,
+     "atLimit": "NO_ERROR",
+     "aboveLimit": "INVALID_ENUM"
+    },
+    "MAX_VERTEX_UNIFORM_VECTORS": {
+     "limit": 1024,
+     "aboveLimitLinks": false
+    }
+   }
+  },
+  "webgl2Full": {
+   "parameters": {
+    "ALIASED_LINE_WIDTH_RANGE": [
+     1,
+     1
+    ],
+    "ALIASED_POINT_SIZE_RANGE": [
+     1,
+     511
+    ],
+    "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 32,
+    "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+    "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+    "MAX_RENDERBUFFER_SIZE": 16384,
+    "MAX_TEXTURE_IMAGE_UNITS": 16,
+    "MAX_TEXTURE_SIZE": 16384,
+    "MAX_VARYING_VECTORS": 30,
+    "MAX_VERTEX_ATTRIBS": 16,
+    "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 16,
+    "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+    "MAX_VIEWPORT_DIMS": [
+     16384,
+     16384
+    ],
+    "RED_BITS": 8,
+    "GREEN_BITS": 8,
+    "BLUE_BITS": 8,
+    "ALPHA_BITS": 8,
+    "DEPTH_BITS": 24,
+    "STENCIL_BITS": 0,
+    "SUBPIXEL_BITS": 4,
+    "SAMPLES": 4,
+    "SAMPLE_BUFFERS": 1,
+    "VERSION": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "VENDOR": "WebKit",
+    "RENDERER": "WebKit WebGL",
+    "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+    "MAX_DRAW_BUFFERS": 8,
+    "MAX_COLOR_ATTACHMENTS": 8,
+    "MAX_3D_TEXTURE_SIZE": 2048,
+    "MAX_ARRAY_TEXTURE_LAYERS": 2048,
+    "MAX_CLIENT_WAIT_TIMEOUT_WEBGL": 0,
+    "MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS": 69632,
+    "MAX_COMBINED_UNIFORM_BLOCKS": 32,
+    "MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS": 69632,
+    "MAX_ELEMENT_INDEX": 4294967294,
+    "MAX_ELEMENTS_INDICES": 2147483647,
+    "MAX_ELEMENTS_VERTICES": 2147483647,
+    "MAX_FRAGMENT_INPUT_COMPONENTS": 120,
+    "MAX_FRAGMENT_UNIFORM_BLOCKS": 16,
+    "MAX_FRAGMENT_UNIFORM_COMPONENTS": 4096,
+    "MAX_PROGRAM_TEXEL_OFFSET": 7,
+    "MIN_PROGRAM_TEXEL_OFFSET": -8,
+    "MAX_SAMPLES": 4,
+    "MAX_SERVER_WAIT_TIMEOUT": 0,
+    "MAX_TEXTURE_LOD_BIAS": 15,
+    "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS": 128,
+    "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS": 4,
+    "MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS": 4,
+    "MAX_UNIFORM_BLOCK_SIZE": 16384,
+    "MAX_UNIFORM_BUFFER_BINDINGS": 32,
+    "MAX_VARYING_COMPONENTS": 120,
+    "MAX_VERTEX_OUTPUT_COMPONENTS": 120,
+    "MAX_VERTEX_UNIFORM_BLOCKS": 16,
+    "MAX_VERTEX_UNIFORM_COMPONENTS": 4096,
+    "UNIFORM_BUFFER_OFFSET_ALIGNMENT": 16,
+    "UNMASKED_VENDOR_WEBGL": "Google Inc. (Apple)",
+    "UNMASKED_RENDERER_WEBGL": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+   },
+   "extensions": [
+    "EXT_clip_control",
+    "EXT_color_buffer_float",
+    "EXT_color_buffer_half_float",
+    "EXT_conservative_depth",
+    "EXT_depth_clamp",
+    "EXT_disjoint_timer_query_webgl2",
+    "EXT_float_blend",
+    "EXT_polygon_offset_clamp",
+    "EXT_render_snorm",
+    "EXT_texture_compression_bptc",
+    "EXT_texture_compression_rgtc",
+    "EXT_texture_filter_anisotropic",
+    "EXT_texture_mirror_clamp_to_edge",
+    "EXT_texture_norm16",
+    "KHR_parallel_shader_compile",
+    "NV_shader_noperspective_interpolation",
+    "OES_draw_buffers_indexed",
+    "OES_sample_variables",
+    "OES_shader_multisample_interpolation",
+    "OES_texture_float_linear",
+    "WEBGL_blend_func_extended",
+    "WEBGL_clip_cull_distance",
+    "WEBGL_compressed_texture_astc",
+    "WEBGL_compressed_texture_etc",
+    "WEBGL_compressed_texture_etc1",
+    "WEBGL_compressed_texture_pvrtc",
+    "WEBGL_compressed_texture_s3tc",
+    "WEBGL_compressed_texture_s3tc_srgb",
+    "WEBGL_debug_renderer_info",
+    "WEBGL_debug_shaders",
+    "WEBGL_lose_context",
+    "WEBGL_multi_draw",
+    "WEBGL_polygon_mode",
+    "WEBGL_provoking_vertex",
+    "WEBGL_render_shared_exponent",
+    "WEBGL_stencil_texturing"
+   ],
+   "shaderPrecision": {
+    "VERTEX_SHADER.LOW_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "VERTEX_SHADER.MEDIUM_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "VERTEX_SHADER.HIGH_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "VERTEX_SHADER.LOW_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    },
+    "VERTEX_SHADER.MEDIUM_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    },
+    "VERTEX_SHADER.HIGH_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    },
+    "FRAGMENT_SHADER.LOW_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "FRAGMENT_SHADER.HIGH_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "FRAGMENT_SHADER.LOW_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    },
+    "FRAGMENT_SHADER.MEDIUM_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    },
+    "FRAGMENT_SHADER.HIGH_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    }
+   },
+   "limits": {
+    "MAX_TEXTURE_SIZE": {
+     "limit": 16384,
+     "atLimit": "NO_ERROR",
+     "aboveLimit": "INVALID_VALUE"
+    },
+    "MAX_RENDERBUFFER_SIZE": {
+     "limit": 16384,
+     "atLimit": "NO_ERROR",
+     "aboveLimit": "INVALID_VALUE"
+    },
+    "MAX_VIEWPORT_DIMS": {
+     "limit": [
+      16384,
+      16384
+     ],
+     "clampedTo": [
+      16384,
+      16384
+     ]
+    },
+    "MAX_VERTEX_ATTRIBS": {
+     "limit": 16,
+     "atLimit": "NO_ERROR",
+     "aboveLimit": "INVALID_VALUE"
+    },
+    "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+     "limit": 32,
+     "atLimit": "NO_ERROR",
+     "aboveLimit": "INVALID_ENUM"
+    },
+    "MAX_VERTEX_UNIFORM_VECTORS": {
+     "limit": 1024,
+     "aboveLimitLinks": false
+    },
+    "MAX_3D_TEXTURE_SIZE": {
+     "limit": 2048,
+     "atLimit": "NO_ERROR",
+     "aboveLimit": "INVALID_VALUE"
+    },
+    "MAX_UNIFORM_BUFFER_BINDINGS": {
+     "limit": 32,
+     "atLimit": "NO_ERROR",
+     "aboveLimit": "INVALID_VALUE"
+    }
+   }
+  },
+  "webgpu": {
+   "present": true,
+   "adapter": {
+    "info": {
+     "vendor": "apple",
+     "architecture": "metal-3",
+     "device": "",
+     "description": "",
+     "subgroupMinSize": 32,
+     "subgroupMaxSize": 32,
+     "isFallbackAdapter": false
+    },
+    "features": [
+     "atomic-vec2u-min-max",
+     "bgra8unorm-storage",
+     "clip-distances",
+     "core-features-and-limits",
+     "depth-clip-control",
+     "depth32float-stencil8",
+     "dual-source-blending",
+     "float32-blendable",
+     "float32-filterable",
+     "indirect-first-instance",
+     "primitive-index",
+     "rg11b10ufloat-renderable",
+     "shader-f16",
+     "subgroup-size-control",
+     "subgroups",
+     "texture-component-swizzle",
+     "texture-compression-astc",
+     "texture-compression-astc-sliced-3d",
+     "texture-compression-bc",
+     "texture-compression-bc-sliced-3d",
+     "texture-compression-etc2",
+     "texture-compression-unaligned",
+     "texture-formats-tier1",
+     "texture-formats-tier2",
+     "timestamp-query"
+    ],
+    "limits": {
+     "maxTextureDimension1D": 16384,
+     "maxTextureDimension2D": 16384,
+     "maxTextureDimension3D": 2048,
+     "maxTextureArrayLayers": 2048,
+     "maxBindGroups": 4,
+     "maxBindGroupsPlusVertexBuffers": 24,
+     "maxBindingsPerBindGroup": 1000,
+     "maxDynamicUniformBuffersPerPipelineLayout": 10,
+     "maxDynamicStorageBuffersPerPipelineLayout": 8,
+     "maxSampledTexturesPerShaderStage": 48,
+     "maxSamplersPerShaderStage": 16,
+     "maxStorageBuffersPerShaderStage": 10,
+     "maxStorageTexturesPerShaderStage": 8,
+     "maxUniformBuffersPerShaderStage": 12,
+     "maxUniformBufferBindingSize": 65536,
+     "maxStorageBufferBindingSize": 4294967292,
+     "minUniformBufferOffsetAlignment": 256,
+     "minStorageBufferOffsetAlignment": 256,
+     "maxVertexBuffers": 8,
+     "maxBufferSize": 4294967292,
+     "maxVertexAttributes": 30,
+     "maxVertexBufferArrayStride": 2048,
+     "maxInterStageShaderVariables": 28,
+     "maxColorAttachments": 8,
+     "maxColorAttachmentBytesPerSample": 128,
+     "maxComputeWorkgroupStorageSize": 32768,
+     "maxComputeInvocationsPerWorkgroup": 1024,
+     "maxComputeWorkgroupSizeX": 1024,
+     "maxComputeWorkgroupSizeY": 1024,
+     "maxComputeWorkgroupSizeZ": 64,
+     "maxComputeWorkgroupsPerDimension": 65535,
+     "maxImmediateSize": 64,
+     "maxStorageBuffersInFragmentStage": 10,
+     "maxStorageTexturesInFragmentStage": 8,
+     "maxStorageBuffersInVertexStage": 10,
+     "maxStorageTexturesInVertexStage": 8
+    }
+   },
+   "deviceAtLimit": "ok",
+   "deviceAboveLimit": "OperationError",
+   "missingFeature": null,
+   "deviceMissingFeature": null
+  },
+  "fonts": {
+   "presence": {
+    "Academy Engraved LET": true,
+    "Al Bayan": true,
+    "Al Nile": true,
+    "Al Tarikh": true,
+    "American Typewriter": true,
+    "Andale Mono": true,
+    "Apple Chancery": true,
+    "Apple Color Emoji": true,
+    "Apple LiGothic": false,
+    "Apple LiSung": false,
+    "Apple SD Gothic Neo": true,
+    "Apple Symbols": true,
+    "AppleGothic": true,
+    "AppleMyungjo": true,
+    "Arial": true,
+    "Arial Black": true,
+    "Arial Hebrew": true,
+    "Arial Narrow": true,
+    "Arial Rounded MT Bold": true,
+    "Arial Unicode MS": true,
+    "Athelas": true,
+    "Avenir": true,
+    "Avenir Next": true,
+    "Avenir Next Condensed": true,
+    "Ayuthaya": true,
+    "Baghdad": true,
+    "Bahnschrift": false,
+    "Bangla MN": true,
+    "Bangla Sangam MN": true,
+    "Baskerville": true,
+    "Beirut": true,
+    "Big Caslon": true,
+    "Bodoni 72": true,
+    "Bodoni 72 Oldstyle": true,
+    "Bodoni 72 Smallcaps": true,
+    "Bodoni Ornaments": true,
+    "Bradley Hand": true,
+    "Brush Script MT": true,
+    "C059": false,
+    "Calibri": false,
+    "Calibri Light": false,
+    "Cambria": false,
+    "Cambria Math": false,
+    "Candara": false,
+    "Candara Light": false,
+    "Cascadia Code": false,
+    "Cascadia Mono": false,
+    "Chalkboard": true,
+    "Chalkboard SE": true,
+    "Chalkduster": true,
+    "Charter": true,
+    "Cochin": true,
+    "Comic Sans MS": true,
+    "Consolas": false,
+    "Constantia": false,
+    "Copperplate": true,
+    "Corbel": false,
+    "Corbel Light": false,
+    "Corsiva Hebrew": true,
+    "Courier New": true,
+    "D050000L": false,
+    "DIN Alternate": true,
+    "DIN Condensed": true,
+    "Damascus": true,
+    "DecoType Naskh": true,
+    "DejaVu Sans": false,
+    "DejaVu Sans Mono": false,
+    "DejaVu Serif": false,
+    "Devanagari MT": true,
+    "Devanagari Sangam MN": true,
+    "Didot": true,
+    "Diwan Kufi": true,
+    "Diwan Thuluth": true,
+    "Ebrima": false,
+    "Euphemia UCAS": true,
+    "Farah": true,
+    "Farisi": true,
+    "Franklin Gothic Medium": false,
+    "FreeMono": false,
+    "FreeSans": false,
+    "FreeSerif": false,
+    "Futura": true,
+    "Gabriola": false,
+    "Gadugi": false,
+    "Galvji": true,
+    "Geeza Pro": true,
+    "Geneva": true,
+    "Georgia": true,
+    "Gill Sans": true,
+    "Grantha Sangam MN": true,
+    "Gujarati MT": true,
+    "Gujarati Sangam MN": true,
+    "Gurmukhi MN": true,
+    "Gurmukhi MT": true,
+    "Gurmukhi Sangam MN": true,
+    "Heiti SC": true,
+    "Heiti TC": true,
+    "Helvetica": true,
+    "Helvetica Neue": true,
+    "Herculanum": true,
+    "Hiragino Kaku Gothic Pro": true,
+    "Hiragino Kaku Gothic ProN": true,
+    "Hiragino Maru Gothic Pro": true,
+    "Hiragino Mincho ProN": true,
+    "Hiragino Sans": true,
+    "Hiragino Sans GB": true,
+    "Hoefler Text": true,
+    "HoloLens MDL2 Assets": false,
+    "ITC Stone Serif": false,
+    "ITF Devanagari": true,
+    "Impact": true,
+    "InaiMathi": true,
+    "Ink Free": false,
+    "Iowan Old Style": true,
+    "Javanese Text": false,
+    "Kannada MN": true,
+    "Kannada Sangam MN": true,
+    "Kefa": true,
+    "Khmer MN": true,
+    "Khmer Sangam MN": true,
+    "Kohinoor Bangla": true,
+    "Kohinoor Devanagari": true,
+    "Kohinoor Telugu": true,
+    "Krungthep": true,
+    "KufiStandardGK": true,
+    "Lao MN": true,
+    "Lao Sangam MN": true,
+    "Leelawadee UI": false,
+    "Liberation Mono": false,
+    "Liberation Sans": false,
+    "Liberation Sans Narrow": false,
+    "Liberation Serif": false,
+    "Lucida Console": false,
+    "Lucida Grande": true,
+    "Lucida Sans Unicode": false,
+    "Luminari": true,
+    "MS Gothic": false,
+    "MS PGothic": false,
+    "MS UI Gothic": false,
+    "MV Boli": false,
+    "Malayalam MN": true,
+    "Malayalam Sangam MN": true,
+    "Malgun Gothic": false,
+    "Marion": true,
+    "Marker Felt": true,
+    "Marlett": false,
+    "Menlo": true,
+    "Microsoft Himalaya": false,
+    "Microsoft JhengHei": false,
+    "Microsoft JhengHei Light": false,
+    "Microsoft JhengHei UI": false,
+    "Microsoft New Tai Lue": false,
+    "Microsoft PhagsPa": false,
+    "Microsoft Sans Serif": true,
+    "Microsoft Tai Le": false,
+    "Microsoft YaHei": false,
+    "Microsoft YaHei Light": false,
+    "Microsoft YaHei UI": false,
+    "Microsoft Yi Baiti": false,
+    "MingLiU-ExtB": false,
+    "MingLiU_HKSCS-ExtB": false,
+    "Mishafi": true,
+    "Mishafi Gold": true,
+    "Monaco": true,
+    "Mongolian Baiti": false,
+    "Mshtakan": true,
+    "Mukta Mahee": true,
+    "Muna": true,
+    "Myanmar MN": true,
+    "Myanmar Sangam MN": true,
+    "Myanmar Text": false,
+    "NSimSun": false,
+    "Nadeem": true,
+    "New Peninim MT": true,
+    "Nimbus Mono PS": false,
+    "Nimbus Roman": false,
+    "Nimbus Sans": false,
+    "Nirmala UI": false,
+    "Noteworthy": true,
+    "Noto Color Emoji": false,
+    "Noto Mono": false,
+    "Noto Nastaliq Urdu": true,
+    "Noto Sans CJK JP": false,
+    "Noto Sans CJK KR": false,
+    "Noto Sans CJK SC": false,
+    "Noto Sans CJK TC": false,
+    "Noto Sans Kannada": true,
+    "Noto Sans Myanmar": true,
+    "Noto Sans Oriya": true,
+    "Noto Serif CJK JP": false,
+    "Noto Serif Myanmar": true,
+    "Optima": true,
+    "Oriya MN": true,
+    "Oriya Sangam MN": true,
+    "P052": false,
+    "PMingLiU-ExtB": false,
+    "PT Mono": true,
+    "PT Sans": true,
+    "PT Sans Caption": true,
+    "PT Sans Narrow": true,
+    "PT Serif": true,
+    "PT Serif Caption": true,
+    "Palatino": true,
+    "Palatino Linotype": false,
+    "Papyrus": true,
+    "Party LET": true,
+    "Phosphate": true,
+    "PingFang HK": true,
+    "PingFang SC": true,
+    "PingFang TC": true,
+    "Plantagenet Cherokee": true,
+    "Raanana": true,
+    "Rockwell": true,
+    "STIX Two Math": true,
+    "STIX Two Text": true,
+    "STIXGeneral": true,
+    "Sana": true,
+    "Sathu": true,
+    "Savoye LET": true,
+    "Segoe Fluent Icons": false,
+    "Segoe MDL2 Assets": false,
+    "Segoe Print": false,
+    "Segoe Script": false,
+    "Segoe UI": false,
+    "Segoe UI Black": false,
+    "Segoe UI Emoji": false,
+    "Segoe UI Historic": false,
+    "Segoe UI Light": false,
+    "Segoe UI Semibold": false,
+    "Segoe UI Symbol": false,
+    "Segoe UI Variable Display": false,
+    "Segoe UI Variable Small": false,
+    "Segoe UI Variable Text": false,
+    "Seravek": true,
+    "Shree Devanagari 714": true,
+    "SignPainter": true,
+    "Silom": true,
+    "SimSun": false,
+    "SimSun-ExtB": false,
+    "SimSun-ExtG": false,
+    "Sinhala MN": true,
+    "Sinhala Sangam MN": true,
+    "Sitka Banner": false,
+    "Sitka Display": false,
+    "Sitka Heading": false,
+    "Sitka Small": false,
+    "Sitka Subheading": false,
+    "Sitka Text": false,
+    "Skia": true,
+    "Snell Roundhand": true,
+    "Songti SC": true,
+    "Songti TC": true,
+    "Standard Symbols PS": false,
+    "Sukhumvit Set": true,
+    "Superclarendon": true,
+    "Sylfaen": false,
+    "Symbol": true,
+    "Tahoma": true,
+    "Tamil MN": true,
+    "Tamil Sangam MN": true,
+    "Telugu MN": true,
+    "Telugu Sangam MN": true,
+    "Thonburi": true,
+    "Times": true,
+    "Times New Roman": true,
+    "Trattatello": true,
+    "Trebuchet MS": true,
+    "URW Bookman": false,
+    "URW Gothic": false,
+    "Ubuntu": false,
+    "Ubuntu Mono": false,
+    "Ubuntu Sans": false,
+    "Ubuntu Sans Mono": false,
+    "Verdana": true,
+    "Waseem": true,
+    "Webdings": true,
+    "Wingdings": true,
+    "Wingdings 2": true,
+    "Wingdings 3": true,
+    "Yu Gothic": false,
+    "Yu Gothic Light": false,
+    "Yu Gothic Medium": false,
+    "Yu Gothic UI": false,
+    "Yu Gothic UI Light": false,
+    "Yu Gothic UI Semibold": false,
+    "Z003": false,
+    "Zapf Dingbats": true,
+    "Zapfino": true,
+    "arial": true,
+    "baskerville": true,
+    "casual": false,
+    "courier": true,
+    "courier new": true,
+    "cursive": true,
+    "georgia": true,
+    "goudy": false,
+    "helvetica": true,
+    "monaco": true,
+    "palatino": true,
+    "roboto-flex": false,
+    "roboto-num3l": false,
+    "roboto-num3r": false,
+    "sans-serif-black": false,
+    "sans-serif-condensed": false,
+    "sans-serif-condensed-light": false,
+    "sans-serif-condensed-medium": false,
+    "sans-serif-light": false,
+    "sans-serif-medium": false,
+    "sans-serif-monospace": false,
+    "sans-serif-smallcaps": false,
+    "sans-serif-thin": false,
+    "sec": false,
+    "sec-roboto-condensed": false,
+    "sec-roboto-condensed-light": false,
+    "sec-roboto-light": false,
+    "serif-monospace": false,
+    "source-sans-pro": false,
+    "source-sans-pro-semi-bold": false,
+    "sys-sans-en": false,
+    "tahoma": true,
+    "times": true,
+    "times new roman": true,
+    "verdana": true,
+    "Cantarell": false,
+    "Roboto": false,
+    "Noto Sans": false,
+    "Droid Sans": false,
+    "SamsungOne": false,
+    "Google Sans": false
+   },
+   "otherOs": {
+    "windows": [
+     "Segoe UI",
+     "Calibri",
+     "Consolas",
+     "Cambria",
+     "Segoe UI Emoji",
+     "MS Gothic"
+    ],
+    "mac": [
+     "Helvetica Neue",
+     "Menlo",
+     "Apple Color Emoji",
+     "Avenir",
+     "Geneva",
+     "Lucida Grande"
+    ],
+    "linux": [
+     "DejaVu Sans",
+     "Liberation Sans",
+     "Ubuntu",
+     "Cantarell",
+     "Nimbus Sans",
+     "Liberation Mono"
+    ],
+    "android": [
+     "Roboto",
+     "Noto Sans",
+     "Droid Sans",
+     "Noto Color Emoji",
+     "SamsungOne",
+     "Google Sans"
+    ]
+   }
+  }
+ },
+ "sharedWorker": {
+  "navigator": {
+   "hardwareConcurrency": 10,
+   "deviceMemory": 16,
+   "platform": "MacIntel",
+   "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "appVersion": "5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "languages": [
+    "en-GB",
+    "en-US",
+    "en"
+   ],
+   "uaPlatform": "macOS",
+   "uaMobile": false,
+   "uaBrands": [
+    "Not-A.Brand/99",
+    "Google Chrome/157",
+    "Chromium/157"
+   ],
+   "timezone": "UTC"
+  },
+  "high": {
+   "architecture": "arm",
+   "bitness": "64",
+   "brands": [
+    {
+     "brand": "Not-A.Brand",
+     "version": "99"
+    },
+    {
+     "brand": "Google Chrome",
+     "version": "157"
+    },
+    {
+     "brand": "Chromium",
+     "version": "157"
+    }
+   ],
+   "formFactors": [
+    "Desktop"
+   ],
+   "fullVersionList": [
+    {
+     "brand": "Not-A.Brand",
+     "version": "99.0.0.0"
+    },
+    {
+     "brand": "Google Chrome",
+     "version": "157.0.8103.79"
+    },
+    {
+     "brand": "Chromium",
+     "version": "157.0.8103.79"
+    }
+   ],
+   "mobile": false,
+   "model": "",
+   "platform": "macOS",
+   "platformVersion": "26.5.2",
+   "wow64": false
+  },
+  "webgl": {
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+   "MAX_TEXTURE_SIZE": 16384,
+   "extensionCount": 39,
+   "extensionHash": "8f5ce0c4"
+  },
+  "webgl2": {
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+   "MAX_TEXTURE_SIZE": 16384,
+   "extensionCount": 36,
+   "extensionHash": "5b269104"
+  }
+ },
+ "serviceWorker": {
+  "navigator": {
+   "hardwareConcurrency": 10,
+   "deviceMemory": 16,
+   "platform": "MacIntel",
+   "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "appVersion": "5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "languages": [
+    "en-GB",
+    "en-US",
+    "en"
+   ],
+   "uaPlatform": "macOS",
+   "uaMobile": false,
+   "uaBrands": [
+    "Not-A.Brand/99",
+    "Google Chrome/157",
+    "Chromium/157"
+   ],
+   "timezone": "UTC"
+  },
+  "high": {
+   "architecture": "arm",
+   "bitness": "64",
+   "brands": [
+    {
+     "brand": "Not-A.Brand",
+     "version": "99"
+    },
+    {
+     "brand": "Google Chrome",
+     "version": "157"
+    },
+    {
+     "brand": "Chromium",
+     "version": "157"
+    }
+   ],
+   "formFactors": [
+    "Desktop"
+   ],
+   "fullVersionList": [
+    {
+     "brand": "Not-A.Brand",
+     "version": "99.0.0.0"
+    },
+    {
+     "brand": "Google Chrome",
+     "version": "157.0.8103.79"
+    },
+    {
+     "brand": "Chromium",
+     "version": "157.0.8103.79"
+    }
+   ],
+   "mobile": false,
+   "model": "",
+   "platform": "macOS",
+   "platformVersion": "26.5.2",
+   "wow64": false
+  },
+  "webgl": {
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+   "MAX_TEXTURE_SIZE": 16384,
+   "extensionCount": 39,
+   "extensionHash": "8f5ce0c4"
+  },
+  "webgl2": {
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+   "MAX_TEXTURE_SIZE": 16384,
+   "extensionCount": 36,
+   "extensionHash": "5b269104"
+  }
+ },
+ "voices": {
+  "firstCall": 0,
+  "voiceschanged": true,
+  "waitedMs": 809,
+  "voices": [
+   {
+    "name": "Daniel",
+    "lang": "en-GB",
+    "localService": true,
+    "default": true,
+    "voiceURI": "Daniel"
+   },
+   {
+    "name": "Albert",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Albert"
+   },
+   {
+    "name": "Alice",
+    "lang": "it-IT",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Alice"
+   },
+   {
+    "name": "Alva",
+    "lang": "sv-SE",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Alva"
+   },
+   {
+    "name": "Amélie",
+    "lang": "fr-CA",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Amélie"
+   },
+   {
+    "name": "Amira",
+    "lang": "ms-MY",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Amira"
+   },
+   {
+    "name": "Anna",
+    "lang": "de-DE",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Anna"
+   },
+   {
+    "name": "Bad News",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Bad News"
+   },
+   {
+    "name": "Bahh",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Bahh"
+   },
+   {
+    "name": "Bells",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Bells"
+   },
+   {
+    "name": "Boing",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Boing"
+   },
+   {
+    "name": "Bubbles",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Bubbles"
+   },
+   {
+    "name": "Carmit",
+    "lang": "he-IL",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Carmit"
+   },
+   {
+    "name": "Cellos",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Cellos"
+   },
+   {
+    "name": "Damayanti",
+    "lang": "id-ID",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Damayanti"
+   },
+   {
+    "name": "Daria",
+    "lang": "bg-BG",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Daria"
+   },
+   {
+    "name": "Eddy (English (United States))",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Eddy (English (United States))"
+   },
+   {
+    "name": "Eddy (English (United Kingdom))",
+    "lang": "en-GB",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Eddy (English (United Kingdom))"
+   },
+   {
+    "name": "Eddy (Chinese (China mainland))",
+    "lang": "zh-CN",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Eddy (Chinese (China mainland))"
+   },
+   {
+    "name": "Eddy (Chinese (Taiwan))",
+    "lang": "zh-TW",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Eddy (Chinese (Taiwan))"
+   },
+   {
+    "name": "Eddy (German (Germany))",
+    "lang": "de-DE",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Eddy (German (Germany))"
+   },
+   {
+    "name": "Eddy (Spanish (Spain))",
+    "lang": "es-ES",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Eddy (Spanish (Spain))"
+   },
+   {
+    "name": "Eddy (Spanish (Mexico))",
+    "lang": "es-MX",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Eddy (Spanish (Mexico))"
+   },
+   {
+    "name": "Eddy (Finnish (Finland))",
+    "lang": "fi-FI",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Eddy (Finnish (Finland))"
+   },
+   {
+    "name": "Eddy (French (Canada))",
+    "lang": "fr-CA",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Eddy (French (Canada))"
+   },
+   {
+    "name": "Eddy (French (France))",
+    "lang": "fr-FR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Eddy (French (France))"
+   },
+   {
+    "name": "Eddy (Italian (Italy))",
+    "lang": "it-IT",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Eddy (Italian (Italy))"
+   },
+   {
+    "name": "Eddy (Japanese (Japan))",
+    "lang": "ja-JP",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Eddy (Japanese (Japan))"
+   },
+   {
+    "name": "Eddy (Korean (South Korea))",
+    "lang": "ko-KR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Eddy (Korean (South Korea))"
+   },
+   {
+    "name": "Eddy (Portuguese (Brazil))",
+    "lang": "pt-BR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Eddy (Portuguese (Brazil))"
+   },
+   {
+    "name": "Ellen",
+    "lang": "nl-BE",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Ellen"
+   },
+   {
+    "name": "Flo (English (United States))",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Flo (English (United States))"
+   },
+   {
+    "name": "Flo (English (United Kingdom))",
+    "lang": "en-GB",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Flo (English (United Kingdom))"
+   },
+   {
+    "name": "Flo (Chinese (China mainland))",
+    "lang": "zh-CN",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Flo (Chinese (China mainland))"
+   },
+   {
+    "name": "Flo (Chinese (Taiwan))",
+    "lang": "zh-TW",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Flo (Chinese (Taiwan))"
+   },
+   {
+    "name": "Flo (German (Germany))",
+    "lang": "de-DE",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Flo (German (Germany))"
+   },
+   {
+    "name": "Flo (Spanish (Spain))",
+    "lang": "es-ES",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Flo (Spanish (Spain))"
+   },
+   {
+    "name": "Flo (Spanish (Mexico))",
+    "lang": "es-MX",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Flo (Spanish (Mexico))"
+   },
+   {
+    "name": "Flo (Finnish (Finland))",
+    "lang": "fi-FI",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Flo (Finnish (Finland))"
+   },
+   {
+    "name": "Flo (French (Canada))",
+    "lang": "fr-CA",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Flo (French (Canada))"
+   },
+   {
+    "name": "Flo (French (France))",
+    "lang": "fr-FR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Flo (French (France))"
+   },
+   {
+    "name": "Flo (Italian (Italy))",
+    "lang": "it-IT",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Flo (Italian (Italy))"
+   },
+   {
+    "name": "Flo (Japanese (Japan))",
+    "lang": "ja-JP",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Flo (Japanese (Japan))"
+   },
+   {
+    "name": "Flo (Korean (South Korea))",
+    "lang": "ko-KR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Flo (Korean (South Korea))"
+   },
+   {
+    "name": "Flo (Portuguese (Brazil))",
+    "lang": "pt-BR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Flo (Portuguese (Brazil))"
+   },
+   {
+    "name": "Fred",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Fred"
+   },
+   {
+    "name": "Geeta",
+    "lang": "te-IN",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Geeta"
+   },
+   {
+    "name": "Good News",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Good News"
+   },
+   {
+    "name": "Grandma (English (United States))",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandma (English (United States))"
+   },
+   {
+    "name": "Grandma (English (United Kingdom))",
+    "lang": "en-GB",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandma (English (United Kingdom))"
+   },
+   {
+    "name": "Grandma (Chinese (China mainland))",
+    "lang": "zh-CN",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandma (Chinese (China mainland))"
+   },
+   {
+    "name": "Grandma (Chinese (Taiwan))",
+    "lang": "zh-TW",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandma (Chinese (Taiwan))"
+   },
+   {
+    "name": "Grandma (German (Germany))",
+    "lang": "de-DE",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandma (German (Germany))"
+   },
+   {
+    "name": "Grandma (Spanish (Spain))",
+    "lang": "es-ES",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandma (Spanish (Spain))"
+   },
+   {
+    "name": "Grandma (Spanish (Mexico))",
+    "lang": "es-MX",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandma (Spanish (Mexico))"
+   },
+   {
+    "name": "Grandma (Finnish (Finland))",
+    "lang": "fi-FI",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandma (Finnish (Finland))"
+   },
+   {
+    "name": "Grandma (French (Canada))",
+    "lang": "fr-CA",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandma (French (Canada))"
+   },
+   {
+    "name": "Grandma (French (France))",
+    "lang": "fr-FR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandma (French (France))"
+   },
+   {
+    "name": "Grandma (Italian (Italy))",
+    "lang": "it-IT",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandma (Italian (Italy))"
+   },
+   {
+    "name": "Grandma (Japanese (Japan))",
+    "lang": "ja-JP",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandma (Japanese (Japan))"
+   },
+   {
+    "name": "Grandma (Korean (South Korea))",
+    "lang": "ko-KR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandma (Korean (South Korea))"
+   },
+   {
+    "name": "Grandma (Portuguese (Brazil))",
+    "lang": "pt-BR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandma (Portuguese (Brazil))"
+   },
+   {
+    "name": "Grandpa (English (United States))",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandpa (English (United States))"
+   },
+   {
+    "name": "Grandpa (English (United Kingdom))",
+    "lang": "en-GB",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandpa (English (United Kingdom))"
+   },
+   {
+    "name": "Grandpa (Chinese (China mainland))",
+    "lang": "zh-CN",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandpa (Chinese (China mainland))"
+   },
+   {
+    "name": "Grandpa (Chinese (Taiwan))",
+    "lang": "zh-TW",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandpa (Chinese (Taiwan))"
+   },
+   {
+    "name": "Grandpa (German (Germany))",
+    "lang": "de-DE",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandpa (German (Germany))"
+   },
+   {
+    "name": "Grandpa (Spanish (Spain))",
+    "lang": "es-ES",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandpa (Spanish (Spain))"
+   },
+   {
+    "name": "Grandpa (Spanish (Mexico))",
+    "lang": "es-MX",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandpa (Spanish (Mexico))"
+   },
+   {
+    "name": "Grandpa (Finnish (Finland))",
+    "lang": "fi-FI",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandpa (Finnish (Finland))"
+   },
+   {
+    "name": "Grandpa (French (Canada))",
+    "lang": "fr-CA",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandpa (French (Canada))"
+   },
+   {
+    "name": "Grandpa (French (France))",
+    "lang": "fr-FR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandpa (French (France))"
+   },
+   {
+    "name": "Grandpa (Italian (Italy))",
+    "lang": "it-IT",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandpa (Italian (Italy))"
+   },
+   {
+    "name": "Grandpa (Japanese (Japan))",
+    "lang": "ja-JP",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandpa (Japanese (Japan))"
+   },
+   {
+    "name": "Grandpa (Korean (South Korea))",
+    "lang": "ko-KR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandpa (Korean (South Korea))"
+   },
+   {
+    "name": "Grandpa (Portuguese (Brazil))",
+    "lang": "pt-BR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Grandpa (Portuguese (Brazil))"
+   },
+   {
+    "name": "Ioana",
+    "lang": "ro-RO",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Ioana"
+   },
+   {
+    "name": "Jacques",
+    "lang": "fr-FR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Jacques"
+   },
+   {
+    "name": "Jester",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Jester"
+   },
+   {
+    "name": "Joana",
+    "lang": "pt-PT",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Joana"
+   },
+   {
+    "name": "Junior",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Junior"
+   },
+   {
+    "name": "Kanya",
+    "lang": "th-TH",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Kanya"
+   },
+   {
+    "name": "Karen",
+    "lang": "en-AU",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Karen"
+   },
+   {
+    "name": "Kathy",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Kathy"
+   },
+   {
+    "name": "Kyoko",
+    "lang": "ja-JP",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Kyoko"
+   },
+   {
+    "name": "Lana",
+    "lang": "hr-HR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Lana"
+   },
+   {
+    "name": "Laura",
+    "lang": "sk-SK",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Laura"
+   },
+   {
+    "name": "Lekha",
+    "lang": "hi-IN",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Lekha"
+   },
+   {
+    "name": "Lesya",
+    "lang": "uk-UA",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Lesya"
+   },
+   {
+    "name": "Linh",
+    "lang": "vi-VN",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Linh"
+   },
+   {
+    "name": "Luciana",
+    "lang": "pt-BR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Luciana"
+   },
+   {
+    "name": "Majed",
+    "lang": "ar-001",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Majed"
+   },
+   {
+    "name": "Meijia",
+    "lang": "zh-TW",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Meijia"
+   },
+   {
+    "name": "Melina",
+    "lang": "el-GR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Melina"
+   },
+   {
+    "name": "Milena",
+    "lang": "ru-RU",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Milena"
+   },
+   {
+    "name": "Moira",
+    "lang": "en-IE",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Moira"
+   },
+   {
+    "name": "Montse",
+    "lang": "ca-ES",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Montse"
+   },
+   {
+    "name": "Mónica",
+    "lang": "es-ES",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Mónica"
+   },
+   {
+    "name": "Nora",
+    "lang": "nb-NO",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Nora"
+   },
+   {
+    "name": "Organ",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Organ"
+   },
+   {
+    "name": "Paulina",
+    "lang": "es-MX",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Paulina"
+   },
+   {
+    "name": "Piya",
+    "lang": "bn-IN",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Piya"
+   },
+   {
+    "name": "Ralph",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Ralph"
+   },
+   {
+    "name": "Reed (English (United States))",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Reed (English (United States))"
+   },
+   {
+    "name": "Reed (English (United Kingdom))",
+    "lang": "en-GB",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Reed (English (United Kingdom))"
+   },
+   {
+    "name": "Reed (Chinese (China mainland))",
+    "lang": "zh-CN",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Reed (Chinese (China mainland))"
+   },
+   {
+    "name": "Reed (Chinese (Taiwan))",
+    "lang": "zh-TW",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Reed (Chinese (Taiwan))"
+   },
+   {
+    "name": "Reed (German (Germany))",
+    "lang": "de-DE",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Reed (German (Germany))"
+   },
+   {
+    "name": "Reed (Spanish (Spain))",
+    "lang": "es-ES",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Reed (Spanish (Spain))"
+   },
+   {
+    "name": "Reed (Spanish (Mexico))",
+    "lang": "es-MX",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Reed (Spanish (Mexico))"
+   },
+   {
+    "name": "Reed (Finnish (Finland))",
+    "lang": "fi-FI",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Reed (Finnish (Finland))"
+   },
+   {
+    "name": "Reed (French (Canada))",
+    "lang": "fr-CA",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Reed (French (Canada))"
+   },
+   {
+    "name": "Reed (Italian (Italy))",
+    "lang": "it-IT",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Reed (Italian (Italy))"
+   },
+   {
+    "name": "Reed (Japanese (Japan))",
+    "lang": "ja-JP",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Reed (Japanese (Japan))"
+   },
+   {
+    "name": "Reed (Korean (South Korea))",
+    "lang": "ko-KR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Reed (Korean (South Korea))"
+   },
+   {
+    "name": "Reed (Portuguese (Brazil))",
+    "lang": "pt-BR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Reed (Portuguese (Brazil))"
+   },
+   {
+    "name": "Rishi",
+    "lang": "en-IN",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Rishi"
+   },
+   {
+    "name": "Rocko (English (United States))",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Rocko (English (United States))"
+   },
+   {
+    "name": "Rocko (English (United Kingdom))",
+    "lang": "en-GB",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Rocko (English (United Kingdom))"
+   },
+   {
+    "name": "Rocko (Chinese (China mainland))",
+    "lang": "zh-CN",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Rocko (Chinese (China mainland))"
+   },
+   {
+    "name": "Rocko (Chinese (Taiwan))",
+    "lang": "zh-TW",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Rocko (Chinese (Taiwan))"
+   },
+   {
+    "name": "Rocko (German (Germany))",
+    "lang": "de-DE",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Rocko (German (Germany))"
+   },
+   {
+    "name": "Rocko (Spanish (Spain))",
+    "lang": "es-ES",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Rocko (Spanish (Spain))"
+   },
+   {
+    "name": "Rocko (Spanish (Mexico))",
+    "lang": "es-MX",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Rocko (Spanish (Mexico))"
+   },
+   {
+    "name": "Rocko (Finnish (Finland))",
+    "lang": "fi-FI",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Rocko (Finnish (Finland))"
+   },
+   {
+    "name": "Rocko (French (Canada))",
+    "lang": "fr-CA",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Rocko (French (Canada))"
+   },
+   {
+    "name": "Rocko (French (France))",
+    "lang": "fr-FR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Rocko (French (France))"
+   },
+   {
+    "name": "Rocko (Italian (Italy))",
+    "lang": "it-IT",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Rocko (Italian (Italy))"
+   },
+   {
+    "name": "Rocko (Japanese (Japan))",
+    "lang": "ja-JP",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Rocko (Japanese (Japan))"
+   },
+   {
+    "name": "Rocko (Korean (South Korea))",
+    "lang": "ko-KR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Rocko (Korean (South Korea))"
+   },
+   {
+    "name": "Rocko (Portuguese (Brazil))",
+    "lang": "pt-BR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Rocko (Portuguese (Brazil))"
+   },
+   {
+    "name": "Samantha",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Samantha"
+   },
+   {
+    "name": "Sandy (English (United States))",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Sandy (English (United States))"
+   },
+   {
+    "name": "Sandy (English (United Kingdom))",
+    "lang": "en-GB",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Sandy (English (United Kingdom))"
+   },
+   {
+    "name": "Sandy (Chinese (China mainland))",
+    "lang": "zh-CN",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Sandy (Chinese (China mainland))"
+   },
+   {
+    "name": "Sandy (Chinese (Taiwan))",
+    "lang": "zh-TW",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Sandy (Chinese (Taiwan))"
+   },
+   {
+    "name": "Sandy (German (Germany))",
+    "lang": "de-DE",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Sandy (German (Germany))"
+   },
+   {
+    "name": "Sandy (Spanish (Spain))",
+    "lang": "es-ES",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Sandy (Spanish (Spain))"
+   },
+   {
+    "name": "Sandy (Spanish (Mexico))",
+    "lang": "es-MX",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Sandy (Spanish (Mexico))"
+   },
+   {
+    "name": "Sandy (Finnish (Finland))",
+    "lang": "fi-FI",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Sandy (Finnish (Finland))"
+   },
+   {
+    "name": "Sandy (French (Canada))",
+    "lang": "fr-CA",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Sandy (French (Canada))"
+   },
+   {
+    "name": "Sandy (French (France))",
+    "lang": "fr-FR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Sandy (French (France))"
+   },
+   {
+    "name": "Sandy (Italian (Italy))",
+    "lang": "it-IT",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Sandy (Italian (Italy))"
+   },
+   {
+    "name": "Sandy (Japanese (Japan))",
+    "lang": "ja-JP",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Sandy (Japanese (Japan))"
+   },
+   {
+    "name": "Sandy (Korean (South Korea))",
+    "lang": "ko-KR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Sandy (Korean (South Korea))"
+   },
+   {
+    "name": "Sandy (Portuguese (Brazil))",
+    "lang": "pt-BR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Sandy (Portuguese (Brazil))"
+   },
+   {
+    "name": "Sara",
+    "lang": "da-DK",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Sara"
+   },
+   {
+    "name": "Satu",
+    "lang": "fi-FI",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Satu"
+   },
+   {
+    "name": "Shelley (English (United States))",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Shelley (English (United States))"
+   },
+   {
+    "name": "Shelley (English (United Kingdom))",
+    "lang": "en-GB",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Shelley (English (United Kingdom))"
+   },
+   {
+    "name": "Shelley (Chinese (China mainland))",
+    "lang": "zh-CN",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Shelley (Chinese (China mainland))"
+   },
+   {
+    "name": "Shelley (Chinese (Taiwan))",
+    "lang": "zh-TW",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Shelley (Chinese (Taiwan))"
+   },
+   {
+    "name": "Shelley (German (Germany))",
+    "lang": "de-DE",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Shelley (German (Germany))"
+   },
+   {
+    "name": "Shelley (Spanish (Spain))",
+    "lang": "es-ES",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Shelley (Spanish (Spain))"
+   },
+   {
+    "name": "Shelley (Spanish (Mexico))",
+    "lang": "es-MX",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Shelley (Spanish (Mexico))"
+   },
+   {
+    "name": "Shelley (Finnish (Finland))",
+    "lang": "fi-FI",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Shelley (Finnish (Finland))"
+   },
+   {
+    "name": "Shelley (French (Canada))",
+    "lang": "fr-CA",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Shelley (French (Canada))"
+   },
+   {
+    "name": "Shelley (French (France))",
+    "lang": "fr-FR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Shelley (French (France))"
+   },
+   {
+    "name": "Shelley (Italian (Italy))",
+    "lang": "it-IT",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Shelley (Italian (Italy))"
+   },
+   {
+    "name": "Shelley (Japanese (Japan))",
+    "lang": "ja-JP",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Shelley (Japanese (Japan))"
+   },
+   {
+    "name": "Shelley (Korean (South Korea))",
+    "lang": "ko-KR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Shelley (Korean (South Korea))"
+   },
+   {
+    "name": "Shelley (Portuguese (Brazil))",
+    "lang": "pt-BR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Shelley (Portuguese (Brazil))"
+   },
+   {
+    "name": "Sinji",
+    "lang": "yue-HK",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Sinji"
+   },
+   {
+    "name": "Soumya",
+    "lang": "kn-IN",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Soumya"
+   },
+   {
+    "name": "Superstar",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Superstar"
+   },
+   {
+    "name": "Tessa",
+    "lang": "en-ZA",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Tessa"
+   },
+   {
+    "name": "Thomas",
+    "lang": "fr-FR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Thomas"
+   },
+   {
+    "name": "Tina",
+    "lang": "sl-SI",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Tina"
+   },
+   {
+    "name": "Tingting",
+    "lang": "zh-CN",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Tingting"
+   },
+   {
+    "name": "Trinoids",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Trinoids"
+   },
+   {
+    "name": "Tünde",
+    "lang": "hu-HU",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Tünde"
+   },
+   {
+    "name": "Vani",
+    "lang": "ta-IN",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Vani"
+   },
+   {
+    "name": "Whisper",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Whisper"
+   },
+   {
+    "name": "Wobble",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Wobble"
+   },
+   {
+    "name": "Xander",
+    "lang": "nl-NL",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Xander"
+   },
+   {
+    "name": "Yelda",
+    "lang": "tr-TR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Yelda"
+   },
+   {
+    "name": "Yuna",
+    "lang": "ko-KR",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Yuna"
+   },
+   {
+    "name": "Zarvox",
+    "lang": "en-US",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Zarvox"
+   },
+   {
+    "name": "Zosia",
+    "lang": "pl-PL",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Zosia"
+   },
+   {
+    "name": "Zuzana",
+    "lang": "cs-CZ",
+    "localService": true,
+    "default": false,
+    "voiceURI": "Zuzana"
+   },
+   {
+    "name": "Google Deutsch",
+    "lang": "de-DE",
+    "localService": false,
+    "default": false,
+    "voiceURI": "Google Deutsch"
+   },
+   {
+    "name": "Google US English",
+    "lang": "en-US",
+    "localService": false,
+    "default": false,
+    "voiceURI": "Google US English"
+   },
+   {
+    "name": "Google UK English Female",
+    "lang": "en-GB",
+    "localService": false,
+    "default": false,
+    "voiceURI": "Google UK English Female"
+   },
+   {
+    "name": "Google UK English Male",
+    "lang": "en-GB",
+    "localService": false,
+    "default": false,
+    "voiceURI": "Google UK English Male"
+   },
+   {
+    "name": "Google español",
+    "lang": "es-ES",
+    "localService": false,
+    "default": false,
+    "voiceURI": "Google español"
+   },
+   {
+    "name": "Google español de Estados Unidos",
+    "lang": "es-US",
+    "localService": false,
+    "default": false,
+    "voiceURI": "Google español de Estados Unidos"
+   },
+   {
+    "name": "Google français",
+    "lang": "fr-FR",
+    "localService": false,
+    "default": false,
+    "voiceURI": "Google français"
+   },
+   {
+    "name": "Google हिन्दी",
+    "lang": "hi-IN",
+    "localService": false,
+    "default": false,
+    "voiceURI": "Google हिन्दी"
+   },
+   {
+    "name": "Google Bahasa Indonesia",
+    "lang": "id-ID",
+    "localService": false,
+    "default": false,
+    "voiceURI": "Google Bahasa Indonesia"
+   },
+   {
+    "name": "Google italiano",
+    "lang": "it-IT",
+    "localService": false,
+    "default": false,
+    "voiceURI": "Google italiano"
+   },
+   {
+    "name": "Google 日本語",
+    "lang": "ja-JP",
+    "localService": false,
+    "default": false,
+    "voiceURI": "Google 日本語"
+   },
+   {
+    "name": "Google 한국의",
+    "lang": "ko-KR",
+    "localService": false,
+    "default": false,
+    "voiceURI": "Google 한국의"
+   },
+   {
+    "name": "Google Nederlands",
+    "lang": "nl-NL",
+    "localService": false,
+    "default": false,
+    "voiceURI": "Google Nederlands"
+   },
+   {
+    "name": "Google polski",
+    "lang": "pl-PL",
+    "localService": false,
+    "default": false,
+    "voiceURI": "Google polski"
+   },
+   {
+    "name": "Google português do Brasil",
+    "lang": "pt-BR",
+    "localService": false,
+    "default": false,
+    "voiceURI": "Google português do Brasil"
+   },
+   {
+    "name": "Google русский",
+    "lang": "ru-RU",
+    "localService": false,
+    "default": false,
+    "voiceURI": "Google русский"
+   },
+   {
+    "name": "Google 普通话（中国大陆）",
+    "lang": "zh-CN",
+    "localService": false,
+    "default": false,
+    "voiceURI": "Google 普通话（中国大陆）"
+   },
+   {
+    "name": "Google 粤語（香港）",
+    "lang": "zh-HK",
+    "localService": false,
+    "default": false,
+    "voiceURI": "Google 粤語（香港）"
+   },
+   {
+    "name": "Google 國語（臺灣）",
+    "lang": "zh-TW",
+    "localService": false,
+    "default": false,
+    "voiceURI": "Google 國語（臺灣）"
+   }
+  ]
+ },
+ "speak": {
+  "events": [
+   {
+    "type": "error",
+    "ms": 4,
+    "error": "not-allowed"
+   }
+  ],
+  "timedOut": false
+ },
+ "headers": {
+  "/": {
+   "Host": "127.0.0.1:18765",
+   "Connection": "keep-alive",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "device-memory": "16",
+   "sec-ch-device-memory": "16",
+   "dpr": "1",
+   "sec-ch-dpr": "1",
+   "viewport-width": "756",
+   "sec-ch-viewport-width": "756",
+   "sec-ch-ua": "\"Not-A.Brand\";v=\"99\", \"Google Chrome\";v=\"157\", \"Chromium\";v=\"157\"",
+   "sec-ch-ua-mobile": "?0",
+   "sec-ch-ua-arch": "\"arm\"",
+   "sec-ch-ua-platform": "\"macOS\"",
+   "sec-ch-ua-platform-version": "\"26.5.2\"",
+   "sec-ch-ua-model": "\"\"",
+   "sec-ch-ua-bitness": "\"64\"",
+   "sec-ch-ua-wow64": "?0",
+   "sec-ch-ua-full-version-list": "\"Not-A.Brand\";v=\"99.0.0.0\", \"Google Chrome\";v=\"157.0.8103.79\", \"Chromium\";v=\"157.0.8103.79\"",
+   "sec-ch-ua-form-factors": "\"Desktop\"",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br, zstd",
+   "Accept-Language": "en-GB,en-US;q=0.9,en;q=0.8"
+  },
+  "/common.js": {
+   "Host": "127.0.0.1:18765",
+   "Connection": "keep-alive",
+   "Cache-Control": "max-age=0",
+   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "script",
+   "Referer": "http://127.0.0.1:18765/sw.js",
+   "Accept-Encoding": "gzip, deflate, br, zstd",
+   "Accept-Language": "en-GB,en-US;q=0.9,en;q=0.8"
+  },
+  "/page.js": {
+   "Host": "127.0.0.1:18765",
+   "Connection": "keep-alive",
+   "sec-ch-ua-full-version-list": "\"Not-A.Brand\";v=\"99.0.0.0\", \"Google Chrome\";v=\"157.0.8103.79\", \"Chromium\";v=\"157.0.8103.79\"",
+   "sec-ch-ua-platform": "\"macOS\"",
+   "viewport-width": "300",
+   "device-memory": "16",
+   "sec-ch-ua": "\"Not-A.Brand\";v=\"99\", \"Google Chrome\";v=\"157\", \"Chromium\";v=\"157\"",
+   "sec-ch-dpr": "1",
+   "sec-ch-ua-model": "\"\"",
+   "sec-ch-ua-mobile": "?0",
+   "sec-ch-ua-form-factors": "\"Desktop\"",
+   "sec-ch-ua-bitness": "\"64\"",
+   "sec-ch-ua-wow64": "?0",
+   "sec-ch-ua-arch": "\"arm\"",
+   "sec-ch-viewport-width": "300",
+   "sec-ch-device-memory": "16",
+   "dpr": "1",
+   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "sec-ch-ua-platform-version": "\"26.5.2\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "script",
+   "Referer": "http://127.0.0.1:18765/frame.html",
+   "Accept-Encoding": "gzip, deflate, br, zstd",
+   "Accept-Language": "en-GB,en-US;q=0.9,en;q=0.8"
+  },
+  "/options.json": {
+   "Host": "127.0.0.1:18765",
+   "Connection": "keep-alive",
+   "Pragma": "no-cache",
+   "Cache-Control": "no-cache",
+   "sec-ch-ua-full-version-list": "\"Not-A.Brand\";v=\"99.0.0.0\", \"Google Chrome\";v=\"157.0.8103.79\", \"Chromium\";v=\"157.0.8103.79\"",
+   "sec-ch-ua-platform": "\"macOS\"",
+   "viewport-width": "756",
+   "device-memory": "16",
+   "sec-ch-ua": "\"Not-A.Brand\";v=\"99\", \"Google Chrome\";v=\"157\", \"Chromium\";v=\"157\"",
+   "sec-ch-dpr": "1",
+   "sec-ch-ua-model": "\"\"",
+   "sec-ch-ua-mobile": "?0",
+   "sec-ch-ua-form-factors": "\"Desktop\"",
+   "sec-ch-ua-bitness": "\"64\"",
+   "sec-ch-ua-wow64": "?0",
+   "sec-ch-ua-arch": "\"arm\"",
+   "sec-ch-viewport-width": "756",
+   "sec-ch-device-memory": "16",
+   "dpr": "1",
+   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "sec-ch-ua-platform-version": "\"26.5.2\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://127.0.0.1:18765/?auto=1&name=macos-desktop-m4-gui-headless",
+   "Accept-Encoding": "gzip, deflate, br, zstd",
+   "Accept-Language": "en-GB,en-US;q=0.9,en;q=0.8"
+  },
+  "/favicon.ico": {
+   "Host": "127.0.0.1:18765",
+   "Connection": "keep-alive",
+   "sec-ch-ua-full-version-list": "\"Not-A.Brand\";v=\"99.0.0.0\", \"Google Chrome\";v=\"157.0.8103.79\", \"Chromium\";v=\"157.0.8103.79\"",
+   "sec-ch-ua-platform": "\"macOS\"",
+   "viewport-width": "756",
+   "device-memory": "16",
+   "sec-ch-ua": "\"Not-A.Brand\";v=\"99\", \"Google Chrome\";v=\"157\", \"Chromium\";v=\"157\"",
+   "sec-ch-dpr": "1",
+   "sec-ch-ua-model": "\"\"",
+   "sec-ch-ua-mobile": "?0",
+   "sec-ch-ua-form-factors": "\"Desktop\"",
+   "sec-ch-ua-bitness": "\"64\"",
+   "sec-ch-ua-wow64": "?0",
+   "sec-ch-ua-arch": "\"arm\"",
+   "sec-ch-viewport-width": "756",
+   "sec-ch-device-memory": "16",
+   "dpr": "1",
+   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "sec-ch-ua-platform-version": "\"26.5.2\"",
+   "Accept": "image/jxl,image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://127.0.0.1:18765/?auto=1&name=macos-desktop-m4-gui-headless",
+   "Accept-Encoding": "gzip, deflate, br, zstd",
+   "Accept-Language": "en-GB,en-US;q=0.9,en;q=0.8"
+  },
+  "/frame.html": {
+   "Host": "127.0.0.1:18765",
+   "Connection": "keep-alive",
+   "device-memory": "16",
+   "sec-ch-device-memory": "16",
+   "dpr": "1",
+   "sec-ch-dpr": "1",
+   "viewport-width": "756",
+   "sec-ch-viewport-width": "756",
+   "sec-ch-ua": "\"Not-A.Brand\";v=\"99\", \"Google Chrome\";v=\"157\", \"Chromium\";v=\"157\"",
+   "sec-ch-ua-mobile": "?0",
+   "sec-ch-ua-arch": "\"arm\"",
+   "sec-ch-ua-platform": "\"macOS\"",
+   "sec-ch-ua-platform-version": "\"26.5.2\"",
+   "sec-ch-ua-model": "\"\"",
+   "sec-ch-ua-bitness": "\"64\"",
+   "sec-ch-ua-wow64": "?0",
+   "sec-ch-ua-full-version-list": "\"Not-A.Brand\";v=\"99.0.0.0\", \"Google Chrome\";v=\"157.0.8103.79\", \"Chromium\";v=\"157.0.8103.79\"",
+   "sec-ch-ua-form-factors": "\"Desktop\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "iframe",
+   "Referer": "http://127.0.0.1:18765/?auto=1&name=macos-desktop-m4-gui-headless",
+   "Accept-Encoding": "gzip, deflate, br, zstd",
+   "Accept-Language": "en-GB,en-US;q=0.9,en;q=0.8"
+  },
+  "localhost:18765/frame.html": {
+   "Host": "localhost:18765",
+   "Connection": "keep-alive",
+   "device-memory": "16",
+   "sec-ch-device-memory": "16",
+   "dpr": "1",
+   "sec-ch-dpr": "1",
+   "viewport-width": "756",
+   "sec-ch-viewport-width": "756",
+   "sec-ch-ua": "\"Not-A.Brand\";v=\"99\", \"Google Chrome\";v=\"157\", \"Chromium\";v=\"157\"",
+   "sec-ch-ua-mobile": "?0",
+   "sec-ch-ua-arch": "\"arm\"",
+   "sec-ch-ua-platform": "\"macOS\"",
+   "sec-ch-ua-platform-version": "\"26.5.2\"",
+   "sec-ch-ua-model": "\"\"",
+   "sec-ch-ua-bitness": "\"64\"",
+   "sec-ch-ua-wow64": "?0",
+   "sec-ch-ua-full-version-list": "\"Not-A.Brand\";v=\"99.0.0.0\", \"Google Chrome\";v=\"157.0.8103.79\", \"Chromium\";v=\"157.0.8103.79\"",
+   "sec-ch-ua-form-factors": "\"Desktop\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "cross-site",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "iframe",
+   "Sec-Fetch-Storage-Access": "active",
+   "Referer": "http://127.0.0.1:18765/",
+   "Accept-Encoding": "gzip, deflate, br, zstd",
+   "Accept-Language": "en-GB,en-US;q=0.9,en;q=0.8"
+  },
+  "localhost:18765/common.js": {
+   "Host": "localhost:18765",
+   "Connection": "keep-alive",
+   "sec-ch-ua-full-version-list": "\"Not-A.Brand\";v=\"99.0.0.0\", \"Google Chrome\";v=\"157.0.8103.79\", \"Chromium\";v=\"157.0.8103.79\"",
+   "sec-ch-ua-platform": "\"macOS\"",
+   "viewport-width": "0",
+   "device-memory": "16",
+   "sec-ch-ua": "\"Not-A.Brand\";v=\"99\", \"Google Chrome\";v=\"157\", \"Chromium\";v=\"157\"",
+   "sec-ch-dpr": "1",
+   "sec-ch-ua-model": "\"\"",
+   "sec-ch-ua-mobile": "?0",
+   "sec-ch-ua-form-factors": "\"Desktop\"",
+   "sec-ch-ua-bitness": "\"64\"",
+   "sec-ch-ua-wow64": "?0",
+   "sec-ch-ua-arch": "\"arm\"",
+   "sec-ch-viewport-width": "0",
+   "sec-ch-device-memory": "16",
+   "dpr": "1",
+   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "sec-ch-ua-platform-version": "\"26.5.2\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "script",
+   "Sec-Fetch-Storage-Access": "active",
+   "Referer": "http://localhost:18765/frame.html",
+   "Accept-Encoding": "gzip, deflate, br, zstd",
+   "Accept-Language": "en-GB,en-US;q=0.9,en;q=0.8"
+  },
+  "localhost:18765/page.js": {
+   "Host": "localhost:18765",
+   "Connection": "keep-alive",
+   "sec-ch-ua-full-version-list": "\"Not-A.Brand\";v=\"99.0.0.0\", \"Google Chrome\";v=\"157.0.8103.79\", \"Chromium\";v=\"157.0.8103.79\"",
+   "sec-ch-ua-platform": "\"macOS\"",
+   "viewport-width": "0",
+   "device-memory": "16",
+   "sec-ch-ua": "\"Not-A.Brand\";v=\"99\", \"Google Chrome\";v=\"157\", \"Chromium\";v=\"157\"",
+   "sec-ch-dpr": "1",
+   "sec-ch-ua-model": "\"\"",
+   "sec-ch-ua-mobile": "?0",
+   "sec-ch-ua-form-factors": "\"Desktop\"",
+   "sec-ch-ua-bitness": "\"64\"",
+   "sec-ch-ua-wow64": "?0",
+   "sec-ch-ua-arch": "\"arm\"",
+   "sec-ch-viewport-width": "0",
+   "sec-ch-device-memory": "16",
+   "dpr": "1",
+   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "sec-ch-ua-platform-version": "\"26.5.2\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "script",
+   "Sec-Fetch-Storage-Access": "active",
+   "Referer": "http://localhost:18765/frame.html",
+   "Accept-Encoding": "gzip, deflate, br, zstd",
+   "Accept-Language": "en-GB,en-US;q=0.9,en;q=0.8"
+  },
+  "/worker.js": {
+   "Host": "127.0.0.1:18765",
+   "Connection": "keep-alive",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "same-origin",
+   "Sec-Fetch-Dest": "sharedworker",
+   "Referer": "http://127.0.0.1:18765/?auto=1&name=macos-desktop-m4-gui-headless",
+   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "Accept-Encoding": "gzip, deflate, br, zstd",
+   "Accept-Language": "en-GB,en-US;q=0.9,en;q=0.8"
+  },
+  "/sw.js": {
+   "Host": "127.0.0.1:18765",
+   "Connection": "keep-alive",
+   "Cache-Control": "max-age=0",
+   "Accept": "*/*",
+   "Service-Worker": "script",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "same-origin",
+   "Sec-Fetch-Dest": "serviceworker",
+   "Referer": "http://127.0.0.1:18765/?auto=1&name=macos-desktop-m4-gui-headless",
+   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "Accept-Encoding": "gzip, deflate, br, zstd",
+   "Accept-Language": "en-GB,en-US;q=0.9,en;q=0.8"
+  },
+  "/echo": {
+   "Host": "127.0.0.1:18765",
+   "Connection": "keep-alive",
+   "Pragma": "no-cache",
+   "Cache-Control": "no-cache",
+   "sec-ch-ua-full-version-list": "\"Not-A.Brand\";v=\"99.0.0.0\", \"Google Chrome\";v=\"157.0.8103.79\", \"Chromium\";v=\"157.0.8103.79\"",
+   "sec-ch-ua-platform": "\"macOS\"",
+   "viewport-width": "756",
+   "device-memory": "16",
+   "sec-ch-ua": "\"Not-A.Brand\";v=\"99\", \"Google Chrome\";v=\"157\", \"Chromium\";v=\"157\"",
+   "sec-ch-dpr": "1",
+   "sec-ch-ua-model": "\"\"",
+   "sec-ch-ua-mobile": "?0",
+   "sec-ch-ua-form-factors": "\"Desktop\"",
+   "sec-ch-ua-bitness": "\"64\"",
+   "sec-ch-ua-wow64": "?0",
+   "sec-ch-ua-arch": "\"arm\"",
+   "sec-ch-viewport-width": "756",
+   "sec-ch-device-memory": "16",
+   "dpr": "1",
+   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+   "sec-ch-ua-platform-version": "\"26.5.2\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://127.0.0.1:18765/?auto=1&name=macos-desktop-m4-gui-headless",
+   "Accept-Encoding": "gzip, deflate, br, zstd",
+   "Accept-Language": "en-GB,en-US;q=0.9,en;q=0.8"
+  }
+ }
+}

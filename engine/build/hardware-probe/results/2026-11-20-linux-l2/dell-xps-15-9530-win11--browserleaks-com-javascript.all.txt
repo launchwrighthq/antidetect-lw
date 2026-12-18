@@ -1,0 +1,250 @@
+
+BrowserLeaks
+
+        Home Page
+        IP Address
+        JavaScript
+        WebRTC Leak Test
+        Canvas Fingerprint
+        WebGL Report
+        Font Fingerprinting
+        Geolocation API
+        Features Detection
+        TLS Client Test
+        Content Filters
+        More Tools
+        Settings
+
+JavaScript Browser Information
+
+window iframe.contentWindow
+
+  JavaScript Detection
+  JavaScript Enabled✔ True
+  Inline Scripts✔ True
+  Same-Origin Scripts✔ True
+  Third-Party Scripts✔ True
+
+  Document Object
+  Document Referrerempty [recheck]
+  Screen Object
+  Screen Resolution1280×800 16:10 24-bit TrueColor (viewport: 1257×661)
+
+  Fullscreen Leak Test[click to test]
+  width1280
+  height800
+  availWidth1280
+  availHeight752
+  colorDepth24
+  pixelDepth24
+  availTop0
+  availLeft0
+  orientation.typelandscape-primary
+  orientation.angle0
+  window.devicePixelRatio1.5
+  window.innerWidth1272
+  window.innerHeight661
+  window.outerWidth1280
+  window.outerHeight752
+  div.clientWidth1257
+  div.clientHeight661
+  isExtendedfalse
+
+  Date/Time
+
+  System TimeFri Nov 20 2026 11:26:33 GMT-0500 (Eastern Standard Time)
+  toLocaleString11/20/2026, 11:26:33 AM
+  toLocaleFormatundefined
+
+  Internationalization API
+
+  DateTimeFormatFriday, November 20, 2026 at 11:26:33 AM Eastern Standard Time
+  hourCycleh12
+  localeen-US
+  calendargregory
+  numberingSystemlatn
+  timeZoneAmerica/New_York
+  yearnumeric
+  monthnumeric
+  daynumeric
+
+  Navigator Object
+
+  userAgentMozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+  appVersion5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+  appNameNetscape
+  appCodeNameMozilla
+  productGecko
+  productSub20030107
+  vendorGoogle Inc.
+  vendorSubempty
+  buildIDundefined
+  platformWin32
+  oscpuundefined
+  hardwareConcurrency20
+  deviceMemory8
+  devicePosture.typecontinuous
+  languageen-US
+  languages["en-US","en"]
+  onLinetrue
+  doNotTracknull
+  cookieEnabledtrue
+  maxTouchPoints0
+  webdriverfalse
+  pdfViewerEnabledtrue
+  globalPrivacyControlundefined
+
+  navigator.userAgentData (Client Hints)
+  API Status✔ Enabled
+
+  brands[{"brand":"Google Chrome","version":"141"},{"brand":"Not?A_Brand","version":"8"},{"brand":"Chromium","version":"141"}]
+  mobilefalse
+  platformWindows
+  platformVersion15.0.0
+  architecturex86
+  bitness64
+  wow64false
+  modelempty
+  uaFullVersion141.0.7390.54
+  fullVersionList[{"brand":"Google Chrome","version":"141.0.7390.54"},{"brand":"Not?A_Brand","version":"8.0.0.0"},{"brand":"Chromium","version":"141.0.7390.54"}]
+  formFactors["Desktop"]
+
+  navigator.plugins
+
+  pluginsPDF Viewer, internal-pdf-viewer, Portable Document FormatChrome PDF Viewer, internal-pdf-viewer, Portable Document FormatChromium PDF Viewer, internal-pdf-viewer, Portable Document FormatMicrosoft Edge PDF Viewer, internal-pdf-viewer, Portable Document FormatWebKit built-in PDF, internal-pdf-viewer, Portable Document Format
+  Mime Types
+  mimeTypesapplication/pdf, pdf, Portable Document Formattext/pdf, pdf, Portable Document Format
+
+  Battery Status API
+  API Status✔ Enabled
+
+  chargingtrue
+  chargingTime0
+  dischargingTime0
+  level1
+
+  Network Information API
+  API Status✔ Enabled
+
+  typeundefined
+  effectiveType4g
+  downlink10
+  downlinkMaxundefined
+  rtt100
+  saveDatafalse
+
+  Web Bluetooth API
+  API Status✖ Disabled / Not Supported
+
+  Bluetooth Adapter
+
+  Web Audio API
+  API Status✔ Enabled
+
+  Statesuspended
+  Sample Rate48000
+  Max Channel Count2
+  Number of Inputs1
+  Number of Outputs0
+  Channel Count2
+  Channel Count Modeexplicit
+  Channel Interpretationspeakers
+  FFT Size2048
+  Frequency Bin Count1024
+  Min Decibels-100
+  Max Decibels-30
+  Smoothing Time Constant0.8
+
+  SpeechSynthesis
+  API Status✔ Enabled
+
+  Speech VoicesMicrosoft David - English (United States)Microsoft Mark - English (United States)Microsoft Zira - English (United States)Google DeutschGoogle US EnglishGoogle UK English FemaleGoogle UK English MaleGoogle españolGoogle español de Estados UnidosGoogle françaisGoogle हिन्दीGoogle Bahasa IndonesiaGoogle italianoGoogle 日本語Google 한국의Google NederlandsGoogle polskiGoogle português do BrasilGoogle русскийGoogle 普通话（中国大陆）Google 粤語（香港）Google 國語（臺灣）
+
+  Rest of window.navigator
+
+scheduling[object Scheduling]userActivation[object UserActivation]geolocation[object Geolocation]webkitTemporaryStorage[object DeprecatedStorageQuota]webkitPersistentStorage[object DeprecatedStorageQuota]windowControlsOverlay[object WindowControlsOverlay]getGamepadsfunction getGamepads() { [native code] }javaEnabledfunction javaEnabled() { [native code] }sendBeaconfunction sendBeacon() { [native code] }vibratefunction vibrate() { [native code] }deprecatedRunAdAuctionEnforcesKAnonymityfalseprotectedAudience[object ProtectedAudience]storageBuckets[object StorageBucketManager]clipboard[object Clipboard]credentials[object CredentialsContainer]keyboard[object Keyboard]managed[object NavigatorManagedData]mediaDevices[object MediaDevices]storage[object StorageManager]serviceWorker[object ServiceWorkerContainer]virtualKeyboard[object VirtualKeyboard]wakeLock[object WakeLock]userAgentData[object NavigatorUAData]login[object NavigatorLogin]ink[object Ink]mediaCapabilities[object MediaCapabilities]hid[object HID]locks[object LockManager]gpu[object GPU]mediaSession[object MediaSession]presentation[object Presentation]serial[object Serial]usb[object USB]xr[object XRSystem]adAuctionComponentsfunction adAuctionComponents() { [native code] }runAdAuctionfunction runAdAuction() { [native code] }canLoadAdAuctionFencedFramefunction canLoadAdAuctionFencedFrame() { [native code] }clearAppBadgefunction clearAppBadge() { [native code] }getBatteryfunction getBattery() { [native code] }getUserMediafunction getUserMedia() { [native code] }requestMIDIAccessfunction requestMIDIAccess() { [native code] }requestMediaKeySystemAccessfunction requestMediaKeySystemAccess() { [native code] }setAppBadgefunction setAppBadge() { [native code] }webkitGetUserMediafunction webkitGetUserMedia() { [native code] }clearOriginJoinedAdInterestGroupsfunction clearOriginJoinedAdInterestGroups() { [native code] }createAuctionNoncefunction createAuctionNonce() { [native code] }joinAdInterestGroupfunction joinAdInterestGroup() { [native code] }leaveAdInterestGroupfunction leaveAdInterestGroup() { [native code] }updateAdInterestGroupsfunction updateAdInterestGroups() { [native code] }deprecatedReplaceInURNfunction deprecatedReplaceInURN() { [native code] }deprecatedURNToURLfunction deprecatedURNToURL() { [native code] }getInstalledRelatedAppsfunction getInstalledRelatedApps() { [native code] }getInterestGroupAdAuctionDatafunction getInterestGroupAdAuctionData() { [native code] }registerProtocolHandlerfunction registerProtocolHandler() { [native code] }unregisterProtocolHandlerfunction unregisterProtocolHandler() { [native code] }
+
+Internet Explorer Features
+
+  IE Version
+  Document ModeFalse
+  Conditional Comments via JavaScriptFalse
+  Conditional Comments via HTMLFalse
+  JavaScript Engine VersionFalse
+  VBScript Engine VersionFalse
+  ActiveX
+  ActiveX SupportedFalse
+  ActiveX Plug-Ins0
+  Adobe PDF Reader Plugin Detection
+  DevalVR Plugin Detection
+  Flash Player Plugin Detection
+  Java Plugin Detection
+  Generic PDF Reader Detection
+  QuickTime Plugin Detection
+  RealPlayer Plugin Detection
+  Shockwave Player Plugin Detection
+  Silverlight Plugin Detection
+  Windows Media Player Plugin Detection
+  VLC Media Player Plugin Detection
+  Client Capabilities
+  Installable Components Not Found
+
+  Internet Explorer Web Browser{89820200-ECBD-11CF-8B85-00AA005B4383}
+  Internet Explorer Help{45EA75A0-A269-11D1-B5BF-0000F8051515}
+  Internet Explorer Help Engine{DE5AED00-A4BF-11D1-9948-00C04F98BBC9}
+  Internet Explorer Browsing Enhancements{630B1DA0-B465-11D1-9948-00C04F98BBC9}
+  Internet Explorer Classes for Java{08B0E5C0-4FCB-11CF-AAA5-00401C608555}
+  Internet Connection Wizard{5A8D6EE0-3E18-11D0-821E-444553540000}
+  Address Book{7790769C-0471-11D2-AF11-00C04FA35D02}
+  AOL ART Image Format Support{47F67D00-9E55-11D1-BAEF-00C04FC2D130}
+  Arabic Text Display Support{76C19B38-F0C8-11CF-87CC-0020AFEECF20}
+  Chinese (Simplified) Text Display Support{76C19B34-F0C8-11CF-87CC-0020AFEECF20}
+  Chinese (Traditional) Text Display Support{76C19B33-F0C8-11CF-87CC-0020AFEECF20}
+  DirectAnimation{283807B5-2C60-11D0-A31D-00AA00B92C03}
+  DirectAnimation Java Classes{4F216970-C90C-11D1-B5C7-0000F8051515}
+  DirectShow{44BBA848-CC51-11CF-AAFA-00AA00B6015C}
+  Dynamic HTML Data Binding{9381D8F2-0288-11D0-9501-00AA00B911A5}
+  Dynamic HTML Data Binding for Java{36F8EC70-C29A-11D1-B5C7-0000F8051515}
+  Dynamic HTML Data Binding for Java{4F216970-C90C-11D1-B5C7-0000F8051515}
+  Hebrew Text Display Support{76C19B36-F0C8-11CF-87CC-0020AFEECF20}
+  Japanese Text Display Support{76C19B30-F0C8-11CF-87CC-0020AFEECF20}
+  Korean Text Display Support{76C19B31-F0C8-11CF-87CC-0020AFEECF20}
+  Language Auto-Selection{76C19B50-F0C8-11CF-87CC-0020AFEECF20}
+  Macromedia Flash{D27CDB6E-AE6D-11CF-96B8-444553540000}
+  Macromedia Shockwave Director{2A202491-F00D-11CF-87CC-0020AFEECF20}
+  Microsoft FrontPage Express{E4066320-E4AE-11CF-B1B0-00AA00BBAD66}
+  Microsoft NetMeeting{44BBA842-CC51-11CF-AAFA-00AA00B6015C}
+  Microsoft NetMeeting NT{44BBA842-CC51-11CF-AAFA-00AA00B6015B}
+  Microsoft Virtual Machine (MSJava){08B0E5C0-4FCB-11CF-AAA5-00401C608500}
+  Microsoft Wallet (Active Payment){1CDEE860-E95B-11CF-B1B0-00AA00BBAD66}
+  MSN Messenger Service{5945C046-LE7D-LLDL-BC44-00C04FD912BE}
+  MSN Messenger Service{5945C046-1E7D-11D1-BC44-00C04FD912BE}
+  Offline Browsing Pack{3AF36230-A269-11D1-B5BF-0000F8051515}
+  Outlook Express{44BBA840-CC51-11CF-AAFA-00AA00B6015C}
+  Pan-European Text Display Support{76C19B32-F0C8-11CF-87CC-0020AFEECF20}
+  Task Scheduler{CC2A9BA0-3BDD-11D0-821E-444553540000}
+  Thai Text Display Support{76C19B35-F0C8-11CF-87CC-0020AFEECF20}
+  Uniscribe{3BF42070-B3B1-11D1-B5C5-0000F8051515}
+  VDOLive Player{58A00AC3-777B-11CF-827D-0020AFF5FF72}
+  Vector Graphics Rendering (VML){10072CEC-8CC1-11D1-986E-00A0C955B42F}
+  Vietnamese Text Display Support{76C19B37-F0C8-11CF-87CC-0020AFEECF20}
+  Visual Basic Scripting Support{4F645220-306D-11D2-995D-00C04F98BBC9}
+  VRML 2.0 Viewer{90A7533D-88FE-11D0-9DBE-0000C0411FC3}
+  Web Folders{73FA19D0-2D75-11D2-995D-00C04F98BBC9}
+  Windows Desktop Update{89820200-ECBD-11CF-8B85-00AA005B4395}
+  Windows Desktop Update NT{89820200-ECBD-11CF-8B85-00AA005B4340}
+  Windows Media Player{22D6F312-B0F6-11D0-94AB-0080C74C7E95}
+  Windows Media Player RealNetwork Support{23064720-C4F8-11D1-994D-00C04F98BBC9}
+  Media Player RealNetwork Codecs{11820EE0-B3C2-11D1-9948-00C04F98BBC9}
+
+Further Reading
+
+  JavaScript Navigator Object – MDN
+  Battery Status API – MDN
+  Network Information API – MDN
+  Internationalization API – MDN
+
+Leave a Comment (159)
+
+BrowserLeaks © 2011-2026 All Rights Reservedmoc.skaelresworb@tcatnoc:otliam
+

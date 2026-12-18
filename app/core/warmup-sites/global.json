@@ -1,0 +1,119 @@
+{
+  "country": "global",
+  "language": "en",
+  "searchEngine": "https://www.google.com/",
+  "searchTerms": [
+    "wikipedia",
+    "weather forecast",
+    "world news today",
+    "easy pasta recipe",
+    "how to tie a tie",
+    "time zone converter",
+    "best travel destinations",
+    "football results",
+    "how many ounces in a cup",
+    "new movies this week",
+    "unit converter"
+  ],
+  "sites": [
+    {
+      "url": "https://www.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.timeanddate.com/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://archive.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.youtube.com/",
+      "theme": "video",
+      "video": true,
+      "videoPath": "/watch"
+    },
+    {
+      "url": "https://www.dailymotion.com/",
+      "theme": "video",
+      "video": true,
+      "videoPath": "/video/"
+    },
+    {
+      "url": "https://www.ted.com/",
+      "theme": "video",
+      "video": true,
+      "videoPath": "/talks/"
+    },
+    {
+      "url": "https://www.bbc.com/news",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.theguardian.com/international",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.aljazeera.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.accuweather.com/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.timeanddate.com/weather/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.espn.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.fifa.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.lonelyplanet.com/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.nationalgeographic.com/travel",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.bbcgoodfood.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.imdb.com/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.theverge.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://arstechnica.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.ikea.com/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.dw.com/en/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.france24.com/en/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.wikivoyage.org/",
+      "theme": "reference"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

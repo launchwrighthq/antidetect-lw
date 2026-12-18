@@ -1,0 +1,109 @@
+{
+  "country": "FI",
+  "language": "fi",
+  "searchEngine": "https://www.google.fi/",
+  "searchTerms": [
+    "sää huomenna helsinki",
+    "veikkausliiga sarjataulukko",
+    "karjalanpiirakka resepti",
+    "vr aikataulut",
+    "pyhäpäivät",
+    "mitä tehdä viikonloppuna",
+    "jalkapallo tulokset",
+    "tv ohjelmat tänään",
+    "korvapuusti resepti",
+    "bensan hinta",
+    "retkikohteet lähellä"
+  ],
+  "sites": [
+    {
+      "url": "https://yle.fi/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.hs.fi/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.iltalehti.fi/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.is.fi/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.mtvuutiset.fi/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.kauppalehti.fi/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.ilmatieteenlaitos.fi/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.foreca.fi/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://fi.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.suomi.fi/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.verkkokauppa.com/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.tokmanni.fi/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.valio.fi/reseptit/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.vr.fi/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.visitfinland.com/fi/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.jatkoaika.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.io-tech.fi/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.mikrobitti.fi/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://areena.yle.fi/",
+      "theme": "video"
+    },
+    {
+      "url": "https://www.uusisuomi.fi/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.episodi.fi/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.clasohlson.com/fi/",
+      "theme": "shopping"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

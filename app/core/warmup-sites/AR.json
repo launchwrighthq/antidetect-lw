@@ -1,0 +1,109 @@
+{
+  "country": "AR",
+  "language": "es",
+  "searchEngine": "https://www.google.com.ar/",
+  "searchTerms": [
+    "clima mañana buenos aires",
+    "tabla liga profesional",
+    "receta empanadas",
+    "dólar blue hoy",
+    "feriados",
+    "qué hacer el fin de semana",
+    "resultados fútbol",
+    "cartelera de cine",
+    "receta de chimichurri",
+    "precio nafta",
+    "escapadas cerca de buenos aires"
+  ],
+  "sites": [
+    {
+      "url": "https://www.clarin.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.lanacion.com.ar/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.infobae.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.pagina12.com.ar/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.perfil.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://tn.com.ar/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.meteored.com.ar/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://es.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.argentina.gob.ar/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.mercadolibre.com.ar/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.musimundo.com/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.ole.com.ar/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.tycsports.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://cocinerosargentinos.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.paulinacocina.net/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.argentina.travel/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.redusers.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.ambito.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.cronista.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.cinesargentinos.com.ar/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.aerolineas.com.ar/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.coto.com.ar/",
+      "theme": "shopping"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

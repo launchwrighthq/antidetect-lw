@@ -1,0 +1,382 @@
+{
+ "source": "windows-laptop-rtx4090",
+ "host": "Windows 11 laptop, NVIDIA RTX 4090 Laptop GPU and Intel UHD Graphics",
+ "chromeVersion": "157.0.8103.39",
+ "method": "voices.html through schtasks /IT in the logged-on session, --autoplay-policy=no-user-gesture-required",
+ "date": "2026-11-20",
+ "collectedAt": "2026-11-20T12:23:26.672Z",
+ "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+ "firstCall": 0,
+ "events": [
+  {
+   "ms": 2,
+   "length": 19
+  },
+  {
+   "ms": 5,
+   "length": 24
+  }
+ ],
+ "polls": [
+  {
+   "ms": 1,
+   "length": 0
+  },
+  {
+   "ms": 101,
+   "length": 24
+  }
+ ],
+ "gpu": [
+  {
+   "label": "t0",
+   "ms": 147,
+   "adapter": {
+    "vendor": "intel",
+    "architecture": "gen-12lp"
+   }
+  },
+  {
+   "label": "t3s",
+   "ms": 3035,
+   "adapter": {
+    "vendor": "intel",
+    "architecture": "gen-12lp"
+   }
+  }
+ ],
+ "voices": [
+  {
+   "name": "Microsoft David - English (United States)",
+   "lang": "en-US",
+   "localService": true,
+   "default": true,
+   "voiceURI": "Microsoft David - English (United States)"
+  },
+  {
+   "name": "Microsoft Mark - English (United States)",
+   "lang": "en-US",
+   "localService": true,
+   "default": false,
+   "voiceURI": "Microsoft Mark - English (United States)"
+  },
+  {
+   "name": "Microsoft Zira - English (United States)",
+   "lang": "en-US",
+   "localService": true,
+   "default": false,
+   "voiceURI": "Microsoft Zira - English (United States)"
+  },
+  {
+   "name": "Microsoft Irina - Russian (Russia)",
+   "lang": "ru-RU",
+   "localService": true,
+   "default": false,
+   "voiceURI": "Microsoft Irina - Russian (Russia)"
+  },
+  {
+   "name": "Microsoft Pavel - Russian (Russia)",
+   "lang": "ru-RU",
+   "localService": true,
+   "default": false,
+   "voiceURI": "Microsoft Pavel - Russian (Russia)"
+  },
+  {
+   "name": "Google Deutsch",
+   "lang": "de-DE",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google Deutsch"
+  },
+  {
+   "name": "Google US English",
+   "lang": "en-US",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google US English"
+  },
+  {
+   "name": "Google UK English Female",
+   "lang": "en-GB",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google UK English Female"
+  },
+  {
+   "name": "Google UK English Male",
+   "lang": "en-GB",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google UK English Male"
+  },
+  {
+   "name": "Google español",
+   "lang": "es-ES",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google español"
+  },
+  {
+   "name": "Google español de Estados Unidos",
+   "lang": "es-US",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google español de Estados Unidos"
+  },
+  {
+   "name": "Google français",
+   "lang": "fr-FR",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google français"
+  },
+  {
+   "name": "Google हिन्दी",
+   "lang": "hi-IN",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google हिन्दी"
+  },
+  {
+   "name": "Google Bahasa Indonesia",
+   "lang": "id-ID",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google Bahasa Indonesia"
+  },
+  {
+   "name": "Google italiano",
+   "lang": "it-IT",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google italiano"
+  },
+  {
+   "name": "Google 日本語",
+   "lang": "ja-JP",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google 日本語"
+  },
+  {
+   "name": "Google 한국의",
+   "lang": "ko-KR",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google 한국의"
+  },
+  {
+   "name": "Google Nederlands",
+   "lang": "nl-NL",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google Nederlands"
+  },
+  {
+   "name": "Google polski",
+   "lang": "pl-PL",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google polski"
+  },
+  {
+   "name": "Google português do Brasil",
+   "lang": "pt-BR",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google português do Brasil"
+  },
+  {
+   "name": "Google русский",
+   "lang": "ru-RU",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google русский"
+  },
+  {
+   "name": "Google 普通话（中国大陆）",
+   "lang": "zh-CN",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google 普通话（中国大陆）"
+  },
+  {
+   "name": "Google 粤語（香港）",
+   "lang": "zh-HK",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google 粤語（香港）"
+  },
+  {
+   "name": "Google 國語（臺灣）",
+   "lang": "zh-TW",
+   "localService": false,
+   "default": false,
+   "voiceURI": "Google 國語（臺灣）"
+  }
+ ],
+ "speak": [
+  {
+   "text": "Hardware probe check.",
+   "events": [
+    {
+     "type": "start",
+     "ms": 129,
+     "charIndex": 0,
+     "error": null
+    },
+    {
+     "type": "boundary",
+     "ms": 144,
+     "charIndex": 0,
+     "error": null
+    },
+    {
+     "type": "boundary",
+     "ms": 352,
+     "charIndex": 0,
+     "error": null
+    },
+    {
+     "type": "boundary",
+     "ms": 852,
+     "charIndex": 9,
+     "error": null
+    },
+    {
+     "type": "boundary",
+     "ms": 1202,
+     "charIndex": 15,
+     "error": null
+    },
+    {
+     "type": "end",
+     "ms": 2322,
+     "charIndex": 0,
+     "error": null
+    }
+   ],
+   "timedOut": false
+  },
+  {
+   "text": "The quick brown fox jumps over the lazy dog while seven wizards quietly box jumping zebras.",
+   "events": [
+    {
+     "type": "start",
+     "ms": 48,
+     "charIndex": 0,
+     "error": null
+    },
+    {
+     "type": "boundary",
+     "ms": 63,
+     "charIndex": 0,
+     "error": null
+    },
+    {
+     "type": "boundary",
+     "ms": 268,
+     "charIndex": 0,
+     "error": null
+    },
+    {
+     "type": "boundary",
+     "ms": 419,
+     "charIndex": 4,
+     "error": null
+    },
+    {
+     "type": "boundary",
+     "ms": 718,
+     "charIndex": 10,
+     "error": null
+    },
+    {
+     "type": "boundary",
+     "ms": 1018,
+     "charIndex": 16,
+     "error": null
+    },
+    {
+     "type": "boundary",
+     "ms": 1369,
+     "charIndex": 20,
+     "error": null
+    },
+    {
+     "type": "boundary",
+     "ms": 1668,
+     "charIndex": 26,
+     "error": null
+    },
+    {
+     "type": "boundary",
+     "ms": 1928,
+     "charIndex": 31,
+     "error": null
+    },
+    {
+     "type": "boundary",
+     "ms": 2018,
+     "charIndex": 35,
+     "error": null
+    },
+    {
+     "type": "boundary",
+     "ms": 2429,
+     "charIndex": 40,
+     "error": null
+    },
+    {
+     "type": "boundary",
+     "ms": 2718,
+     "charIndex": 44,
+     "error": null
+    },
+    {
+     "type": "boundary",
+     "ms": 2929,
+     "charIndex": 50,
+     "error": null
+    },
+    {
+     "type": "boundary",
+     "ms": 3318,
+     "charIndex": 56,
+     "error": null
+    },
+    {
+     "type": "boundary",
+     "ms": 3718,
+     "charIndex": 64,
+     "error": null
+    },
+    {
+     "type": "boundary",
+     "ms": 4228,
+     "charIndex": 72,
+     "error": null
+    },
+    {
+     "type": "boundary",
+     "ms": 4618,
+     "charIndex": 76,
+     "error": null
+    },
+    {
+     "type": "boundary",
+     "ms": 4978,
+     "charIndex": 84,
+     "error": null
+    },
+    {
+     "type": "end",
+     "ms": 6288,
+     "charIndex": 0,
+     "error": null
+    }
+   ],
+   "timedOut": false
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+Patch 0015: TLS and HTTP/2 fingerprint surface
+Group: tls-h2 (spec section 2.2)
+
+Target files (the Chromium surfaces this group owns):
+  net/socket/ssl_client_socket_impl.cc
+  third_party/boringssl/src/ssl/ssl_lib.cc
+  net/spdy/spdy_session.cc
+
+Mechanism: The TLS ClientHello template and the HTTP/2 SETTINGS are selected by tls.templateId, matched to the claimed Chrome version, so JA3, JA4 and the Akamai H2 fingerprint match.
+Config fields: tls.templateId, tls.ja3, tls.ja4, tls.h2SettingsId
+
+This patch lands the override unit as new files under
+components/antidetect/. The one call-site edit into each target file
+above is marked IMPLEMENT in the .cc, and applied during the rebase
+onto the pinned tag, where the real surrounding lines exist.
+diff --git a/components/antidetect/surfaces/tls_h2_surface.h b/components/antidetect/surfaces/tls_h2_surface.h
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/tls_h2_surface.h
+@@ -0,0 +1,20 @@
++// TLS and HTTP/2 fingerprint surface override (spec 2.2). It reads the device profile and returns the
++// faked value. The matching .cc wires it into the Chromium binding.
++
++#ifndef COMPONENTS_ANTIDETECT_SURFACES_TLS_H2_SURFACE_H_
++#define COMPONENTS_ANTIDETECT_SURFACES_TLS_H2_SURFACE_H_
++
++#include <string>
++#include <vector>
++
++namespace antidetect {
++
++std::string TlsTemplateId(const std::string& real);
++// Applies the named ClientHello template to one SSL config.
++void ApplyClientHelloTemplate(const std::string& template_id);
++// Applies the named HTTP/2 SETTINGS to one session.
++void ApplyH2Settings(const std::string& settings_id);
++
++}  // namespace antidetect
++
++#endif  // COMPONENTS_ANTIDETECT_SURFACES_TLS_H2_SURFACE_H_
+diff --git a/components/antidetect/surfaces/tls_h2_surface.cc b/components/antidetect/surfaces/tls_h2_surface.cc
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/tls_h2_surface.cc
+@@ -0,0 +1,21 @@
++// tls_h2_surface surface override (spec 2.2). The TLS and H2 templates are chosen by the device-profile template id.
++
++#include "components/antidetect/surfaces/tls_h2_surface.h"
++
++#include "components/antidetect/device_profile.h"
++
++namespace antidetect {
++
++std::string TlsTemplateId(const std::string& real) {
++  return DeviceProfile::Get().GetString("tls.templateId", real);
++}
++
++// IMPLEMENT:
++// select the cipher order, the extension order and the supported groups in
++// SSLClientSocketImpl from TlsTemplateId, through the BoringSSL config, so
++// the ClientHello matches the template JA3 and JA4; and set the HTTP/2
++// SETTINGS, window and priority in SpdySession from the h2SettingsId, so the
++// Akamai H2 fingerprint matches. A template that the engine cannot present
++// is a consistency-validator reject (spec 2.8), not a runtime fake.
++
++}  // namespace antidetect

@@ -1,0 +1,121 @@
+{
+  "pages": {
+    "https://www.plain.example/": {
+      "title": "Plain",
+      "links": [
+        {
+          "href": "https://www.plain.example/a",
+          "text": "A",
+          "box": {
+            "x": 80,
+            "y": 120,
+            "width": 180,
+            "height": 22
+          }
+        }
+      ]
+    },
+    "https://www.plain.example/a": {
+      "title": "Plain A",
+      "links": [
+        {
+          "href": "https://www.plain.example/",
+          "text": "Home",
+          "box": {
+            "x": 80,
+            "y": 120,
+            "width": 180,
+            "height": 22
+          }
+        }
+      ]
+    },
+    "https://www.plain2.example/": {
+      "title": "Plain 2"
+    },
+    "https://www.turnstile.example/": {
+      "title": "Shop",
+      "frames": [
+        {
+          "frameId": "cf",
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/turnstile"
+        }
+      ]
+    },
+    "https://www.recaptcha.example/": {
+      "title": "Form",
+      "frames": [
+        {
+          "frameId": "rc",
+          "url": "https://www.google.com/recaptcha/api2/anchor?k=x"
+        }
+      ]
+    },
+    "https://www.hidden-captcha.example/": {
+      "title": "Fine",
+      "frames": [
+        {
+          "frameId": "hc",
+          "url": "https://newassets.hcaptcha.com/captcha/v1",
+          "visible": false
+        }
+      ]
+    },
+    "https://www.sorry.example/": {
+      "redirectTo": "https://www.google.com/sorry/index?continue=x"
+    },
+    "https://www.google.com/sorry/index?continue=x": {
+      "title": "Sorry"
+    },
+    "https://www.challenge-stays.example/": {
+      "title": "Shop",
+      "challengeMs": 3600000
+    },
+    "https://www.challenge-clears.example/": {
+      "title": "Shop after check",
+      "challengeMs": 5000
+    },
+    "https://www.password.example/": {
+      "title": "Login",
+      "passwordInput": true
+    },
+    "https://www.password2.example/": {
+      "title": "Login",
+      "passwordInput": true
+    },
+    "https://www.password3.example/": {
+      "title": "Login",
+      "passwordInput": true
+    },
+    "https://www.redirect-login.example/": {
+      "redirectTo": "https://www.redirect-login.example/konto/anmelden?next=/"
+    },
+    "https://www.redirect-login.example/konto/anmelden?next=/": {
+      "title": "Konto"
+    },
+    "https://www.proxy-down.example/": {
+      "netError": "ERR_PROXY_CONNECTION_FAILED"
+    },
+    "https://www.tunnel-down.example/": {
+      "netError": "ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    "https://www.socks-down.example/": {
+      "netError": "ERR_SOCKS_CONNECTION_FAILED"
+    },
+    "https://www.slow-a.example/": {
+      "netError": "ERR_TIMED_OUT"
+    },
+    "https://www.slow-b.example/": {
+      "netError": "ERR_TIMED_OUT"
+    },
+    "https://www.gone-a.example/": {
+      "netError": "ERR_NAME_NOT_RESOLVED"
+    },
+    "https://www.gone-b.example/": {
+      "netError": "ERR_CONNECTION_REFUSED"
+    },
+    "https://www.gone-c.example/": {
+      "netError": "ERR_NAME_NOT_RESOLVED"
+    }
+  }
+}

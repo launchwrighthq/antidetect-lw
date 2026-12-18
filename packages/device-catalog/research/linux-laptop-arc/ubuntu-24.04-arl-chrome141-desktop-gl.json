@@ -1,0 +1,4113 @@
+{
+ "source": "linux-laptop-arc",
+ "host": "Linux laptop, an Ubuntu 24.04 based distribution, an Intel Arrow Lake iGPU and an NVIDIA RTX GPU",
+ "chromeVersion": "141.0.7390.54",
+ "method": "Chrome for Testing 141.0.7390.54, run.py --collect, headless (--headless=new), --use-gl=angle --use-angle=gl --enable-gpu --ignore-gpu-blocklist, __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json, DISPLAY of an X server for the GLX context of ANGLE (headless Chrome maps no window), no WAYLAND_DISPLAY. ANGLE on desktop OpenGL 4.6 through GLX, the Intel iGPU",
+ "gpuReachable": true,
+ "date": "2026-12-11",
+ "probeVersion": 2,
+ "collectedAt": "2026-12-11T07:41:15.177Z",
+ "url": "http://127.0.0.1:39909/",
+ "navigator": {
+  "hardwareConcurrency": 24,
+  "deviceMemory": 8,
+  "platform": "Linux x86_64",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+  "appVersion": "5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+  "vendor": "Google Inc.",
+  "languages": [
+   "en-US"
+  ],
+  "maxTouchPoints": 0,
+  "webdriver": true,
+  "uaPlatform": "Linux",
+  "uaMobile": false,
+  "uaBrands": [
+   "Chromium/141",
+   "Not?A_Brand/8"
+  ],
+  "timezone": "UTC"
+ },
+ "high": {
+  "architecture": "x86",
+  "bitness": "64",
+  "brands": [
+   {
+    "brand": "Chromium",
+    "version": "141"
+   },
+   {
+    "brand": "Not?A_Brand",
+    "version": "8"
+   }
+  ],
+  "formFactors": [
+   "Desktop"
+  ],
+  "fullVersionList": [
+   {
+    "brand": "Chromium",
+    "version": "141.0.7390.54"
+   },
+   {
+    "brand": "Not?A_Brand",
+    "version": "8.0.0.0"
+   }
+  ],
+  "mobile": false,
+  "model": "",
+  "platform": "Linux",
+  "platformVersion": "",
+  "wow64": false
+ },
+ "screen": {
+  "width": 800,
+  "height": 600,
+  "availWidth": 800,
+  "availHeight": 600,
+  "availLeft": 0,
+  "availTop": 0,
+  "colorDepth": 24,
+  "pixelDepth": 24,
+  "orientation": "landscape-primary",
+  "dpr": 1,
+  "innerWidth": 780,
+  "innerHeight": 441,
+  "outerWidth": 780,
+  "outerHeight": 580,
+  "screenX": 10,
+  "screenY": 10,
+  "visualViewport": [
+   780,
+   441
+  ],
+  "mqDeviceWidth": 800,
+  "mqDeviceHeight": 600,
+  "mqWidth": 780,
+  "mqResolution": 1,
+  "pointer": "none",
+  "hover": "none",
+  "colorGamut": "srgb"
+ },
+ "plugins": {
+  "plugins": [
+   "PDF Viewer",
+   "Chrome PDF Viewer",
+   "Chromium PDF Viewer",
+   "Microsoft Edge PDF Viewer",
+   "WebKit built-in PDF"
+  ],
+  "mimeTypes": [
+   "application/pdf",
+   "text/pdf"
+  ],
+  "pdfViewerEnabled": true
+ },
+ "localFontAccess": {
+  "queryLocalFonts": "function",
+  "permission": "prompt"
+ },
+ "platformApis": {
+  "connectionType": "undefined",
+  "downlinkMaxValue": "undefined",
+  "share": false,
+  "canShare": false,
+  "bluetooth": false,
+  "BarcodeDetector": false,
+  "ContactsManager": false,
+  "ContentIndex": false,
+  "downlinkMax": false,
+  "getDigitalGoodsService": false,
+  "NDEFReader": false,
+  "windowOrientation": false,
+  "inputCapture": false,
+  "notificationImage": true,
+  "notificationConstructor": true,
+  "SharedWorker": true,
+  "hid": true,
+  "queryLocalFonts": true,
+  "EyeDropper": false,
+  "getDisplayMedia": true,
+  "CaptureController": true,
+  "setCaptureHandleConfig": true,
+  "documentPictureInPicture": true,
+  "PressureObserver": true,
+  "registerProtocolHandler": true,
+  "sinkId": true,
+  "Summarizer": true,
+  "Translator": true,
+  "LanguageDetector": true,
+  "serial": true,
+  "usb": true,
+  "IdleDetector": true,
+  "windowControlsOverlay": true,
+  "getInstalledRelatedApps": true,
+  "setAppBadge": true,
+  "launchQueue": true,
+  "showOpenFilePicker": true,
+  "getScreenDetails": true,
+  "keyboard": true,
+  "webkitSpeechRecognition": true,
+  "createHandwritingRecognizer": false,
+  "managed": true
+ },
+ "fonts": {
+  "presence": {
+   "Segoe UI": false,
+   "Calibri": false,
+   "Consolas": false,
+   "Cambria": false,
+   "Segoe UI Emoji": false,
+   "MS Gothic": true,
+   "Helvetica Neue": false,
+   "Menlo": false,
+   "Apple Color Emoji": false,
+   "Avenir": false,
+   "Geneva": false,
+   "Lucida Grande": false,
+   "DejaVu Sans": true,
+   "Liberation Sans": true,
+   "Ubuntu": true,
+   "Cantarell": false,
+   "Nimbus Sans": true,
+   "Liberation Mono": true,
+   "Roboto": false,
+   "Noto Sans": true,
+   "Droid Sans": false,
+   "Noto Color Emoji": true,
+   "SamsungOne": false,
+   "Google Sans": false
+  },
+  "otherOs": {
+   "windows": [
+    "Segoe UI",
+    "Calibri",
+    "Consolas",
+    "Cambria",
+    "Segoe UI Emoji",
+    "MS Gothic"
+   ],
+   "mac": [
+    "Helvetica Neue",
+    "Menlo",
+    "Apple Color Emoji",
+    "Avenir",
+    "Geneva",
+    "Lucida Grande"
+   ],
+   "linux": [
+    "DejaVu Sans",
+    "Liberation Sans",
+    "Ubuntu",
+    "Cantarell",
+    "Nimbus Sans",
+    "Liberation Mono"
+   ],
+   "android": [
+    "Roboto",
+    "Noto Sans",
+    "Droid Sans",
+    "Noto Color Emoji",
+    "SamsungOne",
+    "Google Sans"
+   ]
+  },
+  "widths": {},
+  "generics": {
+   "sans-serif": {
+    "widths": [
+     648.609375,
+     1230.09375
+    ],
+    "matches": []
+   },
+   "serif": {
+    "widths": [
+     622.875,
+     1129.125
+    ],
+    "matches": []
+   },
+   "monospace": {
+    "widths": [
+     549.0703125,
+     1560.515625
+    ],
+    "matches": []
+   },
+   "system-ui": {
+    "widths": [
+     704.3534545898438,
+     1291.6826171875
+    ],
+    "matches": []
+   },
+   "cursive": {
+    "widths": [
+     622.875,
+     1129.125
+    ],
+    "matches": []
+   },
+   "fantasy": {
+    "widths": [
+     622.875,
+     1129.125
+    ],
+    "matches": []
+   }
+  },
+  "testStrings": [
+   "mmmmmmmmmmlli1WQ@#&",
+   "The quick brown fox jumps over the lazy dog 0123456789"
+  ]
+ },
+ "emoji": {
+  "emoji": [
+   "😀",
+   "👍🏽",
+   "👨‍👩‍👧",
+   "🇺🇸",
+   "❤️",
+   "🫠",
+   "🥲",
+   "☺",
+   "✌️",
+   "🧑‍💻"
+  ],
+  "widths": [
+   59.88990783691406,
+   59.88990783691406,
+   59.88990783691406,
+   59.88990783691406,
+   59.88990783691406,
+   59.88990783691406,
+   59.88990783691406,
+   49.0078125,
+   59.88990783691406,
+   59.88990783691406
+  ],
+  "presence": {
+   "Apple Color Emoji": false,
+   "Segoe UI Emoji": false,
+   "Noto Color Emoji": true,
+   "Samsung Color Emoji": false,
+   "Twemoji Mozilla": false,
+   "Android Emoji": false,
+   "EmojiOne Color": false
+  },
+  "resolvesTo": [
+   "Noto Color Emoji"
+  ],
+  "shape": {
+   "hash": "eb915222",
+   "inked": 897
+  }
+ },
+ "webgl": {
+  "parameters": {
+   "ALIASED_LINE_WIDTH_RANGE": [
+    1,
+    7.375
+   ],
+   "ALIASED_POINT_SIZE_RANGE": [
+    1,
+    255
+   ],
+   "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 64,
+   "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+   "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+   "MAX_RENDERBUFFER_SIZE": 16384,
+   "MAX_TEXTURE_IMAGE_UNITS": 32,
+   "MAX_TEXTURE_SIZE": 16384,
+   "MAX_VARYING_VECTORS": 32,
+   "MAX_VERTEX_ATTRIBS": 16,
+   "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+   "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+   "MAX_VIEWPORT_DIMS": [
+    16384,
+    16384
+   ],
+   "RED_BITS": 8,
+   "GREEN_BITS": 8,
+   "BLUE_BITS": 8,
+   "ALPHA_BITS": 8,
+   "DEPTH_BITS": 24,
+   "STENCIL_BITS": 0,
+   "SUBPIXEL_BITS": 4,
+   "SAMPLES": 4,
+   "SAMPLE_BUFFERS": 1,
+   "VERSION": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+   "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+   "VENDOR": "WebKit",
+   "RENDERER": "WebKit WebGL",
+   "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+   "MAX_DRAW_BUFFERS": 8,
+   "MAX_COLOR_ATTACHMENTS": 8,
+   "UNMASKED_VENDOR_WEBGL": "Google Inc. (Intel)",
+   "UNMASKED_RENDERER_WEBGL": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)"
+  },
+  "extensions": [
+   "ANGLE_instanced_arrays",
+   "EXT_blend_minmax",
+   "EXT_clip_control",
+   "EXT_color_buffer_half_float",
+   "EXT_depth_clamp",
+   "EXT_disjoint_timer_query",
+   "EXT_float_blend",
+   "EXT_frag_depth",
+   "EXT_polygon_offset_clamp",
+   "EXT_shader_texture_lod",
+   "EXT_texture_compression_bptc",
+   "EXT_texture_compression_rgtc",
+   "EXT_texture_filter_anisotropic",
+   "EXT_texture_mirror_clamp_to_edge",
+   "EXT_sRGB",
+   "KHR_parallel_shader_compile",
+   "OES_element_index_uint",
+   "OES_fbo_render_mipmap",
+   "OES_standard_derivatives",
+   "OES_texture_float",
+   "OES_texture_float_linear",
+   "OES_texture_half_float",
+   "OES_texture_half_float_linear",
+   "OES_vertex_array_object",
+   "WEBGL_blend_func_extended",
+   "WEBGL_color_buffer_float",
+   "WEBGL_compressed_texture_etc",
+   "WEBGL_compressed_texture_etc1",
+   "WEBGL_compressed_texture_s3tc",
+   "WEBGL_compressed_texture_s3tc_srgb",
+   "WEBGL_debug_renderer_info",
+   "WEBGL_debug_shaders",
+   "WEBGL_depth_texture",
+   "WEBGL_draw_buffers",
+   "WEBGL_lose_context",
+   "WEBGL_multi_draw",
+   "WEBGL_polygon_mode"
+  ],
+  "shaderPrecision": {
+   "VERTEX_SHADER.LOW_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "VERTEX_SHADER.MEDIUM_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "VERTEX_SHADER.HIGH_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "VERTEX_SHADER.LOW_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   },
+   "VERTEX_SHADER.MEDIUM_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   },
+   "VERTEX_SHADER.HIGH_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   },
+   "FRAGMENT_SHADER.LOW_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "FRAGMENT_SHADER.HIGH_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "FRAGMENT_SHADER.LOW_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   },
+   "FRAGMENT_SHADER.MEDIUM_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   },
+   "FRAGMENT_SHADER.HIGH_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   }
+  },
+  "limits": {
+   "MAX_TEXTURE_SIZE": {
+    "limit": 16384,
+    "atLimit": "NO_ERROR",
+    "aboveLimit": "INVALID_VALUE"
+   },
+   "MAX_RENDERBUFFER_SIZE": {
+    "limit": 16384,
+    "atLimit": "NO_ERROR",
+    "aboveLimit": "INVALID_VALUE"
+   },
+   "MAX_VIEWPORT_DIMS": {
+    "limit": [
+     16384,
+     16384
+    ],
+    "clampedTo": [
+     16384,
+     16384
+    ]
+   },
+   "MAX_VERTEX_ATTRIBS": {
+    "limit": 16,
+    "atLimit": "NO_ERROR",
+    "aboveLimit": "INVALID_VALUE"
+   },
+   "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+    "limit": 64,
+    "atLimit": "NO_ERROR",
+    "aboveLimit": "INVALID_ENUM"
+   },
+   "MAX_VERTEX_UNIFORM_VECTORS": {
+    "limit": 1024,
+    "aboveLimitLinks": false
+   }
+  }
+ },
+ "webgl2": {
+  "parameters": {
+   "ALIASED_LINE_WIDTH_RANGE": [
+    1,
+    7.375
+   ],
+   "ALIASED_POINT_SIZE_RANGE": [
+    1,
+    255
+   ],
+   "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 64,
+   "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+   "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+   "MAX_RENDERBUFFER_SIZE": 16384,
+   "MAX_TEXTURE_IMAGE_UNITS": 32,
+   "MAX_TEXTURE_SIZE": 16384,
+   "MAX_VARYING_VECTORS": 32,
+   "MAX_VERTEX_ATTRIBS": 16,
+   "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+   "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+   "MAX_VIEWPORT_DIMS": [
+    16384,
+    16384
+   ],
+   "RED_BITS": 8,
+   "GREEN_BITS": 8,
+   "BLUE_BITS": 8,
+   "ALPHA_BITS": 8,
+   "DEPTH_BITS": 24,
+   "STENCIL_BITS": 0,
+   "SUBPIXEL_BITS": 4,
+   "SAMPLES": 4,
+   "SAMPLE_BUFFERS": 1,
+   "VERSION": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+   "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+   "VENDOR": "WebKit",
+   "RENDERER": "WebKit WebGL",
+   "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+   "MAX_DRAW_BUFFERS": 8,
+   "MAX_COLOR_ATTACHMENTS": 8,
+   "MAX_3D_TEXTURE_SIZE": 2048,
+   "MAX_ARRAY_TEXTURE_LAYERS": 2048,
+   "MAX_CLIENT_WAIT_TIMEOUT_WEBGL": 0,
+   "MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS": 262144,
+   "MAX_COMBINED_UNIFORM_BLOCKS": 45,
+   "MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS": 262144,
+   "MAX_ELEMENT_INDEX": 4294967295,
+   "MAX_ELEMENTS_INDICES": 3000,
+   "MAX_ELEMENTS_VERTICES": 3000,
+   "MAX_FRAGMENT_INPUT_COMPONENTS": 128,
+   "MAX_FRAGMENT_UNIFORM_BLOCKS": 15,
+   "MAX_FRAGMENT_UNIFORM_COMPONENTS": 4096,
+   "MAX_PROGRAM_TEXEL_OFFSET": 7,
+   "MIN_PROGRAM_TEXEL_OFFSET": -8,
+   "MAX_SAMPLES": 16,
+   "MAX_SERVER_WAIT_TIMEOUT": 9223372034707292160,
+   "MAX_TEXTURE_LOD_BIAS": 15,
+   "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS": 64,
+   "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS": 4,
+   "MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS": 4,
+   "MAX_UNIFORM_BLOCK_SIZE": 65536,
+   "MAX_UNIFORM_BUFFER_BINDINGS": 72,
+   "MAX_VARYING_COMPONENTS": 128,
+   "MAX_VERTEX_OUTPUT_COMPONENTS": 128,
+   "MAX_VERTEX_UNIFORM_BLOCKS": 15,
+   "MAX_VERTEX_UNIFORM_COMPONENTS": 4096,
+   "UNIFORM_BUFFER_OFFSET_ALIGNMENT": 32,
+   "UNMASKED_VENDOR_WEBGL": "Google Inc. (Intel)",
+   "UNMASKED_RENDERER_WEBGL": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)"
+  },
+  "extensions": [
+   "EXT_clip_control",
+   "EXT_color_buffer_float",
+   "EXT_color_buffer_half_float",
+   "EXT_conservative_depth",
+   "EXT_depth_clamp",
+   "EXT_disjoint_timer_query_webgl2",
+   "EXT_float_blend",
+   "EXT_polygon_offset_clamp",
+   "EXT_render_snorm",
+   "EXT_texture_compression_bptc",
+   "EXT_texture_compression_rgtc",
+   "EXT_texture_filter_anisotropic",
+   "EXT_texture_mirror_clamp_to_edge",
+   "EXT_texture_norm16",
+   "KHR_parallel_shader_compile",
+   "NV_shader_noperspective_interpolation",
+   "OES_draw_buffers_indexed",
+   "OES_sample_variables",
+   "OES_shader_multisample_interpolation",
+   "OES_texture_float_linear",
+   "OVR_multiview2",
+   "WEBGL_blend_func_extended",
+   "WEBGL_clip_cull_distance",
+   "WEBGL_compressed_texture_etc",
+   "WEBGL_compressed_texture_etc1",
+   "WEBGL_compressed_texture_s3tc",
+   "WEBGL_compressed_texture_s3tc_srgb",
+   "WEBGL_debug_renderer_info",
+   "WEBGL_debug_shaders",
+   "WEBGL_lose_context",
+   "WEBGL_multi_draw",
+   "WEBGL_polygon_mode",
+   "WEBGL_provoking_vertex",
+   "WEBGL_stencil_texturing"
+  ],
+  "shaderPrecision": {
+   "VERTEX_SHADER.LOW_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "VERTEX_SHADER.MEDIUM_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "VERTEX_SHADER.HIGH_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "VERTEX_SHADER.LOW_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   },
+   "VERTEX_SHADER.MEDIUM_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   },
+   "VERTEX_SHADER.HIGH_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   },
+   "FRAGMENT_SHADER.LOW_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "FRAGMENT_SHADER.HIGH_FLOAT": {
+    "rangeMin": 127,
+    "rangeMax": 127,
+    "precision": 23
+   },
+   "FRAGMENT_SHADER.LOW_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   },
+   "FRAGMENT_SHADER.MEDIUM_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   },
+   "FRAGMENT_SHADER.HIGH_INT": {
+    "rangeMin": 31,
+    "rangeMax": 30,
+    "precision": 0
+   }
+  },
+  "limits": {
+   "MAX_TEXTURE_SIZE": {
+    "limit": 16384,
+    "atLimit": "NO_ERROR",
+    "aboveLimit": "INVALID_VALUE"
+   },
+   "MAX_RENDERBUFFER_SIZE": {
+    "limit": 16384,
+    "atLimit": "NO_ERROR",
+    "aboveLimit": "INVALID_VALUE"
+   },
+   "MAX_VIEWPORT_DIMS": {
+    "limit": [
+     16384,
+     16384
+    ],
+    "clampedTo": [
+     16384,
+     16384
+    ]
+   },
+   "MAX_VERTEX_ATTRIBS": {
+    "limit": 16,
+    "atLimit": "NO_ERROR",
+    "aboveLimit": "INVALID_VALUE"
+   },
+   "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+    "limit": 64,
+    "atLimit": "NO_ERROR",
+    "aboveLimit": "INVALID_ENUM"
+   },
+   "MAX_VERTEX_UNIFORM_VECTORS": {
+    "limit": 1024,
+    "aboveLimitLinks": false
+   },
+   "MAX_3D_TEXTURE_SIZE": {
+    "limit": 2048,
+    "atLimit": "NO_ERROR",
+    "aboveLimit": "INVALID_VALUE"
+   },
+   "MAX_UNIFORM_BUFFER_BINDINGS": {
+    "limit": 72,
+    "atLimit": "NO_ERROR",
+    "aboveLimit": "INVALID_VALUE"
+   }
+  }
+ },
+ "webgpu": {
+  "present": true,
+  "adapter": null
+ },
+ "canvasHash": "fb240992",
+ "audioHash": "172.671650966069",
+ "masking": {
+  "redQuad": {
+   "hash": "bf9da7959d914298f9ce9e41a480fd66f76fac5c6f5e0a9b5a99b18cfc6fd997",
+   "exactHash": "bf9da7959d914298f9ce9e41a480fd66f76fac5c6f5e0a9b5a99b18cfc6fd997",
+   "pixelscanHash": "bf9da7959d914298f9ce9e41a480fd66f76fac5c6f5e0a9b5a99b18cfc6fd997",
+   "changedBytes": 0
+  },
+  "solidBlocks": {
+   "exact": true,
+   "sameDataUrl": true,
+   "urlHash": "fc7a1649"
+  },
+  "canvas": [
+   {
+    "dataUrl": "86d5ca80",
+    "imageData": "d0a23e5180dc97983bd0a2d519a1a8eae1e75f757d7011971e4730f08f4d09e9"
+   },
+   {
+    "dataUrl": "86d5ca80",
+    "imageData": "d0a23e5180dc97983bd0a2d519a1a8eae1e75f757d7011971e4730f08f4d09e9"
+   }
+  ],
+  "webgl": [
+   "1deebbb765e52af611e531fb638ec4637b8de107aa1af7340e088f21d0387aa8",
+   "1deebbb765e52af611e531fb638ec4637b8de107aa1af7340e088f21d0387aa8"
+  ]
+ },
+ "consistency": {
+  "rects": {
+   "getBoundingClientRect": [
+    100,
+    100,
+    200,
+    50
+   ],
+   "getClientRects": [
+    100,
+    100,
+    200,
+    50
+   ],
+   "rangeGetBoundingClientRect": [
+    100,
+    100,
+    200,
+    50
+   ],
+   "intersectionObserver": [
+    100,
+    100,
+    200,
+    50
+   ]
+  },
+  "pointerTypes": {
+   "anyPointerCoarse": false,
+   "anyPointerFine": false,
+   "anyHover": false,
+   "hover": false,
+   "ontouchstart": false
+  },
+  "suppliedPixels": {
+   "pixels": 1024,
+   "differing": 0
+  },
+  "suppliedAfterReset": {
+   "pixels": 1024,
+   "differing": 1021
+  },
+  "suppliedComposite": {
+   "pixels": 1024,
+   "differing": 1021
+  },
+  "textDrawing": {
+   "font": "sans-serif",
+   "fontPresent": true,
+   "inked": 1587,
+   "firstReadDrift": 1587,
+   "reads": [
+    "b3dff1cdd17951d6798ec28350dd2a84e22dd7ed9d60bb1ddb1dded3e0f62e5c",
+    "30d1ef9b97785c68c1fe168f58b6f9ef15ad6f9bdc29267a0db16bf5fe6c95fe",
+    "30d1ef9b97785c68c1fe168f58b6f9ef15ad6f9bdc29267a0db16bf5fe6c95fe"
+   ]
+  }
+ },
+ "battery": {
+  "charging": true,
+  "level": 1
+ },
+ "mediaDevices": [
+  "audioinput",
+  "videoinput",
+  "audiooutput"
+ ],
+ "iframe": {
+  "navigator": {
+   "hardwareConcurrency": 24,
+   "deviceMemory": 8,
+   "platform": "Linux x86_64",
+   "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "appVersion": "5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "vendor": "Google Inc.",
+   "languages": [
+    "en-US"
+   ],
+   "maxTouchPoints": 0,
+   "webdriver": true,
+   "uaPlatform": "Linux",
+   "uaMobile": false,
+   "uaBrands": [
+    "Chromium/141",
+    "Not?A_Brand/8"
+   ],
+   "timezone": "UTC"
+  },
+  "screen": {
+   "width": 800,
+   "height": 600,
+   "availWidth": 800,
+   "availHeight": 600,
+   "availLeft": 0,
+   "availTop": 0,
+   "colorDepth": 24,
+   "pixelDepth": 24,
+   "orientation": "landscape-primary",
+   "dpr": 1,
+   "innerWidth": 300,
+   "innerHeight": 150,
+   "outerWidth": 780,
+   "outerHeight": 580,
+   "screenX": 10,
+   "screenY": 10,
+   "visualViewport": [
+    300,
+    150
+   ],
+   "mqDeviceWidth": 800,
+   "mqDeviceHeight": 600,
+   "mqWidth": 300,
+   "mqResolution": 1,
+   "pointer": "none",
+   "hover": "none",
+   "colorGamut": "srgb"
+  },
+  "webgl": {
+   "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)",
+   "MAX_TEXTURE_SIZE": 16384,
+   "extensionCount": 37,
+   "extensionHash": "ea4e3552",
+   "face": {
+    "parameters": {
+     "ALIASED_LINE_WIDTH_RANGE": [
+      1,
+      7.375
+     ],
+     "ALIASED_POINT_SIZE_RANGE": [
+      1,
+      255
+     ],
+     "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 64,
+     "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+     "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+     "MAX_RENDERBUFFER_SIZE": 16384,
+     "MAX_TEXTURE_IMAGE_UNITS": 32,
+     "MAX_TEXTURE_SIZE": 16384,
+     "MAX_VARYING_VECTORS": 32,
+     "MAX_VERTEX_ATTRIBS": 16,
+     "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+     "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+     "MAX_VIEWPORT_DIMS": [
+      16384,
+      16384
+     ],
+     "RED_BITS": 8,
+     "GREEN_BITS": 8,
+     "BLUE_BITS": 8,
+     "ALPHA_BITS": 8,
+     "DEPTH_BITS": 24,
+     "STENCIL_BITS": 0,
+     "SUBPIXEL_BITS": 4,
+     "SAMPLES": 4,
+     "SAMPLE_BUFFERS": 1,
+     "VERSION": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+     "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+     "VENDOR": "WebKit",
+     "RENDERER": "WebKit WebGL",
+     "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+     "MAX_DRAW_BUFFERS": 8,
+     "MAX_COLOR_ATTACHMENTS": 8,
+     "UNMASKED_VENDOR_WEBGL": "Google Inc. (Intel)",
+     "UNMASKED_RENDERER_WEBGL": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)"
+    },
+    "extensions": [
+     "ANGLE_instanced_arrays",
+     "EXT_blend_minmax",
+     "EXT_clip_control",
+     "EXT_color_buffer_half_float",
+     "EXT_depth_clamp",
+     "EXT_disjoint_timer_query",
+     "EXT_float_blend",
+     "EXT_frag_depth",
+     "EXT_polygon_offset_clamp",
+     "EXT_shader_texture_lod",
+     "EXT_texture_compression_bptc",
+     "EXT_texture_compression_rgtc",
+     "EXT_texture_filter_anisotropic",
+     "EXT_texture_mirror_clamp_to_edge",
+     "EXT_sRGB",
+     "KHR_parallel_shader_compile",
+     "OES_element_index_uint",
+     "OES_fbo_render_mipmap",
+     "OES_standard_derivatives",
+     "OES_texture_float",
+     "OES_texture_float_linear",
+     "OES_texture_half_float",
+     "OES_texture_half_float_linear",
+     "OES_vertex_array_object",
+     "WEBGL_blend_func_extended",
+     "WEBGL_color_buffer_float",
+     "WEBGL_compressed_texture_etc",
+     "WEBGL_compressed_texture_etc1",
+     "WEBGL_compressed_texture_s3tc",
+     "WEBGL_compressed_texture_s3tc_srgb",
+     "WEBGL_debug_renderer_info",
+     "WEBGL_debug_shaders",
+     "WEBGL_depth_texture",
+     "WEBGL_draw_buffers",
+     "WEBGL_lose_context",
+     "WEBGL_multi_draw",
+     "WEBGL_polygon_mode"
+    ],
+    "shaderPrecision": {
+     "VERTEX_SHADER.LOW_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.MEDIUM_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.HIGH_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.LOW_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "VERTEX_SHADER.MEDIUM_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "VERTEX_SHADER.HIGH_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.LOW_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.HIGH_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.LOW_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.MEDIUM_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.HIGH_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     }
+    },
+    "limits": {
+     "MAX_TEXTURE_SIZE": {
+      "limit": 16384,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_RENDERBUFFER_SIZE": {
+      "limit": 16384,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_VIEWPORT_DIMS": {
+      "limit": [
+       16384,
+       16384
+      ],
+      "clampedTo": [
+       16384,
+       16384
+      ]
+     },
+     "MAX_VERTEX_ATTRIBS": {
+      "limit": 16,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+      "limit": 64,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_ENUM"
+     },
+     "MAX_VERTEX_UNIFORM_VECTORS": {
+      "limit": 1024,
+      "aboveLimitLinks": false
+     }
+    }
+   }
+  },
+  "webgl2": {
+   "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)",
+   "MAX_TEXTURE_SIZE": 16384,
+   "extensionCount": 34,
+   "extensionHash": "83bc15c2",
+   "face": {
+    "parameters": {
+     "ALIASED_LINE_WIDTH_RANGE": [
+      1,
+      7.375
+     ],
+     "ALIASED_POINT_SIZE_RANGE": [
+      1,
+      255
+     ],
+     "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 64,
+     "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+     "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+     "MAX_RENDERBUFFER_SIZE": 16384,
+     "MAX_TEXTURE_IMAGE_UNITS": 32,
+     "MAX_TEXTURE_SIZE": 16384,
+     "MAX_VARYING_VECTORS": 32,
+     "MAX_VERTEX_ATTRIBS": 16,
+     "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+     "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+     "MAX_VIEWPORT_DIMS": [
+      16384,
+      16384
+     ],
+     "RED_BITS": 8,
+     "GREEN_BITS": 8,
+     "BLUE_BITS": 8,
+     "ALPHA_BITS": 8,
+     "DEPTH_BITS": 24,
+     "STENCIL_BITS": 0,
+     "SUBPIXEL_BITS": 4,
+     "SAMPLES": 4,
+     "SAMPLE_BUFFERS": 1,
+     "VERSION": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+     "VENDOR": "WebKit",
+     "RENDERER": "WebKit WebGL",
+     "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+     "MAX_DRAW_BUFFERS": 8,
+     "MAX_COLOR_ATTACHMENTS": 8,
+     "MAX_3D_TEXTURE_SIZE": 2048,
+     "MAX_ARRAY_TEXTURE_LAYERS": 2048,
+     "MAX_CLIENT_WAIT_TIMEOUT_WEBGL": 0,
+     "MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS": 262144,
+     "MAX_COMBINED_UNIFORM_BLOCKS": 45,
+     "MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS": 262144,
+     "MAX_ELEMENT_INDEX": 4294967295,
+     "MAX_ELEMENTS_INDICES": 3000,
+     "MAX_ELEMENTS_VERTICES": 3000,
+     "MAX_FRAGMENT_INPUT_COMPONENTS": 128,
+     "MAX_FRAGMENT_UNIFORM_BLOCKS": 15,
+     "MAX_FRAGMENT_UNIFORM_COMPONENTS": 4096,
+     "MAX_PROGRAM_TEXEL_OFFSET": 7,
+     "MIN_PROGRAM_TEXEL_OFFSET": -8,
+     "MAX_SAMPLES": 16,
+     "MAX_SERVER_WAIT_TIMEOUT": 9223372034707292160,
+     "MAX_TEXTURE_LOD_BIAS": 15,
+     "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS": 64,
+     "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS": 4,
+     "MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS": 4,
+     "MAX_UNIFORM_BLOCK_SIZE": 65536,
+     "MAX_UNIFORM_BUFFER_BINDINGS": 72,
+     "MAX_VARYING_COMPONENTS": 128,
+     "MAX_VERTEX_OUTPUT_COMPONENTS": 128,
+     "MAX_VERTEX_UNIFORM_BLOCKS": 15,
+     "MAX_VERTEX_UNIFORM_COMPONENTS": 4096,
+     "UNIFORM_BUFFER_OFFSET_ALIGNMENT": 32,
+     "UNMASKED_VENDOR_WEBGL": "Google Inc. (Intel)",
+     "UNMASKED_RENDERER_WEBGL": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)"
+    },
+    "extensions": [
+     "EXT_clip_control",
+     "EXT_color_buffer_float",
+     "EXT_color_buffer_half_float",
+     "EXT_conservative_depth",
+     "EXT_depth_clamp",
+     "EXT_disjoint_timer_query_webgl2",
+     "EXT_float_blend",
+     "EXT_polygon_offset_clamp",
+     "EXT_render_snorm",
+     "EXT_texture_compression_bptc",
+     "EXT_texture_compression_rgtc",
+     "EXT_texture_filter_anisotropic",
+     "EXT_texture_mirror_clamp_to_edge",
+     "EXT_texture_norm16",
+     "KHR_parallel_shader_compile",
+     "NV_shader_noperspective_interpolation",
+     "OES_draw_buffers_indexed",
+     "OES_sample_variables",
+     "OES_shader_multisample_interpolation",
+     "OES_texture_float_linear",
+     "OVR_multiview2",
+     "WEBGL_blend_func_extended",
+     "WEBGL_clip_cull_distance",
+     "WEBGL_compressed_texture_etc",
+     "WEBGL_compressed_texture_etc1",
+     "WEBGL_compressed_texture_s3tc",
+     "WEBGL_compressed_texture_s3tc_srgb",
+     "WEBGL_debug_renderer_info",
+     "WEBGL_debug_shaders",
+     "WEBGL_lose_context",
+     "WEBGL_multi_draw",
+     "WEBGL_polygon_mode",
+     "WEBGL_provoking_vertex",
+     "WEBGL_stencil_texturing"
+    ],
+    "shaderPrecision": {
+     "VERTEX_SHADER.LOW_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.MEDIUM_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.HIGH_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.LOW_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "VERTEX_SHADER.MEDIUM_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "VERTEX_SHADER.HIGH_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.LOW_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.HIGH_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.LOW_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.MEDIUM_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.HIGH_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     }
+    },
+    "limits": {
+     "MAX_TEXTURE_SIZE": {
+      "limit": 16384,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_RENDERBUFFER_SIZE": {
+      "limit": 16384,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_VIEWPORT_DIMS": {
+      "limit": [
+       16384,
+       16384
+      ],
+      "clampedTo": [
+       16384,
+       16384
+      ]
+     },
+     "MAX_VERTEX_ATTRIBS": {
+      "limit": 16,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+      "limit": 64,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_ENUM"
+     },
+     "MAX_VERTEX_UNIFORM_VECTORS": {
+      "limit": 1024,
+      "aboveLimitLinks": false
+     },
+     "MAX_3D_TEXTURE_SIZE": {
+      "limit": 2048,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_UNIFORM_BUFFER_BINDINGS": {
+      "limit": 72,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     }
+    }
+   }
+  },
+  "plugins": 5,
+  "fonts": {
+   "presence": {
+    "Segoe UI": false,
+    "Calibri": false,
+    "Consolas": false,
+    "Cambria": false,
+    "Segoe UI Emoji": false,
+    "MS Gothic": true,
+    "Helvetica Neue": false,
+    "Menlo": false,
+    "Apple Color Emoji": false,
+    "Avenir": false,
+    "Geneva": false,
+    "Lucida Grande": false,
+    "DejaVu Sans": true,
+    "Liberation Sans": true,
+    "Ubuntu": true,
+    "Cantarell": false,
+    "Nimbus Sans": true,
+    "Liberation Mono": true,
+    "Roboto": false,
+    "Noto Sans": true,
+    "Droid Sans": false,
+    "Noto Color Emoji": true,
+    "SamsungOne": false,
+    "Google Sans": false
+   },
+   "otherOs": {
+    "windows": [
+     "Segoe UI",
+     "Calibri",
+     "Consolas",
+     "Cambria",
+     "Segoe UI Emoji",
+     "MS Gothic"
+    ],
+    "mac": [
+     "Helvetica Neue",
+     "Menlo",
+     "Apple Color Emoji",
+     "Avenir",
+     "Geneva",
+     "Lucida Grande"
+    ],
+    "linux": [
+     "DejaVu Sans",
+     "Liberation Sans",
+     "Ubuntu",
+     "Cantarell",
+     "Nimbus Sans",
+     "Liberation Mono"
+    ],
+    "android": [
+     "Roboto",
+     "Noto Sans",
+     "Droid Sans",
+     "Noto Color Emoji",
+     "SamsungOne",
+     "Google Sans"
+    ]
+   }
+  }
+ },
+ "crossSiteIframe": {
+  "navigator": {
+   "hardwareConcurrency": 24,
+   "deviceMemory": 8,
+   "platform": "Linux x86_64",
+   "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "appVersion": "5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "vendor": "Google Inc.",
+   "languages": [
+    "en-US"
+   ],
+   "maxTouchPoints": 0,
+   "webdriver": true,
+   "uaPlatform": "Linux",
+   "uaMobile": false,
+   "uaBrands": [
+    "Chromium/141",
+    "Not?A_Brand/8"
+   ],
+   "timezone": "UTC"
+  },
+  "screen": {
+   "width": 800,
+   "height": 600,
+   "availWidth": 800,
+   "availHeight": 600,
+   "availLeft": 0,
+   "availTop": 0,
+   "colorDepth": 24,
+   "pixelDepth": 24,
+   "orientation": "landscape-primary",
+   "dpr": 1,
+   "innerWidth": 300,
+   "innerHeight": 150,
+   "outerWidth": 780,
+   "outerHeight": 580,
+   "screenX": 10,
+   "screenY": 10,
+   "visualViewport": [
+    300,
+    150
+   ],
+   "mqDeviceWidth": 800,
+   "mqDeviceHeight": 600,
+   "mqWidth": 300,
+   "mqResolution": 1,
+   "pointer": "none",
+   "hover": "none",
+   "colorGamut": "srgb"
+  },
+  "webgl": {
+   "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)",
+   "MAX_TEXTURE_SIZE": 16384,
+   "extensionCount": 37,
+   "extensionHash": "ea4e3552",
+   "face": {
+    "parameters": {
+     "ALIASED_LINE_WIDTH_RANGE": [
+      1,
+      7.375
+     ],
+     "ALIASED_POINT_SIZE_RANGE": [
+      1,
+      255
+     ],
+     "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 64,
+     "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+     "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+     "MAX_RENDERBUFFER_SIZE": 16384,
+     "MAX_TEXTURE_IMAGE_UNITS": 32,
+     "MAX_TEXTURE_SIZE": 16384,
+     "MAX_VARYING_VECTORS": 32,
+     "MAX_VERTEX_ATTRIBS": 16,
+     "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+     "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+     "MAX_VIEWPORT_DIMS": [
+      16384,
+      16384
+     ],
+     "RED_BITS": 8,
+     "GREEN_BITS": 8,
+     "BLUE_BITS": 8,
+     "ALPHA_BITS": 8,
+     "DEPTH_BITS": 24,
+     "STENCIL_BITS": 0,
+     "SUBPIXEL_BITS": 4,
+     "SAMPLES": 4,
+     "SAMPLE_BUFFERS": 1,
+     "VERSION": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+     "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+     "VENDOR": "WebKit",
+     "RENDERER": "WebKit WebGL",
+     "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+     "MAX_DRAW_BUFFERS": 8,
+     "MAX_COLOR_ATTACHMENTS": 8,
+     "UNMASKED_VENDOR_WEBGL": "Google Inc. (Intel)",
+     "UNMASKED_RENDERER_WEBGL": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)"
+    },
+    "extensions": [
+     "ANGLE_instanced_arrays",
+     "EXT_blend_minmax",
+     "EXT_clip_control",
+     "EXT_color_buffer_half_float",
+     "EXT_depth_clamp",
+     "EXT_disjoint_timer_query",
+     "EXT_float_blend",
+     "EXT_frag_depth",
+     "EXT_polygon_offset_clamp",
+     "EXT_shader_texture_lod",
+     "EXT_texture_compression_bptc",
+     "EXT_texture_compression_rgtc",
+     "EXT_texture_filter_anisotropic",
+     "EXT_texture_mirror_clamp_to_edge",
+     "EXT_sRGB",
+     "KHR_parallel_shader_compile",
+     "OES_element_index_uint",
+     "OES_fbo_render_mipmap",
+     "OES_standard_derivatives",
+     "OES_texture_float",
+     "OES_texture_float_linear",
+     "OES_texture_half_float",
+     "OES_texture_half_float_linear",
+     "OES_vertex_array_object",
+     "WEBGL_blend_func_extended",
+     "WEBGL_color_buffer_float",
+     "WEBGL_compressed_texture_etc",
+     "WEBGL_compressed_texture_etc1",
+     "WEBGL_compressed_texture_s3tc",
+     "WEBGL_compressed_texture_s3tc_srgb",
+     "WEBGL_debug_renderer_info",
+     "WEBGL_debug_shaders",
+     "WEBGL_depth_texture",
+     "WEBGL_draw_buffers",
+     "WEBGL_lose_context",
+     "WEBGL_multi_draw",
+     "WEBGL_polygon_mode"
+    ],
+    "shaderPrecision": {
+     "VERTEX_SHADER.LOW_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.MEDIUM_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.HIGH_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.LOW_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "VERTEX_SHADER.MEDIUM_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "VERTEX_SHADER.HIGH_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.LOW_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.HIGH_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.LOW_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.MEDIUM_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.HIGH_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     }
+    },
+    "limits": {
+     "MAX_TEXTURE_SIZE": {
+      "limit": 16384,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_RENDERBUFFER_SIZE": {
+      "limit": 16384,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_VIEWPORT_DIMS": {
+      "limit": [
+       16384,
+       16384
+      ],
+      "clampedTo": [
+       16384,
+       16384
+      ]
+     },
+     "MAX_VERTEX_ATTRIBS": {
+      "limit": 16,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+      "limit": 64,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_ENUM"
+     },
+     "MAX_VERTEX_UNIFORM_VECTORS": {
+      "limit": 1024,
+      "aboveLimitLinks": false
+     }
+    }
+   }
+  },
+  "webgl2": {
+   "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)",
+   "MAX_TEXTURE_SIZE": 16384,
+   "extensionCount": 34,
+   "extensionHash": "83bc15c2",
+   "face": {
+    "parameters": {
+     "ALIASED_LINE_WIDTH_RANGE": [
+      1,
+      7.375
+     ],
+     "ALIASED_POINT_SIZE_RANGE": [
+      1,
+      255
+     ],
+     "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 64,
+     "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+     "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+     "MAX_RENDERBUFFER_SIZE": 16384,
+     "MAX_TEXTURE_IMAGE_UNITS": 32,
+     "MAX_TEXTURE_SIZE": 16384,
+     "MAX_VARYING_VECTORS": 32,
+     "MAX_VERTEX_ATTRIBS": 16,
+     "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+     "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+     "MAX_VIEWPORT_DIMS": [
+      16384,
+      16384
+     ],
+     "RED_BITS": 8,
+     "GREEN_BITS": 8,
+     "BLUE_BITS": 8,
+     "ALPHA_BITS": 8,
+     "DEPTH_BITS": 24,
+     "STENCIL_BITS": 0,
+     "SUBPIXEL_BITS": 4,
+     "SAMPLES": 4,
+     "SAMPLE_BUFFERS": 1,
+     "VERSION": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+     "VENDOR": "WebKit",
+     "RENDERER": "WebKit WebGL",
+     "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+     "MAX_DRAW_BUFFERS": 8,
+     "MAX_COLOR_ATTACHMENTS": 8,
+     "MAX_3D_TEXTURE_SIZE": 2048,
+     "MAX_ARRAY_TEXTURE_LAYERS": 2048,
+     "MAX_CLIENT_WAIT_TIMEOUT_WEBGL": 0,
+     "MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS": 262144,
+     "MAX_COMBINED_UNIFORM_BLOCKS": 45,
+     "MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS": 262144,
+     "MAX_ELEMENT_INDEX": 4294967295,
+     "MAX_ELEMENTS_INDICES": 3000,
+     "MAX_ELEMENTS_VERTICES": 3000,
+     "MAX_FRAGMENT_INPUT_COMPONENTS": 128,
+     "MAX_FRAGMENT_UNIFORM_BLOCKS": 15,
+     "MAX_FRAGMENT_UNIFORM_COMPONENTS": 4096,
+     "MAX_PROGRAM_TEXEL_OFFSET": 7,
+     "MIN_PROGRAM_TEXEL_OFFSET": -8,
+     "MAX_SAMPLES": 16,
+     "MAX_SERVER_WAIT_TIMEOUT": 9223372034707292160,
+     "MAX_TEXTURE_LOD_BIAS": 15,
+     "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS": 64,
+     "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS": 4,
+     "MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS": 4,
+     "MAX_UNIFORM_BLOCK_SIZE": 65536,
+     "MAX_UNIFORM_BUFFER_BINDINGS": 72,
+     "MAX_VARYING_COMPONENTS": 128,
+     "MAX_VERTEX_OUTPUT_COMPONENTS": 128,
+     "MAX_VERTEX_UNIFORM_BLOCKS": 15,
+     "MAX_VERTEX_UNIFORM_COMPONENTS": 4096,
+     "UNIFORM_BUFFER_OFFSET_ALIGNMENT": 32,
+     "UNMASKED_VENDOR_WEBGL": "Google Inc. (Intel)",
+     "UNMASKED_RENDERER_WEBGL": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)"
+    },
+    "extensions": [
+     "EXT_clip_control",
+     "EXT_color_buffer_float",
+     "EXT_color_buffer_half_float",
+     "EXT_conservative_depth",
+     "EXT_depth_clamp",
+     "EXT_disjoint_timer_query_webgl2",
+     "EXT_float_blend",
+     "EXT_polygon_offset_clamp",
+     "EXT_render_snorm",
+     "EXT_texture_compression_bptc",
+     "EXT_texture_compression_rgtc",
+     "EXT_texture_filter_anisotropic",
+     "EXT_texture_mirror_clamp_to_edge",
+     "EXT_texture_norm16",
+     "KHR_parallel_shader_compile",
+     "NV_shader_noperspective_interpolation",
+     "OES_draw_buffers_indexed",
+     "OES_sample_variables",
+     "OES_shader_multisample_interpolation",
+     "OES_texture_float_linear",
+     "OVR_multiview2",
+     "WEBGL_blend_func_extended",
+     "WEBGL_clip_cull_distance",
+     "WEBGL_compressed_texture_etc",
+     "WEBGL_compressed_texture_etc1",
+     "WEBGL_compressed_texture_s3tc",
+     "WEBGL_compressed_texture_s3tc_srgb",
+     "WEBGL_debug_renderer_info",
+     "WEBGL_debug_shaders",
+     "WEBGL_lose_context",
+     "WEBGL_multi_draw",
+     "WEBGL_polygon_mode",
+     "WEBGL_provoking_vertex",
+     "WEBGL_stencil_texturing"
+    ],
+    "shaderPrecision": {
+     "VERTEX_SHADER.LOW_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.MEDIUM_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.HIGH_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.LOW_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "VERTEX_SHADER.MEDIUM_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "VERTEX_SHADER.HIGH_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.LOW_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.HIGH_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.LOW_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.MEDIUM_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.HIGH_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     }
+    },
+    "limits": {
+     "MAX_TEXTURE_SIZE": {
+      "limit": 16384,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_RENDERBUFFER_SIZE": {
+      "limit": 16384,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_VIEWPORT_DIMS": {
+      "limit": [
+       16384,
+       16384
+      ],
+      "clampedTo": [
+       16384,
+       16384
+      ]
+     },
+     "MAX_VERTEX_ATTRIBS": {
+      "limit": 16,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+      "limit": 64,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_ENUM"
+     },
+     "MAX_VERTEX_UNIFORM_VECTORS": {
+      "limit": 1024,
+      "aboveLimitLinks": false
+     },
+     "MAX_3D_TEXTURE_SIZE": {
+      "limit": 2048,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_UNIFORM_BUFFER_BINDINGS": {
+      "limit": 72,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     }
+    }
+   }
+  },
+  "plugins": 5,
+  "fonts": {
+   "presence": {
+    "Segoe UI": false,
+    "Calibri": false,
+    "Consolas": false,
+    "Cambria": false,
+    "Segoe UI Emoji": false,
+    "MS Gothic": true,
+    "Helvetica Neue": false,
+    "Menlo": false,
+    "Apple Color Emoji": false,
+    "Avenir": false,
+    "Geneva": false,
+    "Lucida Grande": false,
+    "DejaVu Sans": true,
+    "Liberation Sans": true,
+    "Ubuntu": true,
+    "Cantarell": false,
+    "Nimbus Sans": true,
+    "Liberation Mono": true,
+    "Roboto": false,
+    "Noto Sans": true,
+    "Droid Sans": false,
+    "Noto Color Emoji": true,
+    "SamsungOne": false,
+    "Google Sans": false
+   },
+   "otherOs": {
+    "windows": [
+     "Segoe UI",
+     "Calibri",
+     "Consolas",
+     "Cambria",
+     "Segoe UI Emoji",
+     "MS Gothic"
+    ],
+    "mac": [
+     "Helvetica Neue",
+     "Menlo",
+     "Apple Color Emoji",
+     "Avenir",
+     "Geneva",
+     "Lucida Grande"
+    ],
+    "linux": [
+     "DejaVu Sans",
+     "Liberation Sans",
+     "Ubuntu",
+     "Cantarell",
+     "Nimbus Sans",
+     "Liberation Mono"
+    ],
+    "android": [
+     "Roboto",
+     "Noto Sans",
+     "Droid Sans",
+     "Noto Color Emoji",
+     "SamsungOne",
+     "Google Sans"
+    ]
+   }
+  }
+ },
+ "dedicatedWorker": {
+  "navigator": {
+   "hardwareConcurrency": 24,
+   "deviceMemory": 8,
+   "platform": "Linux x86_64",
+   "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "appVersion": "5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "languages": [
+    "en-US"
+   ],
+   "uaPlatform": "Linux",
+   "uaMobile": false,
+   "uaBrands": [
+    "Chromium/141",
+    "Not?A_Brand/8"
+   ],
+   "timezone": "UTC"
+  },
+  "high": {
+   "architecture": "x86",
+   "bitness": "64",
+   "brands": [
+    {
+     "brand": "Chromium",
+     "version": "141"
+    },
+    {
+     "brand": "Not?A_Brand",
+     "version": "8"
+    }
+   ],
+   "formFactors": [
+    "Desktop"
+   ],
+   "fullVersionList": [
+    {
+     "brand": "Chromium",
+     "version": "141.0.7390.54"
+    },
+    {
+     "brand": "Not?A_Brand",
+     "version": "8.0.0.0"
+    }
+   ],
+   "mobile": false,
+   "model": "",
+   "platform": "Linux",
+   "platformVersion": "",
+   "wow64": false
+  },
+  "webgl": {
+   "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)",
+   "MAX_TEXTURE_SIZE": 16384,
+   "extensionCount": 37,
+   "extensionHash": "ea4e3552",
+   "face": {
+    "parameters": {
+     "ALIASED_LINE_WIDTH_RANGE": [
+      1,
+      7.375
+     ],
+     "ALIASED_POINT_SIZE_RANGE": [
+      1,
+      255
+     ],
+     "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 64,
+     "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+     "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+     "MAX_RENDERBUFFER_SIZE": 16384,
+     "MAX_TEXTURE_IMAGE_UNITS": 32,
+     "MAX_TEXTURE_SIZE": 16384,
+     "MAX_VARYING_VECTORS": 32,
+     "MAX_VERTEX_ATTRIBS": 16,
+     "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+     "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+     "MAX_VIEWPORT_DIMS": [
+      16384,
+      16384
+     ],
+     "RED_BITS": 8,
+     "GREEN_BITS": 8,
+     "BLUE_BITS": 8,
+     "ALPHA_BITS": 8,
+     "DEPTH_BITS": 24,
+     "STENCIL_BITS": 0,
+     "SUBPIXEL_BITS": 4,
+     "SAMPLES": 4,
+     "SAMPLE_BUFFERS": 1,
+     "VERSION": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+     "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+     "VENDOR": "WebKit",
+     "RENDERER": "WebKit WebGL",
+     "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+     "MAX_DRAW_BUFFERS": 8,
+     "MAX_COLOR_ATTACHMENTS": 8,
+     "UNMASKED_VENDOR_WEBGL": "Google Inc. (Intel)",
+     "UNMASKED_RENDERER_WEBGL": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)"
+    },
+    "extensions": [
+     "ANGLE_instanced_arrays",
+     "EXT_blend_minmax",
+     "EXT_clip_control",
+     "EXT_color_buffer_half_float",
+     "EXT_depth_clamp",
+     "EXT_disjoint_timer_query",
+     "EXT_float_blend",
+     "EXT_frag_depth",
+     "EXT_polygon_offset_clamp",
+     "EXT_shader_texture_lod",
+     "EXT_texture_compression_bptc",
+     "EXT_texture_compression_rgtc",
+     "EXT_texture_filter_anisotropic",
+     "EXT_texture_mirror_clamp_to_edge",
+     "EXT_sRGB",
+     "KHR_parallel_shader_compile",
+     "OES_element_index_uint",
+     "OES_fbo_render_mipmap",
+     "OES_standard_derivatives",
+     "OES_texture_float",
+     "OES_texture_float_linear",
+     "OES_texture_half_float",
+     "OES_texture_half_float_linear",
+     "OES_vertex_array_object",
+     "WEBGL_blend_func_extended",
+     "WEBGL_color_buffer_float",
+     "WEBGL_compressed_texture_etc",
+     "WEBGL_compressed_texture_etc1",
+     "WEBGL_compressed_texture_s3tc",
+     "WEBGL_compressed_texture_s3tc_srgb",
+     "WEBGL_debug_renderer_info",
+     "WEBGL_debug_shaders",
+     "WEBGL_depth_texture",
+     "WEBGL_draw_buffers",
+     "WEBGL_lose_context",
+     "WEBGL_multi_draw",
+     "WEBGL_polygon_mode"
+    ],
+    "shaderPrecision": {
+     "VERTEX_SHADER.LOW_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.MEDIUM_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.HIGH_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.LOW_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "VERTEX_SHADER.MEDIUM_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "VERTEX_SHADER.HIGH_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.LOW_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.HIGH_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.LOW_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.MEDIUM_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.HIGH_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     }
+    },
+    "limits": {
+     "MAX_TEXTURE_SIZE": {
+      "limit": 16384,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_RENDERBUFFER_SIZE": {
+      "limit": 16384,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_VIEWPORT_DIMS": {
+      "limit": [
+       16384,
+       16384
+      ],
+      "clampedTo": [
+       16384,
+       16384
+      ]
+     },
+     "MAX_VERTEX_ATTRIBS": {
+      "limit": 16,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+      "limit": 64,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_ENUM"
+     },
+     "MAX_VERTEX_UNIFORM_VECTORS": {
+      "limit": 1024,
+      "aboveLimitLinks": false
+     }
+    }
+   }
+  },
+  "webgl2": {
+   "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)",
+   "MAX_TEXTURE_SIZE": 16384,
+   "extensionCount": 34,
+   "extensionHash": "83bc15c2",
+   "face": {
+    "parameters": {
+     "ALIASED_LINE_WIDTH_RANGE": [
+      1,
+      7.375
+     ],
+     "ALIASED_POINT_SIZE_RANGE": [
+      1,
+      255
+     ],
+     "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 64,
+     "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+     "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+     "MAX_RENDERBUFFER_SIZE": 16384,
+     "MAX_TEXTURE_IMAGE_UNITS": 32,
+     "MAX_TEXTURE_SIZE": 16384,
+     "MAX_VARYING_VECTORS": 32,
+     "MAX_VERTEX_ATTRIBS": 16,
+     "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+     "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+     "MAX_VIEWPORT_DIMS": [
+      16384,
+      16384
+     ],
+     "RED_BITS": 8,
+     "GREEN_BITS": 8,
+     "BLUE_BITS": 8,
+     "ALPHA_BITS": 8,
+     "DEPTH_BITS": 24,
+     "STENCIL_BITS": 0,
+     "SUBPIXEL_BITS": 4,
+     "SAMPLES": 4,
+     "SAMPLE_BUFFERS": 1,
+     "VERSION": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+     "VENDOR": "WebKit",
+     "RENDERER": "WebKit WebGL",
+     "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+     "MAX_DRAW_BUFFERS": 8,
+     "MAX_COLOR_ATTACHMENTS": 8,
+     "MAX_3D_TEXTURE_SIZE": 2048,
+     "MAX_ARRAY_TEXTURE_LAYERS": 2048,
+     "MAX_CLIENT_WAIT_TIMEOUT_WEBGL": 0,
+     "MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS": 262144,
+     "MAX_COMBINED_UNIFORM_BLOCKS": 45,
+     "MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS": 262144,
+     "MAX_ELEMENT_INDEX": 4294967295,
+     "MAX_ELEMENTS_INDICES": 3000,
+     "MAX_ELEMENTS_VERTICES": 3000,
+     "MAX_FRAGMENT_INPUT_COMPONENTS": 128,
+     "MAX_FRAGMENT_UNIFORM_BLOCKS": 15,
+     "MAX_FRAGMENT_UNIFORM_COMPONENTS": 4096,
+     "MAX_PROGRAM_TEXEL_OFFSET": 7,
+     "MIN_PROGRAM_TEXEL_OFFSET": -8,
+     "MAX_SAMPLES": 16,
+     "MAX_SERVER_WAIT_TIMEOUT": 9223372034707292160,
+     "MAX_TEXTURE_LOD_BIAS": 15,
+     "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS": 64,
+     "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS": 4,
+     "MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS": 4,
+     "MAX_UNIFORM_BLOCK_SIZE": 65536,
+     "MAX_UNIFORM_BUFFER_BINDINGS": 72,
+     "MAX_VARYING_COMPONENTS": 128,
+     "MAX_VERTEX_OUTPUT_COMPONENTS": 128,
+     "MAX_VERTEX_UNIFORM_BLOCKS": 15,
+     "MAX_VERTEX_UNIFORM_COMPONENTS": 4096,
+     "UNIFORM_BUFFER_OFFSET_ALIGNMENT": 32,
+     "UNMASKED_VENDOR_WEBGL": "Google Inc. (Intel)",
+     "UNMASKED_RENDERER_WEBGL": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)"
+    },
+    "extensions": [
+     "EXT_clip_control",
+     "EXT_color_buffer_float",
+     "EXT_color_buffer_half_float",
+     "EXT_conservative_depth",
+     "EXT_depth_clamp",
+     "EXT_disjoint_timer_query_webgl2",
+     "EXT_float_blend",
+     "EXT_polygon_offset_clamp",
+     "EXT_render_snorm",
+     "EXT_texture_compression_bptc",
+     "EXT_texture_compression_rgtc",
+     "EXT_texture_filter_anisotropic",
+     "EXT_texture_mirror_clamp_to_edge",
+     "EXT_texture_norm16",
+     "KHR_parallel_shader_compile",
+     "NV_shader_noperspective_interpolation",
+     "OES_draw_buffers_indexed",
+     "OES_sample_variables",
+     "OES_shader_multisample_interpolation",
+     "OES_texture_float_linear",
+     "OVR_multiview2",
+     "WEBGL_blend_func_extended",
+     "WEBGL_clip_cull_distance",
+     "WEBGL_compressed_texture_etc",
+     "WEBGL_compressed_texture_etc1",
+     "WEBGL_compressed_texture_s3tc",
+     "WEBGL_compressed_texture_s3tc_srgb",
+     "WEBGL_debug_renderer_info",
+     "WEBGL_debug_shaders",
+     "WEBGL_lose_context",
+     "WEBGL_multi_draw",
+     "WEBGL_polygon_mode",
+     "WEBGL_provoking_vertex",
+     "WEBGL_stencil_texturing"
+    ],
+    "shaderPrecision": {
+     "VERTEX_SHADER.LOW_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.MEDIUM_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.HIGH_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.LOW_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "VERTEX_SHADER.MEDIUM_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "VERTEX_SHADER.HIGH_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.LOW_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.HIGH_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.LOW_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.MEDIUM_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.HIGH_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     }
+    },
+    "limits": {
+     "MAX_TEXTURE_SIZE": {
+      "limit": 16384,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_RENDERBUFFER_SIZE": {
+      "limit": 16384,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_VIEWPORT_DIMS": {
+      "limit": [
+       16384,
+       16384
+      ],
+      "clampedTo": [
+       16384,
+       16384
+      ]
+     },
+     "MAX_VERTEX_ATTRIBS": {
+      "limit": 16,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+      "limit": 64,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_ENUM"
+     },
+     "MAX_VERTEX_UNIFORM_VECTORS": {
+      "limit": 1024,
+      "aboveLimitLinks": false
+     },
+     "MAX_3D_TEXTURE_SIZE": {
+      "limit": 2048,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_UNIFORM_BUFFER_BINDINGS": {
+      "limit": 72,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     }
+    }
+   }
+  },
+  "webglFull": {
+   "parameters": {
+    "ALIASED_LINE_WIDTH_RANGE": [
+     1,
+     7.375
+    ],
+    "ALIASED_POINT_SIZE_RANGE": [
+     1,
+     255
+    ],
+    "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 64,
+    "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+    "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+    "MAX_RENDERBUFFER_SIZE": 16384,
+    "MAX_TEXTURE_IMAGE_UNITS": 32,
+    "MAX_TEXTURE_SIZE": 16384,
+    "MAX_VARYING_VECTORS": 32,
+    "MAX_VERTEX_ATTRIBS": 16,
+    "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+    "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+    "MAX_VIEWPORT_DIMS": [
+     16384,
+     16384
+    ],
+    "RED_BITS": 8,
+    "GREEN_BITS": 8,
+    "BLUE_BITS": 8,
+    "ALPHA_BITS": 8,
+    "DEPTH_BITS": 24,
+    "STENCIL_BITS": 0,
+    "SUBPIXEL_BITS": 4,
+    "SAMPLES": 4,
+    "SAMPLE_BUFFERS": 1,
+    "VERSION": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+    "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+    "VENDOR": "WebKit",
+    "RENDERER": "WebKit WebGL",
+    "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+    "MAX_DRAW_BUFFERS": 8,
+    "MAX_COLOR_ATTACHMENTS": 8,
+    "UNMASKED_VENDOR_WEBGL": "Google Inc. (Intel)",
+    "UNMASKED_RENDERER_WEBGL": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)"
+   },
+   "extensions": [
+    "ANGLE_instanced_arrays",
+    "EXT_blend_minmax",
+    "EXT_clip_control",
+    "EXT_color_buffer_half_float",
+    "EXT_depth_clamp",
+    "EXT_disjoint_timer_query",
+    "EXT_float_blend",
+    "EXT_frag_depth",
+    "EXT_polygon_offset_clamp",
+    "EXT_shader_texture_lod",
+    "EXT_texture_compression_bptc",
+    "EXT_texture_compression_rgtc",
+    "EXT_texture_filter_anisotropic",
+    "EXT_texture_mirror_clamp_to_edge",
+    "EXT_sRGB",
+    "KHR_parallel_shader_compile",
+    "OES_element_index_uint",
+    "OES_fbo_render_mipmap",
+    "OES_standard_derivatives",
+    "OES_texture_float",
+    "OES_texture_float_linear",
+    "OES_texture_half_float",
+    "OES_texture_half_float_linear",
+    "OES_vertex_array_object",
+    "WEBGL_blend_func_extended",
+    "WEBGL_color_buffer_float",
+    "WEBGL_compressed_texture_etc",
+    "WEBGL_compressed_texture_etc1",
+    "WEBGL_compressed_texture_s3tc",
+    "WEBGL_compressed_texture_s3tc_srgb",
+    "WEBGL_debug_renderer_info",
+    "WEBGL_debug_shaders",
+    "WEBGL_depth_texture",
+    "WEBGL_draw_buffers",
+    "WEBGL_lose_context",
+    "WEBGL_multi_draw",
+    "WEBGL_polygon_mode"
+   ],
+   "shaderPrecision": {
+    "VERTEX_SHADER.LOW_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "VERTEX_SHADER.MEDIUM_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "VERTEX_SHADER.HIGH_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "VERTEX_SHADER.LOW_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    },
+    "VERTEX_SHADER.MEDIUM_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    },
+    "VERTEX_SHADER.HIGH_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    },
+    "FRAGMENT_SHADER.LOW_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "FRAGMENT_SHADER.HIGH_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "FRAGMENT_SHADER.LOW_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    },
+    "FRAGMENT_SHADER.MEDIUM_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    },
+    "FRAGMENT_SHADER.HIGH_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    }
+   },
+   "limits": {
+    "MAX_TEXTURE_SIZE": {
+     "limit": 16384,
+     "atLimit": "NO_ERROR",
+     "aboveLimit": "INVALID_VALUE"
+    },
+    "MAX_RENDERBUFFER_SIZE": {
+     "limit": 16384,
+     "atLimit": "NO_ERROR",
+     "aboveLimit": "INVALID_VALUE"
+    },
+    "MAX_VIEWPORT_DIMS": {
+     "limit": [
+      16384,
+      16384
+     ],
+     "clampedTo": [
+      16384,
+      16384
+     ]
+    },
+    "MAX_VERTEX_ATTRIBS": {
+     "limit": 16,
+     "atLimit": "NO_ERROR",
+     "aboveLimit": "INVALID_VALUE"
+    },
+    "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+     "limit": 64,
+     "atLimit": "NO_ERROR",
+     "aboveLimit": "INVALID_ENUM"
+    },
+    "MAX_VERTEX_UNIFORM_VECTORS": {
+     "limit": 1024,
+     "aboveLimitLinks": false
+    }
+   }
+  },
+  "webgl2Full": {
+   "parameters": {
+    "ALIASED_LINE_WIDTH_RANGE": [
+     1,
+     7.375
+    ],
+    "ALIASED_POINT_SIZE_RANGE": [
+     1,
+     255
+    ],
+    "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 64,
+    "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+    "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+    "MAX_RENDERBUFFER_SIZE": 16384,
+    "MAX_TEXTURE_IMAGE_UNITS": 32,
+    "MAX_TEXTURE_SIZE": 16384,
+    "MAX_VARYING_VECTORS": 32,
+    "MAX_VERTEX_ATTRIBS": 16,
+    "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+    "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+    "MAX_VIEWPORT_DIMS": [
+     16384,
+     16384
+    ],
+    "RED_BITS": 8,
+    "GREEN_BITS": 8,
+    "BLUE_BITS": 8,
+    "ALPHA_BITS": 8,
+    "DEPTH_BITS": 24,
+    "STENCIL_BITS": 0,
+    "SUBPIXEL_BITS": 4,
+    "SAMPLES": 4,
+    "SAMPLE_BUFFERS": 1,
+    "VERSION": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "VENDOR": "WebKit",
+    "RENDERER": "WebKit WebGL",
+    "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+    "MAX_DRAW_BUFFERS": 8,
+    "MAX_COLOR_ATTACHMENTS": 8,
+    "MAX_3D_TEXTURE_SIZE": 2048,
+    "MAX_ARRAY_TEXTURE_LAYERS": 2048,
+    "MAX_CLIENT_WAIT_TIMEOUT_WEBGL": 0,
+    "MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS": 262144,
+    "MAX_COMBINED_UNIFORM_BLOCKS": 45,
+    "MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS": 262144,
+    "MAX_ELEMENT_INDEX": 4294967295,
+    "MAX_ELEMENTS_INDICES": 3000,
+    "MAX_ELEMENTS_VERTICES": 3000,
+    "MAX_FRAGMENT_INPUT_COMPONENTS": 128,
+    "MAX_FRAGMENT_UNIFORM_BLOCKS": 15,
+    "MAX_FRAGMENT_UNIFORM_COMPONENTS": 4096,
+    "MAX_PROGRAM_TEXEL_OFFSET": 7,
+    "MIN_PROGRAM_TEXEL_OFFSET": -8,
+    "MAX_SAMPLES": 16,
+    "MAX_SERVER_WAIT_TIMEOUT": 9223372034707292160,
+    "MAX_TEXTURE_LOD_BIAS": 15,
+    "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS": 64,
+    "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS": 4,
+    "MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS": 4,
+    "MAX_UNIFORM_BLOCK_SIZE": 65536,
+    "MAX_UNIFORM_BUFFER_BINDINGS": 72,
+    "MAX_VARYING_COMPONENTS": 128,
+    "MAX_VERTEX_OUTPUT_COMPONENTS": 128,
+    "MAX_VERTEX_UNIFORM_BLOCKS": 15,
+    "MAX_VERTEX_UNIFORM_COMPONENTS": 4096,
+    "UNIFORM_BUFFER_OFFSET_ALIGNMENT": 32,
+    "UNMASKED_VENDOR_WEBGL": "Google Inc. (Intel)",
+    "UNMASKED_RENDERER_WEBGL": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)"
+   },
+   "extensions": [
+    "EXT_clip_control",
+    "EXT_color_buffer_float",
+    "EXT_color_buffer_half_float",
+    "EXT_conservative_depth",
+    "EXT_depth_clamp",
+    "EXT_disjoint_timer_query_webgl2",
+    "EXT_float_blend",
+    "EXT_polygon_offset_clamp",
+    "EXT_render_snorm",
+    "EXT_texture_compression_bptc",
+    "EXT_texture_compression_rgtc",
+    "EXT_texture_filter_anisotropic",
+    "EXT_texture_mirror_clamp_to_edge",
+    "EXT_texture_norm16",
+    "KHR_parallel_shader_compile",
+    "NV_shader_noperspective_interpolation",
+    "OES_draw_buffers_indexed",
+    "OES_sample_variables",
+    "OES_shader_multisample_interpolation",
+    "OES_texture_float_linear",
+    "OVR_multiview2",
+    "WEBGL_blend_func_extended",
+    "WEBGL_clip_cull_distance",
+    "WEBGL_compressed_texture_etc",
+    "WEBGL_compressed_texture_etc1",
+    "WEBGL_compressed_texture_s3tc",
+    "WEBGL_compressed_texture_s3tc_srgb",
+    "WEBGL_debug_renderer_info",
+    "WEBGL_debug_shaders",
+    "WEBGL_lose_context",
+    "WEBGL_multi_draw",
+    "WEBGL_polygon_mode",
+    "WEBGL_provoking_vertex",
+    "WEBGL_stencil_texturing"
+   ],
+   "shaderPrecision": {
+    "VERTEX_SHADER.LOW_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "VERTEX_SHADER.MEDIUM_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "VERTEX_SHADER.HIGH_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "VERTEX_SHADER.LOW_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    },
+    "VERTEX_SHADER.MEDIUM_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    },
+    "VERTEX_SHADER.HIGH_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    },
+    "FRAGMENT_SHADER.LOW_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "FRAGMENT_SHADER.HIGH_FLOAT": {
+     "rangeMin": 127,
+     "rangeMax": 127,
+     "precision": 23
+    },
+    "FRAGMENT_SHADER.LOW_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    },
+    "FRAGMENT_SHADER.MEDIUM_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    },
+    "FRAGMENT_SHADER.HIGH_INT": {
+     "rangeMin": 31,
+     "rangeMax": 30,
+     "precision": 0
+    }
+   },
+   "limits": {
+    "MAX_TEXTURE_SIZE": {
+     "limit": 16384,
+     "atLimit": "NO_ERROR",
+     "aboveLimit": "INVALID_VALUE"
+    },
+    "MAX_RENDERBUFFER_SIZE": {
+     "limit": 16384,
+     "atLimit": "NO_ERROR",
+     "aboveLimit": "INVALID_VALUE"
+    },
+    "MAX_VIEWPORT_DIMS": {
+     "limit": [
+      16384,
+      16384
+     ],
+     "clampedTo": [
+      16384,
+      16384
+     ]
+    },
+    "MAX_VERTEX_ATTRIBS": {
+     "limit": 16,
+     "atLimit": "NO_ERROR",
+     "aboveLimit": "INVALID_VALUE"
+    },
+    "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+     "limit": 64,
+     "atLimit": "NO_ERROR",
+     "aboveLimit": "INVALID_ENUM"
+    },
+    "MAX_VERTEX_UNIFORM_VECTORS": {
+     "limit": 1024,
+     "aboveLimitLinks": false
+    },
+    "MAX_3D_TEXTURE_SIZE": {
+     "limit": 2048,
+     "atLimit": "NO_ERROR",
+     "aboveLimit": "INVALID_VALUE"
+    },
+    "MAX_UNIFORM_BUFFER_BINDINGS": {
+     "limit": 72,
+     "atLimit": "NO_ERROR",
+     "aboveLimit": "INVALID_VALUE"
+    }
+   }
+  },
+  "webgpu": {
+   "present": true,
+   "adapter": null
+  },
+  "fonts": {
+   "presence": {
+    "Segoe UI": false,
+    "Calibri": false,
+    "Consolas": false,
+    "Cambria": false,
+    "Segoe UI Emoji": false,
+    "MS Gothic": true,
+    "Helvetica Neue": false,
+    "Menlo": false,
+    "Apple Color Emoji": false,
+    "Avenir": false,
+    "Geneva": false,
+    "Lucida Grande": false,
+    "DejaVu Sans": true,
+    "Liberation Sans": true,
+    "Ubuntu": true,
+    "Cantarell": false,
+    "Nimbus Sans": true,
+    "Liberation Mono": true,
+    "Roboto": false,
+    "Noto Sans": true,
+    "Droid Sans": false,
+    "Noto Color Emoji": true,
+    "SamsungOne": false,
+    "Google Sans": false
+   },
+   "otherOs": {
+    "windows": [
+     "Segoe UI",
+     "Calibri",
+     "Consolas",
+     "Cambria",
+     "Segoe UI Emoji",
+     "MS Gothic"
+    ],
+    "mac": [
+     "Helvetica Neue",
+     "Menlo",
+     "Apple Color Emoji",
+     "Avenir",
+     "Geneva",
+     "Lucida Grande"
+    ],
+    "linux": [
+     "DejaVu Sans",
+     "Liberation Sans",
+     "Ubuntu",
+     "Cantarell",
+     "Nimbus Sans",
+     "Liberation Mono"
+    ],
+    "android": [
+     "Roboto",
+     "Noto Sans",
+     "Droid Sans",
+     "Noto Color Emoji",
+     "SamsungOne",
+     "Google Sans"
+    ]
+   }
+  },
+  "suppliedPixels": {
+   "pixels": 1024,
+   "differing": 0
+  },
+  "suppliedAfterReset": {
+   "pixels": 1024,
+   "differing": 0
+  },
+  "suppliedComposite": {
+   "pixels": 1024,
+   "differing": 0
+  },
+  "textDrawing": {
+   "font": "sans-serif",
+   "fontPresent": true,
+   "inked": 1587,
+   "firstReadDrift": 0,
+   "reads": [
+    "7eff33143bd8a83d70a9d310413ea38545bdad9c6c2f1bff8c29856ac20dbf57",
+    "7eff33143bd8a83d70a9d310413ea38545bdad9c6c2f1bff8c29856ac20dbf57",
+    "7eff33143bd8a83d70a9d310413ea38545bdad9c6c2f1bff8c29856ac20dbf57"
+   ]
+  }
+ },
+ "sharedWorker": {
+  "navigator": {
+   "hardwareConcurrency": 24,
+   "deviceMemory": 8,
+   "platform": "Linux x86_64",
+   "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "appVersion": "5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "languages": [
+    "en-US"
+   ],
+   "uaPlatform": "Linux",
+   "uaMobile": false,
+   "uaBrands": [
+    "Chromium/141",
+    "Not?A_Brand/8"
+   ],
+   "timezone": "UTC"
+  },
+  "high": {
+   "architecture": "x86",
+   "bitness": "64",
+   "brands": [
+    {
+     "brand": "Chromium",
+     "version": "141"
+    },
+    {
+     "brand": "Not?A_Brand",
+     "version": "8"
+    }
+   ],
+   "formFactors": [
+    "Desktop"
+   ],
+   "fullVersionList": [
+    {
+     "brand": "Chromium",
+     "version": "141.0.7390.54"
+    },
+    {
+     "brand": "Not?A_Brand",
+     "version": "8.0.0.0"
+    }
+   ],
+   "mobile": false,
+   "model": "",
+   "platform": "Linux",
+   "platformVersion": "",
+   "wow64": false
+  },
+  "webgl": {
+   "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)",
+   "MAX_TEXTURE_SIZE": 16384,
+   "extensionCount": 37,
+   "extensionHash": "ea4e3552",
+   "face": {
+    "parameters": {
+     "ALIASED_LINE_WIDTH_RANGE": [
+      1,
+      7.375
+     ],
+     "ALIASED_POINT_SIZE_RANGE": [
+      1,
+      255
+     ],
+     "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 64,
+     "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+     "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+     "MAX_RENDERBUFFER_SIZE": 16384,
+     "MAX_TEXTURE_IMAGE_UNITS": 32,
+     "MAX_TEXTURE_SIZE": 16384,
+     "MAX_VARYING_VECTORS": 32,
+     "MAX_VERTEX_ATTRIBS": 16,
+     "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+     "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+     "MAX_VIEWPORT_DIMS": [
+      16384,
+      16384
+     ],
+     "RED_BITS": 8,
+     "GREEN_BITS": 8,
+     "BLUE_BITS": 8,
+     "ALPHA_BITS": 8,
+     "DEPTH_BITS": 24,
+     "STENCIL_BITS": 0,
+     "SUBPIXEL_BITS": 4,
+     "SAMPLES": 4,
+     "SAMPLE_BUFFERS": 1,
+     "VERSION": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+     "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+     "VENDOR": "WebKit",
+     "RENDERER": "WebKit WebGL",
+     "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+     "MAX_DRAW_BUFFERS": 8,
+     "MAX_COLOR_ATTACHMENTS": 8,
+     "UNMASKED_VENDOR_WEBGL": "Google Inc. (Intel)",
+     "UNMASKED_RENDERER_WEBGL": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)"
+    },
+    "extensions": [
+     "ANGLE_instanced_arrays",
+     "EXT_blend_minmax",
+     "EXT_clip_control",
+     "EXT_color_buffer_half_float",
+     "EXT_depth_clamp",
+     "EXT_disjoint_timer_query",
+     "EXT_float_blend",
+     "EXT_frag_depth",
+     "EXT_polygon_offset_clamp",
+     "EXT_shader_texture_lod",
+     "EXT_texture_compression_bptc",
+     "EXT_texture_compression_rgtc",
+     "EXT_texture_filter_anisotropic",
+     "EXT_texture_mirror_clamp_to_edge",
+     "EXT_sRGB",
+     "KHR_parallel_shader_compile",
+     "OES_element_index_uint",
+     "OES_fbo_render_mipmap",
+     "OES_standard_derivatives",
+     "OES_texture_float",
+     "OES_texture_float_linear",
+     "OES_texture_half_float",
+     "OES_texture_half_float_linear",
+     "OES_vertex_array_object",
+     "WEBGL_blend_func_extended",
+     "WEBGL_color_buffer_float",
+     "WEBGL_compressed_texture_etc",
+     "WEBGL_compressed_texture_etc1",
+     "WEBGL_compressed_texture_s3tc",
+     "WEBGL_compressed_texture_s3tc_srgb",
+     "WEBGL_debug_renderer_info",
+     "WEBGL_debug_shaders",
+     "WEBGL_depth_texture",
+     "WEBGL_draw_buffers",
+     "WEBGL_lose_context",
+     "WEBGL_multi_draw",
+     "WEBGL_polygon_mode"
+    ],
+    "shaderPrecision": {
+     "VERTEX_SHADER.LOW_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.MEDIUM_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.HIGH_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.LOW_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "VERTEX_SHADER.MEDIUM_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "VERTEX_SHADER.HIGH_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.LOW_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.HIGH_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.LOW_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.MEDIUM_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.HIGH_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     }
+    },
+    "limits": {
+     "MAX_TEXTURE_SIZE": {
+      "limit": 16384,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_RENDERBUFFER_SIZE": {
+      "limit": 16384,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_VIEWPORT_DIMS": {
+      "limit": [
+       16384,
+       16384
+      ],
+      "clampedTo": [
+       16384,
+       16384
+      ]
+     },
+     "MAX_VERTEX_ATTRIBS": {
+      "limit": 16,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+      "limit": 64,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_ENUM"
+     },
+     "MAX_VERTEX_UNIFORM_VECTORS": {
+      "limit": 1024,
+      "aboveLimitLinks": false
+     }
+    }
+   }
+  },
+  "webgl2": {
+   "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)",
+   "MAX_TEXTURE_SIZE": 16384,
+   "extensionCount": 34,
+   "extensionHash": "83bc15c2",
+   "face": {
+    "parameters": {
+     "ALIASED_LINE_WIDTH_RANGE": [
+      1,
+      7.375
+     ],
+     "ALIASED_POINT_SIZE_RANGE": [
+      1,
+      255
+     ],
+     "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 64,
+     "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+     "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+     "MAX_RENDERBUFFER_SIZE": 16384,
+     "MAX_TEXTURE_IMAGE_UNITS": 32,
+     "MAX_TEXTURE_SIZE": 16384,
+     "MAX_VARYING_VECTORS": 32,
+     "MAX_VERTEX_ATTRIBS": 16,
+     "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+     "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+     "MAX_VIEWPORT_DIMS": [
+      16384,
+      16384
+     ],
+     "RED_BITS": 8,
+     "GREEN_BITS": 8,
+     "BLUE_BITS": 8,
+     "ALPHA_BITS": 8,
+     "DEPTH_BITS": 24,
+     "STENCIL_BITS": 0,
+     "SUBPIXEL_BITS": 4,
+     "SAMPLES": 4,
+     "SAMPLE_BUFFERS": 1,
+     "VERSION": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+     "VENDOR": "WebKit",
+     "RENDERER": "WebKit WebGL",
+     "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+     "MAX_DRAW_BUFFERS": 8,
+     "MAX_COLOR_ATTACHMENTS": 8,
+     "MAX_3D_TEXTURE_SIZE": 2048,
+     "MAX_ARRAY_TEXTURE_LAYERS": 2048,
+     "MAX_CLIENT_WAIT_TIMEOUT_WEBGL": 0,
+     "MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS": 262144,
+     "MAX_COMBINED_UNIFORM_BLOCKS": 45,
+     "MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS": 262144,
+     "MAX_ELEMENT_INDEX": 4294967295,
+     "MAX_ELEMENTS_INDICES": 3000,
+     "MAX_ELEMENTS_VERTICES": 3000,
+     "MAX_FRAGMENT_INPUT_COMPONENTS": 128,
+     "MAX_FRAGMENT_UNIFORM_BLOCKS": 15,
+     "MAX_FRAGMENT_UNIFORM_COMPONENTS": 4096,
+     "MAX_PROGRAM_TEXEL_OFFSET": 7,
+     "MIN_PROGRAM_TEXEL_OFFSET": -8,
+     "MAX_SAMPLES": 16,
+     "MAX_SERVER_WAIT_TIMEOUT": 9223372034707292160,
+     "MAX_TEXTURE_LOD_BIAS": 15,
+     "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS": 64,
+     "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS": 4,
+     "MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS": 4,
+     "MAX_UNIFORM_BLOCK_SIZE": 65536,
+     "MAX_UNIFORM_BUFFER_BINDINGS": 72,
+     "MAX_VARYING_COMPONENTS": 128,
+     "MAX_VERTEX_OUTPUT_COMPONENTS": 128,
+     "MAX_VERTEX_UNIFORM_BLOCKS": 15,
+     "MAX_VERTEX_UNIFORM_COMPONENTS": 4096,
+     "UNIFORM_BUFFER_OFFSET_ALIGNMENT": 32,
+     "UNMASKED_VENDOR_WEBGL": "Google Inc. (Intel)",
+     "UNMASKED_RENDERER_WEBGL": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)"
+    },
+    "extensions": [
+     "EXT_clip_control",
+     "EXT_color_buffer_float",
+     "EXT_color_buffer_half_float",
+     "EXT_conservative_depth",
+     "EXT_depth_clamp",
+     "EXT_disjoint_timer_query_webgl2",
+     "EXT_float_blend",
+     "EXT_polygon_offset_clamp",
+     "EXT_render_snorm",
+     "EXT_texture_compression_bptc",
+     "EXT_texture_compression_rgtc",
+     "EXT_texture_filter_anisotropic",
+     "EXT_texture_mirror_clamp_to_edge",
+     "EXT_texture_norm16",
+     "KHR_parallel_shader_compile",
+     "NV_shader_noperspective_interpolation",
+     "OES_draw_buffers_indexed",
+     "OES_sample_variables",
+     "OES_shader_multisample_interpolation",
+     "OES_texture_float_linear",
+     "OVR_multiview2",
+     "WEBGL_blend_func_extended",
+     "WEBGL_clip_cull_distance",
+     "WEBGL_compressed_texture_etc",
+     "WEBGL_compressed_texture_etc1",
+     "WEBGL_compressed_texture_s3tc",
+     "WEBGL_compressed_texture_s3tc_srgb",
+     "WEBGL_debug_renderer_info",
+     "WEBGL_debug_shaders",
+     "WEBGL_lose_context",
+     "WEBGL_multi_draw",
+     "WEBGL_polygon_mode",
+     "WEBGL_provoking_vertex",
+     "WEBGL_stencil_texturing"
+    ],
+    "shaderPrecision": {
+     "VERTEX_SHADER.LOW_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.MEDIUM_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.HIGH_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.LOW_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "VERTEX_SHADER.MEDIUM_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "VERTEX_SHADER.HIGH_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.LOW_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.HIGH_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.LOW_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.MEDIUM_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.HIGH_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     }
+    },
+    "limits": {
+     "MAX_TEXTURE_SIZE": {
+      "limit": 16384,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_RENDERBUFFER_SIZE": {
+      "limit": 16384,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_VIEWPORT_DIMS": {
+      "limit": [
+       16384,
+       16384
+      ],
+      "clampedTo": [
+       16384,
+       16384
+      ]
+     },
+     "MAX_VERTEX_ATTRIBS": {
+      "limit": 16,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+      "limit": 64,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_ENUM"
+     },
+     "MAX_VERTEX_UNIFORM_VECTORS": {
+      "limit": 1024,
+      "aboveLimitLinks": false
+     },
+     "MAX_3D_TEXTURE_SIZE": {
+      "limit": 2048,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_UNIFORM_BUFFER_BINDINGS": {
+      "limit": 72,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     }
+    }
+   }
+  }
+ },
+ "serviceWorker": {
+  "navigator": {
+   "hardwareConcurrency": 24,
+   "deviceMemory": 8,
+   "platform": "Linux x86_64",
+   "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "appVersion": "5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "languages": [
+    "en-US"
+   ],
+   "uaPlatform": "Linux",
+   "uaMobile": false,
+   "uaBrands": [
+    "Chromium/141",
+    "Not?A_Brand/8"
+   ],
+   "timezone": "UTC"
+  },
+  "high": {
+   "architecture": "x86",
+   "bitness": "64",
+   "brands": [
+    {
+     "brand": "Chromium",
+     "version": "141"
+    },
+    {
+     "brand": "Not?A_Brand",
+     "version": "8"
+    }
+   ],
+   "formFactors": [
+    "Desktop"
+   ],
+   "fullVersionList": [
+    {
+     "brand": "Chromium",
+     "version": "141.0.7390.54"
+    },
+    {
+     "brand": "Not?A_Brand",
+     "version": "8.0.0.0"
+    }
+   ],
+   "mobile": false,
+   "model": "",
+   "platform": "Linux",
+   "platformVersion": "",
+   "wow64": false
+  },
+  "webgl": {
+   "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)",
+   "MAX_TEXTURE_SIZE": 16384,
+   "extensionCount": 37,
+   "extensionHash": "ea4e3552",
+   "face": {
+    "parameters": {
+     "ALIASED_LINE_WIDTH_RANGE": [
+      1,
+      7.375
+     ],
+     "ALIASED_POINT_SIZE_RANGE": [
+      1,
+      255
+     ],
+     "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 64,
+     "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+     "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+     "MAX_RENDERBUFFER_SIZE": 16384,
+     "MAX_TEXTURE_IMAGE_UNITS": 32,
+     "MAX_TEXTURE_SIZE": 16384,
+     "MAX_VARYING_VECTORS": 32,
+     "MAX_VERTEX_ATTRIBS": 16,
+     "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+     "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+     "MAX_VIEWPORT_DIMS": [
+      16384,
+      16384
+     ],
+     "RED_BITS": 8,
+     "GREEN_BITS": 8,
+     "BLUE_BITS": 8,
+     "ALPHA_BITS": 8,
+     "DEPTH_BITS": 24,
+     "STENCIL_BITS": 0,
+     "SUBPIXEL_BITS": 4,
+     "SAMPLES": 4,
+     "SAMPLE_BUFFERS": 1,
+     "VERSION": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+     "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)",
+     "VENDOR": "WebKit",
+     "RENDERER": "WebKit WebGL",
+     "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+     "MAX_DRAW_BUFFERS": 8,
+     "MAX_COLOR_ATTACHMENTS": 8,
+     "UNMASKED_VENDOR_WEBGL": "Google Inc. (Intel)",
+     "UNMASKED_RENDERER_WEBGL": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)"
+    },
+    "extensions": [
+     "ANGLE_instanced_arrays",
+     "EXT_blend_minmax",
+     "EXT_clip_control",
+     "EXT_color_buffer_half_float",
+     "EXT_depth_clamp",
+     "EXT_disjoint_timer_query",
+     "EXT_float_blend",
+     "EXT_frag_depth",
+     "EXT_polygon_offset_clamp",
+     "EXT_shader_texture_lod",
+     "EXT_texture_compression_bptc",
+     "EXT_texture_compression_rgtc",
+     "EXT_texture_filter_anisotropic",
+     "EXT_texture_mirror_clamp_to_edge",
+     "EXT_sRGB",
+     "KHR_parallel_shader_compile",
+     "OES_element_index_uint",
+     "OES_fbo_render_mipmap",
+     "OES_standard_derivatives",
+     "OES_texture_float",
+     "OES_texture_float_linear",
+     "OES_texture_half_float",
+     "OES_texture_half_float_linear",
+     "OES_vertex_array_object",
+     "WEBGL_blend_func_extended",
+     "WEBGL_color_buffer_float",
+     "WEBGL_compressed_texture_etc",
+     "WEBGL_compressed_texture_etc1",
+     "WEBGL_compressed_texture_s3tc",
+     "WEBGL_compressed_texture_s3tc_srgb",
+     "WEBGL_debug_renderer_info",
+     "WEBGL_debug_shaders",
+     "WEBGL_depth_texture",
+     "WEBGL_draw_buffers",
+     "WEBGL_lose_context",
+     "WEBGL_multi_draw",
+     "WEBGL_polygon_mode"
+    ],
+    "shaderPrecision": {
+     "VERTEX_SHADER.LOW_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.MEDIUM_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.HIGH_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.LOW_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "VERTEX_SHADER.MEDIUM_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "VERTEX_SHADER.HIGH_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.LOW_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.HIGH_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.LOW_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.MEDIUM_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.HIGH_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     }
+    },
+    "limits": {
+     "MAX_TEXTURE_SIZE": {
+      "limit": 16384,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_RENDERBUFFER_SIZE": {
+      "limit": 16384,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_VIEWPORT_DIMS": {
+      "limit": [
+       16384,
+       16384
+      ],
+      "clampedTo": [
+       16384,
+       16384
+      ]
+     },
+     "MAX_VERTEX_ATTRIBS": {
+      "limit": 16,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+      "limit": 64,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_ENUM"
+     },
+     "MAX_VERTEX_UNIFORM_VECTORS": {
+      "limit": 1024,
+      "aboveLimitLinks": false
+     }
+    }
+   }
+  },
+  "webgl2": {
+   "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)",
+   "MAX_TEXTURE_SIZE": 16384,
+   "extensionCount": 34,
+   "extensionHash": "83bc15c2",
+   "face": {
+    "parameters": {
+     "ALIASED_LINE_WIDTH_RANGE": [
+      1,
+      7.375
+     ],
+     "ALIASED_POINT_SIZE_RANGE": [
+      1,
+      255
+     ],
+     "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 64,
+     "MAX_CUBE_MAP_TEXTURE_SIZE": 16384,
+     "MAX_FRAGMENT_UNIFORM_VECTORS": 1024,
+     "MAX_RENDERBUFFER_SIZE": 16384,
+     "MAX_TEXTURE_IMAGE_UNITS": 32,
+     "MAX_TEXTURE_SIZE": 16384,
+     "MAX_VARYING_VECTORS": 32,
+     "MAX_VERTEX_ATTRIBS": 16,
+     "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+     "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+     "MAX_VIEWPORT_DIMS": [
+      16384,
+      16384
+     ],
+     "RED_BITS": 8,
+     "GREEN_BITS": 8,
+     "BLUE_BITS": 8,
+     "ALPHA_BITS": 8,
+     "DEPTH_BITS": 24,
+     "STENCIL_BITS": 0,
+     "SUBPIXEL_BITS": 4,
+     "SAMPLES": 4,
+     "SAMPLE_BUFFERS": 1,
+     "VERSION": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "SHADING_LANGUAGE_VERSION": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+     "VENDOR": "WebKit",
+     "RENDERER": "WebKit WebGL",
+     "MAX_TEXTURE_MAX_ANISOTROPY_EXT": 16,
+     "MAX_DRAW_BUFFERS": 8,
+     "MAX_COLOR_ATTACHMENTS": 8,
+     "MAX_3D_TEXTURE_SIZE": 2048,
+     "MAX_ARRAY_TEXTURE_LAYERS": 2048,
+     "MAX_CLIENT_WAIT_TIMEOUT_WEBGL": 0,
+     "MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS": 262144,
+     "MAX_COMBINED_UNIFORM_BLOCKS": 45,
+     "MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS": 262144,
+     "MAX_ELEMENT_INDEX": 4294967295,
+     "MAX_ELEMENTS_INDICES": 3000,
+     "MAX_ELEMENTS_VERTICES": 3000,
+     "MAX_FRAGMENT_INPUT_COMPONENTS": 128,
+     "MAX_FRAGMENT_UNIFORM_BLOCKS": 15,
+     "MAX_FRAGMENT_UNIFORM_COMPONENTS": 4096,
+     "MAX_PROGRAM_TEXEL_OFFSET": 7,
+     "MIN_PROGRAM_TEXEL_OFFSET": -8,
+     "MAX_SAMPLES": 16,
+     "MAX_SERVER_WAIT_TIMEOUT": 9223372034707292160,
+     "MAX_TEXTURE_LOD_BIAS": 15,
+     "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS": 64,
+     "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS": 4,
+     "MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS": 4,
+     "MAX_UNIFORM_BLOCK_SIZE": 65536,
+     "MAX_UNIFORM_BUFFER_BINDINGS": 72,
+     "MAX_VARYING_COMPONENTS": 128,
+     "MAX_VERTEX_OUTPUT_COMPONENTS": 128,
+     "MAX_VERTEX_UNIFORM_BLOCKS": 15,
+     "MAX_VERTEX_UNIFORM_COMPONENTS": 4096,
+     "UNIFORM_BUFFER_OFFSET_ALIGNMENT": 32,
+     "UNMASKED_VENDOR_WEBGL": "Google Inc. (Intel)",
+     "UNMASKED_RENDERER_WEBGL": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)"
+    },
+    "extensions": [
+     "EXT_clip_control",
+     "EXT_color_buffer_float",
+     "EXT_color_buffer_half_float",
+     "EXT_conservative_depth",
+     "EXT_depth_clamp",
+     "EXT_disjoint_timer_query_webgl2",
+     "EXT_float_blend",
+     "EXT_polygon_offset_clamp",
+     "EXT_render_snorm",
+     "EXT_texture_compression_bptc",
+     "EXT_texture_compression_rgtc",
+     "EXT_texture_filter_anisotropic",
+     "EXT_texture_mirror_clamp_to_edge",
+     "EXT_texture_norm16",
+     "KHR_parallel_shader_compile",
+     "NV_shader_noperspective_interpolation",
+     "OES_draw_buffers_indexed",
+     "OES_sample_variables",
+     "OES_shader_multisample_interpolation",
+     "OES_texture_float_linear",
+     "OVR_multiview2",
+     "WEBGL_blend_func_extended",
+     "WEBGL_clip_cull_distance",
+     "WEBGL_compressed_texture_etc",
+     "WEBGL_compressed_texture_etc1",
+     "WEBGL_compressed_texture_s3tc",
+     "WEBGL_compressed_texture_s3tc_srgb",
+     "WEBGL_debug_renderer_info",
+     "WEBGL_debug_shaders",
+     "WEBGL_lose_context",
+     "WEBGL_multi_draw",
+     "WEBGL_polygon_mode",
+     "WEBGL_provoking_vertex",
+     "WEBGL_stencil_texturing"
+    ],
+    "shaderPrecision": {
+     "VERTEX_SHADER.LOW_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.MEDIUM_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.HIGH_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "VERTEX_SHADER.LOW_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "VERTEX_SHADER.MEDIUM_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "VERTEX_SHADER.HIGH_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.LOW_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.MEDIUM_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.HIGH_FLOAT": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+     },
+     "FRAGMENT_SHADER.LOW_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.MEDIUM_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     },
+     "FRAGMENT_SHADER.HIGH_INT": {
+      "rangeMin": 31,
+      "rangeMax": 30,
+      "precision": 0
+     }
+    },
+    "limits": {
+     "MAX_TEXTURE_SIZE": {
+      "limit": 16384,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_RENDERBUFFER_SIZE": {
+      "limit": 16384,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_VIEWPORT_DIMS": {
+      "limit": [
+       16384,
+       16384
+      ],
+      "clampedTo": [
+       16384,
+       16384
+      ]
+     },
+     "MAX_VERTEX_ATTRIBS": {
+      "limit": 16,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_COMBINED_TEXTURE_IMAGE_UNITS": {
+      "limit": 64,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_ENUM"
+     },
+     "MAX_VERTEX_UNIFORM_VECTORS": {
+      "limit": 1024,
+      "aboveLimitLinks": false
+     },
+     "MAX_3D_TEXTURE_SIZE": {
+      "limit": 2048,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     },
+     "MAX_UNIFORM_BUFFER_BINDINGS": {
+      "limit": 72,
+      "atLimit": "NO_ERROR",
+      "aboveLimit": "INVALID_VALUE"
+     }
+    }
+   }
+  }
+ },
+ "voices": {
+  "firstCall": 0,
+  "voiceschanged": true,
+  "events": [
+   {
+    "ms": 6,
+    "length": 0
+   }
+  ],
+  "waitedMs": 5007,
+  "voices": []
+ },
+ "speak": {
+  "events": [
+   {
+    "type": "error",
+    "ms": 6,
+    "error": "synthesis-failed"
+   }
+  ],
+  "timedOut": false
+ },
+ "headers": {
+  "/": {
+   "Host": "127.0.0.1:39909",
+   "Connection": "keep-alive",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "device-memory": "8",
+   "sec-ch-device-memory": "8",
+   "dpr": "1",
+   "sec-ch-dpr": "1",
+   "viewport-width": "780",
+   "sec-ch-viewport-width": "780",
+   "sec-ch-ua": "\"Chromium\";v=\"141\", \"Not?A_Brand\";v=\"8\"",
+   "sec-ch-ua-mobile": "?0",
+   "sec-ch-ua-arch": "\"x86\"",
+   "sec-ch-ua-platform": "\"Linux\"",
+   "sec-ch-ua-platform-version": "\"\"",
+   "sec-ch-ua-model": "\"\"",
+   "sec-ch-ua-bitness": "\"64\"",
+   "sec-ch-ua-wow64": "?0",
+   "sec-ch-ua-full-version-list": "\"Chromium\";v=\"141.0.7390.54\", \"Not?A_Brand\";v=\"8.0.0.0\"",
+   "sec-ch-ua-form-factors": "\"Desktop\"",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br, zstd"
+  },
+  "/common.js": {
+   "Host": "127.0.0.1:39909",
+   "Connection": "keep-alive",
+   "Cache-Control": "max-age=0",
+   "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "script",
+   "Referer": "http://127.0.0.1:39909/sw.js",
+   "Accept-Encoding": "gzip, deflate, br, zstd",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "/platform-apis.js": {
+   "Host": "127.0.0.1:39909",
+   "Connection": "keep-alive",
+   "sec-ch-ua-full-version-list": "\"Chromium\";v=\"141.0.7390.54\", \"Not?A_Brand\";v=\"8.0.0.0\"",
+   "sec-ch-ua-platform": "\"Linux\"",
+   "viewport-width": "780",
+   "device-memory": "8",
+   "sec-ch-ua": "\"Chromium\";v=\"141\", \"Not?A_Brand\";v=\"8\"",
+   "sec-ch-dpr": "1",
+   "sec-ch-ua-model": "\"\"",
+   "sec-ch-ua-mobile": "?0",
+   "sec-ch-ua-form-factors": "\"Desktop\"",
+   "sec-ch-ua-bitness": "\"64\"",
+   "sec-ch-ua-wow64": "?0",
+   "sec-ch-ua-arch": "\"x86\"",
+   "sec-ch-viewport-width": "780",
+   "Accept-Language": "en-US,en;q=0.9",
+   "sec-ch-device-memory": "8",
+   "dpr": "1",
+   "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "sec-ch-ua-platform-version": "\"\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "script",
+   "Referer": "http://127.0.0.1:39909/",
+   "Accept-Encoding": "gzip, deflate, br, zstd"
+  },
+  "/page.js": {
+   "Host": "127.0.0.1:39909",
+   "Connection": "keep-alive",
+   "sec-ch-ua-full-version-list": "\"Chromium\";v=\"141.0.7390.54\", \"Not?A_Brand\";v=\"8.0.0.0\"",
+   "sec-ch-ua-platform": "\"Linux\"",
+   "viewport-width": "300",
+   "device-memory": "8",
+   "sec-ch-ua": "\"Chromium\";v=\"141\", \"Not?A_Brand\";v=\"8\"",
+   "sec-ch-dpr": "1",
+   "sec-ch-ua-model": "\"\"",
+   "sec-ch-ua-mobile": "?0",
+   "sec-ch-ua-form-factors": "\"Desktop\"",
+   "sec-ch-ua-bitness": "\"64\"",
+   "sec-ch-ua-wow64": "?0",
+   "sec-ch-ua-arch": "\"x86\"",
+   "sec-ch-viewport-width": "300",
+   "Accept-Language": "en-US,en;q=0.9",
+   "sec-ch-device-memory": "8",
+   "dpr": "1",
+   "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "sec-ch-ua-platform-version": "\"\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "script",
+   "Referer": "http://127.0.0.1:39909/frame.html",
+   "Accept-Encoding": "gzip, deflate, br, zstd"
+  },
+  "/masking.js": {
+   "Host": "127.0.0.1:39909",
+   "Connection": "keep-alive",
+   "sec-ch-ua-full-version-list": "\"Chromium\";v=\"141.0.7390.54\", \"Not?A_Brand\";v=\"8.0.0.0\"",
+   "sec-ch-ua-platform": "\"Linux\"",
+   "viewport-width": "780",
+   "device-memory": "8",
+   "sec-ch-ua": "\"Chromium\";v=\"141\", \"Not?A_Brand\";v=\"8\"",
+   "sec-ch-dpr": "1",
+   "sec-ch-ua-model": "\"\"",
+   "sec-ch-ua-mobile": "?0",
+   "sec-ch-ua-form-factors": "\"Desktop\"",
+   "sec-ch-ua-bitness": "\"64\"",
+   "sec-ch-ua-wow64": "?0",
+   "sec-ch-ua-arch": "\"x86\"",
+   "sec-ch-viewport-width": "780",
+   "Accept-Language": "en-US,en;q=0.9",
+   "sec-ch-device-memory": "8",
+   "dpr": "1",
+   "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "sec-ch-ua-platform-version": "\"\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "script",
+   "Referer": "http://127.0.0.1:39909/",
+   "Accept-Encoding": "gzip, deflate, br, zstd"
+  },
+  "/consistency.js": {
+   "Host": "127.0.0.1:39909",
+   "Connection": "keep-alive",
+   "sec-ch-ua-full-version-list": "\"Chromium\";v=\"141.0.7390.54\", \"Not?A_Brand\";v=\"8.0.0.0\"",
+   "sec-ch-ua-platform": "\"Linux\"",
+   "viewport-width": "780",
+   "device-memory": "8",
+   "sec-ch-ua": "\"Chromium\";v=\"141\", \"Not?A_Brand\";v=\"8\"",
+   "sec-ch-dpr": "1",
+   "sec-ch-ua-model": "\"\"",
+   "sec-ch-ua-mobile": "?0",
+   "sec-ch-ua-form-factors": "\"Desktop\"",
+   "sec-ch-ua-bitness": "\"64\"",
+   "sec-ch-ua-wow64": "?0",
+   "sec-ch-ua-arch": "\"x86\"",
+   "sec-ch-viewport-width": "780",
+   "Accept-Language": "en-US,en;q=0.9",
+   "sec-ch-device-memory": "8",
+   "dpr": "1",
+   "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "sec-ch-ua-platform-version": "\"\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "script",
+   "Referer": "http://127.0.0.1:39909/",
+   "Accept-Encoding": "gzip, deflate, br, zstd"
+  },
+  "/favicon.ico": {
+   "Host": "127.0.0.1:39909",
+   "Connection": "keep-alive",
+   "sec-ch-ua-full-version-list": "\"Chromium\";v=\"141.0.7390.54\", \"Not?A_Brand\";v=\"8.0.0.0\"",
+   "sec-ch-ua-platform": "\"Linux\"",
+   "viewport-width": "780",
+   "device-memory": "8",
+   "sec-ch-ua": "\"Chromium\";v=\"141\", \"Not?A_Brand\";v=\"8\"",
+   "sec-ch-dpr": "1",
+   "sec-ch-ua-model": "\"\"",
+   "sec-ch-ua-mobile": "?0",
+   "sec-ch-ua-form-factors": "\"Desktop\"",
+   "sec-ch-ua-bitness": "\"64\"",
+   "sec-ch-ua-wow64": "?0",
+   "sec-ch-ua-arch": "\"x86\"",
+   "sec-ch-viewport-width": "780",
+   "Accept-Language": "en-US,en;q=0.9",
+   "sec-ch-device-memory": "8",
+   "dpr": "1",
+   "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "sec-ch-ua-platform-version": "\"\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://127.0.0.1:39909/",
+   "Accept-Encoding": "gzip, deflate, br, zstd"
+  },
+  "/frame.html": {
+   "Host": "127.0.0.1:39909",
+   "Connection": "keep-alive",
+   "device-memory": "8",
+   "sec-ch-device-memory": "8",
+   "dpr": "1",
+   "sec-ch-dpr": "1",
+   "viewport-width": "780",
+   "sec-ch-viewport-width": "780",
+   "sec-ch-ua": "\"Chromium\";v=\"141\", \"Not?A_Brand\";v=\"8\"",
+   "sec-ch-ua-mobile": "?0",
+   "sec-ch-ua-arch": "\"x86\"",
+   "sec-ch-ua-platform": "\"Linux\"",
+   "sec-ch-ua-platform-version": "\"\"",
+   "sec-ch-ua-model": "\"\"",
+   "sec-ch-ua-bitness": "\"64\"",
+   "sec-ch-ua-wow64": "?0",
+   "sec-ch-ua-full-version-list": "\"Chromium\";v=\"141.0.7390.54\", \"Not?A_Brand\";v=\"8.0.0.0\"",
+   "sec-ch-ua-form-factors": "\"Desktop\"",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "iframe",
+   "Referer": "http://127.0.0.1:39909/",
+   "Accept-Encoding": "gzip, deflate, br, zstd"
+  },
+  "localhost:39909/frame.html": {
+   "Host": "localhost:39909",
+   "Connection": "keep-alive",
+   "device-memory": "8",
+   "sec-ch-device-memory": "8",
+   "dpr": "1",
+   "sec-ch-dpr": "1",
+   "viewport-width": "780",
+   "sec-ch-viewport-width": "780",
+   "sec-ch-ua": "\"Chromium\";v=\"141\", \"Not?A_Brand\";v=\"8\"",
+   "sec-ch-ua-mobile": "?0",
+   "sec-ch-ua-arch": "\"x86\"",
+   "sec-ch-ua-platform": "\"Linux\"",
+   "sec-ch-ua-platform-version": "\"\"",
+   "sec-ch-ua-model": "\"\"",
+   "sec-ch-ua-bitness": "\"64\"",
+   "sec-ch-ua-wow64": "?0",
+   "sec-ch-ua-full-version-list": "\"Chromium\";v=\"141.0.7390.54\", \"Not?A_Brand\";v=\"8.0.0.0\"",
+   "sec-ch-ua-form-factors": "\"Desktop\"",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "cross-site",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "iframe",
+   "Sec-Fetch-Storage-Access": "none",
+   "Referer": "http://127.0.0.1:39909/",
+   "Accept-Encoding": "gzip, deflate, br, zstd"
+  },
+  "localhost:39909/common.js": {
+   "Host": "localhost:39909",
+   "Connection": "keep-alive",
+   "sec-ch-ua-full-version-list": "\"Chromium\";v=\"141.0.7390.54\", \"Not?A_Brand\";v=\"8.0.0.0\"",
+   "sec-ch-ua-platform": "\"Linux\"",
+   "viewport-width": "300",
+   "device-memory": "8",
+   "sec-ch-ua": "\"Chromium\";v=\"141\", \"Not?A_Brand\";v=\"8\"",
+   "sec-ch-dpr": "1",
+   "sec-ch-ua-model": "\"\"",
+   "sec-ch-ua-mobile": "?0",
+   "sec-ch-ua-form-factors": "\"Desktop\"",
+   "sec-ch-ua-bitness": "\"64\"",
+   "sec-ch-ua-wow64": "?0",
+   "sec-ch-ua-arch": "\"x86\"",
+   "sec-ch-viewport-width": "300",
+   "Accept-Language": "en-US,en;q=0.9",
+   "sec-ch-device-memory": "8",
+   "dpr": "1",
+   "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "sec-ch-ua-platform-version": "\"\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "script",
+   "Sec-Fetch-Storage-Access": "none",
+   "Referer": "http://localhost:39909/frame.html",
+   "Accept-Encoding": "gzip, deflate, br, zstd"
+  },
+  "localhost:39909/page.js": {
+   "Host": "localhost:39909",
+   "Connection": "keep-alive",
+   "sec-ch-ua-full-version-list": "\"Chromium\";v=\"141.0.7390.54\", \"Not?A_Brand\";v=\"8.0.0.0\"",
+   "sec-ch-ua-platform": "\"Linux\"",
+   "viewport-width": "300",
+   "device-memory": "8",
+   "sec-ch-ua": "\"Chromium\";v=\"141\", \"Not?A_Brand\";v=\"8\"",
+   "sec-ch-dpr": "1",
+   "sec-ch-ua-model": "\"\"",
+   "sec-ch-ua-mobile": "?0",
+   "sec-ch-ua-form-factors": "\"Desktop\"",
+   "sec-ch-ua-bitness": "\"64\"",
+   "sec-ch-ua-wow64": "?0",
+   "sec-ch-ua-arch": "\"x86\"",
+   "sec-ch-viewport-width": "300",
+   "Accept-Language": "en-US,en;q=0.9",
+   "sec-ch-device-memory": "8",
+   "dpr": "1",
+   "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "sec-ch-ua-platform-version": "\"\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "script",
+   "Sec-Fetch-Storage-Access": "none",
+   "Referer": "http://localhost:39909/frame.html",
+   "Accept-Encoding": "gzip, deflate, br, zstd"
+  },
+  "/worker.js": {
+   "Host": "127.0.0.1:39909",
+   "Connection": "keep-alive",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "same-origin",
+   "Sec-Fetch-Dest": "sharedworker",
+   "Referer": "http://127.0.0.1:39909/",
+   "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "Accept-Encoding": "gzip, deflate, br, zstd",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "/sw.js": {
+   "Host": "127.0.0.1:39909",
+   "Connection": "keep-alive",
+   "Cache-Control": "max-age=0",
+   "Accept": "*/*",
+   "Service-Worker": "script",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "same-origin",
+   "Sec-Fetch-Dest": "serviceworker",
+   "Referer": "http://127.0.0.1:39909/",
+   "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "Accept-Encoding": "gzip, deflate, br, zstd",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "/echo": {
+   "Host": "127.0.0.1:39909",
+   "Connection": "keep-alive",
+   "sec-ch-ua-full-version-list": "\"Chromium\";v=\"141.0.7390.54\", \"Not?A_Brand\";v=\"8.0.0.0\"",
+   "sec-ch-ua-platform": "\"Linux\"",
+   "viewport-width": "780",
+   "device-memory": "8",
+   "sec-ch-ua": "\"Chromium\";v=\"141\", \"Not?A_Brand\";v=\"8\"",
+   "sec-ch-dpr": "1",
+   "sec-ch-ua-model": "\"\"",
+   "sec-ch-ua-mobile": "?0",
+   "sec-ch-ua-form-factors": "\"Desktop\"",
+   "sec-ch-ua-bitness": "\"64\"",
+   "sec-ch-ua-wow64": "?0",
+   "sec-ch-ua-arch": "\"x86\"",
+   "sec-ch-viewport-width": "780",
+   "Accept-Language": "en-US,en;q=0.9",
+   "sec-ch-device-memory": "8",
+   "dpr": "1",
+   "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+   "sec-ch-ua-platform-version": "\"\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://127.0.0.1:39909/",
+   "Accept-Encoding": "gzip, deflate, br, zstd"
+  }
+ },
+ "platformCalls": {},
+ "browserVersion": {
+  "protocolVersion": "1.3",
+  "product": "Chrome/141.0.7390.54",
+  "revision": "@b95610d5c4a562d9cd834bc0a098d3316e2f533f",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+  "jsVersion": "14.1.146.11"
+ },
+ "launch": {
+  "mode": "headless",
+  "maximize": false,
+  "windowManager": null,
+  "env": {},
+  "asciiConfig": false,
+  "configSwitchAscii": true,
+  "args": [
+   "--user-data-dir=/tmp/hardware-probe-8j00o85y/profile",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--password-store=basic",
+   "--remote-debugging-pipe",
+   "--headless=new",
+   "about:blank"
+  ]
+ }
+}

@@ -1,0 +1,260 @@
+name: clients-release
+
+# Publishes the clients and the device catalog to PyPI and npm by trusted publishing (public
+# open-source spec 2.6, D7). No job holds a registry token: each publish job asks GitHub for an
+# OIDC token (id-token: write), and the registry trusts this workflow file and the environment
+# named below. A build job never holds id-token. Only a manual run starts it, so a fork never
+# publishes. The registry setup on PyPI and npm waits for the user (spec Q1).
+# Run it on the release tag of the package, the same tag that the build script in tools/ needs:
+# antidetect-lw-python-v<version>, antidetect-lw-node-v<version> or device-catalog-v<version>.
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: The package to publish.
+        type: choice
+        options:
+          - python-client
+          - node-client
+          - device-catalog-python
+          - device-catalog-node
+        default: python-client
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clients-release-${{ inputs.package }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      kind: ${{ steps.plan.outputs.kind }}
+      dir: ${{ steps.plan.outputs.dir }}
+      name: ${{ steps.plan.outputs.name }}
+      tag_prefix: ${{ steps.plan.outputs.tag_prefix }}
+    env:
+      PACKAGE: ${{ inputs.package }}
+    steps:
+      # The registry name of each package is decision D7. A manifest with another name stops the run.
+      - name: Plan
+        id: plan
+        run: |
+          case "$PACKAGE" in
+            python-client) kind=python; dir=packages/antidetect-client-python; name=antidetect-lw; tag_prefix=antidetect-lw-python-v ;;
+            device-catalog-python) kind=python; dir=packages/device-catalog; name=antidetect-lw-device-catalog; tag_prefix=device-catalog-v ;;
+            node-client) kind=node; dir=packages/antidetect-client-node; name=@launchwrighthq/antidetect-lw; tag_prefix=antidetect-lw-node-v ;;
+            device-catalog-node) kind=node; dir=packages/device-catalog; name=@launchwrighthq/antidetect-lw-device-catalog; tag_prefix=device-catalog-v; pack=scripts/npm-pack.sh ;;
+            *) echo "::error::unknown package $PACKAGE"; exit 1 ;;
+          esac
+          {
+            echo "pack=${pack:-}"
+            echo "kind=$kind"
+            echo "dir=$dir"
+            echo "name=$name"
+            echo "tag_prefix=$tag_prefix"
+          } >> "$GITHUB_OUTPUT"
+
+  python-build:
+    needs: plan
+    if: ${{ needs.plan.outputs.kind == 'python' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      DIR: ${{ needs.plan.outputs.dir }}
+      NAME: ${{ needs.plan.outputs.name }}
+      TAG_PREFIX: ${{ needs.plan.outputs.tag_prefix }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Check the name and the version
+        run: |
+          read -r got version < <(python3 -I -c 'import sys, tomllib; p = tomllib.load(open(sys.argv[1], "rb"))["project"]; print(p["name"], p["version"])' "$DIR/pyproject.toml")
+          if [ "$got" != "$NAME" ]; then
+            echo "::error::$DIR/pyproject.toml names $got; PyPI wants $NAME (spec D7)"
+            exit 1
+          fi
+          if [ "$GITHUB_REF" != "refs/tags/$TAG_PREFIX$version" ]; then
+            echo "::error::run the workflow on the tag $TAG_PREFIX$version, not on $GITHUB_REF"
+            exit 1
+          fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/$NAME/$version/json")
+          if [ "$code" = 200 ]; then
+            echo "::error::$NAME $version is already on PyPI; raise the version"
+            exit 1
+          fi
+          echo "publishing $NAME $version" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Build
+        run: |
+          cd "$DIR"
+          uv build --out-dir "$GITHUB_WORKSPACE/dist-python"
+          ls -la "$GITHUB_WORKSPACE/dist-python"
+
+      - name: Upload the distributions
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-dist
+          path: dist-python/*
+          if-no-files-found: error
+          retention-days: 3
+
+  python-publish:
+    needs: [plan, python-build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+      statuses: read
+    steps:
+      - name: Check the publish-audit status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          gh api -H "Accept: application/vnd.github.raw+json" "repos/$REPO/contents/tools/check-publish-audit.sh?ref=$SHA" \
+            > "$RUNNER_TEMP/check-publish-audit.sh"
+          bash "$RUNNER_TEMP/check-publish-audit.sh" "$REPO" "$SHA"
+
+      - name: Download the distributions
+        uses: actions/download-artifact@v4
+        with:
+          name: python-dist
+          path: dist-python
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist-python
+
+  node-build:
+    needs: plan
+    if: ${{ needs.plan.outputs.kind == 'node' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      DIR: ${{ needs.plan.outputs.dir }}
+      NAME: ${{ needs.plan.outputs.name }}
+      TAG_PREFIX: ${{ needs.plan.outputs.tag_prefix }}
+      PACK: ${{ needs.plan.outputs.pack }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install workspace dependencies
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+
+      # A package with a pack script publishes the manifest that the script writes, not the
+      # workspace manifest (the device catalog keeps its workspace name, spec D7).
+      - name: Check the name and the version
+        run: |
+          manifest="$DIR/package.json"
+          if [ -n "$PACK" ]; then
+            bash "$DIR/$PACK" > /dev/null
+            manifest="$DIR/dist/npm/stage/package.json"
+          fi
+          got=$(jq -r .name "$manifest")
+          version=$(jq -r .version "$manifest")
+          private=$(jq -r '.private // false' "$manifest")
+          if [ "$got" != "$NAME" ]; then
+            echo "::error::$DIR/package.json names $got; npm wants $NAME (spec D7)"
+            exit 1
+          fi
+          if [ "$GITHUB_REF" != "refs/tags/$TAG_PREFIX$version" ]; then
+            echo "::error::run the workflow on the tag $TAG_PREFIX$version, not on $GITHUB_REF"
+            exit 1
+          fi
+          if [ "$private" = "true" ]; then
+            echo "::error::$DIR/package.json sets private true, which npm refuses to publish"
+            exit 1
+          fi
+          if npm view "$NAME@$version" version >/dev/null 2>&1; then
+            echo "::error::$NAME $version is already on npm; raise the version"
+            exit 1
+          fi
+          echo "publishing $NAME $version" >> "$GITHUB_STEP_SUMMARY"
+
+      # pnpm pack turns each workspace: range into a real version, which npm publish cannot do.
+      - name: Build and pack
+        run: |
+          mkdir -p dist-node
+          cd "$DIR"
+          if [ -n "$PACK" ]; then
+            cp "$(bash "$PACK" | tail -n 1)" "$GITHUB_WORKSPACE/dist-node/"
+          else
+            if [ "$(jq -r '.scripts.build // empty' package.json)" != "" ]; then pnpm run build; fi
+            pnpm pack --pack-destination "$GITHUB_WORKSPACE/dist-node"
+          fi
+          ls -la "$GITHUB_WORKSPACE/dist-node"
+
+      - name: Upload the tarball
+        uses: actions/upload-artifact@v4
+        with:
+          name: node-dist
+          path: dist-node/*.tgz
+          if-no-files-found: error
+          retention-days: 3
+
+  node-publish:
+    needs: [plan, node-build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+      statuses: read
+    steps:
+      - name: Check the publish-audit status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          gh api -H "Accept: application/vnd.github.raw+json" "repos/$REPO/contents/tools/check-publish-audit.sh?ref=$SHA" \
+            > "$RUNNER_TEMP/check-publish-audit.sh"
+          bash "$RUNNER_TEMP/check-publish-audit.sh" "$REPO" "$SHA"
+
+      - name: Download the tarball
+        uses: actions/download-artifact@v4
+        with:
+          name: node-dist
+          path: dist-node
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: https://registry.npmjs.org
+
+      # npm trusted publishing needs npm 11.5.1 or later; Node 22 ships npm 10.
+      - name: npm with trusted publishing
+        run: npm install -g npm@11
+
+      - name: Publish to npm
+        run: |
+          for tarball in dist-node/*.tgz; do
+            npm publish "$tarball" --access public --provenance
+          done

@@ -1,0 +1,65 @@
+Patch 0006: Canvas 2D surface
+Group: canvas (spec section 2.2)
+
+Target files (the Chromium surfaces this group owns):
+  third_party/blink/renderer/core/html/canvas/html_canvas_element.cc
+  third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.cc
+  third_party/blink/renderer/core/html/canvas/canvas_async_blob_creator.cc
+
+Mechanism: toDataURL, getImageData and toBlob add deterministic per-profile noise keyed by noiseSeeds.canvas, so the readback hash is stable per profile and unique across profiles.
+Config fields: noiseSeeds.canvas
+
+This patch lands the override unit as new files under
+components/antidetect/. The one call-site edit into each target file
+above is marked IMPLEMENT in the .cc, and applied during the rebase
+onto the pinned tag, where the real surrounding lines exist.
+diff --git a/components/antidetect/surfaces/canvas_surface.h b/components/antidetect/surfaces/canvas_surface.h
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/canvas_surface.h
+@@ -0,0 +1,17 @@
++// Canvas 2D surface override (spec 2.2). It reads the device profile and returns the
++// faked value. The matching .cc wires it into the Chromium binding.
++
++#ifndef COMPONENTS_ANTIDETECT_SURFACES_CANVAS_SURFACE_H_
++#define COMPONENTS_ANTIDETECT_SURFACES_CANVAS_SURFACE_H_
++
++#include <string>
++#include <vector>
++
++namespace antidetect {
++
++// Applies deterministic noise to one RGBA readback buffer.
++void CanvasReadbackNoise(unsigned char* pixels, int length);
++
++}  // namespace antidetect
++
++#endif  // COMPONENTS_ANTIDETECT_SURFACES_CANVAS_SURFACE_H_
+diff --git a/components/antidetect/surfaces/canvas_surface.cc b/components/antidetect/surfaces/canvas_surface.cc
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/canvas_surface.cc
+@@ -0,0 +1,23 @@
++// canvas_surface surface override (spec 2.2). The 2D readback adds seeded noise before the bytes leave the renderer.
++
++#include "components/antidetect/surfaces/canvas_surface.h"
++
++#include "components/antidetect/device_profile.h"
++
++namespace antidetect {
++
++void CanvasReadbackNoise(unsigned char* pixels, int length) {
++  const std::string seed = DeviceProfile::Get().GetString("noiseSeeds.canvas", "");
++  // IMPLEMENT: perturb the low bit of a seeded subset of pixels.
++  (void)pixels;
++  (void)length;
++  (void)seed;
++}
++
++// IMPLEMENT:
++// call CanvasReadbackNoise on the pixel buffer in
++// HTMLCanvasElement::toDataURL, BaseRenderingContext2D::getImageData and
++// the toBlob encode path (canvas_async_blob_creator.cc), seeded by
++// noiseSeeds.canvas.
++
++}  // namespace antidetect

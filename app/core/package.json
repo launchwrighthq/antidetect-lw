@@ -1,0 +1,43 @@
+{
+  "name": "@antidetect/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "start": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
+    "@antidetect/contracts": "workspace:*",
+    "@antidetect/device-catalog": "workspace:*",
+    "@antidetect/engine-host": "workspace:*",
+    "@antidetect/fake-engine": "workspace:*",
+    "@antidetect/mcp": "workspace:*",
+    "@antidetect/profiles": "workspace:*",
+    "@antidetect/proxy": "workspace:*",
+    "@fastify/multipart": "10.1.8",
+    "@fastify/websocket": "11.3.7",
+    "better-sqlite3": "13.0.3",
+    "fastify": "5.12.8",
+    "openai": "7.71.0",
+    "pngjs": "7.0.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@types/better-sqlite3": "9.6.0",
+    "@types/node": "26.6.6",
+    "@types/pngjs": "6.0.5",
+    "@types/ws": "8.18.1",
+    "playwright-core": "1.65.1",
+    "puppeteer-core": "25.16.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0",
+    "ws": "8.22.1"
+  }
+}

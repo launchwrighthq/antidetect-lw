@@ -1,0 +1,109 @@
+{
+  "country": "GR",
+  "language": "el",
+  "searchEngine": "https://www.google.gr/",
+  "searchTerms": [
+    "καιρός αύριο αθήνα",
+    "βαθμολογία super league",
+    "συνταγή μουσακάς",
+    "δρομολόγια τρένων",
+    "αργίες",
+    "τι να κάνω το σαββατοκύριακο",
+    "αποτελέσματα ποδοσφαίρου",
+    "πρόγραμμα τηλεόρασης σήμερα",
+    "συνταγή σπανακόπιτα",
+    "τιμή βενζίνης",
+    "νησιά για διακοπές"
+  ],
+  "sites": [
+    {
+      "url": "https://www.kathimerini.gr/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.protothema.gr/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.in.gr/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.naftemporiki.gr/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.ertnews.gr/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.meteo.gr/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://el.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.gov.gr/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.public.gr/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.kotsovolos.gr/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.sport24.gr/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.gazzetta.gr/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.contra.gr/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.argiro.gr/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.hellenictrain.gr/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.visitgreece.gr/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.athinorama.gr/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.techblog.gr/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.insomnia.gr/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.ertflix.gr/",
+      "theme": "video"
+    },
+    {
+      "url": "https://www.efsyn.gr/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.sintagespareas.gr/",
+      "theme": "food"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

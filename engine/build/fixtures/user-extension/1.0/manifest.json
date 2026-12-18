@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "user-extensions probe",
+  "version": "1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0gGr+9a9tFfwWkhIYE/Nf4d/hDuoJWSzCQ3VqlPR8iEDfmGzzN7UF/aOtWhR0DUvFGazRa9QFXXT2mbetniA8qx2eZmAr/NHFp63fl7rfb3IQwuSK2JXjs4Ga2A9kfAATeViro/JiEJ/EcIRYrpruOX2PsOHOrTZVYO96/XVXCsOPSFWn/rFvRGCR/Ffc+XuFK1XoJ6Ci8W5iR1M9Bom5x5EhLLsomizVjTZCTVsfZTQL+T8ty7Y+8pkeg+9wUG41G/dRWkiCEnOGmyoubJPJLB8+uKqXyEsPELPv132CeR7LQOQoFMch2tjWZbEbdY8UAySI5K2EPZq7bESM4AMWQIDAQAB",
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle" }]
+}

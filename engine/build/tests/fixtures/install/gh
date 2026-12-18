@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# A fake gh for test_engine_install.py. It serves release assets from
+# $FAKE_GH_ASSETS/<tag>/ and lists the tags of $FAKE_GH_ASSETS, and logs each
+# call to $FAKE_GH_ASSETS/calls.log.
+set -euo pipefail
+echo "$*" >> "$FAKE_GH_ASSETS/calls.log"
+if [ "$1 $2" = "release list" ]; then
+  for dir in "$FAKE_GH_ASSETS"/*/; do
+    basename "$dir"
+  done
+  exit 0
+fi
+if [ "$1 $2" != "release download" ]; then
+  echo "fake gh: unsupported command: $*" >&2
+  exit 2
+fi
+tag="$3"
+shift 3
+dest="."
+patterns=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -R) shift 2 ;;
+    -D) dest="$2"; shift 2 ;;
+    -p) patterns+=("$2"); shift 2 ;;
+    *) echo "fake gh: unknown flag $1" >&2; exit 2 ;;
+  esac
+done
+if [ ! -d "$FAKE_GH_ASSETS/$tag" ]; then
+  echo "release not found" >&2
+  exit 1
+fi
+for pattern in "${patterns[@]}"; do
+  cp "$FAKE_GH_ASSETS/$tag/$pattern" "$dest/"
+done

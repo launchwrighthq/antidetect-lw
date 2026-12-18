@@ -1,0 +1,231 @@
+{
+  "osKey": "windows-11",
+  "label": "Windows 11",
+  "voices": [
+    {
+      "default": true,
+      "lang": "en-US",
+      "localService": true,
+      "name": "Microsoft David - English (United States)",
+      "voiceURI": "Microsoft David - English (United States)"
+    },
+    {
+      "default": false,
+      "lang": "en-US",
+      "localService": true,
+      "name": "Microsoft Mark - English (United States)",
+      "voiceURI": "Microsoft Mark - English (United States)"
+    },
+    {
+      "default": false,
+      "lang": "en-US",
+      "localService": true,
+      "name": "Microsoft Zira - English (United States)",
+      "voiceURI": "Microsoft Zira - English (United States)"
+    },
+    {
+      "name": "Google Deutsch",
+      "lang": "de-DE",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google Deutsch"
+    },
+    {
+      "name": "Google US English",
+      "lang": "en-US",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google US English"
+    },
+    {
+      "name": "Google UK English Female",
+      "lang": "en-GB",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google UK English Female"
+    },
+    {
+      "name": "Google UK English Male",
+      "lang": "en-GB",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google UK English Male"
+    },
+    {
+      "name": "Google español",
+      "lang": "es-ES",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google español"
+    },
+    {
+      "name": "Google español de Estados Unidos",
+      "lang": "es-US",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google español de Estados Unidos"
+    },
+    {
+      "name": "Google français",
+      "lang": "fr-FR",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google français"
+    },
+    {
+      "name": "Google हिन्दी",
+      "lang": "hi-IN",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google हिन्दी"
+    },
+    {
+      "name": "Google Bahasa Indonesia",
+      "lang": "id-ID",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google Bahasa Indonesia"
+    },
+    {
+      "name": "Google italiano",
+      "lang": "it-IT",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google italiano"
+    },
+    {
+      "name": "Google 日本語",
+      "lang": "ja-JP",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google 日本語"
+    },
+    {
+      "name": "Google 한국의",
+      "lang": "ko-KR",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google 한국의"
+    },
+    {
+      "name": "Google Nederlands",
+      "lang": "nl-NL",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google Nederlands"
+    },
+    {
+      "name": "Google polski",
+      "lang": "pl-PL",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google polski"
+    },
+    {
+      "name": "Google português do Brasil",
+      "lang": "pt-BR",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google português do Brasil"
+    },
+    {
+      "name": "Google русский",
+      "lang": "ru-RU",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google русский"
+    },
+    {
+      "name": "Google 普通话（中国大陆）",
+      "lang": "zh-CN",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google 普通话（中国大陆）"
+    },
+    {
+      "name": "Google 粤語（香港）",
+      "lang": "zh-HK",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google 粤語（香港）"
+    },
+    {
+      "name": "Google 國語（臺灣）",
+      "lang": "zh-TW",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google 國語（臺灣）"
+    }
+  ],
+  "firstCallVoiceCount": 0,
+  "voiceTiming": {
+    "charsPerSecond": 14.12
+  },
+  "speakEvents": [
+    "start",
+    "boundary",
+    "end"
+  ],
+  "emojiFamily": "Segoe UI Emoji",
+  "genericFonts": {
+    "sansSerif": "Arial",
+    "serif": "Times New Roman",
+    "monospace": "Consolas",
+    "systemUi": "Segoe UI",
+    "cursive": "Comic Sans MS",
+    "fantasy": "Impact"
+  },
+  "check": {
+    "emojiShapeHash": "706d8bf6",
+    "fontWidths": "research/browserstack/windows-11.json"
+  },
+  "sources": {
+    "voices": {
+      "source": "browserstack-automate Windows 11",
+      "host": "BrowserStack Automate, Windows 11 (19.0.0), virtual SwiftShader GPU",
+      "chromeVersion": "141.0.7390.55",
+      "date": "2026-11-20",
+      "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+      "file": "research/browserstack/windows-11.json",
+      "inferred": true,
+      "note": "The platform voices are the measured list. The 19 Google voices of research/macos-desktop-m4/voices-timing.json follow them, as in the runs of macos-desktop-m4 and windows-laptop-rtx4090. ChromeDriver passes --test-type=webdriver, and Chromium 141.0.7390.54 chrome/browser/extensions/component_loader.cc then skips the Google Network Speech extension, so BrowserStack lists no Google voice. The Chrome for Testing 141 runs of research/chrome141/ list none either: AddNetworkSpeechSynthesisExtension needs GOOGLE_CHROME_BRANDING, which build/config/chrome_build.gni does not allow with is_chrome_for_testing. A Google Chrome that a user starts loads the extension. chrome/browser/resources/network_speech_synthesis/manifest.json in Chromium 141.0.7390.54 lists the same 19 voices in the same order, and TtsControllerImpl::GetVoices lists the platform voices first. Decision for a stock Windows 10 or 11 with Chrome 141: the 3 SAPI voices David, Mark and Zira of this run, then the 19 Google voices, 22 in all. The earlier list of windows-laptop-rtx4090 (Chrome 157) had the same voices plus Microsoft Irina and Pavel, which come from its Russian language pack."
+    },
+    "firstCallVoiceCount": {
+      "source": "browserstack-automate Windows 11",
+      "host": "BrowserStack Automate, Windows 11 (19.0.0), virtual SwiftShader GPU",
+      "chromeVersion": "141.0.7390.55",
+      "date": "2026-11-20",
+      "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+      "file": "research/browserstack/windows-11.json",
+      "inferred": false
+    },
+    "voiceTiming": {
+      "source": "browserstack-automate Windows 11",
+      "host": "BrowserStack Automate, Windows 11 (19.0.0), virtual SwiftShader GPU",
+      "chromeVersion": "141.0.7390.55",
+      "date": "2026-11-20",
+      "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+      "file": "research/browserstack/windows-11.json",
+      "inferred": false,
+      "note": "Default voice Microsoft David - English (United States), the 83-character test sentence, start to end. Chrome 141.0.7390.55."
+    },
+    "emojiFamily": {
+      "source": "browserstack-automate Windows 11",
+      "host": "BrowserStack Automate, Windows 11 (19.0.0), virtual SwiftShader GPU",
+      "chromeVersion": "141.0.7390.55",
+      "date": "2026-11-20",
+      "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+      "file": "research/browserstack/windows-11.json",
+      "inferred": false
+    },
+    "genericFonts": {
+      "source": "browserstack-automate Windows 11",
+      "host": "BrowserStack Automate, Windows 11 (19.0.0), virtual SwiftShader GPU",
+      "chromeVersion": "141.0.7390.55",
+      "date": "2026-11-20",
+      "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+      "file": "research/browserstack/windows-11.json",
+      "inferred": false
+    }
+  }
+}

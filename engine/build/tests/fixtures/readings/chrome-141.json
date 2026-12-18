@@ -1,0 +1,90 @@
+{
+  "major": 141,
+  "fullVersion": "141.0.7390.54",
+  "brands": [
+    {
+      "brand": "Google Chrome",
+      "version": "141"
+    },
+    {
+      "brand": "Not?A_Brand",
+      "version": "8"
+    },
+    {
+      "brand": "Chromium",
+      "version": "141"
+    }
+  ],
+  "fullVersionList": [
+    {
+      "brand": "Google Chrome",
+      "version": "141.0.7390.54"
+    },
+    {
+      "brand": "Not?A_Brand",
+      "version": "8.0.0.0"
+    },
+    {
+      "brand": "Chromium",
+      "version": "141.0.7390.54"
+    }
+  ],
+  "userAgent": {
+    "Windows": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    "macOS": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    "Linux": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    "Android": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36"
+  },
+  "plugins": {
+    "desktop": [
+      {
+        "name": "PDF Viewer",
+        "description": "Portable Document Format",
+        "filename": "internal-pdf-viewer"
+      },
+      {
+        "name": "Chrome PDF Viewer",
+        "description": "Portable Document Format",
+        "filename": "internal-pdf-viewer"
+      },
+      {
+        "name": "Chromium PDF Viewer",
+        "description": "Portable Document Format",
+        "filename": "internal-pdf-viewer"
+      },
+      {
+        "name": "Microsoft Edge PDF Viewer",
+        "description": "Portable Document Format",
+        "filename": "internal-pdf-viewer"
+      },
+      {
+        "name": "WebKit built-in PDF",
+        "description": "Portable Document Format",
+        "filename": "internal-pdf-viewer"
+      }
+    ],
+    "mobile": []
+  },
+  "mimeTypes": {
+    "desktop": [
+      {
+        "type": "application/pdf",
+        "description": "Portable Document Format",
+        "suffixes": "pdf"
+      },
+      {
+        "type": "text/pdf",
+        "description": "Portable Document Format",
+        "suffixes": "pdf"
+      }
+    ],
+    "mobile": []
+  },
+  "impersonate": {
+    "Windows": null,
+    "macOS": null,
+    "Linux": null,
+    "Android": null
+  },
+  "source": "Values copied from the 55 catalog files of app/core/devices/ on 2026-11-20, which all claim Chrome 141.0.7390.54. Measured: BrowserStack Automate ran Chrome 141.0 once on each of Windows 10, Windows 11 and macOS 12.5.1, 13.4.1, 14.3 and 15.4 (6 sessions) and read the brands, the GREASE entry Not?A_Brand 8 and the 5 desktop PDF plugins. The Linux values come from a local Chrome probe on Ubuntu 24.04. Mobile plugins and mimeTypes are empty, as every BrowserStack phone reported. curl_cffi 0.17.0 has no Chrome 141 target, so impersonate is null for every platform."
+}

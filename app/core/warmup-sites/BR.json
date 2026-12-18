@@ -1,0 +1,109 @@
+{
+  "country": "BR",
+  "language": "pt",
+  "searchEngine": "https://www.google.com.br/",
+  "searchTerms": [
+    "previsão do tempo amanhã são paulo",
+    "tabela brasileirão",
+    "receita de feijoada",
+    "cotação do dólar hoje",
+    "feriados",
+    "o que fazer no fim de semana",
+    "resultados futebol hoje",
+    "programação tv hoje",
+    "receita de bolo de cenoura",
+    "preço gasolina",
+    "praias no nordeste"
+  ],
+  "sites": [
+    {
+      "url": "https://g1.globo.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.folha.uol.com.br/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.estadao.com.br/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.uol.com.br/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.cnnbrasil.com.br/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.climatempo.com.br/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://portal.inmet.gov.br/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://pt.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.americanas.com.br/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.casasbahia.com.br/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.mercadolivre.com.br/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://ge.globo.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.lance.com.br/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.tudogostoso.com.br/",
+      "theme": "food"
+    },
+    {
+      "url": "https://receitas.globo.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://panelinha.com.br/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.tecmundo.com.br/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.omelete.com.br/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.adorocinema.com/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.viajenaviagem.com/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.metropoles.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.melhoresdestinos.com.br/",
+      "theme": "travel"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

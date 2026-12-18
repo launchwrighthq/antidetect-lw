@@ -1,0 +1,109 @@
+{
+  "country": "MX",
+  "language": "es",
+  "searchEngine": "https://www.google.com.mx/",
+  "searchTerms": [
+    "clima mañana cdmx",
+    "tabla liga mx",
+    "receta pozole",
+    "tipo de cambio dólar",
+    "días festivos",
+    "qué hacer en el fin de semana",
+    "resultados fútbol",
+    "cartelera de cine",
+    "receta enchiladas verdes",
+    "precio gasolina hoy",
+    "lugares para visitar en oaxaca"
+  ],
+  "sites": [
+    {
+      "url": "https://www.eluniversal.com.mx/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.milenio.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.excelsior.com.mx/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.proceso.com.mx/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.elfinanciero.com.mx/",
+      "theme": "news"
+    },
+    {
+      "url": "https://smn.conagua.gob.mx/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.meteored.mx/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://es.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.gob.mx/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.liverpool.com.mx/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.walmart.com.mx/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.mercadolibre.com.mx/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.record.com.mx/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.mediotiempo.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.kiwilimon.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.xataka.com.mx/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.informador.mx/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.eleconomista.com.mx/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.mexicodesconocido.com.mx/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.cinemex.com/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.recetasnestle.com.mx/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.accuweather.com/es/mx/mexico-city/242560/weather-forecast/242560",
+      "theme": "weather"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

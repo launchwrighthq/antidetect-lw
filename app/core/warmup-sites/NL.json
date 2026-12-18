@@ -1,0 +1,113 @@
+{
+  "country": "NL",
+  "language": "nl",
+  "searchEngine": "https://www.google.nl/",
+  "searchTerms": [
+    "weer morgen amsterdam",
+    "eredivisie stand",
+    "stamppot recept",
+    "ns reisplanner",
+    "feestdagen",
+    "wat te doen dit weekend",
+    "appeltaart recept",
+    "voetbaluitslagen",
+    "tv gids vanavond",
+    "benzineprijs vandaag",
+    "fietsroutes in de buurt"
+  ],
+  "sites": [
+    {
+      "url": "https://nos.nl/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.nu.nl/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.volkskrant.nl/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.ad.nl/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.nrc.nl/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.knmi.nl/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.buienradar.nl/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.weeronline.nl/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://nl.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.rijksoverheid.nl/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.coolblue.nl/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.hema.nl/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.24kitchen.nl/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.ns.nl/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.anwb.nl/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.vi.nl/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://nos.nl/sport",
+      "theme": "sport"
+    },
+    {
+      "url": "https://tweakers.net/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.filmvandaag.nl/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.rtl.nl/nieuws",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.leukerecepten.nl/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.blokker.nl/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.holland.com/",
+      "theme": "travel"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

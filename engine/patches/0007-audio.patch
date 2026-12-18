@@ -1,0 +1,64 @@
+Patch 0007: WebAudio surface
+Group: audio (spec section 2.2)
+
+Target files (the Chromium surfaces this group owns):
+  third_party/blink/renderer/modules/webaudio/offline_audio_context.cc
+  third_party/blink/renderer/modules/webaudio/realtime_analyser.cc
+
+Mechanism: The OfflineAudioContext rendered buffer and the AnalyserNode float reads take deterministic per-profile noise keyed by noiseSeeds.audio.
+Config fields: noiseSeeds.audio
+
+This patch lands the override unit as new files under
+components/antidetect/. The one call-site edit into each target file
+above is marked IMPLEMENT in the .cc, and applied during the rebase
+onto the pinned tag, where the real surrounding lines exist.
+diff --git a/components/antidetect/surfaces/audio_surface.h b/components/antidetect/surfaces/audio_surface.h
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/audio_surface.h
+@@ -0,0 +1,17 @@
++// WebAudio surface override (spec 2.2). It reads the device profile and returns the
++// faked value. The matching .cc wires it into the Chromium binding.
++
++#ifndef COMPONENTS_ANTIDETECT_SURFACES_AUDIO_SURFACE_H_
++#define COMPONENTS_ANTIDETECT_SURFACES_AUDIO_SURFACE_H_
++
++#include <string>
++#include <vector>
++
++namespace antidetect {
++
++// Applies deterministic noise to one float sample span.
++void AudioReadbackNoise(float* samples, int length);
++
++}  // namespace antidetect
++
++#endif  // COMPONENTS_ANTIDETECT_SURFACES_AUDIO_SURFACE_H_
+diff --git a/components/antidetect/surfaces/audio_surface.cc b/components/antidetect/surfaces/audio_surface.cc
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/audio_surface.cc
+@@ -0,0 +1,23 @@
++// audio_surface surface override (spec 2.2). The audio readback adds seeded noise before the samples leave the renderer.
++
++#include "components/antidetect/surfaces/audio_surface.h"
++
++#include "components/antidetect/device_profile.h"
++
++namespace antidetect {
++
++void AudioReadbackNoise(float* samples, int length) {
++  const std::string seed = DeviceProfile::Get().GetString("noiseSeeds.audio", "");
++  // IMPLEMENT: scale each finite non-zero sample by a seeded factor within 1e-4 of one.
++  (void)samples;
++  (void)length;
++  (void)seed;
++}
++
++// IMPLEMENT:
++// call AudioReadbackNoise on the rendered buffer in
++// OfflineAudioContext::HandleRenderCompletion and on the frequency and
++// time-domain data in RealtimeAnalyser::GetFloatFrequencyData and
++// GetFloatTimeDomainData, seeded by noiseSeeds.audio.
++
++}  // namespace antidetect

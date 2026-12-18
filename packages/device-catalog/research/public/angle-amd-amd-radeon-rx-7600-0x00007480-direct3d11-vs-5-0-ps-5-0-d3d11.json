@@ -1,0 +1,73 @@
+{
+ "gpuKey": "angle-amd-amd-radeon-rx-7600-0x00007480-direct3d11-vs-5-0-ps-5-0-d3d11",
+ "unmaskedRenderer": "ANGLE (AMD, AMD Radeon RX 7600 (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "devices": [
+  "custom-desktop-7600-rx7600-win11"
+ ],
+ "osKeys": [
+  "windows-11"
+ ],
+ "source": "public: Chromium 141.0.7390.54 source tree, read 2026-11-20; pci-ids.ucw.cz where named",
+ "chromeVersion": "141.0.7390.54 (source)",
+ "collectedAt": "2026-11-20",
+ "measured": {
+  "value": null,
+  "note": "No public source with measured per-GPU WebGL2 or WebGPU values was found. web3dsurvey.com publishes only aggregate shares per limit, feature and vendor, not per renderer"
+ },
+ "statusKey": {
+  "derived-from-source": "the value follows from the named Chromium code; it is not a measurement",
+  "inferred-from-gpu-family": "the Dawn table maps a device id range; the GPU family name, not its exact id, places it in the range",
+  "gap": "no measured or derivable value",
+  "not-applicable": "the surface has no value on this GPU and OS"
+ },
+ "backend": {
+  "webgl": "ANGLE D3D11 (feature level 11_0 or higher: vs_5_0 ps_5_0)",
+  "webgpu": "Dawn D3D12"
+ },
+ "webgpu": {
+  "adapterAvailable": {
+   "value": true,
+   "status": "derived-from-source",
+   "method": "gpu/config/webgpu_blocklist_impl.cc GetWebGPUAdapterBlocklistReason: no D3D12 x64 rule blocks this vendor"
+  },
+  "info": {
+   "value": {
+    "vendor": "amd",
+    "architecture": "rdna-3",
+    "device": "",
+    "description": ""
+   },
+   "status": "derived-from-source",
+   "method": "vendor id 0x1002 and device id 0x7480 from the renderer string; third_party/dawn/src/dawn/gpu_info.json (device id & mask -> architecture), generator js_enum_case in third_party/dawn/generator/dawn_gpu_info_generator.py; third_party/blink/renderer/modules/webgpu/gpu_adapter.cc CreateAdapterInfoForAdapter: without WebGPUDeveloperFeatures the info carries vendor, architecture, subgroupMinSize, subgroupMaxSize and isFallbackAdapter; device and description stay empty strings"
+  },
+  "limits": {
+   "value": null,
+   "status": "gap",
+   "method": "third_party/dawn/src/dawn/native/Limits.cpp ApplyLimitTiers; Chrome turns tiered limits on (gpu/command_buffer/service/webgpu_decoder_impl.cc tiered_adapter_limits_). The reported limits are the tier that the real backend limits reach, so they need a measured run on that GPU or backend"
+  },
+  "features": {
+   "value": null,
+   "status": "gap",
+   "method": "driver dependent; no public per-GPU list found"
+  },
+  "subgroupSizes": {
+   "value": null,
+   "status": "gap",
+   "method": "driver dependent; no public per-GPU list found"
+  }
+ },
+ "webgl2": {
+  "value": null,
+  "status": "gap",
+  "method": "third_party/angle/src/libANGLE/renderer/d3d/d3d11/renderer11_utils.cpp GenerateCaps takes most limits and extensions from the D3D feature level and the format support. InitializeFeatures adds vendor rules (MAX_VERTEX_UNIFORM_VECTORS 4095 on NVIDIA, 4096 on Intel), and MAX_SAMPLES comes from the driver (8 on the RTX 4090 Laptop, 16 on the Intel UHD). A Chrome 141 run on a GPU of the same vendor and architecture is the proxy (research/public/family-rule.md)"
+ },
+ "proxy": null,
+ "notes": [
+  "No Chrome 141 run measured an AMD GPU on Windows, so no proxy measurement exists.",
+  "ANGLE D3D11 InitializeFrontendFeatures turns on forceDepthAttachmentInitOnClear for AMD only; it changes no reported cap."
+ ],
+ "profile": {
+  "file": null,
+  "reason": "No AMD GPU was measured."
+ }
+}

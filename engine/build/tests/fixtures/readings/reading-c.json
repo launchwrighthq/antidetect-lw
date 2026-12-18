@@ -1,0 +1,64 @@
+{
+ "probeVersion": 2,
+ "fixture": "Reading C in the run.py result shape: the engine 152.0.7977.61 with no device config.",
+ "navigator": {
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+  "appVersion": "5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+  "platform": "Linux x86_64",
+  "uaPlatform": "Linux",
+  "uaMobile": false,
+  "uaBrands": [
+   "Chromium/152",
+   "Not?A_Brand/24",
+   "Google Chrome/152"
+  ]
+ },
+ "high": {
+  "architecture": "x86",
+  "bitness": "64",
+  "model": "",
+  "platformVersion": "6.8.0",
+  "fullVersionList": [
+   {
+    "brand": "Chromium",
+    "version": "152.0.7977.61"
+   },
+   {
+    "brand": "Not?A_Brand",
+    "version": "24.0.0.0"
+   },
+   {
+    "brand": "Google Chrome",
+    "version": "152.0.7977.61"
+   }
+  ],
+  "wow64": false,
+  "formFactors": [
+   "Desktop"
+  ]
+ },
+ "plugins": {
+  "plugins": [
+   "PDF Viewer",
+   "Chrome PDF Viewer",
+   "Chromium PDF Viewer",
+   "Microsoft Edge PDF Viewer",
+   "WebKit built-in PDF"
+  ],
+  "mimeTypes": [
+   "application/pdf",
+   "text/pdf"
+  ],
+  "pdfViewerEnabled": true
+ },
+ "headers": {
+  "/echo": {
+   "Host": "127.0.0.1:41000",
+   "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+   "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Google Chrome\";v=\"152\"",
+   "sec-ch-ua-mobile": "?0",
+   "sec-ch-ua-platform": "\"Linux\"",
+   "sec-ch-ua-full-version-list": "\"Chromium\";v=\"152.0.7977.61\", \"Not?A_Brand\";v=\"24.0.0.0\", \"Google Chrome\";v=\"152.0.7977.61\""
+  }
+ }
+}

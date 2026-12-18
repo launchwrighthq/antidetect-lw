@@ -1,0 +1,26 @@
+{
+ "source": "browserstack-automate real device Samsung Galaxy S22 Ultra Android 12.0",
+ "chromeVersion": "114.0.5735.130",
+ "date": "2026-12-16",
+ "method": "requestAnimationFrame deltas over 5 s per state on https://example.com/",
+ "result": {
+  "still": {
+   "frames": 126,
+   "medianMs": 41.68,
+   "medianHz": 24,
+   "meanHz": 25
+  },
+  "animated": {
+   "frames": 149,
+   "medianMs": 33.34,
+   "medianHz": 30,
+   "meanHz": 30
+  },
+  "afterSwipe": {
+   "frames": 150,
+   "medianMs": 33.34,
+   "medianHz": 30,
+   "meanHz": 30
+  }
+ }
+}

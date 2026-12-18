@@ -1,0 +1,300 @@
+{
+  "acer-nitro-5-an515-58-win10": {
+    "refreshRate": 144,
+    "basis": "spec",
+    "source": "https://www.acer.com/ph-en/laptops/nitro/nitro-5/pdp/NH.QFHSP.002 (AN515-58-50YE, i5-12500H, RTX 3050: 1920 x 1080, 144 Hz), read 2026-12-16",
+    "note": "acer.com did not answer on 2026-12-16, so the line comes from the search index copy of the page. Other AN515-58 units have a 165 Hz panel."
+  },
+  "asus-rog-strix-g16-g614jv-win11": {
+    "refreshRate": 165,
+    "basis": "spec",
+    "source": "https://rog.asus.com/my/laptops/rog-strix/rog-strix-g16-2023-series/spec/ (FHD+ 1920 x 1200, 165Hz), read 2026-12-16",
+    "note": "The device claims the 1920 x 1200 panel. The QHD+ panel of other G614 units runs at 240 Hz."
+  },
+  "asus-zenbook-14-oled-ux3402za-win11": {
+    "refreshRate": 90,
+    "basis": "spec",
+    "source": "https://www.asus.com/uk/laptops/for-home/zenbook/zenbook-14-oled-ux3402/ (2880 x 1800, 90Hz), read 2026-12-16"
+  },
+  "custom-desktop-12400f-rtx3060-win10": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "a desktop build names no monitor, so the catalog takes 60 (agent-display spec 2.5)"
+  },
+  "custom-desktop-13400-rtx4060-ubuntu2404": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "a desktop build names no monitor, so the catalog takes 60 (agent-display spec 2.5)"
+  },
+  "custom-desktop-5700x-rx6600-ubuntu2404": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "a desktop build names no monitor, so the catalog takes 60 (agent-display spec 2.5)"
+  },
+  "custom-desktop-7600-rx7600-win11": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "a desktop build names no monitor, so the catalog takes 60 (agent-display spec 2.5)"
+  },
+  "custom-desktop-7800x3d-rtx4070s-win11": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "a desktop build names no monitor, so the catalog takes 60 (agent-display spec 2.5)"
+  },
+  "dell-inspiron-15-3520-win11": {
+    "refreshRate": 120,
+    "basis": "spec",
+    "source": "https://www.notebookcheck.net/Dell-Inspiron-15-3520.729934.0.html (1920 x 1080, 120 Hz), read 2026-12-16",
+    "note": "From the notebookcheck page of the unit that the device file names. Dell also sells this model with a 60 Hz panel."
+  },
+  "dell-latitude-5440-win10": {
+    "refreshRate": 60,
+    "basis": "spec",
+    "source": "https://www.notebookcheck.net/Dell-Latitude-14-5440.820887.0.html (1920 x 1080, 60 Hz), read 2026-12-16"
+  },
+  "dell-xps-15-9530-win11": {
+    "refreshRate": 60,
+    "basis": "spec",
+    "source": "https://www.notebookcheck.net/Dell-XPS-15-9530-Intel-Arc-A370M.822260.0.html (1920 x 1200, 60 Hz), read 2026-12-16",
+    "note": "From the notebookcheck page of the unit that the device file names."
+  },
+  "google-pixel-10-android16": {
+    "refreshRate": 60,
+    "basis": "measured",
+    "source": "research/refresh-rate/google-pixel-10-android16.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 60 Hz, animated 60 Hz, afterSwipe 60 Hz), 2026-12-16"
+  },
+  "google-pixel-10-pro-android16": {
+    "refreshRate": 60,
+    "basis": "measured",
+    "source": "research/refresh-rate/google-pixel-10-pro-android16.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 60 Hz, animated 60 Hz, afterSwipe 60 Hz), 2026-12-16"
+  },
+  "google-pixel-10-pro-xl-android16": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "research/refresh-rate/google-pixel-10-pro-xl-android16.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 30 Hz, animated 30 Hz, afterSwipe 30 Hz), 2026-12-16",
+    "note": "The BrowserStack unit gave less than 60 Hz on an animated page. Its power settings are not known, so the run does not show the default rate of a retail phone, and the catalog takes 60."
+  },
+  "google-pixel-6-android12": {
+    "refreshRate": 60,
+    "basis": "measured",
+    "source": "research/refresh-rate/google-pixel-6-android12.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 60 Hz, animated 60 Hz, afterSwipe 60 Hz), 2026-12-16"
+  },
+  "google-pixel-7-android13": {
+    "refreshRate": 90,
+    "basis": "measured",
+    "source": "research/refresh-rate/google-pixel-7-android13.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 89 Hz, animated 90 Hz, afterSwipe 90 Hz), 2026-12-16"
+  },
+  "google-pixel-7-pro-android13": {
+    "refreshRate": 60,
+    "basis": "measured",
+    "source": "research/refresh-rate/google-pixel-7-pro-android13.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 60 Hz, animated 60 Hz, afterSwipe 60 Hz), 2026-12-16"
+  },
+  "google-pixel-8-android14": {
+    "refreshRate": 60,
+    "basis": "measured",
+    "source": "research/refresh-rate/google-pixel-8-android14.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 60 Hz, animated 60 Hz, afterSwipe 60 Hz), 2026-12-16"
+  },
+  "google-pixel-8-pro-android14": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "research/refresh-rate/google-pixel-8-pro-android14.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 30 Hz, animated 30 Hz, afterSwipe 30 Hz), 2026-12-16",
+    "note": "The BrowserStack unit gave less than 60 Hz on an animated page. Its power settings are not known, so the run does not show the default rate of a retail phone, and the catalog takes 60."
+  },
+  "google-pixel-9-android15": {
+    "refreshRate": 60,
+    "basis": "measured",
+    "source": "research/refresh-rate/google-pixel-9-android15.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 60 Hz, animated 60 Hz, afterSwipe 60 Hz), 2026-12-16"
+  },
+  "google-pixel-9-pro-android15": {
+    "refreshRate": 60,
+    "basis": "measured",
+    "source": "research/refresh-rate/google-pixel-9-pro-android15.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 60 Hz, animated 60 Hz, afterSwipe 60 Hz), 2026-12-16"
+  },
+  "google-pixel-9-pro-xl-android15": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "research/refresh-rate/google-pixel-9-pro-xl-android15.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 30 Hz, animated 30 Hz, afterSwipe 30 Hz), 2026-12-16",
+    "note": "The BrowserStack unit gave less than 60 Hz on an animated page. Its power settings are not known, so the run does not show the default rate of a retail phone, and the catalog takes 60."
+  },
+  "hp-elitebook-840-g9-win11": {
+    "refreshRate": 60,
+    "basis": "spec",
+    "source": "https://www.notebookcheck.net/HP-EliteBook-840-G9-laptop-review-The-Lenovo-ThinkPad-X1-Carbon-alternative.674583.0.html (1920 x 1200, 60 Hz, every panel option), read 2026-12-16"
+  },
+  "hp-omen-16-wf0-win11": {
+    "refreshRate": 165,
+    "basis": "spec",
+    "source": "https://www.notebookcheck.net/HP-Omen-16-2023-laptop-review-145-W-GeForce-RTX-4080-performance.728507.0.html (the 1920 x 1080 option: 165 Hz), read 2026-12-16",
+    "note": "The device claims the 1920 x 1080 panel. The 2560 x 1440 option runs at 240 Hz."
+  },
+  "hp-pavilion-15-eg0-win10": {
+    "refreshRate": 60,
+    "basis": "spec",
+    "source": "https://www.notebookcheck.net/HP-Pavilion-15-2021-Laptop-Review-11th-Gen-Intel-and-GeForce-MX450-Combo.545218.0.html (1920 x 1080, 60 Hz), read 2026-12-16"
+  },
+  "imac-24-m1-2021-macos14": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "https://support.apple.com/en-us/111895 names no refresh rate for the built-in display, which has no ProMotion, read 2026-12-16"
+  },
+  "imac-24-m3-2023-macos15": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "https://support.apple.com/en-us/117734 names no refresh rate for the built-in display, which has no ProMotion, read 2026-12-16"
+  },
+  "lenovo-ideapad-slim-5-14abr8-win11": {
+    "refreshRate": 60,
+    "basis": "spec",
+    "source": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_5_14ABR8/IdeaPad_Slim_5_14ABR8_Spec.pdf (every WUXGA and 2.2K panel: 60Hz), read 2026-12-16"
+  },
+  "lenovo-legion-5-16irx9-win11": {
+    "refreshRate": 165,
+    "basis": "spec",
+    "source": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_16IRX9/Legion_5_16IRX9_Spec.PDF (WQXGA 2560 x 1600, 350 nits, 165Hz), read 2026-12-16",
+    "note": "The 165 Hz panel is the common one. A 500 nit panel at 240 Hz is the other option."
+  },
+  "lenovo-thinkpad-t14-gen4-intel-win11": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T14_Gen_4_Intel/ThinkPad_T14_Gen_4_Intel_Spec.pdf names no refresh rate for the WUXGA panels, read 2026-12-16"
+  },
+  "lenovo-thinkpad-x1-carbon-gen11-ubuntu2404": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_X1_Carbon_Gen_11/ThinkPad_X1_Carbon_Gen_11_Spec.pdf names no refresh rate for the WUXGA panels, read 2026-12-16"
+  },
+  "mac-mini-m2-2023-macos15": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "a Mac mini has no built-in display, and the device names no monitor model, so the catalog takes 60 (agent-display spec 2.5)"
+  },
+  "macbook-air-15-m3-2024-macos14": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "https://support.apple.com/en-us/118552 names no refresh rate for the built-in display, which has no ProMotion, read 2026-12-16"
+  },
+  "macbook-air-m1-2020-macos12": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "https://support.apple.com/en-us/111883 names no refresh rate for the built-in display, which has no ProMotion, read 2026-12-16"
+  },
+  "macbook-air-m2-2022-macos13": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "https://support.apple.com/en-us/111867 names no refresh rate for the built-in display, which has no ProMotion, read 2026-12-16"
+  },
+  "macbook-pro-13-2020-intel-macos13": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "https://support.apple.com/en-us/111339 names no refresh rate for the built-in display, which has no ProMotion, read 2026-12-16"
+  },
+  "macbook-pro-14-m1-pro-2021-macos14": {
+    "refreshRate": 120,
+    "basis": "spec",
+    "source": "https://support.apple.com/en-us/111902 (ProMotion up to 120Hz), read 2026-12-16",
+    "note": "ProMotion, adaptive up to 120 Hz. Chrome on macOS runs requestAnimationFrame at the display rate; Low Power Mode caps the display at 60 Hz"
+  },
+  "macbook-pro-14-m2-pro-2023-macos15": {
+    "refreshRate": 120,
+    "basis": "spec",
+    "source": "https://support.apple.com/en-us/111340 (ProMotion up to 120Hz), read 2026-12-16",
+    "note": "ProMotion, adaptive up to 120 Hz. Chrome on macOS runs requestAnimationFrame at the display rate; Low Power Mode caps the display at 60 Hz"
+  },
+  "macbook-pro-14-m3-2023-macos15": {
+    "refreshRate": 120,
+    "basis": "spec",
+    "source": "https://support.apple.com/en-us/117735 (ProMotion up to 120Hz), read 2026-12-16",
+    "note": "ProMotion, adaptive up to 120 Hz. Chrome on macOS runs requestAnimationFrame at the display rate; Low Power Mode caps the display at 60 Hz"
+  },
+  "macbook-pro-14-m4-2024-macos15": {
+    "refreshRate": 120,
+    "basis": "spec",
+    "source": "https://support.apple.com/en-us/121552 (ProMotion up to 120Hz), read 2026-12-16",
+    "note": "ProMotion, adaptive up to 120 Hz. Chrome on macOS runs requestAnimationFrame at the display rate; Low Power Mode caps the display at 60 Hz"
+  },
+  "motorola-moto-g71-5g-android11": {
+    "refreshRate": 60,
+    "basis": "measured",
+    "source": "research/refresh-rate/motorola-moto-g71-5g-android11.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 60 Hz, animated 60 Hz, afterSwipe 60 Hz), 2026-12-16"
+  },
+  "oneplus-11r-android13": {
+    "refreshRate": 90,
+    "basis": "measured",
+    "source": "research/refresh-rate/oneplus-11r-android13.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 90 Hz, animated 90 Hz, afterSwipe 90 Hz), 2026-12-16"
+  },
+  "oneplus-12r-android14": {
+    "refreshRate": 60,
+    "basis": "measured",
+    "source": "research/refresh-rate/oneplus-12r-android14.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 60 Hz, animated 60 Hz, afterSwipe 60 Hz), 2026-12-16"
+  },
+  "oneplus-13r-android15": {
+    "refreshRate": 90,
+    "basis": "measured",
+    "source": "research/refresh-rate/oneplus-13r-android15.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 90 Hz, animated 90 Hz, afterSwipe 90 Hz), 2026-12-16"
+  },
+  "samsung-galaxy-m32-android11": {
+    "refreshRate": 60,
+    "basis": "measured",
+    "source": "research/refresh-rate/samsung-galaxy-m32-android11.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 60 Hz, animated 60 Hz, afterSwipe 30 Hz), 2026-12-16",
+    "note": "The states disagree. The catalog takes the animated page rate, 60 Hz."
+  },
+  "samsung-galaxy-s21-android12": {
+    "refreshRate": 60,
+    "basis": "measured",
+    "source": "research/refresh-rate/samsung-galaxy-s21-android12.json: Chrome 114.0.5735.130 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 60 Hz, animated 60 Hz, afterSwipe 60 Hz), 2026-12-16"
+  },
+  "samsung-galaxy-s22-android12": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "research/refresh-rate/samsung-galaxy-s22-android12.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 24 Hz, animated 30 Hz, afterSwipe 30 Hz), 2026-12-16",
+    "note": "The BrowserStack unit gave less than 60 Hz on an animated page. Its power settings are not known, so the run does not show the default rate of a retail phone, and the catalog takes 60."
+  },
+  "samsung-galaxy-s22-plus-android12": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "research/refresh-rate/samsung-galaxy-s22-plus-android12.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 24 Hz, animated 30 Hz, afterSwipe 30 Hz), 2026-12-16",
+    "note": "The BrowserStack unit gave less than 60 Hz on an animated page. Its power settings are not known, so the run does not show the default rate of a retail phone, and the catalog takes 60."
+  },
+  "samsung-galaxy-s22-ultra-android12": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "research/refresh-rate/samsung-galaxy-s22-ultra-android12.json: Chrome 114.0.5735.130 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 24 Hz, animated 30 Hz, afterSwipe 30 Hz), 2026-12-16",
+    "note": "The BrowserStack unit gave less than 60 Hz on an animated page. Its power settings are not known, so the run does not show the default rate of a retail phone, and the catalog takes 60."
+  },
+  "samsung-galaxy-s23-android13": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "research/refresh-rate/samsung-galaxy-s23-android13.json: Chrome 149.0.7827.160 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 24 Hz, animated 30 Hz, afterSwipe 30 Hz), 2026-12-16",
+    "note": "The BrowserStack unit gave less than 60 Hz on an animated page. Its power settings are not known, so the run does not show the default rate of a retail phone, and the catalog takes 60."
+  },
+  "samsung-galaxy-s23-ultra-android13": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "research/refresh-rate/samsung-galaxy-s23-ultra-android13.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 24 Hz, animated 30 Hz, afterSwipe 30 Hz), 2026-12-16",
+    "note": "The BrowserStack unit gave less than 60 Hz on an animated page. Its power settings are not known, so the run does not show the default rate of a retail phone, and the catalog takes 60."
+  },
+  "samsung-galaxy-s24-android14": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "research/refresh-rate/samsung-galaxy-s24-android14.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 30 Hz, animated 30 Hz, afterSwipe 30 Hz), 2026-12-16",
+    "note": "The BrowserStack unit gave less than 60 Hz on an animated page. Its power settings are not known, so the run does not show the default rate of a retail phone, and the catalog takes 60."
+  },
+  "samsung-galaxy-s24-ultra-android14": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "research/refresh-rate/samsung-galaxy-s24-ultra-android14.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 30 Hz, animated 30 Hz, afterSwipe 30 Hz), 2026-12-16",
+    "note": "The BrowserStack unit gave less than 60 Hz on an animated page. Its power settings are not known, so the run does not show the default rate of a retail phone, and the catalog takes 60."
+  },
+  "samsung-galaxy-s25-android15": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "research/refresh-rate/samsung-galaxy-s25-android15.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 30 Hz, animated 30 Hz, afterSwipe 30 Hz), 2026-12-16",
+    "note": "The BrowserStack unit gave less than 60 Hz on an animated page. Its power settings are not known, so the run does not show the default rate of a retail phone, and the catalog takes 60."
+  },
+  "samsung-galaxy-s25-ultra-android15": {
+    "refreshRate": 60,
+    "basis": "fallback",
+    "source": "research/refresh-rate/samsung-galaxy-s25-ultra-android15.json: Chrome 152.0.7977.54 on a BrowserStack real device, requestAnimationFrame median over 5 s (still 30 Hz, animated 30 Hz, afterSwipe 30 Hz), 2026-12-16",
+    "note": "The BrowserStack unit gave less than 60 Hz on an animated page. Its power settings are not known, so the run does not show the default rate of a retail phone, and the catalog takes 60."
+  }
+}

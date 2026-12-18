@@ -1,0 +1,241 @@
+BrowserLeaks
+
+        Home Page
+        IP Address
+        JavaScript
+        WebRTC Leak Test
+        Canvas Fingerprint
+        WebGL Report
+        Font Fingerprinting
+        Geolocation API
+        Features Detection
+        TLS Client Test
+        Content Filters
+        More Tools
+        Settings
+
+Font Fingerprinting
+
+Font fingerprinting techniques rely on measuring the dimensions of HTML elements filled with text or single Unicode glyphs. However, font rendering in web browsers can be affected by multiple factors, leading to subtle differences in these measurements.
+Font metrics measurement is a brute force method that tries different fonts from a large dictionary of known typefaces. By comparing the size of the rendered element to the default values, this method can determine if a font is present on the system.
+Unicode glyphs measurement technique uses special Unicode characters with a large font size and default letterforms as a font-family to create fingerprints by hashing the obtained measurement results.
+
+JavaScript Disabled
+
+mmmMMMmmmlllmmmLLL₹▁₺₸ẞॿmmmiiimmmIIImmmwwwmmmWWW
+
+  Font Metrics
+  Fingerprint✔ 33b28dfab24bde7dbb3e3bab61dc1fb0
+  Report177 fonts and 154 unique metrics found
+  4228,147	default, serif
+4272,147	sans-serif, Helvetica
+3746,149	monospace, Menlo
+4309,203	cursive, Apple Chancery
+3823,197	fantasy, Papyrus
+4200,151	system-ui
+4420,152	Academy Engraved LET
+4230,192	Al Bayan
+4199,174	Al Nile
+4199,128	Al Tarikh, Damascus, Farah
+4714,148	American Typewriter
+3790,144	Andale Mono
+4263,168	Apple Color Emoji
+4499,156	AppleGothic
+4511,152	AppleMyungjo
+4140,153	Apple SD Gothic Neo
+3276,117	Apple Symbols
+4273,143	Arial
+4231,136	Arial Hebrew
+3542,147	Arial Narrow
+4482,148	Arial Rounded MT Bold
+4249,172	Arial Unicode MS
+4343,144	Athelas
+4302,175	Avenir
+4415,175	Avenir Next
+3639,175	Avenir Next Condensed
+3777,178	Ayuthaya
+4199,175	Baghdad
+5175,234	Bangla MN
+4173,152	Bangla Sangam MN
+4271,147	Baskerville
+4199,133	Beirut
+4348,153	Big Caslon
+5675,128	Bodoni Ornaments
+4552,160	Bradley Hand
+3388,157	Brush Script MT
+4147,161	Chalkboard
+4152,181	Chalkboard SE
+5141,161	Chalkduster
+4355,156	Charter
+4282,147	Cochin
+4275,178	Comic Sans MS
+4177,130	Copperplate
+4199,119	Corsiva Hebrew
+3790,145	Courier, Courier 10 Pitch, Courier New
+4199,232	DecoType Naskh
+4202,205	Devanagari MT
+4172,174	Devanagari Sangam MN
+4560,158	Didot
+4255,149	DIN Alternate
+3147,128	DIN Condensed
+4199,241	Diwan Kufi
+4199,219	Diwan Thuluth
+4187,169	Euphemia UCAS
+4199,266	Farisi
+4224,166	Futura
+4667,151	Galvji
+4193,157	Geeza Pro
+4489,160	Geneva
+4612,145	Georgia
+4117,148	Gill Sans
+4199,197	Gujarati MT
+5036,179	Gujarati Sangam MN
+4607,153	Gurmukhi MN
+4231,167	Gurmukhi MT
+4163,166	Gurmukhi Sangam MN
+4591,128	Heiti SC, Heiti TC
+4322,149	Helvetica Neue
+4968,128	Herculanum
+4666,128	Hiragino Kaku Gothic Pro, Hiragino Kaku Gothic ProN, Hiragino Sans GB
+4566,128	Hiragino Maru Gothic Pro
+4662,128	Hiragino Mincho ProN
+4800,128	Hiragino Sans
+4498,128	Hoefler Text
+3968,156	Impact
+3731,160	InaiMathi
+4551,175	Iowan Old Style
+4210,179	ITF Devanagari
+4598,150	Kannada MN, Oriya MN, Telugu MN
+4173,165	Kannada Sangam MN
+4224,153	Kefa
+3977,232	Khmer MN
+4006,230	Khmer Sangam MN
+4338,179	Kohinoor Bangla, Kohinoor Devanagari
+4368,179	Kohinoor Telugu
+5064,163	Krungthep
+4199,181	KufiStandardGK
+4612,170	Lao MN
+4160,168	Lao Sangam MN
+4586,151	Lucida Grande
+4753,172	Luminari
+4596,160	Malayalam MN
+4093,152	Malayalam Sangam MN
+4260,128	Marion
+3986,139	Marker Felt
+4219,145	Microsoft Sans Serif
+4199,185	Mishafi, Mishafi Gold, Waseem
+3790,160	Monaco
+4199,142	Mshtakan
+4118,213	Mukta Mahee
+4199,137	Muna
+4612,181	Myanmar MN
+4160,201	Myanmar Sangam MN
+4199,176	Nadeem
+4231,131	New Peninim MT
+3589,205	Noteworthy
+4251,320	Noto Nastaliq Urdu
+4207,173	Noto Sans Kannada
+4212,279	Noto Sans Myanmar
+4207,179	Noto Sans Oriya
+4212,320	Noto Serif Myanmar
+4327,152	Optima
+4822,179	Oriya Sangam MN
+4611,141	Palatino
+2874,149	Party LET
+4150,153	Phosphate
+4637,125	Plantagenet Cherokee
+3791,143	PT Mono
+4205,150	PT Sans
+4774,150	PT Sans Caption
+3475,150	PT Sans Narrow
+4460,165	PT Serif
+4961,165	PT Serif Caption
+4231,128	Raanana
+4845,128	Rockwell
+4199,129	Sana
+4418,157	Sathu
+3028,152	Savoye LET, Savoye LET Plain:1.0, Savoye LET Plain CC.:1.0
+4349,157	Seravek
+3095,116	SignPainter
+5063,163	Silom
+4603,150	Sinhala MN
+4072,171	Sinhala Sangam MN
+4534,128	Skia
+3966,161	Snell Roundhand
+4203,180	Songti SC, Songti TC
+4165,193	STIXGeneral
+4411,128	STIX Two Math, STIX Two Text
+4061,202	Sukhumvit Set
+5460,154	Superclarendon
+4212,128	Symbol
+4310,154	Tahoma
+4596,150	Tamil MN
+4166,142	Tamil Sangam MN
+4466,205	Telugu Sangam MN
+4418,167	Thonburi
+4235,142	Times New Roman
+3632,232	Trattatello
+4192,148	Trebuchet MS
+4833,156	Verdana
+4563,128	Webdings
+5290,142	Wingdings, Wingdings 2, Wingdings 3
+4199,127	Zapf Dingbats
+5803,432	Zapfino
+  Unicode Glyphs
+  Fingerprint✔ 0428395d
+  glyph	default		sans-serif	serif		monospace	cursive		fantasy
+
+U+20B9	1123,1867	831,1840	1123,1867	912,1514	1123,2532	1123,2469
+U+2581	1656,1907	1656,1939	1656,1907	783,1514	1656,2532	1656,2469
+U+20BA	792,2021	890,1840	792,2021	644,1679	792,2532	792,2469
+U+A73D	1183,2134	1183,2134	1183,2134	961,1734	1183,2532	1183,2632
+U+FFFD	1314,1907	1314,1939	1314,1907	783,1514	1314,2532	1314,2469
+U+20B8	672,1840	890,1840	672,1840	546,1514	672,2532	672,2469
+U+05C6	565,1976	565,2008	565,1976	459,1643	565,2532	565,2469
+U+1E9E	1087,1918	1087,1950	1087,1918	883,1596	1087,2532	1087,2469
+U+097F	907,2400	907,2400	907,2400	737,1950	907,2532	907,2725
+U+F003	1155,1840	1014,1840	1155,1840	783,1514	1200,2532	800,2469
+U+1CDA	0,2304		0,2336		0,2304		0,1909		0,2652		0,2469
+U+17DD	961,2901	961,2901	961,2901	781,2357	961,3111	961,2901
+U+23AE	1098,1907	1098,1939	1098,1907	783,1514	1098,2532	1098,2469
+U+0D02	1549,2144	1549,2144	1549,2144	1259,1742	1549,2532	1549,2675
+U+0B82	1003,1918	1003,1950	1003,1918	815,1596	1003,2532	1003,2469
+U+115A	1155,1840	1014,1840	1155,1840	783,1514	1200,2532	800,2469
+U+2425	1005,1907	1005,1939	1005,1907	817,1587	1005,2532	1005,2469
+U+302E	2560,2144	2560,2144	2560,2144	2080,1742	2560,2532	2560,2675
+U+A830	374,2659	374,2659	374,2659	304,2161	374,2659	374,2773
+U+2B06	1600,1960	1600,1992	1600,1960	1300,1630	1600,2532	1600,2469
+U+21E4	1330,1907	1330,1939	1330,1907	783,1514	1330,2532	1330,2469
+U+20BD	714,1840	714,1847	714,1840	580,1514	714,2532	714,2469
+U+2C7B	652,2134	652,2134	652,2134	529,1734	652,2532	652,2632
+U+20B0	834,1874	834,1842	834,1874	783,1514	834,2532	834,2469
+U+FBEE	1184,2144	1184,2144	1184,2144	962,1742	1184,2532	1184,2675
+U+F810	1155,1840	1014,1840	1155,1840	783,1514	1200,2532	800,2469
+U+FFFF	1155,1840	1014,1840	1155,1840	783,1514	1200,2532	800,2469
+U+007F	640,1960	640,1992	640,1960	520,1630	640,2532	640,2469
+U+10A0	1059,2144	1059,2144	1059,2144	861,1742	1059,2532	1059,2675
+U+1D790	885,2021	885,2053	885,2021	719,1679	885,2532	885,2469
+U+0700	1155,1840	1014,1840	1155,1840	783,1514	1200,2532	800,2469
+U+1950	1155,1840	1014,1840	1155,1840	783,1514	1200,2532	800,2469
+U+3095	1600,2400	1600,2400	1600,2400	1300,1950	1600,2552	1600,2773
+U+532D	1591,2144	1591,2144	1591,2144	1292,1742	1591,2532	1591,2675
+U+061C	0,1840		0,1840		0,1840		0,1514		0,2532		0,2469
+U+20E3	0,1947		0,1915		0,1947		0,1564		0,2532		0,2512
+U+FFF9	0,1907		0,1939		0,1907		783,1514	0,2532		0,2469
+U+0218	890,1840	1067,1840	890,1840	783,1514	841,2532	1043,2469
+U+058F	939,2113	939,2145	939,2113	763,1754	939,2532	939,2469
+U+08E4	1155,1840	1014,1840	1155,1840	783,1514	1200,2532	800,2469
+U+09B3	1155,1840	1014,1840	1155,1840	783,1514	1200,2532	800,2469
+U+1C50	1155,1840	1014,1840	1155,1840	783,1514	1200,2532	800,2469
+U+2619	1058,1907	1058,1939	1058,1907	783,1514	1058,2532	1058,2469
+
+Further Reading
+
+  Font Fingerprinting Defenses Roadmap – Tor Project
+  JavaScript/CSS Font Detector by Lalit Patel  – Github
+  Fingerprinting Web Users Through Font Metrics – David Fifield and Serge Egelman
+
+Leave a Comment (101)
+
+BrowserLeaks © 2011-2026 All Rights Reservedmoc.skaelresworb@tcatnoc:otliam
+

@@ -1,0 +1,30 @@
+{
+  "domains": [
+    { "domain": "example.com", "rule": "r-site" },
+    { "domain": "shop.example.com", "rule": "r-shop" },
+    { "domain": "xn--bcher-kva.example", "rule": "r-idn" },
+    { "domain": "de", "rule": "r-tld" },
+    { "domain": "203.0.113.9", "rule": "r-ip4" },
+    { "domain": "2001:db8::1", "rule": "r-ip6" },
+    { "domain": "51.100.9", "rule": "r-digits" }
+  ],
+  "cases": [
+    { "name": "the domain itself", "host": "example.com", "rule": "r-site" },
+    { "name": "a subdomain", "host": "www.example.com", "rule": "r-site" },
+    { "name": "a deep subdomain", "host": "a.b.c.example.com", "rule": "r-site" },
+    { "name": "the longest match wins", "host": "shop.example.com", "rule": "r-shop" },
+    { "name": "the longest match wins below it", "host": "a.shop.example.com", "rule": "r-shop" },
+    { "name": "a name that only ends with the same letters", "host": "notexample.com", "rule": null },
+    { "name": "a name that holds the domain in front", "host": "example.com.evil.test", "rule": null },
+    { "name": "the parent of a domain", "host": "com", "rule": null },
+    { "name": "upper case", "host": "WWW.Example.COM", "rule": "r-site" },
+    { "name": "a trailing dot", "host": "www.example.com.", "rule": "r-site" },
+    { "name": "punycode", "host": "www.xn--bcher-kva.example", "rule": "r-idn" },
+    { "name": "a single label covers every host under it", "host": "shop.example.de", "rule": "r-tld" },
+    { "name": "an IPv4 address", "host": "203.0.113.9", "rule": "r-ip4" },
+    { "name": "another IPv4 address with the same end", "host": "198.51.100.9", "rule": null },
+    { "name": "an IPv6 address in brackets", "host": "[2001:db8::1]", "rule": "r-ip6" },
+    { "name": "another IPv6 address", "host": "[2001:db8::2]", "rule": null },
+    { "name": "an unrelated host", "host": "other.test", "rule": null }
+  ]
+}

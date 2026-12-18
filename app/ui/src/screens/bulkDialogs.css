@@ -1,0 +1,115 @@
+/* The CSV import, Create several and Assign proxies dialogs (bulk-actions spec 2.7, 2.9, 2.11)
+   and the split New profile button of the top bar. */
+
+.bulk-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bulk-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.bulk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.bulk-switch-row {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.bulk-switch-row > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.bulk-range {
+  margin: 0;
+  font: var(--type-label-strong);
+  color: var(--accent-ink);
+}
+
+.csv-help {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--sunken);
+}
+
+.csv-help p {
+  margin: 0;
+}
+
+.csv-header {
+  overflow-wrap: anywhere;
+}
+
+.csv-drop {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  padding: 20px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  color: var(--ink-2);
+}
+
+.csv-preview {
+  max-height: 52vh;
+  overflow: auto;
+}
+
+.csv-row-invalid > td {
+  background: var(--danger-wash);
+}
+
+.csv-issues > td {
+  padding-top: 0;
+  font: var(--type-meta);
+}
+
+.csv-issue-error {
+  color: var(--danger);
+}
+
+.csv-issue-warning {
+  color: var(--warn);
+}
+
+.split-button {
+  display: inline-flex;
+  gap: 1px;
+}
+
+.pair-list {
+  margin: 0;
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pair-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.shared-exit {
+  display: block;
+  overflow-wrap: anywhere;
+}

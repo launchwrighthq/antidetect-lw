@@ -1,0 +1,67 @@
+Patch 0013: motion sensors surface
+Group: sensors (spec section 2.2)
+
+Target files (the Chromium surfaces this group owns):
+  third_party/blink/renderer/modules/device_orientation/device_motion_event_pump.cc
+  third_party/blink/renderer/modules/sensor/accelerometer.cc
+  services/device/generic_sensor/platform_sensor_provider.cc
+
+Mechanism: The motion and orientation sensors are driven from the device-profile motion model at sensors.sampleRateHz. A desktop profile reports no sensors.
+Config fields: sensors.available, sampleRateHz, deviceMotion, deviceOrientation, accelerometer, gyroscope, magnetometer
+
+This patch lands the override unit as new files under
+components/antidetect/. The one call-site edit into each target file
+above is marked IMPLEMENT in the .cc, and applied during the rebase
+onto the pinned tag, where the real surrounding lines exist.
+diff --git a/components/antidetect/surfaces/sensors_surface.h b/components/antidetect/surfaces/sensors_surface.h
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/sensors_surface.h
+@@ -0,0 +1,19 @@
++// motion sensors surface override (spec 2.2). It reads the device profile and returns the
++// faked value. The matching .cc wires it into the Chromium binding.
++
++#ifndef COMPONENTS_ANTIDETECT_SURFACES_SENSORS_SURFACE_H_
++#define COMPONENTS_ANTIDETECT_SURFACES_SENSORS_SURFACE_H_
++
++#include <string>
++#include <vector>
++
++namespace antidetect {
++
++bool SensorsAvailable(bool real);
++int SensorSampleRateHz(int real);
++// Fills ax, ay, az with the next seeded motion sample at time t.
++void NextMotionSample(double t, double* ax, double* ay, double* az);
++
++}  // namespace antidetect
++
++#endif  // COMPONENTS_ANTIDETECT_SURFACES_SENSORS_SURFACE_H_
+diff --git a/components/antidetect/surfaces/sensors_surface.cc b/components/antidetect/surfaces/sensors_surface.cc
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/sensors_surface.cc
+@@ -0,0 +1,23 @@
++// sensors_surface surface override (spec 2.2). The sensor stream reads the device-profile motion settings.
++
++#include "components/antidetect/surfaces/sensors_surface.h"
++
++#include "components/antidetect/device_profile.h"
++
++namespace antidetect {
++
++bool SensorsAvailable(bool real) {
++  return DeviceProfile::Get().GetBool("sensors.available", real);
++}
++
++int SensorSampleRateHz(int real) {
++  return DeviceProfile::Get().GetInt("sensors.sampleRateHz", real);
++}
++
++// IMPLEMENT:
++// gate DeviceMotionEventPump and the Accelerometer, Gyroscope and
++// Magnetometer sensors on SensorsAvailable; drive their samples from
++// NextMotionSample at SensorSampleRateHz; and report no sensor when
++// sensors.available is false (a desktop profile).
++
++}  // namespace antidetect

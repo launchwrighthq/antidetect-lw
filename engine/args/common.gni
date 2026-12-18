@@ -1,0 +1,54 @@
+# Antidetect LW shared gn arguments. Each args/<target>.gn imports this file as
+# //antidetect_args_common.gni. apply-series.sh copies it to the Chromium src
+# root before gn gen. It sets the Chrome-like release surface (spec D16). The
+# per-target file adds target_os, target_cpu and any target override.
+#
+# This file sets no key. The component updater and Chrome page-translate use a
+# Google API key. gn-gen.sh bakes it into the generated out/<target>/args.gn
+# from GOOGLE_API_KEY, else from the committed file engine/args/google-api-key.
+#
+# is_chrome_branded stays off. That arg needs Google's internal src/ repository,
+# which this fork does not have. The engine presents as Google Chrome through
+# the patch series (the navigator and client-hints patches), not through the
+# branded build.
+
+declare_args() {
+  # A dev build drops official optimization and symbols for a much faster
+  # compile. The faked surfaces behave the same way; the shipped build is the
+  # official one. gn-gen.sh sets this when ANTIDETECT_DEV_BUILD is 1.
+  antidetect_dev_build = false
+}
+
+if (antidetect_dev_build) {
+  is_official_build = false
+  is_component_build = true
+  symbol_level = 0
+} else {
+  is_official_build = true
+  is_component_build = false
+  symbol_level = 1
+}
+is_debug = false
+
+# Chrome codecs and container branding (spec D16). A plain Chromium cannot play
+# H.264 or AAC, which stands out.
+proprietary_codecs = true
+ffmpeg_branding = "Chrome"
+
+# Widevine through the component updater (spec D16). Build the Widevine code,
+# but do not bundle the CDM. The component updater fetches it at runtime. Each
+# target sets enable_library_cdms: true on desktop, the platform MediaDrm path
+# on Android.
+enable_widevine = true
+bundle_widevine_cdm = false
+
+# Release size and speed. symbol_level is set above: 1 for the shipped build, 0
+# for a dev build. blink keeps 0 either way.
+blink_symbol_level = 0
+dcheck_always_on = false
+
+# Disable profile-guided optimization. is_official_build turns PGO on, which
+# needs profile data fetched through checkout_pgo_profiles. A custom build does
+# not ship that data, and PGO changes speed, not behavior. Fetch the profiles
+# and raise this for a tuned release build later.
+chrome_pgo_phase = 0

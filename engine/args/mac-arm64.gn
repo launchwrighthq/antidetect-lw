@@ -1,0 +1,16 @@
+# Target mac-arm64 (spec D14, build order 4). Build from a macOS host. Copy this
+# file to out/mac-arm64/args.gn (gn-gen.sh does this). The release step signs
+# with a Developer ID and notarizes (sign.sh, spec 3.1).
+
+import("//antidetect_args_common.gni")
+
+target_os = "mac"
+target_cpu = "arm64"
+
+# Desktop Widevine uses the library CDM, fetched by the component updater.
+enable_library_cdms = true
+
+# The minimum macOS version the engine runs on, equal to the Chromium 159 default
+# (build/config/mac/mac_sdk.gni). Chromium 159 calls ScreenCaptureKit, CoreML and
+# VideoToolbox APIs of macOS 12.3 and 13 unguarded.
+mac_deployment_target = "13.0"

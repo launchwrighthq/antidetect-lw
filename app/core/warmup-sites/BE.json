@@ -1,0 +1,113 @@
+{
+  "country": "BE",
+  "language": "fr",
+  "searchEngine": "https://www.google.be/",
+  "searchTerms": [
+    "météo bruxelles demain",
+    "classement pro league",
+    "recette carbonnade flamande",
+    "horaires sncb",
+    "jours fériés belgique",
+    "recette gaufres de liège",
+    "que faire ce week-end",
+    "résultats diables rouges",
+    "programme tv ce soir",
+    "prix mazout",
+    "marché de noël bruxelles"
+  ],
+  "sites": [
+    {
+      "url": "https://www.lesoir.be/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.rtbf.be/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.lalibre.be/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.dhnet.be/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.sudinfo.be/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.7sur7.be/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.meteo.be/fr",
+      "theme": "weather"
+    },
+    {
+      "url": "https://fr.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.belgium.be/fr",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.coolblue.be/fr",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.krefel.be/fr",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.colruyt.be/fr",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.walfoot.be/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.rtbf.be/sport",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.visit.brussels/fr",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.visitwallonia.be/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.cinenews.be/fr/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.moustique.be/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.lesnumeriques.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.marmiton.org/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.lavenir.net/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.meteobelgique.be/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.visitflanders.com/fr",
+      "theme": "travel"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

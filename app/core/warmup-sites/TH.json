@@ -1,0 +1,117 @@
+{
+  "country": "TH",
+  "language": "th",
+  "searchEngine": "https://www.google.co.th/",
+  "searchTerms": [
+    "พยากรณ์อากาศพรุ่งนี้ กรุงเทพ",
+    "ตารางคะแนนไทยลีก",
+    "วิธีทำต้มยำกุ้ง",
+    "ตารางเดินรถไฟ",
+    "วันหยุดราชการ",
+    "เที่ยวไหนดีสุดสัปดาห์",
+    "ผลบอล",
+    "ผังรายการทีวีวันนี้",
+    "สูตรผัดไทย",
+    "ราคาน้ำมันวันนี้",
+    "อัตราแลกเปลี่ยน"
+  ],
+  "sites": [
+    {
+      "url": "https://www.thaipbs.or.th/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.tmd.go.th/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://th.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.central.co.th/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.siamsport.co.th/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.smmsport.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.wongnai.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://krua.co/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.majorcineplex.com/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.beartai.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.sanook.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.thansettakij.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.posttoday.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.nationthailand.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.springnews.co.th/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.goal.com/th",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.thaipost.net/",
+      "theme": "news"
+    },
+    {
+      "url": "https://mgronline.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.naewna.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.pptvhd36.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.jib.co.th/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.paiduaykan.com/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.techmoblog.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://dictionary.orst.go.th/",
+      "theme": "reference"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

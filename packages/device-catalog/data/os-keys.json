@@ -1,0 +1,26 @@
+{
+  "source": "hardware-leaks spec 2.8. The major of userAgentData.platformVersion picks the OS key. Windows 11 reports 13 and later, Windows 10 reports 1 to 10. Every Linux catalog device is an Ubuntu 24.04 desktop. An Android vendor gets its own key where the BrowserStack runs of 2026-11-20 gave other voices or another emoji face than the Pixel of that version (research/browserstack/README.md). The OnePlus 11R gives the voices and emoji face of the Pixel 7 and still gets android-13-oneplus, so the hardware check compares it with its own run. Samsung models start with SM-, OnePlus models with CPH. The first matching rule wins.",
+  "rules": [
+    { "platform": "Windows", "minMajor": 1, "maxMajor": 10, "osKey": "windows-10" },
+    { "platform": "Windows", "minMajor": 13, "osKey": "windows-11" },
+    { "platform": "macOS", "minMajor": 12, "maxMajor": 12, "osKey": "macos-12" },
+    { "platform": "macOS", "minMajor": 13, "maxMajor": 13, "osKey": "macos-13" },
+    { "platform": "macOS", "minMajor": 14, "maxMajor": 14, "osKey": "macos-14" },
+    { "platform": "macOS", "minMajor": 15, "maxMajor": 15, "osKey": "macos-15" },
+    { "platform": "Linux", "osKey": "ubuntu-24.04" },
+    { "platform": "Android", "minMajor": 11, "maxMajor": 11, "modelPrefix": "SM-", "osKey": "android-11-samsung" },
+    { "platform": "Android", "minMajor": 11, "maxMajor": 11, "osKey": "android-11" },
+    { "platform": "Android", "minMajor": 12, "maxMajor": 12, "modelPrefix": "SM-", "osKey": "android-12-samsung" },
+    { "platform": "Android", "minMajor": 12, "maxMajor": 12, "osKey": "android-12" },
+    { "platform": "Android", "minMajor": 13, "maxMajor": 13, "modelPrefix": "SM-", "osKey": "android-13-samsung" },
+    { "platform": "Android", "minMajor": 13, "maxMajor": 13, "modelPrefix": "CPH", "osKey": "android-13-oneplus" },
+    { "platform": "Android", "minMajor": 13, "maxMajor": 13, "osKey": "android-13" },
+    { "platform": "Android", "minMajor": 14, "maxMajor": 14, "modelPrefix": "SM-", "osKey": "android-14-samsung" },
+    { "platform": "Android", "minMajor": 14, "maxMajor": 14, "modelPrefix": "CPH", "osKey": "android-14-oneplus" },
+    { "platform": "Android", "minMajor": 14, "maxMajor": 14, "osKey": "android-14" },
+    { "platform": "Android", "minMajor": 15, "maxMajor": 15, "modelPrefix": "SM-", "osKey": "android-15-samsung" },
+    { "platform": "Android", "minMajor": 15, "maxMajor": 15, "modelPrefix": "CPH", "osKey": "android-15-oneplus" },
+    { "platform": "Android", "minMajor": 15, "maxMajor": 15, "osKey": "android-15" },
+    { "platform": "Android", "minMajor": 16, "maxMajor": 16, "osKey": "android-16" }
+  ]
+}

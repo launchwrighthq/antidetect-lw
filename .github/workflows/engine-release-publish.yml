@@ -1,0 +1,71 @@
+name: engine-release-publish
+
+# Turns a draft engine release final (engine version updates spec 2.6, D10).
+# release_watch.py publish refuses, by name, a draft whose commit is not on
+# origin/main, whose linux-x64 checks lack a gating check or hold a failure, or
+# whose tarball does not match SHA256SUMS. A dispatch publishes one version.
+# The daily schedule tries each engine-v draft once. Nothing here merges or
+# pushes to main.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Engine version to publish, for example 158.0.8127.36
+        type: string
+        required: true
+  schedule:
+    - cron: "30 7 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: engine-release-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name != 'schedule' || vars.ENGINE_RELEASE_SCHEDULE == 'on'
+    runs-on: ubicloud-standard-2
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION_INPUT: ${{ inputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Publish
+        run: |
+          if [ -n "$VERSION_INPUT" ]; then
+            versions="$VERSION_INPUT"
+          else
+            versions=$(gh release list --limit 200 --json tagName,isDraft \
+              --jq '.[] | select(.isDraft) | .tagName' | sed -n 's/^engine-v//p')
+          fi
+          if [ -z "$versions" ]; then
+            echo "no engine-v draft to publish" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          status=0
+          for version in $versions; do
+            if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "skip $version: not a full Chromium version" | tee -a "$GITHUB_STEP_SUMMARY"
+              continue
+            fi
+            echo "::group::engine-v$version"
+            if python3 engine/build/release_watch.py publish "$version" 2> "publish-$version.err"; then
+              echo "published engine-v$version" >> "$GITHUB_STEP_SUMMARY"
+            else
+              cat "publish-$version.err" >&2
+              { echo "engine-v$version stays a draft:"; sed 's/^/- /' "publish-$version.err"; } >> "$GITHUB_STEP_SUMMARY"
+              # A dispatch for one version fails on a refusal. The schedule tries
+              # again tomorrow, so a refused draft there is no failure.
+              if [ -n "$VERSION_INPUT" ]; then status=1; fi
+            fi
+            echo "::endgroup::"
+          done
+          exit "$status"

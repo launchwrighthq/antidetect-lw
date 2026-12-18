@@ -1,0 +1,109 @@
+{
+  "country": "RO",
+  "language": "ro",
+  "searchEngine": "https://www.google.ro/",
+  "searchTerms": [
+    "vremea mâine bucurești",
+    "clasament superliga",
+    "rețetă sarmale",
+    "mersul trenurilor",
+    "zile libere legale",
+    "ce să faci în weekend",
+    "rezultate fotbal",
+    "program tv azi",
+    "rețetă cozonac",
+    "preț benzină",
+    "cursul euro azi"
+  ],
+  "sites": [
+    {
+      "url": "https://www.digi24.ro/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.hotnews.ro/",
+      "theme": "news"
+    },
+    {
+      "url": "https://adevarul.ro/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.libertatea.ro/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.g4media.ro/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.mediafax.ro/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.meteoromania.ro/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://ro.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://altex.ro/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.gsp.ro/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.prosport.ro/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.digisport.ro/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://jamilacuisine.ro/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.bucataras.ro/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.cfrcalatori.ro/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://playtech.ro/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.accuweather.com/ro/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.digi24.ro/stiri",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.stiripesurse.ro/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.zf.ro/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.dedeman.ro/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.lauralaurentiu.ro/",
+      "theme": "food"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

@@ -1,0 +1,2982 @@
+==> chrome/browser/BUILD.gn <==
+    "//chrome/browser/antidetect/automation/run_extension_menu_item_method.cc",
+    "//chrome/browser/antidetect/automation/set_extension_automation_method.cc",
+    "//chrome/browser/antidetect/automation/set_extension_site_access_method.cc",
+    "//chrome/browser/antidetect/automation/unload_extensions_method.cc",
+    "//chrome/browser/antidetect/automation/set_extension_policy_method.cc",
+    "//chrome/browser/antidetect/automation/profile_bar_keys.cc",
+    "//chrome/browser/antidetect/automation/profile_bar_keys.h",
+    "//chrome/browser/antidetect/automation/profile_bar_methods.cc",
+    "//chrome/browser/antidetect/automation/cookie_partition.cc",
+    "//chrome/browser/antidetect/automation/cookie_partition.h",
+    "//chrome/browser/antidetect/automation/cookie_startup_import.cc",
+    "//chrome/browser/antidetect/automation/cookie_startup_import.h",
+    "//chrome/browser/antidetect/automation/file_chooser_hook.cc",
+    "//chrome/browser/antidetect/automation/file_chooser_hook.h",
+    "//chrome/browser/antidetect/automation/file_chooser_slot.cc",
+    "//chrome/browser/antidetect/automation/file_chooser_slot.h",
+==> chrome/browser/chrome_browser_main.cc <==
+// Copyright 2012 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "chrome/browser/chrome_browser_main.h"
+#include "chrome/browser/antidetect/automation/cookie_startup_import.h"
+#include "chrome/browser/antidetect/automation/automation_endpoint.h"
+
+#include <memory>
+#include <string>
+#include <string_view>
+#include <tuple>
+#include <utility>
+
+#endif
+#endif  // !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_CHROMEOS)
+  return content::RESULT_CODE_NORMAL_EXIT;
+}
+
+int ChromeBrowserMainParts::PreCreateThreadsImpl() {
+  TRACE_EVENT0("startup", "ChromeBrowserMainParts::PreCreateThreadsImpl");
+
+  if (startup_data_->chrome_feature_list_creator()->actual_locale().empty()) {
+    ShowMissingLocaleMessageBox();
+    return CHROME_RESULT_CODE_MISSING_DATA;
+  }
+
+#if !BUILDFLAG(IS_ANDROID)
+  MaybeShowInvalidUserDataDirWarningDialog();
+#endif
+==> chrome/browser/chrome_content_browser_client.cc <==
+#if BUILDFLAG(IS_MAC)
+  // WARNING: This factory blocks certain requests from going out via the
+  // final network bound factory.
+  enterprise_auth::ProxyingURLLoaderFactory::MaybeProxyRequest(
+      request_initiator, type, browser_context, factory_builder);
+#endif
+
+==> chrome/browser/download/bubble/download_bubble_ui_controller.cc <==
+// Copyright 2022 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "chrome/browser/download/bubble/download_bubble_ui_controller.h"
+
+#include "base/files/file_path.h"
+#include "base/functional/bind.h"
+#include "base/metrics/histogram_functions.h"
+#include "base/notreached.h"
+#include "base/task/single_thread_task_runner.h"
+#include "base/time/time.h"
+#include "chrome/browser/browser_process.h"
+#include "chrome/browser/content_index/content_index_provider_impl.h"
+
+  // Use the last URL in the chain like resumption does.
+  auto download_url_params = std::make_unique<download::DownloadUrlParameters>(
+      model->GetURL(), traffic_annotation);
+  // Set to false because user interaction is needed.
+  download_url_params->set_content_initiated(false);
+  download_url_params->set_download_source(
+      download::DownloadSource::RETRY_FROM_BUBBLE);
+
+  download_manager->DownloadUrl(std::move(download_url_params));
+}
+
+void DownloadBubbleUIController::ScheduleCancelForEphemeralWarning(
+    const std::string& guid) {
+==> chrome/browser/download/download_history.cc <==
+// Copyright 2012 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+
+#include "chrome/browser/download/download_history.h"
+
+#include <algorithm>
+#include <memory>
+#include <optional>
+#include <string>
+
+        history::ToContentDownloadDangerType(row.danger_type), history_reason,
+        row.opened, row.last_access_time, row.transient,
+        history::ToContentReceivedSlices(row.download_slice_info),
+        display_name);
+    // DownloadManager returns a nullptr if it decides to remove the download
+    // permanently.
+    if (item == nullptr) {
+      ScheduleRemoveDownload(row.id);
+      continue;
+    }
+    CHECK_EQ(download::DownloadItem::kInvalidId, loading_id_,
+             base::NotFatalUntil::M161);
+
+    ++num_loaded;
+    if (may_be_heavy_profile) {
+      loaded_rows.push_back(&row);
+==> chrome/browser/preloading/prefetch/search_prefetch/search_prefetch_service.cc <==
+// Copyright 2020 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "chrome/browser/preloading/prefetch/search_prefetch/search_prefetch_service.h"
+
+#include <iterator>
+#include <memory>
+
+#include "base/functional/bind.h"
+#include "base/functional/callback.h"
+#include "base/json/values_util.h"
+#include "base/location.h"
+
+bool SearchPrefetchService::MaybePrefetchURL(
+    const GURL& url,
+    bool navigation_prefetch,
+    content::WebContents* web_contents,
+    content::PreloadingPredictor predictor,
+    bool should_ignore_saver_modes) {
+  if (!SearchPrefetchServicePrefetchingIsEnabled())
+    return false;
+
+  SearchPrefetchEligibilityReasonRecorder recorder(navigation_prefetch);
+
+  // Check for search terms before checking for any other eligibility reasons
+  // for Prefetch to exit early. And extract the canonical search URL.
+  auto* template_url_service =
+      TemplateURLServiceFactory::GetForProfile(profile_);
+  if (!template_url_service ||
+==> chrome/browser/sessions/session_service_base.cc <==
+// Copyright 2021 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "chrome/browser/sessions/session_service_base.h"
+
+#include <stddef.h>
+
+#include <memory>
+#include <set>
+#include <utility>
+#include <vector>
+
+
+    return;
+  }
+  SetTabWindow(session_tab_helper->window_id(),
+               session_tab_helper->session_id());
+  std::string app_id = apps::GetAppIdForWebContents(contents);
+  if (!app_id.empty()) {
+    SetTabExtensionAppID(session_tab_helper->window_id(),
+                         session_tab_helper->session_id(), app_id);
+  }
+
+  // Record the association between the SessionStorageNamespaceHandle and the
+  // tab.
+  //
+  // TODO(ajwong): This should be processing the whole map rather than
+  // just the default. This in particular will not work for tabs with only
+  // isolated apps which won't have a default partition.
+
+  // TODO(owner) This might be movable to SessionService
+  // when Chrome OS uses AppSessionService for app restores.
+  // For now it needs to stay to support SessionService restoring apps.
+  std::string app_id = apps::GetAppIdForWebContents(tab);
+  if (!app_id.empty()) {
+    command_storage_manager()->AppendRebuildCommand(
+        sessions::CreateSetTabExtensionAppIDCommand(session_id, app_id));
+  }
+
+  for (int i = min_index; i < max_index; ++i) {
+    NavigationEntry* entry = (i == pending_index)
+                                 ? tab->GetController().GetPendingEntry()
+                                 : tab->GetController().GetEntryAtIndex(i);
+    CHECK(entry, base::NotFatalUntil::M163);
+    if (ShouldTrackURLForRestore(entry->GetVirtualURL()) &&
+        !entry->IsInitialEntry()) {
+==> chrome/browser/ui/browser_live_tab_context.cc <==
+// Copyright 2012 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "chrome/browser/ui/browser_live_tab_context.h"
+
+#include <algorithm>
+#include <memory>
+#include <numeric>
+#include <optional>
+#include <utility>
+
+#include "base/check_deref.h"
+
+}
+
+std::map<std::string, std::string> BrowserLiveTabContext::GetExtraDataForTab(
+    int index) const {
+  std::map<std::string, std::string> extra_data;
+  tabs::TabInterface* const tab = tab_strip_model_->GetTabAtIndex(index);
+
+  glic::PopulateGlicExtraData(tab, &extra_data);
+  if (auto* contextual_tasks_controller =
+          contextual_tasks::ContextualTasksPanelController::From(
+              &browser_.get())) {
+    extra_data.merge(contextual_tasks_controller->GetTabRestoreData(tab));
+  }
+
+  return extra_data;
+}
+==> chrome/browser/ui/browser_tabrestore.cc <==
+// Copyright 2012 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "chrome/browser/ui/browser_tabrestore.h"
+
+#include <map>
+#include <memory>
+#include <utility>
+
+#include "base/containers/span.h"
+#include "build/build_config.h"
+#include "chrome/browser/apps/app_service/web_contents_app_id_utils.h"
+
+  create_params.last_active_time = last_active_time;
+  std::unique_ptr<WebContents> web_contents =
+      WebContents::CreateWithSessionStorage(create_params,
+                                            session_storage_namespace_map);
+  apps::SetAppIdForWebContents(browser->GetProfile(), web_contents.get(),
+                               extension_app_id);
+
+  glic::RestoreGlicStateFromExtraData(web_contents.get(), extra_data);
+  contextual_tasks::ContextualTasksTabRestoreData::RestoreFromExtraData(
+      web_contents.get(), extra_data);
+  send_tab_to_self::SendTabToSelfActivationTracker::RestoreFromExtraData(
+      web_contents.get(), extra_data);
+
+  std::vector<std::unique_ptr<NavigationEntry>> entries =
+      ContentSerializedNavigationBuilder::ToNavigationEntries(
+          navigations, browser->GetProfile());
+==> chrome/browser/ui/navigator/browser_navigator.cc <==
+// Copyright 2012 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "chrome/browser/ui/navigator/browser_navigator.h"
+
+#include <algorithm>
+#include <memory>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <utility>
+
+
+
+#if defined(USE_AURA)
+  if (params.browser->GetWindow() &&
+      params.browser->GetWindow()->GetNativeWindow()) {
+    create_params.context = params.browser->GetWindow()->GetNativeWindow();
+  }
+#endif
+
+  return WebContents::Create(create_params);
+}
+
+}  // namespace
+
+namespace internal {
+
+// This class makes sure the Browser object held in |params| is made visible
+// by the time it goes out of scope, provided |params| wants it to be shown.
+==> chrome/browser/ui/tabs/tab_menu_model.cc <==
+// Copyright 2012 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "chrome/browser/ui/tabs/tab_menu_model.h"
+
+#include <memory>
+#include <optional>
+
+#include "base/command_line.h"
+#include "base/containers/flat_set.h"
+#include "base/feature_list.h"
+#include "base/functional/bind.h"
+
+                      IDS_TAB_CXMENU_DUPLICATE);
+  SetElementIdentifierAt(GetItemCount() - 1, kDuplicateMenuItem);
+
+  bool will_pin = tab_strip_->WillContextMenuPin(context_tab);
+  AddItemWithStringId(
+      TabStripModel::CommandTogglePinned,
+      will_pin ? IDS_TAB_CXMENU_PIN_TAB : IDS_TAB_CXMENU_UNPIN_TAB);
+
+  if (features::IsMenuSimplificationEnabled()) {
+    SetIconForCommandId(
+        TabStripModel::CommandTogglePinned,
+        ui::ImageModel::FromVectorIcon(
+            will_pin ? features::IsRoundedIconsEnabled() ? views::kKeepIcon
+                                                         : views::kPinOldIcon
+            : features::IsRoundedIconsEnabled() ? views::kKeepFilledIcon
+                                                : views::kUnpinOldIcon,
+==> chrome/browser/ui/tabs/tab_strip_model.cc <==
+// Copyright 2012 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "chrome/browser/ui/tabs/tab_strip_model.h"
+
+#include <algorithm>
+#include <cstddef>
+#include <cstdint>
+#include <iterator>
+#include <map>
+#include <memory>
+#include <optional>
+
+
+bool ShouldActivateWindowForContextMenuCommand(
+    TabStripModel::ContextMenuCommand command_id) {
+  switch (command_id) {
+    case TabStripModel::CommandCloseTab:
+    case TabStripModel::CommandCloseOtherTabs:
+    case TabStripModel::CommandCloseTabsToRight:
+    case TabStripModel::CommandCloseAllTabs:
+      return false;
+    case TabStripModel::CommandNewTabToRight:
+    case TabStripModel::CommandReload:
+    case TabStripModel::CommandDuplicate:
+    case TabStripModel::CommandTogglePinned:
+    case TabStripModel::CommandToggleGrouped:
+    case TabStripModel::CommandToggleSiteMuted:
+    case TabStripModel::CommandSendTabToSelf:
+
+        }
+      }
+      return false;
+    }
+
+    case CommandTogglePinned:
+      return true;
+
+    case CommandToggleGrouped:
+      return SupportsTabGroups();
+
+    case CommandSendTabToSelf:
+      return true;
+
+    case CommandAddToReadLater:
+      return true;
+
+    case CommandSendTabToSelf: {
+      base::UmaHistogramCounts1000(
+          "Tab.ContextMenu.SendTabToSelf.SelectedTabsCount",
+          selection_model_.size());
+      send_tab_to_self::ShowBubble(context_tab_ptr->GetContents(),
+                                   send_tab_to_self::ShareEntryPoint::kTabMenu);
+      break;
+    }
+
+    case CommandTogglePinned: {
+      base::UmaHistogramCounts1000(
+          "Tab.ContextMenu.TogglePinned.SelectedTabsCount",
+          selection_model_.size());
+      ReentrancyCheck reentrancy_check(&reentrancy_guard_);
+
+      base::RecordAction(UserMetricsAction("TabContextMenu_TogglePinned"));
+==> chrome/browser/ui/webui/downloads/downloads_dom_handler.cc <==
+// Copyright 2012 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "chrome/browser/ui/webui/downloads/downloads_dom_handler.h"
+
+#include <algorithm>
+#include <functional>
+#include <memory>
+#include <string>
+#include <utility>
+
+#include "base/functional/bind.h"
+#include "base/functional/callback_helpers.h"
+
+  // chrome://downloads/ page. Thus we get the NIK from |file|, not from
+  // |render_frame_host|.
+  auto dl_params =
+      render_frame_host->CreateDownloadUrlParameters(url, traffic_annotation);
+  dl_params->set_content_initiated(true);
+  dl_params->set_initiator(file->GetRequestInitiator());
+  dl_params->set_download_source(download::DownloadSource::RETRY);
+
+  web_contents->GetBrowserContext()->GetDownloadManager()->DownloadUrl(
+      std::move(dl_params));
+}
+
+void DownloadsDOMHandler::Show(const std::string& id) {
+==> components/download/public/common/download_url_parameters.h <==
+// Copyright 2018 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef COMPONENTS_DOWNLOAD_PUBLIC_COMMON_DOWNLOAD_URL_PARAMETERS_H_
+#define COMPONENTS_DOWNLOAD_PUBLIC_COMMON_DOWNLOAD_URL_PARAMETERS_H_
+
+#include <stdint.h>
+
+#include <memory>
+#include <optional>
+#include <string>
+#include <utility>
+#include <vector>
+
+  }
+
+  void set_has_user_gesture(bool has_user_gesture) {
+    has_user_gesture_ = has_user_gesture;
+  }
+
+  void set_render_process_host_id(int render_process_host_id) {
+    render_process_host_id_ = render_process_host_id;
+  }
+
+  void set_update_first_party_url_on_redirect(
+      bool update_first_party_url_on_redirect) {
+    update_first_party_url_on_redirect_ = update_first_party_url_on_redirect;
+  }
+
+
+  UploadProgressCallback upload_callback_;
+  bool require_safety_checks_;
+  std::optional<net::IsolationInfo> isolation_info_;
+  bool has_user_gesture_;
+  bool update_first_party_url_on_redirect_;
+  std::optional<network::PermissionsPolicy> permissions_policy_;
+  bool skip_service_worker_interception_;
+};
+
+}  // namespace download
+
+#endif  // COMPONENTS_DOWNLOAD_PUBLIC_COMMON_DOWNLOAD_URL_PARAMETERS_H_
+==> components/payments/content/service_worker_payment_app_finder.cc <==
+// Copyright 2017 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "components/payments/content/service_worker_payment_app_finder.h"
+
+#include <algorithm>
+#include <vector>
+
+#include "base/base64.h"
+#include "base/check.h"
+#include "base/functional/bind.h"
+#include "base/functional/callback.h"
+#include "base/memory/raw_ptr.h"
+
+    test_downloader_->SetCSPCheckerForTesting(csp_checker);  // IN-TEST
+    downloader = std::move(test_downloader_);
+    self_delete_factory->IgnorePortInOriginComparisonForTesting();
+  } else {
+    downloader = std::make_unique<payments::PaymentManifestDownloader>(
+        std::make_unique<DeveloperConsoleLogger>(web_contents), csp_checker,
+        render_frame_host()
+            .GetBrowserContext()
+            ->GetDefaultStoragePartition()
+            ->GetURLLoaderFactoryForBrowserProcess(),
+        render_frame_host().GetWeakDocumentPtr());
+  }
+
+  self_delete_factory->GetAllPaymentApps(
+      merchant_origin, &render_frame_host(), std::move(downloader), cache,
+      requested_method_data, std::move(callback),
+==> components/tabs/public/tab_context_menu_command.h <==
+  CommandGlicShare,
+  CommandGlicCreateNewChat,
+  CommandGlicSwitchToRecentConversation,
+  CommandGlicUnshare,
+  CommandAiModeShare,
+  CommandAiModeCreateNewThread,
+  CommandAiModeUnshare,
+  CommandToggleFocusGroup,
+};
+// LINT.ThenChange(//tools/metrics/histograms/metadata/tab/histograms.xml:TabContextMenuCommand)
+
+}  // namespace tabs
+
+#endif  // COMPONENTS_TABS_PUBLIC_TAB_CONTEXT_MENU_COMMAND_H_
+==> content/browser/BUILD.gn <==
+    "$target_gen_dir/devtools/protocol/tracing.cc",
+    "$target_gen_dir/devtools/protocol/tracing.h",
+    "$target_gen_dir/devtools/protocol/web_mcp.cc",
+    "$target_gen_dir/devtools/protocol/web_mcp.h",
+    "about_url_loader_factory.cc",
+    "about_url_loader_factory.h",
+    "antidetect/mobile_emulation.cc",
+    "antidetect/mobile_emulation.h",
+    "antidetect/font_set.cc",
+    "antidetect/font_set.h",
+    "antidetect/platform_api_stubs.cc",
+    "antidetect/platform_api_stubs.h",
+    "antidetect/claimed_bluetooth.cc",
+    "antidetect/claimed_bluetooth.h",
+    "antidetect/claimed_disk.cc",
+    "antidetect/claimed_disk.h",
+==> content/browser/background_fetch/background_fetch_job_controller.cc <==
+// Copyright 2017 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/background_fetch/background_fetch_job_controller.h"
+
+#include <utility>
+
+#include "base/functional/bind.h"
+#include "base/functional/callback_helpers.h"
+#include "content/browser/background_fetch/background_fetch_cross_origin_filter.h"
+#include "content/browser/background_fetch/background_fetch_data_manager.h"
+#include "content/browser/background_fetch/background_fetch_request_match_params.h"
+#include "content/browser/loader/url_loader_factory_utils.h"
+
+              ->CreateURLLoaderNetworkObserverForServiceOrSharedWorker(
+                  network::OriginatingProcessId::renderer(
+                      network::RendererProcessId(process_id)),
+                  registration_id_.storage_key().origin());
+
+  network::mojom::URLLoaderFactoryParamsPtr factory_params =
+      storage_partition->CreateURLLoaderFactoryParams();
+  factory_params->client_security_state =
+      registration->active_version()->BuildClientSecurityState().Clone();
+
+  if (observer_remote) {
+    factory_params->url_loader_network_observer = std::move(observer_remote);
+  }
+==> content/browser/download/download_manager_impl.cc <==
+// Copyright 2012 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/download/download_manager_impl.h"
+
+#include <iterator>
+#include <utility>
+
+#include "base/debug/alias.h"
+#include "base/files/file_util.h"
+#include "base/functional/bind.h"
+#include "base/functional/callback.h"
+
+        net::IsolationInfo(), /*navigation_id=*/std::nullopt,
+        ukm::kInvalidSourceIdObj, factory_builder, /*header_client=*/nullptr,
+        /*bypass_redirect_checks=*/nullptr, /*disable_secure_dns=*/nullptr,
+        /*factory_override=*/nullptr,
+        /*navigation_response_task_runner=*/nullptr,
+        /*is_for_network_service=*/true);
+  }
+
+  if (factory_builder.RequiresFreshFactory()) {
+    network::mojom::URLLoaderFactoryParamsPtr params =
+        storage_partition->CreateURLLoaderFactoryParams();
+    auto factory =
+        std::move(factory_builder)
+            .Finish<mojo::PendingRemote<network::mojom::URLLoaderFactory>>(
+                storage_partition->GetNetworkContext(), std::move(params));
+    return std::make_unique<network::WrapperPendingSharedURLLoaderFactory>(
+        std::move(factory));
+  }
+
+                                          display_name, url, mime_type,
+                                          std::move(cancel_request_callback));
+  }
+};
+
+std::unique_ptr<network::PendingSharedURLLoaderFactory>
+CreatePendingSharedURLLoaderFactory(StoragePartitionImpl* storage_partition,
+                                    RenderFrameHost* rfh) {
+  network::URLLoaderFactoryBuilder factory_builder;
+
+  if (rfh) {
+    // Allow DevTools to potentially inject itself into `factory_builder`.
+    devtools_instrumentation::WillCreateURLLoaderFactoryParams::ForFrame(
+        static_cast<RenderFrameHostImpl*>(rfh))
+
+// Resume a download of a specific URL. We send the request to the
+// ResourceDispatcherHost, and let it send us responses like a regular
+// download.
+void DownloadManagerImpl::ResumeInterruptedDownload(
+    std::unique_ptr<download::DownloadUrlParameters> params,
+    const std::string& serialized_embedder_download_data) {
+  BeginDownloadInternal(std::move(params),
+                        nullptr /* blob_url_loader_factory */, false,
+                        serialized_embedder_download_data);
+}
+
+void DownloadManagerImpl::SetDownloadItemFactoryForTesting(
+    std::unique_ptr<download::DownloadItemFactory> item_factory) {
+  item_factory_ = std::move(item_factory);
+
+  }
+#endif  // BUILDFLAG(IS_ANDROID)
+
+  StoragePartitionImpl* storage_partition =
+      GetStoragePartitionForConfig(browser_context_, storage_partition_config);
+  in_progress_manager_->InterceptDownloadFromNavigation(
+      std::move(resource_request), render_process_id, render_frame_id,
+      StoragePartitionConfigToSerializedEmbedderDownloadData(
+          storage_partition_config),
+      tab_url, tab_referrer_url, std::move(url_chain), std::move(cert_status),
+      std::move(response_head), std::move(response_body),
+      std::move(url_loader_client_endpoints),
+      CreatePendingSharedURLLoaderFactory(storage_partition, render_frame_host),
+
+
+        if (interceptor) {
+          // Fallback factory bridged to the IO thread; see
+          // DeferredIOThreadURLLoaderFactory.
+          scoped_refptr<network::SharedURLLoaderFactory> fallback_factory =
+              base::MakeRefCounted<DeferredIOThreadURLLoaderFactory>(
+                  CreatePendingSharedURLLoaderFactory(storage_partition, rfh));
+          // Explicit copy: C++ does not order argument evaluation, so we
+          // cannot mix copy and std::move of the same scoped_refptr in one
+          // call.
+          scoped_refptr<network::SharedURLLoaderFactory>
+              fallback_callback_factory = fallback_factory;
+
+
+      }
+    }
+
+    StoragePartitionImpl* storage_partition = GetStoragePartitionForConfig(
+        browser_context_, storage_partition_config);
+    pending_url_loader_factory =
+        CreatePendingSharedURLLoaderFactory(storage_partition, rfh);
+  }
+
+  in_progress_manager_->BeginDownload(
+      std::move(params), std::move(pending_url_loader_factory), is_new_download,
+      StoragePartitionConfigToSerializedEmbedderDownloadData(
+          storage_partition_config),
+      tab_url, tab_referrer_url);
+}
+
+void DownloadManagerImpl::ContinueResourceDownloadAfterServiceWorkerIntercept(
+    std::unique_ptr<download::DownloadUrlParameters> params,
+    bool is_new_download,
+
+    // No service worker interception — fall back to the network factory.
+    StoragePartitionImpl* storage_partition = GetStoragePartitionForConfig(
+        browser_context_, storage_partition_config);
+    auto* rfh = RenderFrameHost::FromID(params->render_process_host_id(),
+                                        params->render_frame_host_routing_id());
+    pending_url_loader_factory =
+        CreatePendingSharedURLLoaderFactory(storage_partition, rfh);
+  }
+
+  in_progress_manager_->BeginDownload(
+      std::move(params), std::move(pending_url_loader_factory), is_new_download,
+      StoragePartitionConfigToSerializedEmbedderDownloadData(
+          storage_partition_config),
+      tab_url, tab_referrer_url);
+}
+
+void DownloadManagerImpl::BeginDownloadInternal(
+    std::unique_ptr<download::DownloadUrlParameters> params,
+    scoped_refptr<network::SharedURLLoaderFactory> blob_url_loader_factory,
+==> content/browser/download/embedder_download_data.proto <==
+// Copyright 2022 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto2";
+option optimize_for = LITE_RUNTIME;
+
+package content.proto;
+
+// EmbedderDownloadData contains data that is stored in the download history
+// database.
+message EmbedderDownloadData {
+  optional StoragePartitionConfig storage_partition_config = 1;
+}
+
+// StoragePartitionConfig stores data from the content::StoragePartitionConfig
+// class. It enables this data to be serialized for storage in the download
+// history database.
+message StoragePartitionConfig {
+  enum FallbackMode {
+    kNone = 0;
+    kPartitionOnDisk = 1;
+    kPartitionInMemory = 2;
+  }
+
+  required string partition_domain = 1;
+  required string partition_name = 2;
+  required bool in_memory = 3;
+  required FallbackMode fallback_mode = 4;
+}
+==> content/browser/download/save_file_manager.cc <==
+// Copyright 2012 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/download/save_file_manager.h"
+
+#include <string_view>
+#include <utility>
+
+#include "base/files/file_util.h"
+#include "base/functional/bind.h"
+#include "base/logging.h"
+#include "base/memory/raw_ptr.h"
+
+          rfh->GetProcess()->GetDeprecatedID(), rfh->GetFrameTreeNodeId(),
+          storage_partition->GetFileSystemContext(), partition_domain,
+          static_cast<RenderFrameHostImpl*>(rfh)->GetStorageKey()));
+      factory = factory_remote.get();
+    } else if (rfh && url.SchemeIs(content::kChromeUIScheme)) {
+      factory_remote.Bind(CreateWebUIURLLoaderFactoryWithoutOriginLock(
+          WebUIURLLoaderFactoryPasskey::GetPassKey(), rfh, url.GetScheme(),
+          {}));
+      factory = factory_remote.get();
+    } else {
+      factory = storage_partition->GetURLLoaderFactoryForBrowserProcess().get();
+    }
+
+    base::OnceCallback<void(bool /*success*/)> save_finished_cb =
+        base::BindOnce(&SaveFileManager::SaveFinished, this, save_item_id,
+                       save_package->id());
+==> content/browser/loader/navigation_early_hints_manager.cc <==
+// Copyright 2021 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/loader/navigation_early_hints_manager.h"
+
+#include "base/memory/raw_ref.h"
+#include "base/metrics/histogram_functions.h"
+#include "base/task/single_thread_task_runner.h"
+#include "content/browser/connection_allowlist_utils.h"
+#include "content/public/browser/browser_context.h"
+#include "content/public/browser/global_request_id.h"
+#include "content/public/browser/storage_partition.h"
+
+  // A NoOp network restrictions ID is used because
+  // `NavigationEarlyHintsManager::HandleEarlyHints` has already checked the
+  // connection allowlists.
+  network_context->PreconnectSockets(
+      /*num_streams=*/1, link->href,
+      allow_credentials ? network::mojom::CredentialsMode::kInclude
+                        : network::mojom::CredentialsMode::kOmit,
+      isolation_info_.network_anonymization_key(),
+      /*network_restrictions_id=*/network::GetNoOpNetworkRestrictionsId(),
+      net::MutableNetworkTrafficAnnotationTag(
+          kEarlyHintsPreloadTrafficAnnotation),
+      /*keepalive_config=*/std::nullopt, mojo::NullRemote());
+  preconnect_entries_.insert(std::move(entry));
+  // Record preconnect for the SpeculationMeasurement API.
+  preconnect_infos_.push_back(link.Clone());
+}
+
+==> content/browser/loader/navigation_url_loader_impl.cc <==
+// Copyright 2017 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/loader/navigation_url_loader_impl.h"
+
+#include <algorithm>
+#include <map>
+#include <memory>
+#include <optional>
+#include <string_view>
+#include <utility>
+
+
+    // restrictions id to be passed, so we pass NoOp id.
+    // Navigations are subjected to Connection Allowlists via the
+    // `NavigationRequest::IsAllowedByConnectionAllowlist` check instead.
+    return base::MakeRefCounted<network::WrapperSharedURLLoaderFactory>(
+        CreateURLLoaderFactoryWithHeaderClient(
+            std::move(header_client), std::move(factory_builder),
+            storage_partition, std::move(devtools_cookie_overrides),
+            std::move(cookie_overrides),
+            network::GetNoOpNetworkRestrictionsId()));
+  } else {
+    if (!devtools_cookie_overrides.empty() || !cookie_overrides.empty() ||
+        factory_builder.RequiresFreshFactory()) {
+      network::mojom::URLLoaderFactoryParamsPtr params =
+          storage_partition->CreateURLLoaderFactoryParams();
+      params->devtools_cookie_setting_overrides =
+          std::move(devtools_cookie_overrides);
+      params->cookie_setting_overrides = std::move(cookie_overrides);
+      return std::move(factory_builder)
+          .Finish(storage_partition->GetNetworkContext(), std::move(params));
+    }
+    return std::move(factory_builder)
+        .Finish(storage_partition->GetURLLoaderFactoryForBrowserProcess());
+==> content/browser/network_service_instance_impl.cc <==
+// Copyright 2017 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/network_service_instance_impl.h"
+
+#include <stdint.h>
+
+#include <memory>
+#include <string>
+#include <string_view>
+#include <utility>
+
+
+        }
+      }
+
+      delete g_client;  // In case we're recreating the network service.
+      g_client = new NetworkServiceClient();
+
+      g_observed_network_service->remote()->SetParams(
+          CreateNetworkServiceParams());
+      g_client->OnNetworkServiceInitialized(
+          g_observed_network_service->remote().get());
+
+      g_network_service_is_responding = false;
+      g_observed_network_service->remote().QueryVersion(base::BindOnce(
+          [](uint32_t) { g_network_service_is_responding = true; }));
+
+      const base::CommandLine* command_line =
+==> content/browser/payments/payment_app_installer.cc <==
+// Copyright 2018 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/payments/payment_app_installer.h"
+
+#include <utility>
+
+#include "base/functional/bind.h"
+#include "base/memory/ref_counted.h"
+#include "base/memory/weak_ptr.h"
+#include "base/metrics/histogram_functions.h"
+#include "content/browser/payments/payment_app_context_impl.h"
+#include "content/browser/service_worker/service_worker_context_wrapper.h"
+
+      option.update_via_cache =
+          blink::mojom::ServiceWorkerUpdateViaCache::kNone;
+    }
+    // TODO(crbug.com/40177656): Because this function can be called in a 3p
+    // context we will need to generate a full StorageKey (origin + top-level
+    // site) once StorageKey is expanded with the top-level site.
+    service_worker_context_->RegisterServiceWorker(
+        sw_url_,
+        blink::StorageKey::CreateFirstParty(url::Origin::Create(option.scope)),
+        option, requesting_frame_id_,
+        base::BindOnce(&SelfDeleteInstaller::OnRegisterServiceWorkerResult,
+                       this));
+  }
+
+==> content/browser/preloading/preload_activation_report_manager.cc <==
+// Copyright 2026 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/preloading/preload_activation_report_manager.h"
+
+#include "base/functional/callback_helpers.h"
+#include "base/memory/ptr_util.h"
+#include "base/metrics/histogram_functions.h"
+#include "base/unguessable_token.h"
+#include "content/browser/devtools/devtools_instrumentation.h"
+#include "content/common/features.h"
+#include "content/public/browser/browser_context.h"
+
+      },
+      weak_ptr_factory_.GetWeakPtr(), it, original_origin));
+
+  mojo::Remote<network::mojom::URLLoaderFactory> frame_factory;
+  network::mojom::URLLoaderFactory* factory = nullptr;
+
+  if (url_loader_factory_for_testing_) {
+    factory = url_loader_factory_for_testing_.get();
+  } else if (base::FeatureList::IsEnabled(
+                 features::kPreloadActivationReportWithExtensionInterception)) {
+    rfh->CreateNetworkServiceDefaultFactory(
+        frame_factory.BindNewPipeAndPassReceiver());
+    factory = frame_factory.get();
+  } else {
+    factory = rfh->GetStoragePartition()
+                  ->GetURLLoaderFactoryForBrowserProcess()
+                  .get();
+==> content/browser/renderer_host/navigation_request.cc <==
+// Copyright 2014 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/renderer_host/navigation_request.h"
+
+#include <algorithm>
+#include <memory>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <utility>
+#include <vector>
+
+          frame_tree_node_->current_frame_host()->GetStoragePartition();
+
+      // Initiator frame's `network_restriction_id` is not passed because the
+      // preconnection has already been checked against the connection-allowlist
+      // by the `IsAllowedByConnectionAllowlist()` call above.
+      storage_partition->GetNetworkContext()->PreconnectSockets(
+          1, common_params_->url, network::mojom::CredentialsMode::kInclude,
+          GetIsolationInfo().network_anonymization_key(),
+          network::GetNoOpNetworkRestrictionsId(),
+          net::MutableNetworkTrafficAnnotationTag(),
+          /*keepalive_config=*/std::nullopt, mojo::NullRemote());
+    }
+  }
+
+void NavigationRequest::PopulateDocumentTokenForCrossDocumentNavigation() {
+  CHECK(!IsSameDocument());
+  CHECK_GE(state_, READY_TO_COMMIT);
+  const auto* token_to_reuse =
+      GetRenderFrameHost()->GetDocumentTokenForCrossDocumentNavigationReuse(
+          /* passkey */ {});
+  document_token_.emplace(token_to_reuse ? *token_to_reuse
+                                         : blink::DocumentToken());
+}
+
+  if (NeedsUrlLoader() && IsInOutermostMainFrame()) {
+    MaybePrewarmHttpDiskCache(*controller->GetBrowserContext(), GetURL(),
+                              GetInitiatorOrigin());
+==> content/browser/renderer_host/network_restrictions_navigation_throttle.cc <==
+// Copyright 2026 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/renderer_host/network_restrictions_navigation_throttle.h"
+
+#include "base/functional/bind.h"
+#include "content/browser/renderer_host/frame_tree_node.h"
+#include "content/browser/renderer_host/navigation_request.h"
+#include "content/browser/renderer_host/render_frame_host_impl.h"
+#include "content/public/browser/browser_context.h"
+#include "content/public/browser/navigation_handle.h"
+#include "content/public/browser/navigation_throttle_registry.h"
+
+  if (navigation_request->IsSameDocument()) {
+    navigation_request->set_network_restrictions_id(
+        navigation_request->frame_tree_node()
+            ->current_frame_host()
+            ->GetNetworkRestrictionsID());
+    return;
+  }
+
+  navigation_request->set_network_restrictions_id(
+      base::UnguessableToken::Create());
+
+  if (!base::FeatureList::IsEnabled(network::features::kConnectionAllowlists)) {
+    return;
+  }
+
+  // The feature currently does not impact fenced frames.
+  // TODO(crbug.com/447954811): Revisit this if the feature needs to be enabled
+  // and fenced frames need to be supported.
+==> content/browser/renderer_host/p2p/socket_dispatcher_host.cc <==
+// Copyright 2012 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/renderer_host/p2p/socket_dispatcher_host.h"
+
+#include <stddef.h>
+
+#include <algorithm>
+
+#include "base/containers/heap_array.h"
+#include "base/functional/bind.h"
+#include "content/browser/bad_message.h"
+
+  receivers_.Add(
+      this, trusted_socket_manager_client.InitWithNewPipeAndPassReceiver());
+
+  mojo::PendingRemote<network::mojom::P2PTrustedSocketManager>
+      pending_trusted_socket_manager;
+  process.GetStoragePartition()->GetNetworkContext()->CreateP2PSocketManager(
+      anonymization_key, std::move(trusted_socket_manager_client),
+      pending_trusted_socket_manager.InitWithNewPipeAndPassReceiver(),
+      std::move(receiver));
+  mojo::Remote<network::mojom::P2PTrustedSocketManager> trusted_socket_manager(
+      std::move(pending_trusted_socket_manager));
+  if (dump_incoming_rtp_packet_ || dump_outgoing_rtp_packet_) {
+    trusted_socket_manager->StartRtpDump(dump_incoming_rtp_packet_,
+                                         dump_outgoing_rtp_packet_);
+  }
+  mojo::RemoteSetElementId manager_id =
+      trusted_socket_managers_.Add(std::move(trusted_socket_manager));
+==> content/browser/renderer_host/render_frame_host_impl.cc <==
+// Copyright 2013 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/renderer_host/render_frame_host_impl.h"
+
+#include <algorithm>
+#include <cstdint>
+#include <limits>
+#include <memory>
+#include <optional>
+#include <string_view>
+#include <tuple>
+
+    // So, assign a valid ID only when the page is not in the prerendering
+    // state. See //content/browser/preloading/prerender/README.md and ask the
+    // team to explore options to record data for prerendering pages.
+    result.ukm_source_id_ = ukm::SourceIdObj::FromInt64(
+        frame.IsInLifecycleState(LifecycleState::kPrerendering)
+            ? ukm::kInvalidSourceId
+            : frame.GetPageUkmSourceId());
+
+    result.network_restrictions_id_ =
+        frame.document_associated_data_->NetworkRestrictionsId();
+
+    result.cookie_setting_overrides_ =
+        frame.document_associated_data_->cookie_setting_overrides();
+
+    // Determine if the frame's sandboxing policy contains the
+    // `allow-same-site-none-cookies` value and a CookieSettingOverride should
+    // be applied so SameSite=None cookies are included in requests from this
+    // context. See
+
+      NavigationRequest& navigation_request) {
+    SubresourceLoaderFactoriesConfig result;
+    result.committing_navigation_request_ = &navigation_request;
+    result.origin_ = navigation_request.GetOriginToCommit().value();
+    result.client_security_state_ =
+        navigation_request.BuildClientSecurityStateForCommittedDocument();
+    result.ukm_source_id_ = ukm::SourceIdObj::FromInt64(
+        navigation_request.GetNextPageUkmSourceId());
+    result.network_restrictions_id_ =
+        navigation_request.network_restrictions_id();
+
+    // TODO(lukasza): Consider pushing the ok-vs-error differentiation into
+    // NavigationRequest methods (e.g. into |isolation_info_for_subresources|
+    // and/or |coep_reporter| methods).
+    if (navigation_request.DidEncounterError()) {
+      // Error frames gets locked down `isolation_info_`,
+      // `trust_token_redemption_policy_` and `trust_token_issuance_policy_`
+      // plus an empty/uninitialized `coep_reporter_`.
+
+  // URLloader factory.
+  // The id is shared via ref-counting: the initial empty document holds a
+  // reference to the creator's id. If the child navigates, the navigation
+  // throttle assigns a new id, replacing the shared reference. The creator's
+  // id is only cleared from the network service when the last document
+  // holding a reference is destroyed.
+  if (creator_rfh) {
+    document_associated_data_->ShareNetworkRestrictionsId(
+        creator_rfh->document_associated_data_->NetworkRestrictionsIdHandle());
+  }
+
+  // The initial empty documents sandbox flags is the union from:
+  // - The parent or opener document's CSP sandbox inherited by policy
+  //   container.
+
+      new_main_rfh->GetDocumentToken(), std::move(sandbox_origin_token),
+      new_main_rfh->current_initiator_state_token(),
+      new_main_rfh->policy_container_host()->CreatePolicyContainerForBlink(),
+      new_main_rfh->GetSiteInstance()->browsing_instance_token(),
+      delegate_->GetColorProviderColorMaps(),
+      /*widget_screen_rect=*/std::nullopt,
+      /*window_screen_rect=*/std::nullopt);
+
+  new_main_rfh->render_view_host()->RenderViewCreated(new_main_rfh);
+
+  int routing_id = new_rwh->GetRoutingID();
+
+  // These can point to freed memory after the call to ShowCreatedWindow(), even
+==> content/browser/service_worker/service_worker_client.cc <==
+// Copyright 2024 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/service_worker/service_worker_client.h"
+
+#include <ranges>
+#include <set>
+#include <variant>
+
+#include "base/check_is_test.h"
+#include "base/debug/alias.h"
+#include "base/debug/crash_logging.h"
+
+void ServiceWorkerClient::AddMatchingRegistration(
+    ServiceWorkerRegistration* registration) {
+  DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
+  DCHECK(blink::ServiceWorkerScopeMatches(registration->scope(),
+                                          GetUrlForScopeMatch()));
+  DCHECK(registration->key() == key());
+  if (!IsEligibleForServiceWorkerController()) {
+    return;
+  }
+
+      // navigation start (NavigationRequest sets skip_service_worker); this bit
+      // additionally blocks the non-interception control paths (ClaimClients,
+      // registration/controller inheritance), so a privileged client can never
+      // become controlled.
+      if (WebContentsImpl* web_contents =
+              WebContentsImpl::FromRenderFrameHostImpl(rfh)) {
+        const std::optional<WebContents::PrivilegedParams>& privileged_params =
+            web_contents->privileged_params();
+        if (privileged_params &&
+            privileged_params->disallow_service_worker_control) {
+          SetDisallowsServiceWorkerControl();
+        }
+      }
+    }
+  }
+
+  CHECK(!container_host_);
+
+  if (!IsEligibleForServiceWorkerController()) {
+    SetControllerRegistration(nullptr, /*notify_controllerchange=*/false);
+    RemoveAllMatchingRegistrations();
+  }
+
+bool ServiceWorkerClient::IsEligibleForServiceWorkerController() const {
+  DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
+
+  // A client hosted by a privileged WebContents that forbids service worker
+  // control is permanently ineligible; this dominates every other check.
+  if (disallows_service_worker_control_) {
+    return false;
+  }
+
+  if (container_host_ && !container_host_->HasValidSandboxFlags()) {
+    return false;
+  }
+
+==> content/browser/service_worker/service_worker_client.h <==
+  // must be set properly before calling this function.
+  bool IsEligibleForServiceWorkerController() const;
+
+  // For service worker clients. True if the response for the main resource load
+
+  // Set once for a client hosted by a privileged WebContents that forbids
+  // service worker control; makes the client permanently ineligible to be
+  // controlled. See disallows_service_worker_control().
+  bool disallows_service_worker_control_ = false;
+
+==> content/browser/service_worker/service_worker_main_resource_loader_interceptor.cc <==
+  }
+
+  CHECK(handle_->InitializeForRequest(
+      tentative_resource_request.url,
+      ServiceWorkerMainResourceHandle::TopFrameOriginForInitializeForRequest(
+          tentative_resource_request),
+      /*client_for_prefetch=*/nullptr));
+
+  // If we know there's no service worker for the storage key, let's skip asking
+  // the storage to check the existence.
+  //
+  // crbug.com/352578800: `MaybeHasRegistrationForStorageKey()` doesn't reflect
+  // the fake registration initially. If the URL is eligible for
+  // SyntheticResponse, do not skip service worker.
+  bool skip_service_worker =
+      tentative_resource_request.skip_service_worker ||
+      !OriginCanAccessServiceWorkers(tentative_resource_request.url) ||
+      !(handle_->context_wrapper()->MaybeHasRegistrationForStorageKey(
+            handle_->service_worker_client()->key()) ||
+        service_worker_loader_helpers::IsEligibleForSyntheticResponse(
+            handle_->context_wrapper()->browser_context(),
+            handle_->context_wrapper()->storage_partition(),
+            tentative_resource_request.url));
+==> content/browser/service_worker/service_worker_register_job.cc <==
+// Copyright 2013 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/service_worker/service_worker_register_job.h"
+
+#include <stdint.h>
+
+#include <utility>
+
+#include "base/functional/bind.h"
+#include "base/functional/callback_helpers.h"
+#include "base/location.h"
+
+          // generate a new token specifically for the script fetch job. This
+          // decouples the lifespan of the fetch restrictions from the creator
+          // frame/context (which may be destroyed during or long before the
+          // fetch).
+          (creator_policy_container_policies_.connection_allowlists.enforced
+               .has_value() ||
+           creator_policy_container_policies_.connection_allowlists.report_only
+               .has_value())
+              ? base::UnguessableToken::Create()
+              : network::GetNoOpNetworkRestrictionsId()),
+      network_restrictions_id_(base::UnguessableToken::Create()) {
+  CHECK(context_);
+  CHECK(outside_fetch_client_settings_object_);
+  CHECK(outside_fetch_client_settings_object_->policy_container_policies);
+}
+
+ServiceWorkerRegisterJob::ServiceWorkerRegisterJob(
+    ServiceWorkerContextCore* context,
+    ServiceWorkerRegistration* registration,
+
+          // generate a new token specifically for the script fetch job. This
+          // decouples the lifespan of the fetch restrictions from the creator
+          // frame/context (which may be destroyed during or long before the
+          // fetch).
+          (creator_policy_container_policies_.connection_allowlists.enforced
+               .has_value() ||
+           creator_policy_container_policies_.connection_allowlists.report_only
+               .has_value())
+              ? base::UnguessableToken::Create()
+              : network::GetNoOpNetworkRestrictionsId()),
+      network_restrictions_id_(base::UnguessableToken::Create()) {
+  CHECK(context_);
+  CHECK(outside_fetch_client_settings_object_);
+  CHECK(outside_fetch_client_settings_object_->policy_container_policies);
+  internal_.registration = registration;
+}
+
+ServiceWorkerRegisterJob::~ServiceWorkerRegisterJob() {
+  DCHECK(phase_ == INITIAL || phase_ == COMPLETE || phase_ == ABORT)
+
+          network::mojom::ClientSecurityState::New(
+              creator_policy_container_policies_.cross_origin_embedder_policy,
+              creator_policy_container_policies_.is_web_secure_context,
+              creator_policy_container_policies_.ip_address_space,
+              DeriveLocalNetworkAccessRequestPolicy(
+                  creator_policy_container_policies_,
+                  LocalNetworkAccessRequestContext::kWorker),
+              creator_policy_container_policies_.document_isolation_policy),
+          creator_network_restrictions_id_);
+
+  new_script_fetcher_ = std::make_unique<ServiceWorkerNewScriptFetcher>(
+      *context_, version, std::move(loader_factory),
+      outside_fetch_client_settings_object_.Clone(), requesting_frame_id_);
+  new_script_fetcher_->Start(
+      base::BindOnce(&ServiceWorkerRegisterJob::OnScriptFetchCompleted,
+                     weak_factory_.GetWeakPtr(), std::move(version)));
+}
+
+          network::mojom::ClientSecurityState::New(
+              creator_policy_container_policies_.cross_origin_embedder_policy,
+              creator_policy_container_policies_.is_web_secure_context,
+              creator_policy_container_policies_.ip_address_space,
+              DeriveLocalNetworkAccessRequestPolicy(
+                  creator_policy_container_policies_,
+                  LocalNetworkAccessRequestContext::kWorker),
+              creator_policy_container_policies_.document_isolation_policy),
+          creator_network_restrictions_id_);
+  if (!loader_factory) {
+    // We can't continue with update checking appropriately without
+    // |loader_factory|. Null |loader_factory| means that the storage partition
+    // was not available probably because it's shutting down.
+    // This terminates the current job (|this|).
+    Complete(blink::ServiceWorkerStatusCode::kErrorAbort,
+             ServiceWorkerConsts::kShutdownErrorMessage);
+    return;
+==> content/browser/service_worker/service_worker_version.cc <==
+// Copyright 2013 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/service_worker/service_worker_version.h"
+
+#include <stddef.h>
+
+#include <limits>
+#include <map>
+#include <optional>
+#include <string>
+
+
+      context_(context),
+      script_cache_map_(this, context),
+      tick_clock_(base::DefaultTickClock::GetInstance()),
+      clock_(base::DefaultClock::GetInstance()),
+      ping_controller_(this),
+      remote_reference_(std::move(remote_reference)),
+      ukm_source_id_(ukm::ConvertToSourceId(ukm::AssignNewSourceId(),
+                                            ukm::SourceIdType::WORKER_ID)),
+      reporting_source_(base::UnguessableToken::Create()),
+      creator_network_restrictions_id_(creator_network_restrictions_id),
+      creator_policies_(creator_policies.Clone()),
+      network_restrictions_id_(
+          network_restrictions_id.value_or(base::UnguessableToken::Create())) {
+  DCHECK_NE(blink::mojom::kInvalidServiceWorkerVersionId, version_id);
+  DCHECK(context_);
+  DCHECK(registration);
+  DCHECK(script_url_.is_valid());
+  embedded_worker_ = std::make_unique<EmbeddedWorkerInstance>(this);
+  embedded_worker_->AddObserver(this);
+  context_->AddLiveVersion(this);
+}
+==> content/browser/url_loader_factory_params_helper.cc <==
+// Copyright 2019 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/url_loader_factory_params_helper.h"
+
+#include <optional>
+#include <string_view>
+
+#include "base/command_line.h"
+#include "base/containers/lru_cache.h"
+#include "base/feature_list.h"
+#include "base/no_destructor.h"
+
+      frame->CreateDeviceBoundSessionObserver(), trust_token_issuance_policy,
+      trust_token_redemption_policy, cookie_setting_overrides,
+      "ParamHelper::CreateForIsolatedWorld",
+      /*require_cross_site_request_for_cookies=*/false,
+      /*is_for_service_worker=*/false,
+      /*renderer_accessible_http_cache_write_enabled=*/false,
+      // Extensions and isolated worlds are out of scope for
+      // Connection-Allowlists.
+      network::GetNoOpNetworkRestrictionsId(),
+      has_effective_top_frame_for_storage_partitioning,
+      frame->IsOutermostMainFrame());
+}
+
+network::mojom::URLLoaderFactoryParamsPtr
+URLLoaderFactoryParamsHelper::CreateForPrefetch(
+    RenderFrameHostImpl* frame,
+    network::mojom::ClientSecurityStatePtr client_security_state,
+
+      /*devtools_observer=*/mojo::NullRemote(),
+      std::move(device_bound_session_observer),
+      network::mojom::TrustTokenOperationPolicyVerdict::kForbid,
+      network::mojom::TrustTokenOperationPolicyVerdict::kForbid,
+      net::CookieSettingOverrides(), "ParamHelper::CreateForEarlyHintsPreload",
+      /*require_cross_site_request_for_cookies=*/false,
+      /*is_for_service_worker=*/false,
+      /*renderer_accessible_http_cache_write_enabled=*/false,
+      /*network_restrictions_id=*/network::GetNoOpNetworkRestrictionsId(),
+      // TODO(crbug.com/495538206): Revisit if early-hints preloads
+      // initiated from a frame with an effective top frame for storage
+      // partitioning need the same browser-side `site_for_cookies`
+      // override.
+      /*has_effective_top_frame_for_storage_partitioning=*/false,
+      navigation_request.frame_tree_node()->IsOutermostMainFrame());
+}
+
+==> content/browser/web_contents/web_contents_impl.cc <==
+// Copyright 2012 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/web_contents/web_contents_impl.h"
+
+#include <stddef.h>
+
+#include <algorithm>
+#include <cmath>
+#include <memory>
+#include <optional>
+#include <set>
+
+    // code is not aware of multi-network CCT. Instead, to handle that, we pass
+    // along the target network (if present) of the WebContents associated with
+    // the opener frame.
+    auto* web_contents = WebContentsImpl::FromRenderFrameHostImpl(opener_rfh);
+    if (web_contents) {
+      new_contents->target_network_ = web_contents->GetTargetNetwork();
+    }
+  }
+
+  new_contents->Init(params, frame_policy);
+  if (outer_web_contents) {
+    outer_web_contents->InnerWebContentsCreated(new_contents.get());
+  }
+  return new_contents;
+}
+
+
+
+const blink::RendererPreferences& WebContentsImpl::GetRendererPrefs(
+    RenderViewHostImpl* render_view_host) {
+  if (auto* guest = GuestPageHolderImpl::FromRenderFrameHost(
+          *render_view_host->frame_tree()->GetMainFrame())) {
+    return guest->GetRendererPrefs();
+  }
+  RenderViewHostImpl::GetPlatformSpecificPrefs(&renderer_preferences_);
+  return renderer_preferences_;
+}
+
+const blink::web_pref::WebPreferences&
+WebContentsImpl::GetOrCreateWebPreferences(
+    RenderViewHostImpl* render_view_host) {
+  if (auto* guest = GuestPageHolderImpl::FromRenderFrameHost(
+          *render_view_host->frame_tree()->GetMainFrame())) {
+    return guest->GetWebPreferences();
+
+  return std::nullopt;
+}
+
+bool WebContentsImpl::IsPrivileged() {
+  return privileged_params_.has_value();
+}
+
+bool WebContentsImpl::DoesWebContentsDisallowServiceWorkerControl() {
+  return privileged_params_ &&
+         privileged_params_->disallow_service_worker_control;
+}
+
+bool WebContentsImpl::DoesWebContentsDisallowSharedWorkers() {
+  return privileged_params_ && privileged_params_->disallow_shared_workers;
+}
+
+WebContents* WebContentsImpl::GetDocumentPictureInPictureOpener() {
+  return picture_in_picture_opener_.get();
+==> content/browser/webauth/webauth_request_security_checker_impl.cc <==
+// Copyright 2020 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/webauth/webauth_request_security_checker_impl.h"
+
+#include <optional>
+#include <string>
+#include <string_view>
+
+#include "base/json/json_reader.h"
+#include "base/logging.h"
+#include "base/strings/string_number_conversions.h"
+
+    std::move(callback).Run(
+        blink::mojom::AuthenticatorStatus::NOT_ALLOWED_ERROR);
+    return nullptr;
+  }
+
+  scoped_refptr<network::SharedURLLoaderFactory> url_loader_factory;
+  if (!WebAuthRequestSecurityCheckerImpl::
+          UseSystemSharedURLLoaderFactoryForTesting()) {
+    url_loader_factory = render_frame_host_->GetStoragePartition()
+                             ->GetURLLoaderFactoryForBrowserProcess();
+  }
+  if (!url_loader_factory) {
+    url_loader_factory =
+        GetContentClient()->browser()->GetSystemSharedURLLoaderFactory();
+  }
+
+  content::GlobalRenderFrameHostId rfh_id = render_frame_host_->GetGlobalId();
+  return webauthn::RemoteValidation::Create(
+==> content/browser/webid/delegation/email_verifier_network_request_manager.cc <==
+// Copyright 2025 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/webid/delegation/email_verifier_network_request_manager.h"
+
+#include <optional>
+#include <utility>
+
+#include "base/functional/callback.h"
+#include "base/task/sequenced_task_runner.h"
+#include "base/values.h"
+#include "content/browser/renderer_host/render_frame_host_impl.h"
+
+EmailVerifierNetworkRequestManager::TokenResult::TokenResult(TokenResult&&) =
+    default;
+
+// static
+std::unique_ptr<EmailVerifierNetworkRequestManager>
+EmailVerifierNetworkRequestManager::Create(RenderFrameHostImpl* host) {
+  return std::make_unique<EmailVerifierNetworkRequestManager>(
+      host->GetLastCommittedOrigin(),
+      host->GetStoragePartition()->GetURLLoaderFactoryForBrowserProcess(),
+      host->BuildClientSecurityState(), host->GetFrameTreeNodeId(),
+      host->GetWeakDocumentPtr());
+}
+
+EmailVerifierNetworkRequestManager::EmailVerifierNetworkRequestManager(
+    const url::Origin& relying_party_origin,
+    scoped_refptr<network::SharedURLLoaderFactory> loader_factory,
+    network::mojom::ClientSecurityStatePtr client_security_state,
+==> content/browser/webid/idp_network_request_manager.cc <==
+// Copyright 2020 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/webid/idp_network_request_manager.h"
+
+#include <optional>
+#include <string>
+#include <utility>
+
+#include "base/barrier_closure.h"
+#include "base/base64.h"
+#include "base/containers/flat_set.h"
+
+  // Use the browser process URL loader factory because it has cross-origin
+  // read blocking disabled. This is safe because even though these are
+  // renderer-initiated fetches, the browser parses the responses and does not
+  // leak the values to the renderer. The renderer should only learn information
+  // when the user selects an account to sign in.
+  return std::make_unique<IdpNetworkRequestManager>(
+      host->GetLastCommittedOrigin(),
+      host->GetMainFrame()->GetLastCommittedOrigin(),
+      host->GetStoragePartition()->GetURLLoaderFactoryForBrowserProcess(),
+      host->GetBrowserContext()->GetFederatedIdentityPermissionContext(),
+      host->BuildClientSecurityState(), host->GetFrameTreeNodeId(),
+      host->GetWeakDocumentPtr());
+}
+
+IdpNetworkRequestManager::IdpNetworkRequestManager(
+    const url::Origin& relying_party_origin,
+    const url::Origin& rp_embedding_origin,
+==> content/browser/worker_host/dedicated_worker_host.cc <==
+// Copyright 2017 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/worker_host/dedicated_worker_host.h"
+
+#include <memory>
+#include <optional>
+#include <string>
+#include <utility>
+#include <variant>
+
+#include "base/command_line.h"
+
+      token_(token),
+      worker_process_host_(worker_process_host),
+      creator_(creator),
+      ancestor_document_(std::move(ancestor_document)),
+      creator_origin_(creator_origin),
+      worker_storage_key_(worker_storage_key),
+      renderer_origin_(renderer_origin),
+      isolation_info_(isolation_info),
+      reporting_source_(base::UnguessableToken::Create()),
+      creator_client_security_state_(std::move(creator_client_security_state)),
+      host_receiver_(this, std::move(host)),
+      creator_coep_reporter_(std::move(creator_coep_reporter)),
+      code_cache_host_receivers_(GetProcessHost()
+                                     ->GetStoragePartition()
+                                     ->GetGeneratedCodeCacheContext()),
+      storage_access_api_status_(storage_access_api_status),
+      network_restrictions_id_(base::UnguessableToken::Create()),
+      creator_network_restrictions_id_(creator_network_restrictions_id),
+      creator_policies_(creator_policies.Clone()) {
+  CHECK_CURRENTLY_ON(BrowserThread::UI, base::NotFatalUntil::M160);
+  CHECK(worker_process_host_, base::NotFatalUntil::M160);
+  CHECK(worker_process_host_->IsInitializedAndNotDead(),
+        base::NotFatalUntil::M160);
+  CHECK(creator_client_security_state_, base::NotFatalUntil::M160);
+
+==> content/browser/worker_host/shared_worker_host.cc <==
+// Copyright 2014 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/worker_host/shared_worker_host.h"
+
+#include <algorithm>
+#include <utility>
+
+#include "base/feature_list.h"
+#include "base/functional/bind.h"
+#include "base/memory/raw_ptr.h"
+#include "base/metrics/histogram_functions.h"
+
+          std::make_unique<ScopedProcessHostRef>(site_instance_->GetProcess())),
+      next_connection_request_id_(1),
+      devtools_handle_(std::make_unique<ScopedDevToolsHandle>(this)),
+      code_cache_host_receivers_(GetProcessHost()
+                                     ->GetStoragePartition()
+                                     ->GetGeneratedCodeCacheContext()),
+      ukm_source_id_(ukm::ConvertToSourceId(ukm::AssignNewSourceId(),
+                                            ukm::SourceIdType::WORKER_ID)),
+      reporting_source_(base::UnguessableToken::Create()),
+      creator_policy_container_host_(std::move(creator_policy_container_host)),
+      network_restrictions_id_(base::UnguessableToken::Create()) {
+  CHECK(GetProcessHost(), base::NotFatalUntil::M160);
+  CHECK(GetProcessHost()->IsInitializedAndNotDead(), base::NotFatalUntil::M160);
+  CHECK(creator_policy_container_host_);
+
+  GetProcessHost()->AddObserver(this);
+
+  // Set up the worker pending receiver. This is needed first in either
+  // AddClient() or Start(). AddClient() can sometimes be called before Start()
+
+
+  // Notify the service that each client still connected will be removed and
+  // that the worker will terminate.
+  for (const auto& client : clients_) {
+    service_->NotifyClientRemoved(token_, client.render_frame_host_id);
+  }
+  service_->NotifyBeforeWorkerDestroyed(token_);
+}
+
+RenderProcessHost* SharedWorkerHost::GetProcessHost() const {
+  CHECK(site_instance_->HasProcess(), base::NotFatalUntil::M160);
+  return site_instance_->GetProcess();
+}
+==> content/browser/worker_host/shared_worker_host.h <==
+// Copyright 2014 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef CONTENT_BROWSER_WORKER_HOST_SHARED_WORKER_HOST_H_
+#define CONTENT_BROWSER_WORKER_HOST_SHARED_WORKER_HOST_H_
+
+#include <list>
+#include <memory>
+#include <set>
+#include <string>
+#include <vector>
+
+#include "base/memory/raw_ptr.h"
+
+  const blink::StorageKey& GetWorkerStorageKey() const;
+
+  const base::UnguessableToken& GetReportingSource() const {
+    return reporting_source_;
+  }
+
+  const base::UnguessableToken& network_restrictions_id() const {
+    return network_restrictions_id_;
+  }
+
+  const PolicyContainerPolicies& creator_policies() const {
+    return creator_policy_container_host_->policies();
+  }
+
+  void ReportNoBinderForInterface(const std::string& error);
+
+  network::mojom::ClientSecurityStatePtr worker_client_security_state_;
+
+  std::unique_ptr<CrossOriginEmbedderPolicyReporter> coep_reporter_;
+
+  std::unique_ptr<DocumentIsolationPolicyReporter> dip_reporter_;
+
+  const base::UnguessableToken network_restrictions_id_;
+
+  base::WeakPtrFactory<SharedWorkerHost> weak_factory_{this};
+};
+
+}  // namespace content
+
+==> content/browser/worker_host/shared_worker_service_impl.cc <==
+// Copyright 2014 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/browser/worker_host/shared_worker_service_impl.h"
+
+#include <stddef.h>
+
+#include <algorithm>
+#include <iterator>
+#include <string>
+
+#include "base/check_op.h"
+
+void SharedWorkerServiceImpl::NotifyClientAdded(
+    const blink::SharedWorkerToken& token,
+    GlobalRenderFrameHostId client_render_frame_host_id) {
+  auto insertion_result = shared_worker_client_counts_.insert(
+      {{token, client_render_frame_host_id}, 0});
+
+  int& count = insertion_result.first->second;
+  ++count;
+
+  // Only notify if this is the first time that this frame connects to that
+  // shared worker.
+  if (insertion_result.second) {
+    for (Observer& observer : observers_)
+      observer.OnClientAdded(token, client_render_frame_host_id);
+  }
+}
+
+    GlobalRenderFrameHostId client_render_frame_host_id) {
+  auto it = shared_worker_client_counts_.find(
+      std::make_pair(token, client_render_frame_host_id));
+  CHECK(it != shared_worker_client_counts_.end());
+
+  int& count = it->second;
+  CHECK_GT(count, 0, base::NotFatalUntil::M160);
+  --count;
+
+  // Only notify if there are no longer any active connections from this frame
+  // to that shared worker.
+  if (count == 0) {
+    shared_worker_client_counts_.erase(it);
+    for (Observer& observer : observers_)
+      observer.OnClientRemoved(token, client_render_frame_host_id);
+  }
+
+      worker_hosts_.insert(std::make_unique<SharedWorkerHost>(
+          this, instance, std::move(site_instance),
+          std::move(content_security_policies),
+          creator.policy_container_host()->Clone()));
+  CHECK(insertion_result.second, base::NotFatalUntil::M160);
+  SharedWorkerHost* host = insertion_result.first->get();
+  shared_worker_hosts_[host->token()] = host;
+
+  base::WeakPtr<ServiceWorkerClient> parent_service_worker_client =
+      creator.GetLastCommittedServiceWorkerClient();
+  if (parent_service_worker_client &&
+      !service_worker_security_utils::
+          AreOriginsCompatibleForServiceWorkerClient(
+==> content/common/frame.mojom <==
+// Copyright 2014 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+module content.mojom;
+
+import "cc/mojom/browser_controls_state.mojom";
+import "content/common/frame_messages.mojom";
+import "content/common/navigation_client.mojom";
+import "content/common/web_ui.mojom";
+import "content/public/common/extra_mojo_js_features.mojom";
+import "content/public/common/window_container_type.mojom";
+import "ipc/constants.mojom";
+import "mojo/public/mojom/base/file_path.mojom";
+
+
+  // The ColorProviderColorMaps for this view.
+  blink.mojom.ColorProviderColorMaps color_provider_colors;
+
+  // Initial window geometry.
+  gfx.mojom.Rect? widget_screen_rect;
+  gfx.mojom.Rect? window_screen_rect;
+};
+
+// A per-navigation interface passed along with the BeginNavigation call, used
+// to listen to the end of the renderer-initiated navigation cancelation window
+// for that navigation. See comment below for more details.
+interface NavigationRendererCancellationListener {
+==> content/public/browser/BUILD.gn <==
+  }
+}
+
+source_set("browser_sources") {
+  # External code should depend on via ":browser" above.
+  visibility = [ "//content/*" ]
+  sources = [
+    "antidetect_mobile_emulation.h",
+    "antidetect_automation.h",
+    "antidetect_input_capture.h",
+    "active_url_message_filter.cc",
+    "active_url_message_filter.h",
+    "allow_service_worker_result.cc",
+    "allow_service_worker_result.h",
+    "anchor_element_preconnect_delegate.h",
+    "attribution_data_model.cc",
+==> content/renderer/render_frame_impl.cc <==
+// Copyright 2013 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "content/renderer/render_frame_impl.h"
+
+#include <algorithm>
+#include <memory>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <utility>
+#include <vector>
+
+
+  main_frame_params->widget_params = std::move(widget_params);
+  main_frame_params->subresource_loader_factories =
+      base::WrapUnique(static_cast<blink::PendingURLLoaderFactoryBundle*>(
+          base::FeatureList::IsEnabled(
+              features::kReduceMojoURLLoaderFactoryCloning)
+              ? CloneLoaderFactoryBundle().release()
+              : CloneLoaderFactories()->Clone().release()));
+
+  view_params->main_frame =
+      mojom::CreateMainFrameUnion::NewLocalParams(std::move(main_frame_params));
+  view_params->blink_page_broadcast = std::move(page_broadcast_receiver);
+  view_params->session_storage_namespace_id =
+      reply->cloned_session_storage_namespace_id;
+==> net/BUILD.gn <==
+  sources = [ "http/http_chunked_decoder.rs" ]
+  cxx_bindings = [ "http/http_chunked_decoder.rs" ]
+  visibility = [ ":*" ]
+  allow_unsafe = true
+}
+
+component("net") {
+  sources = [
+    "base/address_family.cc",
+    "base/address_family.h",
+    "base/address_list.cc",
+    "base/address_list.h",
+    "base/auth.cc",
+    "base/auth.h",
+    "base/backoff_entry.cc",
+    "base/backoff_entry.h",
+==> net/http/http_network_transaction.cc <==
+// Copyright 2012 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "net/http/http_network_transaction.h"
+
+#include <deque>
+#include <optional>
+#include <queue>
+#include <set>
+#include <tuple>
+#include <utility>
+#include <vector>
+
+    request_referrer_.swap(header.value());
+  }
+  if (std::optional<std::string> header =
+          request_->extra_headers.GetHeader(HttpRequestHeaders::kUserAgent);
+      header) {
+    request_user_agent_.swap(header.value());
+  }
+  request_reporting_upload_depth_ = request_->reporting_upload_depth;
+#endif  // BUILDFLAG(ENABLE_REPORTING)
+
+  if (request_->idempotency == IDEMPOTENT ||
+      (request_->idempotency == DEFAULT_IDEMPOTENCY &&
+       HttpUtil::IsMethodSafe(request_info->method))) {
+    can_send_early_data_ = true;
+  }
+
+
+  // |rv| should be a valid Error
+  DCHECK_NE(rv, ERR_IO_PENDING);
+  DCHECK_LE(rv, 0);
+
+  if (network_error_logging_report_generated_)
+    return;
+  network_error_logging_report_generated_ = true;
+
+  NetworkErrorLoggingService* service =
+      session_->network_error_logging_service();
+  if (!service)
+    return;
+
+  // Don't report on proxy auth challenges.
+  if (response_.headers && response_.headers->response_code() ==
+                               HTTP_PROXY_AUTHENTICATION_REQUIRED) {
+==> net/http/http_network_transaction.h <==
+  bool network_error_logging_report_generated_ = false;
+  // Cache some fields from |request_| that we'll need to construct a NEL
+  // report about the request.  (NEL report construction happens after we've
+  // cleared the |request_| pointer.)
+  std::string request_method_;
+  std::string request_referrer_;
+  std::string request_user_agent_;
+  int request_reporting_upload_depth_ = 0;
+#endif
+
+  // The size in bytes of the buffer we use to drain the response body that
+  // we want to throw away.  The response body is typically a small error
+  // page just a few hundred bytes long.
+  static const int kDrainBodyBufferSize = 1024;
+
+  // User buffer and length passed to the Read method.
+==> net/http/http_request_info.h <==
+#ifndef NET_HTTP_HTTP_REQUEST_INFO_H__
+#define NET_HTTP_HTTP_REQUEST_INFO_H__
+
+#include <optional>
+#include <string>
+
+#include "base/functional/callback_forward.h"
+#include "base/memory/raw_ptr.h"
+#include "net/base/idempotency.h"
+#include "net/base/net_export.h"
+#include "net/base/network_anonymization_key.h"
+#include "net/base/network_handle.h"
+#include "net/base/network_isolation_key.h"
+#include "net/base/privacy_mode.h"
+#include "net/base/reconnect_notifier.h"
+#include "net/base/request_priority.h"
+
+  // True if the request is for a pervasive, shared third-party resource.
+  bool is_shared_resource = false;
+
+  // TODO(crbug.com/495684670): Do not rely on this, it is not fully implemented
+  // yet. Once fully implemented, to prevent this from being unset, consider
+  // changing it to an optional and CHECK that it is set prior to use (see
+  // https://chromium-review.git.corp.google.com/c/chromium/src/+/7612167/comment/05941166_0f11478f/).
+  handles::NetworkHandle target_network = handles::kInvalidNetworkHandle;
+};
+
+}  // namespace net
+
+#endif  // NET_HTTP_HTTP_REQUEST_INFO_H__
+==> net/http/http_stream_factory.cc <==
+      network_anonymization_key(http_request_info.network_anonymization_key),
+      traffic_annotation(http_request_info.traffic_annotation),
+      is_http1_allowed(!http_request_info.upload_data_stream ||
+                       http_request_info.upload_data_stream->AllowHTTP1()),
+      load_flags(http_request_info.load_flags),
+      privacy_mode(http_request_info.privacy_mode),
+      secure_dns_policy(http_request_info.secure_dns_policy),
+      socket_tag(http_request_info.socket_tag),
+      target_network(http_request_info.target_network) {}
+
+HttpStreamFactory::StreamRequestInfo::StreamRequestInfo(
+    const StreamRequestInfo& other) = default;
+HttpStreamFactory::StreamRequestInfo&
+HttpStreamFactory::StreamRequestInfo::operator=(
+    const StreamRequestInfo& other) = default;
+HttpStreamFactory::StreamRequestInfo::StreamRequestInfo(
+    StreamRequestInfo&& other) = default;
+==> net/http/http_stream_factory.h <==
+#include <set>
+#include <string>
+#include <vector>
+
+#include "base/containers/unique_ptr_adapters.h"
+#include "base/functional/callback_forward.h"
+#include "base/gtest_prod_util.h"
+#include "base/memory/raw_ptr.h"
+#include "net/base/host_port_pair.h"
+#include "net/base/load_states.h"
+#include "net/base/net_export.h"
+#include "net/base/network_anonymization_key.h"
+#include "net/base/network_handle.h"
+#include "net/base/privacy_mode.h"
+#include "net/base/proxy_server.h"
+#include "net/base/request_priority.h"
+
+    // UploadDataStream::AllowHTTP1().
+    bool is_http1_allowed = true;
+
+    int load_flags = 0;
+    PrivacyMode privacy_mode = PRIVACY_MODE_DISABLED;
+    SecureDnsPolicy secure_dns_policy = SecureDnsPolicy::kAllow;
+    SocketTag socket_tag;
+    handles::NetworkHandle target_network = handles::kInvalidNetworkHandle;
+  };
+
+  // Calculates an appropriate SPDY session key for the given parameters.
+  static SpdySessionKey GetSpdySessionKey(
+      const ProxyChain& proxy_chain,
+      const StreamRequestInfo& request_info);
+
+  // Returns whether an appropriate SPDY session would correspond to either a
+==> net/http/http_stream_factory_job_controller.cc <==
+// Copyright 2016 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "net/http/http_stream_factory_job_controller.h"
+
+#include <algorithm>
+#include <string>
+#include <utility>
+
+#include "base/functional/bind.h"
+#include "base/metrics/histogram_functions.h"
+#include "base/metrics/histogram_macros.h"
+
+
+  next_state_ = STATE_RESOLVE_PROXY_COMPLETE;
+
+  if (request_info_.load_flags & LOAD_BYPASS_PROXY) {
+    proxy_info_.UseDirect();
+    return OK;
+  }
+
+  CompletionOnceCallback io_callback =
+      base::BindOnce(&JobController::OnIOComplete, base::Unretained(this));
+  return session_->proxy_resolution_service()->ResolveProxy(
+      request_info_.url, request_info_.method,
+      request_info_.network_anonymization_key, request_info_.target_network,
+      &proxy_info_, std::move(io_callback), &proxy_resolve_request_, net_log_,
+      priority_);
+}
+==> net/http/http_stream_factory_job_controller.h <==
+// Copyright 2016 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef NET_HTTP_HTTP_STREAM_FACTORY_JOB_CONTROLLER_H_
+#define NET_HTTP_HTTP_STREAM_FACTORY_JOB_CONTROLLER_H_
+
+#include <memory>
+#include <string>
+#include <vector>
+
+#include "base/cancelable_callback.h"
+#include "base/functional/callback_forward.h"
+#include "base/memory/raw_ptr.h"
+
+
+  // Keeps track of the connection keepalive info.
+  std::optional<ConnectionManagementConfig> management_config_;
+
+  State next_state_ = STATE_RESOLVE_PROXY;
+  std::unique_ptr<ProxyResolutionRequest> proxy_resolve_request_;
+  const StreamRequestInfo request_info_;
+  ProxyInfo proxy_info_;
+  const std::vector<SSLConfig::CertAndStatus> allowed_bad_certs_;
+  int num_streams_ = 0;
+  base::OnceClosure preconnect_callback_;
+  HttpStreamRequest::StreamType stream_type_;
+  RequestPriority priority_ = IDLE;
+==> net/url_request/url_request.h <==
+#include "base/containers/flat_set.h"
+#include "base/memory/raw_ptr.h"
+#include "base/memory/weak_ptr.h"
+#include "base/supports_user_data.h"
+#include "base/threading/thread_checker.h"
+#include "base/time/time.h"
+#include "base/types/pass_key.h"
+#include "base/values.h"
+#include "net/base/auth.h"
+#include "net/base/completion_repeating_callback.h"
+#include "net/base/idempotency.h"
+#include "net/base/ip_endpoint.h"
+#include "net/base/isolation_info.h"
+#include "net/base/load_flags.h"
+#include "net/base/load_states.h"
+#include "net/base/load_timing_info.h"
+
+  void set_force_main_frame_for_same_site_cookies(bool value) {
+    force_main_frame_for_same_site_cookies_ = value;
+  }
+
+  // Indicates if the resource is a well-known pervasive static resource
+  // that should use a shared cache.
+  bool is_shared_resource() const { return is_shared_resource_; }
+  void set_is_shared_resource(bool value) { is_shared_resource_ = value; }
+
+  // Overrides pertaining to cookie settings for this particular request.
+  CookieSettingOverrides& cookie_setting_overrides() {
+    return cookie_setting_overrides_;
+  }
+  const CookieSettingOverrides& cookie_setting_overrides() const {
+    return cookie_setting_overrides_;
+  }
+
+  // NetworkIsolationPartition that disallows cookies.
+  //
+  // Unpartitioned cookies are unaffected by this field.
+  std::optional<CookiePartitionKey> cookie_partition_key_ = std::nullopt;
+
+  bool ignore_unsafe_method_for_same_site_lax_ = false;
+  bool force_main_frame_for_same_site_cookies_ = false;
+  bool is_shared_resource_ = false;
+  CookieSettingOverrides cookie_setting_overrides_;
+
+  std::optional<url::Origin> initiator_;
+  GURL delegate_redirect_url_;
+  std::string method_;  // "GET", "POST", etc. Case-sensitive.
+  std::string referrer_;
+  ReferrerPolicy referrer_policy_ =
+      ReferrerPolicy::CLEAR_ON_TRANSITION_FROM_SECURE_TO_INSECURE;
+==> net/url_request/url_request_http_job.cc <==
+      MutableNetworkTrafficAnnotationTag(request_->traffic_annotation());
+  request_info_.socket_tag = request_->socket_tag();
+  request_info_.idempotency = request_->GetIdempotency();
+#if BUILDFLAG(ENABLE_REPORTING)
+  request_info_.reporting_upload_depth = request_->reporting_upload_depth();
+#endif
+  request_info_.is_shared_resource = request_->is_shared_resource();
+  request_info_.target_network = request_->target_network();
+
+  // Privacy mode could still be disabled in SetCookieHeaderAndStart if we are
+  // going to send previously saved cookies.
+  request_info_.privacy_mode = DeterminePrivacyMode();
+  request()->net_log().AddEventWithStringParams(
+      NetLogEventType::COMPUTED_PRIVACY_MODE, "privacy_mode",
+      PrivacyModeToDebugString(request_info_.privacy_mode));
+
+==> services/network/BUILD.gn <==
+import("//components/vrp_flags/features.gni")
+import("//mojo/public/tools/bindings/mojom.gni")
+import("//net/features.gni")
+import("//services/network/public/cpp/features.gni")
+import("//testing/libfuzzer/fuzzer_test.gni")
+
+component("network_service") {
+  sources = [
+    "accept_ch_frame_interceptor.cc",
+    "accept_ch_frame_interceptor.h",
+    "chunked_data_pipe_upload_data_stream.cc",
+    "chunked_data_pipe_upload_data_stream.h",
+    "conditional_cache_deletion_helper.cc",
+    "conditional_cache_deletion_helper.h",
+    "connection_change_observer.cc",
+    "connection_change_observer.h",
+==> services/network/network_context.cc <==
+// Copyright 2017 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "services/network/network_context.h"
+
+#include <algorithm>
+#include <cmath>
+#include <memory>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <tuple>
+
+void NetworkContext::QueueReportInternal(
+    const std::string& type,
+    const std::string& group,
+    const GURL& url,
+    const std::optional<base::UnguessableToken>& reporting_source,
+    const net::NetworkAnonymizationKey& network_anonymization_key,
+    base::DictValue body,
+    net::ReportingTargetType target_type) {
+#if BUILDFLAG(ENABLE_REPORTING)
+  // If |reporting_source| is provided, it must not be empty.
+  DCHECK(!(reporting_source.has_value() && reporting_source->is_empty()));
+  // Enterprise reports have an empty |network_anonymization_key|.
+  if (target_type == net::ReportingTargetType::kDeveloper &&
+      require_network_anonymization_key_) {
+    DCHECK(!network_anonymization_key.IsEmpty());
+  }
+
+    if (interceptor && interceptor->IsOffline()) {
+      mojo::Remote<mojom::WebTransportHandshakeClient> remote_handshake_client(
+          std::move(pending_handshake_client));
+      remote_handshake_client->OnHandshakeFailed(
+          net::WebTransportError(net::ERR_INTERNET_DISCONNECTED));
+      return;
+    }
+  }
+  web_transports_.insert(std::make_unique<WebTransport>(
+      url, origin, key, fingerprints, application_protocols, congestion_control,
+      anticipated_concurrent_incoming_unidirectional_streams,
+      anticipated_concurrent_incoming_bidirectional_streams,
+      std::move(additional_headers), throttling_profile_id, this,
+      std::move(pending_handshake_client),
+      std::move(url_loader_network_observer),
+      std::move(client_security_state)));
+}
+
+void NetworkContext::CreateNetLogExporter(
+    mojo::PendingReceiver<mojom::NetLogExporter> receiver) {
+  net_log_exporter_receivers_.Add(std::make_unique<NetLogExporter>(this),
+                                  std::move(receiver));
+}
+
+
+           optional_parameters->network_restrictions_id.value(), *host,
+           network_anonymization_key));
+  if (is_network_disallowed_for_restrictions_id) {
+    mojo::Remote<mojom::ResolveHostClient> remote_response_client(
+        std::move(response_client));
+    remote_response_client->OnComplete(
+        net::ERR_NETWORK_ACCESS_REVOKED,
+        net::ResolveErrorInfo(net::ERR_NETWORK_ACCESS_REVOKED),
+        /*resolved_addresses=*/{},
+        /*alternative_endpoints=*/{});
+    return;
+  }
+
+  if (optional_parameters && optional_parameters->direct_only) {
+    auto request = std::make_unique<ProxyCheckingHostResolverRequest>(
+        this, std::move(host), network_anonymization_key,
+
+
+  // Preconnect is disallowed if network access is disabled for the
+  // network_restrictions_id.
+  if (!IsNetworkForNetworkRestrictionsIdAndUrlAllowed(
+          network_restrictions_id, url, network_anonymization_key)) {
+    return;
+  }
+
+  std::string user_agent;
+  if (url_request_context_->http_user_agent_settings()) {
+    user_agent =
+        url_request_context_->http_user_agent_settings()->GetUserAgent();
+  }
+  net::HttpRequestInfo request_info;
+  request_info.url = std::move(url);
+  request_info.method = net::HttpRequestHeaders::kGetMethod;
+  request_info.extra_headers.SetHeader(net::HttpRequestHeaders::kUserAgent,
+                                       std::move(user_agent));
+  request_info.traffic_annotation = traffic_annotation;
+
+  if (keepalive_config.has_value() ||
+      connection_change_observer_client.is_valid()) {
+    request_info.connection_management_config =
+        net::ConnectionManagementConfig();
+    request_info.connection_management_config->keep_alive_config =
+        keepalive_config;
+    if (connection_change_observer_client.is_valid()) {
+
+}
+
+#if BUILDFLAG(IS_P2P_ENABLED)
+void NetworkContext::CreateP2PSocketManager(
+    const net::NetworkAnonymizationKey& network_anonymization_key,
+    mojo::PendingRemote<mojom::P2PTrustedSocketManagerClient> client,
+    mojo::PendingReceiver<mojom::P2PTrustedSocketManager>
+        trusted_socket_manager,
+    mojo::PendingReceiver<mojom::P2PSocketManager> socket_manager_receiver) {
+  std::unique_ptr<P2PSocketManager> socket_manager =
+      std::make_unique<P2PSocketManager>(
+          network_anonymization_key, std::move(client),
+          std::move(trusted_socket_manager), std::move(socket_manager_receiver),
+          base::BindRepeating(&NetworkContext::DestroySocketManager,
+                              base::Unretained(this)),
+          url_request_context_);
+  socket_managers_[socket_manager.get()] = std::move(socket_manager);
+}
+#endif  // BUILDFLAG(IS_P2P_ENABLED)
+
+void NetworkContext::CreateMdnsResponder(
+    mojo::PendingReceiver<mojom::MdnsResponder> responder_receiver) {
+#if BUILDFLAG(ENABLE_MDNS)
+  if (!mdns_responder_manager_) {
+
+                                  : url_request_context_->cert_verifier();
+  int flags = 0;
+  switch (ct_verification_mode) {
+    case CTVerificationMode::kTlsCertificate:
+      break;
+    case CTVerificationMode::kSignedExchange:
+      flags = net::CertVerifier::VERIFY_SXG_CT_REQUIREMENTS;
+      break;
+  }
+  int result = cert_verifier->Verify(
+      net::CertVerifier::RequestParams(certificate, host_port.host(), flags,
+                                       ocsp_response, sct_list),
+      pending_cert_verify->result.get(),
+==> services/network/network_context.h <==
+#include "mojo/public/cpp/bindings/direct_receiver.h"
+#include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "mojo/public/cpp/bindings/pending_remote.h"
+#include "mojo/public/cpp/bindings/receiver.h"
+#include "mojo/public/cpp/bindings/receiver_set.h"
+#include "mojo/public/cpp/bindings/remote.h"
+#include "mojo/public/cpp/bindings/remote_set.h"
+#include "mojo/public/cpp/bindings/unique_receiver_set.h"
+#include "net/base/network_isolation_key.h"
+#include "net/base/reconnect_notifier.h"
+#include "net/cert/cert_verifier.h"
+#include "net/cert/cert_verify_result.h"
+#include "net/cookies/cookie_setting_override.h"
+#include "net/disk_cache/buildflags.h"
+#include "net/dns/host_resolver.h"
+#include "net/dns/public/dns_config_overrides.h"
+
+      mojo::PendingReceiver<mojom::NetworkContext> receiver,
+      mojom::NetworkContextParamsPtr params,
+      OnURLRequestContextBuilderConfiguredCallback
+          on_url_request_context_builder_configured);
+  // Sets a global CertVerifier to use when initializing all profiles.
+  static void SetCertVerifierForTesting(net::CertVerifier* cert_verifier);
+
+  net::URLRequestContext* url_request_context() { return url_request_context_; }
+
+#if BUILDFLAG(ENABLE_WEBSOCKETS)
+  // Creates synthetic WEBSOCKET_ALIVE NetLog entries for pre-existing
+  // WebSocket connections. Delegates to WebSocketFactory.
+  void CreateNetLogEntriesForActiveWebSockets(
+      net::NetLog::ThreadSafeObserver* observer) const;
+#endif  // BUILDFLAG(ENABLE_WEBSOCKETS)
+
+
+      mojo::PendingRemote<mojom::ConnectionChangeObserverClient>
+          connection_change_observer_client) override;
+#if BUILDFLAG(IS_P2P_ENABLED)
+  void CreateP2PSocketManager(
+      const net::NetworkAnonymizationKey& network_anonymization_key,
+      mojo::PendingRemote<mojom::P2PTrustedSocketManagerClient> client,
+      mojo::PendingReceiver<mojom::P2PTrustedSocketManager>
+          trusted_socket_manager,
+      mojo::PendingReceiver<mojom::P2PSocketManager> socket_manager_receiver)
+      override;
+#endif  // BUILDFLAG(IS_P2P_ENABLED)
+  void CreateMdnsResponder(
+      mojo::PendingReceiver<mojom::MdnsResponder> responder_receiver) override;
+  void SetDocumentReportingEndpoints(
+      const base::UnguessableToken& reporting_source,
+      const url::Origin& origin,
+      const net::IsolationInfo& isolation_info,
+      const base::flat_map<std::string, std::string>& endpoints) override;
+==> services/network/network_service.h <==
+                   net::NetLogCaptureMode capture_mode,
+                   net::NetLogFileFormat file_format,
+                   base::DictValue constants,
+                   std::optional<base::TimeDelta> duration) override;
+  void AttachNetLogProxy(
+      mojo::PendingRemote<mojom::NetLogProxySource> proxy_source,
+      mojo::PendingReceiver<mojom::NetLogProxySink>) override;
+  void SetSSLKeyLogFile(base::File file) override;
+  void CreateNetworkContext(
+      mojo::PendingReceiver<mojom::NetworkContext> receiver,
+      mojom::NetworkContextParamsPtr params) override;
+  void BindNetworkContextCreator(
+      mojo::PendingReceiver<mojom::NetworkContextCreator> receiver) override;
+  void ConfigureStubHostResolver(
+      net::InsecureDnsMode insecure_dns_mode,
+      bool happy_eyeballs_v3_enabled,
+==> services/network/p2p/socket_manager.cc <==
+  OnNetworkChanged(net::NetworkChangeNotifier::CONNECTION_NONE);
+}
+
+void P2PSocketManager::GetHostAddress(
+    const std::string& host_name,
+    std::optional<net::AddressFamily> address_family,
+    bool enable_mdns,
+    mojom::P2PSocketManager::GetHostAddressCallback callback) {
+  if (dns_requests_.size() >= kMaxSimultaneousDnsRequests) {
+    LOG(WARNING) << "Too many concurrent DNS requests";
+    std::move(callback).Run(net::IPAddressList());
+    return;
+  }
+  auto request = std::make_unique<DnsRequest>(
+      url_request_context_->host_resolver(), enable_mdns);
+  DnsRequest* request_ptr = request.get();
+
+    P2PSocketType type,
+    const net::IPEndPoint& local_address,
+    const P2PPortRange& port_range,
+    const P2PHostAndIPEndPoint& remote_address,
+    const net::MutableNetworkTrafficAnnotationTag& traffic_annotation,
+    const std::optional<base::UnguessableToken>& devtools_token,
+    mojo::PendingRemote<mojom::P2PSocketClient> client,
+    mojo::PendingReceiver<mojom::P2PSocket> receiver) {
+  if (port_range.min_port > port_range.max_port ||
+      (port_range.min_port == 0 && port_range.max_port != 0)) {
+    trusted_socket_manager_client_->InvalidSocketPortRangeRequested();
+    return;
+  }
+
+  if (base::FeatureList::IsEnabled(kEnforceP2PSocketPortRestrictions)) {
+    // When creating UDP sockets, the renderer initially passes port 0.
+
+      return;
+    }
+  }
+
+  if (!proxy_resolving_socket_factory_) {
+    proxy_resolving_socket_factory_ =
+        std::make_unique<ProxyResolvingClientSocketFactory>(
+            url_request_context_);
+  }
+  if (sockets_.size() > kMaxSimultaneousSockets) {
+    LOG(ERROR) << "Too many sockets created";
+    return;
+  }
+  std::unique_ptr<P2PSocket> socket = P2PSocket::Create(
+      this, std::move(client), std::move(receiver), type,
+      net::NetworkTrafficAnnotationTag(traffic_annotation),
+==> services/network/p2p/socket_manager.h <==
+#include "base/memory/scoped_refptr.h"
+#include "base/memory/weak_ptr.h"
+#include "base/task/sequenced_task_runner.h"
+#include "base/task/single_thread_task_runner.h"
+#include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "mojo/public/cpp/bindings/pending_remote.h"
+#include "mojo/public/cpp/bindings/receiver.h"
+#include "mojo/public/cpp/bindings/remote.h"
+#include "net/base/ip_address.h"
+#include "net/base/ip_endpoint.h"
+#include "net/base/network_anonymization_key.h"
+#include "net/base/network_change_notifier.h"
+#include "net/socket/client_socket_factory.h"
+#include "net/socket/datagram_client_socket.h"
+#include "services/network/p2p/socket.h"
+#include "services/network/p2p/socket_throttler.h"
+
+      DeleteCallback delete_callback,
+      net::URLRequestContext* url_request_context);
+
+  P2PSocketManager(const P2PSocketManager&) = delete;
+  P2PSocketManager& operator=(const P2PSocketManager&) = delete;
+
+  ~P2PSocketManager() override;
+
+  // net::NetworkChangeNotifier::NetworkChangeObserver overrides.
+  void OnNetworkChanged(
+      net::NetworkChangeNotifier::ConnectionType type) override;
+
+  void PauseNetworkChangeNotifications() override;
+  void ResumeNetworkChangeNotifications() override;
+
+ private:
+  class DnsRequest;
+
+  static net::NetworkInterfaceList DoGetNetworkList();
+
+  using GetDefaultCallback = base::OnceCallback<void(net::IPAddress)>;
+  void DoGetDefaultLocalAddresses(net::NetworkInterfaceList list);
+  void MaybeFinishDoGetDefaultLocalAddresses(
+      DefaultLocalAddresses* default_local_addresses,
+      net::NetworkInterfaceList list,
+      int family,
+      net::IPAddress addr);
+
+      mojom::P2PSocketManager::GetHostAddressCallback callback,
+      const net::IPAddressList& addresses);
+
+  void OnConnectionError();
+
+  DeleteCallback delete_callback_;
+  raw_ptr<net::URLRequestContext> url_request_context_;
+  const net::NetworkAnonymizationKey network_anonymization_key_;
+
+  std::unique_ptr<ProxyResolvingClientSocketFactory>
+      proxy_resolving_socket_factory_;
+
+  base::flat_map<P2PSocket*, std::unique_ptr<P2PSocket>> sockets_;
+
+  std::set<std::unique_ptr<DnsRequest>, base::UniquePtrComparator>
+      dns_requests_;
+==> services/network/proxy_resolving_client_socket.cc <==
+// Copyright 2012 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "services/network/proxy_resolving_client_socket.h"
+
+#include <stdint.h>
+
+#include <optional>
+#include <string>
+#include <utility>
+
+#include "base/check_op.h"
+
+        NOTREACHED() << "bad state";
+    }
+  } while (rv != net::ERR_IO_PENDING && next_state_ != STATE_NONE);
+  return rv;
+}
+
+int ProxyResolvingClientSocket::DoProxyResolve() {
+  next_state_ = STATE_PROXY_RESOLVE_COMPLETE;
+  // base::Unretained(this) is safe because resolution request is canceled when
+  // |proxy_resolve_request_| is destroyed.
+  return network_session_->proxy_resolution_service()->ResolveProxy(
+      url_, net::HttpRequestHeaders::kPostMethod, network_anonymization_key_,
+      // There is currently no use case for targeting a specific network when
+      // ProxyResolvingClientSocket is used. Expose this capability once (if)
+      // there is a need. Until then, we always use kInvalidNetworkHandle.
+      net::handles::kInvalidNetworkHandle, &proxy_info_,
+
+#include "net/http/proxy_fallback.h"
+#include "net/log/net_log_source_type.h"
+#include "net/proxy_resolution/configured_proxy_resolution_service.h"
+#include "net/proxy_resolution/proxy_resolution_request.h"
+#include "net/socket/connect_job_factory.h"
+#include "net/socket/socket_tag.h"
+#include "net/traffic_annotation/network_traffic_annotation.h"
+
+namespace network {
+
+ProxyResolvingClientSocket::ProxyResolvingClientSocket(
+    net::HttpNetworkSession* network_session,
+    const net::CommonConnectJobParams* common_connect_job_params,
+
+
+  std::optional<net::NetworkTrafficAnnotationTag> proxy_annotation_tag =
+      proxy_info_.is_direct() ? std::nullopt
+                              : std::optional<net::NetworkTrafficAnnotationTag>(
+                                    proxy_info_.traffic_annotation());
+
+  connect_job_ = connect_job_factory_->CreateConnectJob(
+      use_tls_, net::HostPortPair::FromURL(url_), proxy_info_.proxy_chain(),
+      proxy_annotation_tag, /*force_tunnel=*/true, net::PRIVACY_MODE_DISABLED,
+      net::OnHostResolutionCallback(), net::MAXIMUM_PRIORITY, net::SocketTag(),
+      network_anonymization_key_, net::SecureDnsPolicy::kAllow,
+      common_connect_job_params_,
+      // There is currently no use case for targeting a specific network when
+==> services/network/proxy_resolving_client_socket.h <==
+// found in the LICENSE file.
+
+#ifndef SERVICES_NETWORK_PROXY_RESOLVING_CLIENT_SOCKET_H_
+#define SERVICES_NETWORK_PROXY_RESOLVING_CLIENT_SOCKET_H_
+
+#include <stdint.h>
+
+#include <memory>
+
+#include "base/compiler_specific.h"
+#include "base/component_export.h"
+#include "base/gtest_prod_util.h"
+#include "base/memory/raw_ptr.h"
+#include "base/memory/weak_ptr.h"
+#include "net/base/host_port_pair.h"
+#include "net/base/net_errors.h"
+#include "net/base/network_anonymization_key.h"
+#include "net/log/net_log_with_source.h"
+#include "net/proxy_resolution/proxy_info.h"
+#include "net/proxy_resolution/proxy_resolution_service.h"
+#include "net/socket/connect_job.h"
+#include "net/socket/next_proto.h"
+
+      bool use_tls,
+      const net::ConnectJobFactory* connect_job_factory);
+
+  ProxyResolvingClientSocket(const ProxyResolvingClientSocket&) = delete;
+  ProxyResolvingClientSocket& operator=(const ProxyResolvingClientSocket&) =
+      delete;
+
+  ~ProxyResolvingClientSocket() override;
+
+  // net::StreamSocket implementation.
+  int Read(net::IOBuffer* buf,
+           int buf_len,
+           net::CompletionOnceCallback callback) override;
+  int ReadIfReady(net::IOBuffer* buf,
+                  int buf_len,
+                  net::CompletionOnceCallback callback) override;
+
+  raw_ptr<const net::CommonConnectJobParams> common_connect_job_params_;
+  raw_ptr<const net::ConnectJobFactory> connect_job_factory_;
+  std::unique_ptr<net::ConnectJob> connect_job_;
+  std::unique_ptr<net::StreamSocket> socket_;
+
+  std::unique_ptr<net::ProxyResolutionRequest> proxy_resolve_request_;
+  net::ProxyInfo proxy_info_;
+  const GURL url_;
+  const net::NetworkAnonymizationKey network_anonymization_key_;
+  const bool use_tls_;
+
+  net::NetLogWithSource net_log_;
+
+  // The callback passed to Connect().
+  net::CompletionOnceCallback user_connect_callback_;
+
+==> services/network/proxy_resolving_client_socket_factory.cc <==
+  // ConnectJob should give proxy auth without origin auth, but only after
+  // https://crbug.com/775438 is fixed.
+  network_session_->http_auth_cache()->ClearAllEntries();
+  net::HttpAuthCache* other_auth_cache =
+      request_context_->http_transaction_factory()
+          ->GetSession()
+          ->http_auth_cache();
+  network_session_->http_auth_cache()->CopyProxyEntriesFrom(*other_auth_cache);
+  return std::make_unique<ProxyResolvingClientSocket>(
+      network_session_.get(), common_connect_job_params_.get(), url,
+      network_anonymization_key, use_tls, connect_job_factory_.get());
+}
+
+}  // namespace network
+==> services/network/proxy_resolving_client_socket_factory.h <==
+// Copyright 2018 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef SERVICES_NETWORK_PROXY_RESOLVING_CLIENT_SOCKET_FACTORY_H_
+#define SERVICES_NETWORK_PROXY_RESOLVING_CLIENT_SOCKET_FACTORY_H_
+
+#include <memory>
+
+#include "base/component_export.h"
+#include "base/memory/raw_ptr.h"
+#include "net/socket/connect_job_factory.h"
+#include "net/ssl/ssl_config.h"
+#include "url/gurl.h"
+
+namespace net {
+struct CommonConnectJobParams;
+class HttpNetworkSession;
+class NetworkAnonymizationKey;
+
+
+  ProxyResolvingClientSocketFactory(const ProxyResolvingClientSocketFactory&) =
+      delete;
+  ProxyResolvingClientSocketFactory& operator=(
+      const ProxyResolvingClientSocketFactory&) = delete;
+
+  ~ProxyResolvingClientSocketFactory();
+
+  // Creates a socket. |url|'s host and port specify where a connection will be
+  // established to. The full URL will be only used for proxy resolution. Caller
+  // doesn't need to explicitly sanitize the url, any sensitive data (like
+  // embedded usernames and passwords), and local data (i.e. reference fragment)
+  // will be sanitized by net::ProxyResolutionService before the url is
+  // disclosed to the PAC script.
+  //
+  // |network_anonymization_key| indicates the network shard to use for storing
+
+      const GURL& url,
+      const net::NetworkAnonymizationKey& network_anonymization_key,
+      bool use_tls);
+
+ private:
+  std::unique_ptr<net::HttpNetworkSession> network_session_;
+  std::unique_ptr<net::CommonConnectJobParams> common_connect_job_params_;
+  raw_ptr<net::URLRequestContext> request_context_;
+  std::unique_ptr<net::ConnectJobFactory> connect_job_factory_ =
+      std::make_unique<net::ConnectJobFactory>();
+};
+
+}  // namespace network
+
+#endif  // SERVICES_NETWORK_PROXY_RESOLVING_CLIENT_SOCKET_FACTORY_H_
+==> services/network/public/mojom/network_context.mojom <==
+  int64? target_network;
+};
+
+struct IdAndAllowlistedPatterns {
+  mojo_base.mojom.UnguessableToken network_restrictions_id;
+  ConnectionAllowlists allowlists;
+};
+
+// Configuration for a wildcard QUIC hint that matches hostnames by suffix.
+// Wildcard hints only match subdomains (e.g. "mail.google.com"), not apex
+// domains ("google.com"). For apex or exact domains, AddQuicHints should be
+// used instead.
+struct WildcardQuicHint {
+  // Suffix of hostnames that should match. Must start with "*." (e.g.
+  // "*.google.com") or leading "." (e.g. ".google.com"). Bare domains without
+  // a wildcard prefix are rejected.
+
+  // `network_anonymization_key` is the network cache shard to associate with
+  // the P2PSocketManager instance, and affects DNS cache shard used and proxy
+  // connection sharing.
+  [EnableIf=is_p2p_enabled]
+  CreateP2PSocketManager(
+      NetworkAnonymizationKey network_anonymization_key,
+      pending_remote<P2PTrustedSocketManagerClient> client,
+      pending_receiver<P2PTrustedSocketManager> trusted_socket_manager,
+      pending_receiver<P2PSocketManager> socket_manager);
+
+  // Creates an MdnsResponder instance.
+  CreateMdnsResponder(pending_receiver<MdnsResponder> responder_receiver);
+
+  // Resolves the given hostname (or IP address literal). See documentation at
+  // HostResolver::ResolveHost.
+  //
+  // All outstanding requests are cancelled if the NetworkContext is destroyed.
+==> services/network/public/mojom/network_service.mojom <==
+  // Chrome OS and Linux.
+  bool allow_gssapi_library_load = true;
+
+  // True if Basic authentication challenges should be allowed for non-secure
+  // HTTP responses.
+  bool basic_over_http_enabled = true;
+};
+
+// Represents the value of a single environment variable.
+struct EnvironmentVariable {
+  string name;
+  string value;
+};
+
+// Parameters needed to initialize the network service.
+struct NetworkServiceParams {
+
+// This is a trusted interface that only the browser process should have access
+// to. It must not be sent to any untrusted process like a renderer process.
+// The network sandbox may be disabled (to kNoSandbox) by policy, and may not
+// be available on all platforms.
+[ServiceSandbox=sandbox.mojom.Sandbox.kNetwork]
+interface NetworkService {
+  // Sets the parameters and initializes the service.
+  SetParams(NetworkServiceParams params);
+
+  // Starts observing the NetLog event stream and writing entries to |file| with
+  // a maximum size specified by |max_total_size|. |constants| is a legend used
+  // for decoding constant values in the log; it will be merged with the
+  // |GetNetConstants()| dictionary before being passed through to the
+  // FileObserver. (See |FileNetLogObserver::CreateBounded()| for more details).
+  // Most clients will just be adding a dictionary under the key "clientInfo".
+  // If |max_total_size| is net::FileNetLogObserver::kNoLimit then the log has
+==> services/network/url_loader.h <==
+  void set_partial_decoder_decoding_buffer_size_for_testing(
+      int partial_decoder_decoding_buffer_size) {
+    partial_decoder_decoding_buffer_size_ =
+        partial_decoder_decoding_buffer_size;
+  }
+
+  // Gets the URLLoader associated with this request.
+  static URLLoader* ForRequest(const net::URLRequest& request);
+
+  static const void* const kUserDataKey;
+
+  // Returns an optional reference to a constant permissions policy that belongs
+  // to the request. `this` must outlive the caller of this method.
+  base::optional_ref<const network::PermissionsPolicy> GetPermissionsPolicy()
+      const {
+    return permissions_policy_;
+==> services/network/url_loader_util.cc <==
+// Copyright 2025 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "services/network/url_loader_util.h"
+
+#include <algorithm>
+#include <optional>
+
+#include "base/byte_size.h"
+#include "base/containers/to_vector.h"
+#include "base/feature_list.h"
+#include "base/metrics/histogram_functions.h"
+
+    url_request.set_socket_tag(request.socket_tag);
+  }
+
+  url_request.set_device_bound_session_mode(
+      request.allows_device_bound_sessions
+          ? net::DeviceBoundSessionMode::kAllowed
+          : net::DeviceBoundSessionMode::kDisabled);
+
+  if (base::FeatureList::IsEnabled(features::kSendSameSiteLaxForFedCM) &&
+      (request.destination == mojom::RequestDestination::kWebIdentity ||
+       request.destination == mojom::RequestDestination::kEmailVerification)) {
+    // This check is enforced by CorsURLLoaderFactory::IsValidRequest.
+    CHECK(request.redirect_mode == mojom::RedirectMode::kError ||
+          request.credentials_mode == mojom::CredentialsMode::kOmit);
+    url_request.set_ignore_unsafe_method_for_same_site_lax(true);
+  }
+==> services/network/web_transport.h <==
+#include "base/containers/span.h"
+#include "base/memory/raw_ptr.h"
+#include "base/memory/weak_ptr.h"
+#include "base/time/time.h"
+#include "base/timer/timer.h"
+#include "mojo/public/cpp/bindings/pending_receiver.h"
+#include "mojo/public/cpp/bindings/receiver.h"
+#include "mojo/public/cpp/bindings/remote.h"
+#include "net/base/completion_once_callback.h"
+#include "net/http/http_request_headers.h"
+#include "net/log/net_log_with_source.h"
+#include "net/quic/web_transport_client.h"
+#include "net/third_party/quiche/src/quiche/web_transport/web_transport.h"
+#include "services/network/public/mojom/client_security_state.mojom.h"
+#include "services/network/public/mojom/network_context.mojom.h"
+#include "services/network/public/mojom/url_loader_network_service_observer.mojom.h"
+
+  }
+
+  // Currently handles offline conditions only. Other emulated network
+  // conditions do not yet throttle an existing WebTransport connection.
+  // TODO(crbug.com/570122801): Apply the other network conditions here.
+  void NetworkConditionsUpdated(
+      const base::UnguessableToken& throttling_profile_id);
+
+ private:
+  friend class WebTransportTestPeer;
+
+  class DatagramWritable;
+
+  static constexpr size_t kMaxDatagramWritables = 1024;
+  static constexpr size_t kMaxPendingDatagrams = 4096;
+  static constexpr size_t kMaxPendingDatagramBytes = 16 * 1024 * 1024;
+
+  void TearDown();
+  void Dispose();
+
+  const std::unique_ptr<net::WebTransportClient> transport_;
+  const GURL url_;
+  const url::Origin origin_;
+  const std::optional<base::UnguessableToken> throttling_profile_id_;
+  const raw_ptr<NetworkContext> context_;  // outlives |this|.
+
+  bool closing_ = false;
+  bool torn_down_ = false;
+
+  bool draining_received_ = false;
+
+  // Destroy `streams_` before `closing_` and `torn_down_`; its destructor
+  // calls back into `WebTransport` to check those flags.
+==> services/network/websocket.cc <==
+  DVLOG(1) << "WebSocketEventHandler destroyed @"
+           << reinterpret_cast<void*>(this);
+}
+
+void WebSocket::WebSocketEventHandler::OnCreateURLRequest(
+    net::URLRequest* url_request) {
+  url_request->SetUserData(WebSocket::kUserDataKey,
+                           std::make_unique<UnownedPointer>(impl_));
+  impl_->net_log_source_id_ = url_request->net_log().source().id;
+  if (impl_->throttling_profile_id_) {
+    impl_->frame_interceptor_ = std::make_unique<WebSocketInterceptor>(
+        url_request->net_log().source().id, url_request->url(),
+        impl_->throttling_profile_id_);
+    // Route the handshake - and the connection it establishes - through the
+    // profile's isolated delayed-socket session when socket-layer network
+    // conditions are configured, matching URLLoader-created requests. The
+
+        url_loader_network_observer,
+    mojo::PendingRemote<mojom::WebSocketAuthenticationHandler> auth_handler,
+    mojo::PendingRemote<mojom::TrustedHeaderClient> header_client,
+    std::optional<WebSocketThrottler::PendingConnection>
+        pending_connection_tracker,
+    base::TimeDelta delay,
+    const std::optional<base::UnguessableToken>& throttling_profile_id,
+    mojom::IPAddressSpace required_ip_address_space,
+    net::handles::NetworkHandle target_network)
+    : factory_(factory),
+      url_loader_network_observer_(std::move(url_loader_network_observer)),
+      handshake_client_(std::move(handshake_client)),
+      auth_handler_(std::move(auth_handler)),
+      header_client_(std::move(header_client)),
+      pending_connection_tracker_(std::move(pending_connection_tracker)),
+      url_(url),
+      delay_(delay),
+      options_(options),
+      traffic_annotation_(traffic_annotation),
+      origin_(std::move(origin)),
+      client_security_state_(std::move(client_security_state)),
+      required_ip_address_space_(required_ip_address_space),
+      isolation_info_(isolation_info),
+      target_network_(target_network),
+      has_raw_headers_access_(has_raw_headers_access),
+      writable_watcher_(FROM_HERE,
+                        mojo::SimpleWatcher::ArmingPolicy::MANUAL,
+                        base::SingleThreadTaskRunner::GetCurrentDefault()),
+      readable_watcher_(FROM_HERE,
+                        mojo::SimpleWatcher::ArmingPolicy::MANUAL,
+                        base::SingleThreadTaskRunner::GetCurrentDefault()),
+      throttling_profile_id_(throttling_profile_id) {
+==> services/network/websocket.h <==
+#ifndef SERVICES_NETWORK_WEBSOCKET_H_
+#define SERVICES_NETWORK_WEBSOCKET_H_
+
+#include <stdint.h>
+
+#include <memory>
+#include <optional>
+#include <string>
+#include <vector>
+
+#include "base/component_export.h"
+#include "base/containers/queue.h"
+#include "base/containers/span.h"
+#include "base/memory/raw_ptr.h"
+#include "base/memory/scoped_refptr.h"
+#include "base/memory/weak_ptr.h"
+#include "base/supports_user_data.h"
+#include "base/time/time.h"
+#include "base/types/strong_alias.h"
+#include "mojo/public/cpp/bindings/receiver.h"
+#include "mojo/public/cpp/bindings/remote.h"
+#include "net/base/network_delegate.h"
+#include "net/base/network_handle.h"
+#include "net/log/net_log.h"
+#include "net/storage_access_api/status.h"
+#include "net/traffic_annotation/network_traffic_annotation.h"
+#include "net/websockets/websocket_event_interface.h"
+#include "services/network/network_service.h"
+#include "services/network/public/mojom/client_security_state.mojom.h"
+
+          url_loader_network_observer,
+      mojo::PendingRemote<mojom::WebSocketAuthenticationHandler> auth_handler,
+      mojo::PendingRemote<mojom::TrustedHeaderClient> header_client,
+      std::optional<WebSocketThrottler::PendingConnection>
+          pending_connection_tracker,
+      base::TimeDelta delay,
+      const std::optional<base::UnguessableToken>& throttling_profile_id,
+      mojom::IPAddressSpace required_ip_address_space,
+      net::handles::NetworkHandle target_network);
+
+  WebSocket(const WebSocket&) = delete;
+  WebSocket& operator=(const WebSocket&) = delete;
+
+  ~WebSocket() override;
+
+  // mojom::WebSocket methods:
+  void SendMessage(mojom::WebSocketMessageType type,
+                   uint64_t data_length) override;
+  void StartReceiving() override;
+  void StartClosingHandshake(uint16_t code, const std::string& reason) override;
+
+  // Whether to allow sending/setting cookies during WebSocket handshakes for
+
+
+  // For 3rd-party cookie permission checking. Also used by
+  // RevokeIfNonceMatches() for handling network revocation.
+  const net::IsolationInfo isolation_info_;
+
+  const net::handles::NetworkHandle target_network_ =
+      net::handles::kInvalidNetworkHandle;
+
+  bool handshake_succeeded_ = false;
+  const HasRawHeadersAccess has_raw_headers_access_;
+
+  InterruptionReason incoming_frames_interrupted_ = InterruptionReason::kNone;
+  InterruptionReason outgoing_frames_interrupted_ = InterruptionReason::kNone;
+
+  // Datapipe fields to receive.
+  mojo::ScopedDataPipeProducerHandle writable_;
+==> services/network/websocket_factory.cc <==
+// Copyright 2018 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "services/network/websocket_factory.h"
+
+#include <algorithm>
+
+#include "base/functional/bind.h"
+#include "mojo/public/cpp/bindings/message.h"
+#include "net/base/isolation_info.h"
+#include "net/base/url_util.h"
+#include "net/log/net_log.h"
+
+  connections_.insert(std::make_unique<WebSocket>(
+      this, url, requested_protocols, storage_access_api_status, isolation_info,
+      std::move(additional_headers), origin, std::move(client_security_state),
+      options, traffic_annotation, has_raw_headers_access,
+      std::move(handshake_client), std::move(url_loader_network_observer),
+      std::move(auth_handler), std::move(header_client),
+      throttler_.IssuePendingConnectionTracker(process_id),
+      throttler_.CalculateDelay(process_id), throttling_profile_id,
+      target_address_space, target_network));
+}
+
+net::URLRequestContext* WebSocketFactory::GetURLRequestContext() {
+  return context_->url_request_context();
+}
+
+void WebSocketFactory::Remove(WebSocket* impl) {
+  auto it = connections_.find(impl);
+==> services/network/websocket_factory.h <==
+      net::handles::NetworkHandle target_network);
+
+  // Returns a URLRequestContext associated with this factory.
+  net::URLRequestContext* GetURLRequestContext();
+
+  // Removes and deletes |impl|.
+  void Remove(WebSocket* impl);
+
+  // Creates synthetic WEBSOCKET_ALIVE NetLog entries for pre-existing
+  // WebSocket connections. Called when NetLog capture starts to provide
+  // visibility into active WebSockets that were created before logging began.
+  // Pending/throttled connections (where the channel hasn't been created yet)
+  // are silently skipped. Each entry uses the WebSocket's original creation
+  // time, which predates the log start, so they appear with negative time
+  // offsets in the export.
+  void CreateNetLogEntriesForActiveConnections(
+==> third_party/blink/renderer/platform/loader/child_url_loader_factory_bundle.cc <==
+// Copyright 2018 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "third_party/blink/public/platform/child_url_loader_factory_bundle.h"
+
+#include <memory>
+#include <optional>
+#include <string>
+#include <utility>
+#include <vector>
+
+#include "base/check.h"
+#include "base/metrics/histogram_functions.h"
+
+    blink::CrossVariantMojoAssociatedReceiver<
+        mojom::FetchLaterLoaderInterfaceBase> loader,
+    int32_t request_id,
+    uint32_t options,
+    const network::ResourceRequest& request,
+    const net::MutableNetworkTrafficAnnotationTag& traffic_annotation) {
+  fetch_later_loader_factory_->CreateLoader(
+      std::move(loader), request_id, options, request, traffic_annotation);
+}
+
+bool ChildURLLoaderFactoryBundle::IsHostChildURLLoaderFactoryBundle() const {
+  return false;
+}

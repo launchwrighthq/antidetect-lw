@@ -1,0 +1,69 @@
+Patch 0003: user-agent client hints surface
+Group: uach (spec section 2.2)
+
+Target files (the Chromium surfaces this group owns):
+  components/embedder_support/user_agent_utils.cc
+  services/network/public/cpp/client_hints.cc
+  third_party/blink/common/client_hints/client_hints.cc
+  content/browser/client_hints/client_hints.cc
+
+Mechanism: The Sec-CH-UA* request headers and the userAgentData metadata read the device-profile brands and platform, so the headers match navigator.userAgentData.
+Config fields: navigator.userAgentData.brands, fullVersionList, platform, platformVersion, architecture, bitness, model, mobile, wow64
+
+This patch lands the override unit as new files under
+components/antidetect/. The one call-site edit into each target file
+above is marked IMPLEMENT in the .cc, and applied during the rebase
+onto the pinned tag, where the real surrounding lines exist.
+diff --git a/components/antidetect/surfaces/client_hints_surface.h b/components/antidetect/surfaces/client_hints_surface.h
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/client_hints_surface.h
+@@ -0,0 +1,19 @@
++// user-agent client hints surface override (spec 2.2). It reads the device profile and returns the
++// faked value. The matching .cc wires it into the Chromium binding.
++
++#ifndef COMPONENTS_ANTIDETECT_SURFACES_CLIENT_HINTS_SURFACE_H_
++#define COMPONENTS_ANTIDETECT_SURFACES_CLIENT_HINTS_SURFACE_H_
++
++#include <string>
++#include <vector>
++
++namespace antidetect {
++
++// Returns the brand, version pairs for the Sec-CH-UA header.
++std::vector<std::string> ClientHintsBrands();
++std::string ClientHintsPlatform(const std::string& real);
++bool ClientHintsMobile(bool real);
++
++}  // namespace antidetect
++
++#endif  // COMPONENTS_ANTIDETECT_SURFACES_CLIENT_HINTS_SURFACE_H_
+diff --git a/components/antidetect/surfaces/client_hints_surface.cc b/components/antidetect/surfaces/client_hints_surface.cc
+new file mode 100644
+--- /dev/null
++++ b/components/antidetect/surfaces/client_hints_surface.cc
+@@ -0,0 +1,24 @@
++// client_hints_surface surface override (spec 2.2). The client-hints metadata reads the device-profile userAgentData.
++
++#include "components/antidetect/surfaces/client_hints_surface.h"
++
++#include "components/antidetect/device_profile.h"
++
++namespace antidetect {
++
++std::string ClientHintsPlatform(const std::string& real) {
++  return DeviceProfile::Get().GetString("navigator.userAgentData.platform", real);
++}
++
++bool ClientHintsMobile(bool real) {
++  return DeviceProfile::Get().GetBool("navigator.userAgentData.mobile", real);
++}
++
++// IMPLEMENT:
++// build the blink::UserAgentMetadata in
++// embedder_support::GetUserAgentMetadata() from these reads, so the
++// Sec-CH-UA, Sec-CH-UA-Platform, Sec-CH-UA-Mobile and the high-entropy
++// hints all come from the device profile. The header emit path is
++// content/browser/client_hints/client_hints.cc AddClientHintsHeaders.
++
++}  // namespace antidetect

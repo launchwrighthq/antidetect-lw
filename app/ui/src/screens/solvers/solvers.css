@@ -1,0 +1,180 @@
+/* The Solvers tab (captcha-solvers spec 2.10): section cards at the full content width, the
+   solver rows with their grip, two-column groups of settings and the recent solves table.
+   Tokens only. */
+
+.page.solvers {
+  gap: 20px;
+}
+
+.solvers > .section {
+  gap: 0;
+  padding: 20px 24px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.solvers > .section > .section-head {
+  padding-bottom: 14px;
+}
+
+.solvers > .section > .table-wrap,
+.solvers > .section > .empty {
+  margin-bottom: 18px;
+}
+
+.solvers > .section > .setting-list > :last-child {
+  border-bottom: 0;
+}
+
+.solvers-master {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---------- solver order ---------- */
+.solver-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.solver-row {
+  display: grid;
+  grid-template-columns: auto minmax(200px, 1fr) 120px minmax(160px, 220px) auto auto;
+  grid-template-areas: "move name key balance actions switch";
+  align-items: center;
+  gap: 8px 16px;
+  min-height: 68px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.solver-row[data-dragging] {
+  opacity: 0.5;
+}
+
+.solver-move {
+  grid-area: move;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.solver-grip {
+  margin-right: 6px;
+  color: var(--ink-3);
+  cursor: grab;
+}
+
+.solver-up svg {
+  transform: rotate(180deg);
+}
+
+.solver-name {
+  grid-area: name;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.solver-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.solver-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.solver-error {
+  color: var(--danger);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.solver-key {
+  grid-area: key;
+}
+
+.solver-balance {
+  grid-area: balance;
+}
+
+.solver-actions {
+  grid-area: actions;
+  display: inline-flex;
+  gap: 6px;
+}
+
+.solver-row > .switch {
+  grid-area: switch;
+  justify-self: end;
+}
+
+@media (max-width: 1100px) {
+  .solver-row {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "move name name switch"
+      ". key balance actions";
+  }
+}
+
+/* ---------- two-column setting groups ---------- */
+.solver-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(5, auto);
+  grid-auto-flow: column;
+  column-gap: 48px;
+}
+
+.solver-grid-timing {
+  grid-template-rows: repeat(4, auto);
+}
+
+/* Every row of the grid draws its rule above, so both columns start on one line. */
+.solver-grid > .setting-row {
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+}
+
+.solver-num {
+  width: 88px;
+}
+
+.solver-unit {
+  min-width: 24px;
+}
+
+@media (max-width: 1000px) {
+  .solver-grid,
+  .solver-grid-timing {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+}
+
+/* ---------- recent solves ---------- */
+.solver-events .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.solver-profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: var(--type-label-strong);
+}

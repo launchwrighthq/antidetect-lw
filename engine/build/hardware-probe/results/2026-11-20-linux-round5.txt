@@ -1,0 +1,713 @@
+# verify-hardware.sh on a Linux host, round 5 (spec 2026-11-20-hardware-leaks), Chrome/141.0.7390.54,
+# headless only.
+verify-hardware: engine <chrome>
+verify-hardware: devices dell-xps-15-9530-win11,samsung-galaxy-s24-android14; modes headless
+verify-hardware: host record of the core probe (headless runs)
+  Chrome/141.0.7390.54: WebGL MAX_TEXTURE_SIZE 16384, 36 WebGL1 and 32 WebGL2 extensions, WebGPU 14 features, maxTextureDimension2D 16384
+
+### dell-xps-15-9530-win11-headless (OS key windows-11, Chrome/141.0.7390.54)
+reference: packages/device-catalog/research/windows-laptop-rtx4090/windows-11-intel-uhd.json
+host fit: short of claims on this host (D9)
+  shortfall: WebGL ALIASED_POINT_SIZE_RANGE [1,1024] exceeds the host [1,255]
+  shortfall: WebGL MAX_VERTEX_UNIFORM_VECTORS 4096 exceeds the host 1024
+  shortfall: WebGL MAX_VIEWPORT_DIMS [32767,32767] exceeds the host [16384,16384]
+  shortfall: WebGL extension EXT_shader_texture_lod is missing on the host
+  shortfall: WebGL extension WEBGL_polygon_mode is missing on the host
+  shortfall: WebGL2 ALIASED_POINT_SIZE_RANGE [1,1024] exceeds the host [1,255]
+  shortfall: WebGL2 MAX_VERTEX_UNIFORM_VECTORS 4096 exceeds the host 1024
+  shortfall: WebGL2 MAX_VIEWPORT_DIMS [32767,32767] exceeds the host [16384,16384]
+  shortfall: WebGL2 MAX_ELEMENTS_INDICES 2147483647 exceeds the host 3000
+  shortfall: WebGL2 MAX_ELEMENTS_VERTICES 2147483647 exceeds the host 3000
+  shortfall: WebGL2 MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS 120 exceeds the host 64
+  shortfall: WebGL2 MAX_VERTEX_UNIFORM_COMPONENTS 16384 exceeds the host 4096
+  shortfall: WebGL2 extension OVR_multiview2 is missing on the host
+  shortfall: WebGL2 extension WEBGL_polygon_mode is missing on the host
+  shortfall: WebGL2 extension WEBGL_provoking_vertex is missing on the host
+  shortfall: WebGPU feature shader-f16 is missing on the host
+  shortfall: WebGPU limit maxColorAttachmentBytesPerSample 128 exceeds the host 32
+info   | launch   | config switch is ASCII (diagnostic --ascii-config...| want true                                                         | got true [info]
+ok     | navigator| cores (page)                                        | want 20                                                           | got 20
+ok     | navigator| memory (page)                                       | want 8                                                            | got 8
+ok     | navigator| platform (page)                                     | want Win32                                                        | got Win32
+ok     | navigator| user agent (page)                                   | want Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537... | got Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gec...
+ok     | navigator| cores (iframe)                                      | want 20                                                           | got 20
+ok     | navigator| memory (iframe)                                     | want 8                                                            | got 8
+ok     | navigator| platform (iframe)                                   | want Win32                                                        | got Win32
+ok     | navigator| user agent (iframe)                                 | want Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537... | got Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gec...
+ok     | navigator| cores (crossSiteIframe)                             | want 20                                                           | got 20
+ok     | navigator| memory (crossSiteIframe)                            | want 8                                                            | got 8
+ok     | navigator| platform (crossSiteIframe)                          | want Win32                                                        | got Win32
+ok     | navigator| user agent (crossSiteIframe)                        | want Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537... | got Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gec...
+ok     | navigator| cores (dedicatedWorker)                             | want 20                                                           | got 20
+ok     | navigator| memory (dedicatedWorker)                            | want 8                                                            | got 8
+ok     | navigator| platform (dedicatedWorker)                          | want Win32                                                        | got Win32
+ok     | navigator| user agent (dedicatedWorker)                        | want Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537... | got Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gec...
+ok     | navigator| cores (sharedWorker)                                | want 20                                                           | got 20
+ok     | navigator| memory (sharedWorker)                               | want 8                                                            | got 8
+ok     | navigator| platform (sharedWorker)                             | want Win32                                                        | got Win32
+ok     | navigator| user agent (sharedWorker)                           | want Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537... | got Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gec...
+ok     | navigator| cores (serviceWorker)                               | want 20                                                           | got 20
+ok     | navigator| memory (serviceWorker)                              | want 8                                                            | got 8
+ok     | navigator| platform (serviceWorker)                            | want Win32                                                        | got Win32
+ok     | navigator| user agent (serviceWorker)                          | want Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537... | got Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gec...
+ok     | navigator| memory header                                       | want 8                                                            | got 8
+ok     | navigator| user agent header                                   | want Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537... | got Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gec...
+ok     | navigator| Sec-CH-UA-Platform header                           | want "Windows"                                                    | got "Windows"
+ok     | navigator| Sec-CH-UA-Mobile header                             | want ?0                                                           | got ?0
+ok     | navigator| platformVersion (page)                              | want 15.0.0                                                       | got 15.0.0
+ok     | navigator| platformVersion (worker)                            | want 15.0.0                                                       | got 15.0.0
+ok     | navigator| platformVersion header                              | want "15.0.0"                                                     | got "15.0.0"
+ok     | navigator| architecture                                        | want x86                                                          | got x86
+ok     | navigator| architecture header                                 | want "x86"                                                        | got "x86"
+ok     | navigator| model                                               | want                                                              | got 
+ok     | navigator| maxTouchPoints                                      | want 0                                                            | got 0
+ok     | navigator| languages                                           | want ["en-US", "en"]                                              | got ["en-US", "en"]
+ok     | navigator| Accept-Language header                              | want en-US,en;q=0.9                                               | got en-US,en;q=0.9
+info   | navigator| webdriver (CDP artifact)                            | want false                                                        | got true [info]
+ok     | navigator| timezone (page)                                     | want America/New_York                                             | got America/New_York
+ok     | navigator| timezone (worker)                                   | want America/New_York                                             | got America/New_York
+ok     | navigator| battery level                                       | want 1                                                            | got 1
+ok     | navigator| media device kinds                                  | want ["audioinput", "videoinput", "audiooutput"]                  | got ["audioinput", "videoinput", "audiooutput"]
+ok     | screen   | screen width x height                               | want 1280x800                                                     | got 1280x800
+ok     | screen   | screen avail size                                   | want 1280x752                                                     | got 1280x752
+ok     | screen   | colorDepth                                          | want 24                                                           | got 24
+ok     | screen   | orientation                                         | want landscape-primary                                            | got landscape-primary
+ok     | screen   | devicePixelRatio (page)                             | want 1.5                                                          | got 1.5
+ok     | screen   | devicePixelRatio (iframe)                           | want 1.5                                                          | got 1.5
+ok     | screen   | devicePixelRatio (cross-site iframe)                | want 1.5                                                          | got 1.5
+ok     | screen   | resolution media feature                            | want 1.5                                                          | got 1.5
+ok     | screen   | Sec-CH-DPR header (fetch)                           | want 1.5                                                          | got 1.5
+ok     | screen   | Sec-CH-DPR header (iframe)                          | want 1.5                                                          | got 1.5
+ok     | screen   | Sec-CH-DPR header (cross-site iframe)               | want 1.5                                                          | got 1.5
+ok     | screen   | screen.width (cross-site iframe)                    | want 1280                                                         | got 1280
+ok     | screen   | device-width media feature (cross-site iframe)      | want 1280                                                         | got 1280
+ok     | screen   | outerWidth <= availWidth                            | want <= 1280                                                      | got 1280
+ok     | screen   | outerHeight <= availHeight                          | want <= 752                                                       | got 752
+ok     | screen   | innerWidth <= availWidth                            | want <= 1280                                                      | got 1280
+ok     | screen   | screenX + outerWidth inside screen                  | want 0 <= x, x + w <= 1280                                        | got [0, 1280]
+ok     | screen   | screenY + outerHeight inside screen                 | want 0 <= y, y + h <= 800                                         | got [0, 752]
+ok     | screen   | device-width media feature                          | want 1280                                                         | got 1280
+ok     | screen   | device-height media feature                         | want 800                                                          | got 800
+ok     | screen   | 100 CSS px box in device px vs no profile (1 %)     | want 100x100                                                      | got 100x100
+info   | screen   | pointer media feature                               | want fine                                                         | got none [info]
+info   | screen   | hover media feature                                 | want hover                                                        | got none [info]
+ok     | fonts    | other-OS families absent (page)                     | want []                                                           | got []
+ok     | fonts    | device families present (page)                      | want []                                                           | got []
+ok     | fonts    | families the real OS lacks absent (page)            | want []                                                           | got []
+ok     | fonts    | known gap: no readable source (page)                | want []                                                           | got []
+ok     | fonts    | other-OS families absent (cross-site iframe)        | want []                                                           | got []
+ok     | fonts    | device families present (cross-site iframe)         | want []                                                           | got []
+ok     | fonts    | families the real OS lacks absent (cross-site ifr...| want []                                                           | got []
+ok     | fonts    | known gap: no readable source (cross-site iframe)   | want []                                                           | got []
+ok     | fonts    | other-OS families absent (worker)                   | want []                                                           | got []
+ok     | fonts    | device families present (worker)                    | want []                                                           | got []
+ok     | fonts    | families the real OS lacks absent (worker)          | want []                                                           | got []
+ok     | fonts    | known gap: no readable source (worker)              | want []                                                           | got []
+ok     | fonts    | test-string widths within 0.5 px                    | want []                                                           | got []
+ok     | fonts    | known gap: no readable source (widths)              | want []                                                           | got []
+ok     | fonts    | sans-serif widths equal the OS reference            | want [648.609375, 1230.09375]                                     | got [648.609375, 1230.09375]
+ok     | fonts    | serif widths equal the OS reference                 | want [622.875, 1129.125]                                          | got [622.875, 1129.125]
+ok     | fonts    | monospace widths equal the OS reference             | want [501.421875, 1425.09375]                                     | got [501.421875, 1425.09375]
+ok     | fonts    | system-ui widths equal the OS reference             | want [667.828125, 1223.4375]                                      | got [667.828125, 1223.4375]
+ok     | fonts    | cursive widths equal the OS reference               | want [642.7734375, 1300.359375]                                   | got [642.7734375, 1300.359375]
+ok     | fonts    | fantasy widths equal the OS reference               | want [588.046875, 1105.6640625]                                   | got [588.046875, 1105.6640625]
+ok     | fonts    | queryLocalFonts exists                              | want function                                                     | got function
+ok     | emoji    | emoji face                                          | want Segoe UI Emoji                                               | got ["Segoe UI Emoji"]
+ok     | emoji    | emoji widths within 0.5 px                          | want [65.90625, 65.90625, 60.140625, 46.0078125, 65.90625, 65.... | got [65.90625, 65.90625, 60.140625, 46.0078125, 65.90625, 65.90625, 65.90625, 49....
+ok     | emoji    | emoji shape (inked pixels, 2 %)                     | want 807                                                          | got 803
+ok     | webgl    | WebGL1 (page) renderer                              | want ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) D... | got ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_...
+ok     | webgl    | WebGL1 (page) vendor                                | want Google Inc. (Intel)                                          | got Google Inc. (Intel)
+ok     | webgl    | WebGL1 (page) ALIASED_LINE_WIDTH_RANGE              | want [1, 1]                                                       | got [1, 1]
+ok     | webgl    | WebGL1 (page) ALIASED_POINT_SIZE_RANGE              | want [1, 1024]                                                    | got [1, 1024]
+ok     | webgl    | WebGL1 (page) MAX_COMBINED_TEXTURE_IMAGE_UNITS      | want 32                                                           | got 32
+ok     | webgl    | WebGL1 (page) MAX_CUBE_MAP_TEXTURE_SIZE             | want 16384                                                        | got 16384
+ok     | webgl    | WebGL1 (page) MAX_FRAGMENT_UNIFORM_VECTORS          | want 1024                                                         | got 1024
+ok     | webgl    | WebGL1 (page) MAX_RENDERBUFFER_SIZE                 | want 16384                                                        | got 16384
+ok     | webgl    | WebGL1 (page) MAX_TEXTURE_IMAGE_UNITS               | want 16                                                           | got 16
+ok     | webgl    | WebGL1 (page) MAX_TEXTURE_SIZE                      | want 16384                                                        | got 16384
+ok     | webgl    | WebGL1 (page) MAX_VARYING_VECTORS                   | want 30                                                           | got 30
+ok     | webgl    | WebGL1 (page) MAX_VERTEX_ATTRIBS                    | want 16                                                           | got 16
+ok     | webgl    | WebGL1 (page) MAX_VERTEX_TEXTURE_IMAGE_UNITS        | want 16                                                           | got 16
+ok     | webgl    | WebGL1 (page) MAX_VERTEX_UNIFORM_VECTORS            | want 4096                                                         | got 4096
+ok     | webgl    | WebGL1 (page) MAX_VIEWPORT_DIMS                     | want [32767, 32767]                                               | got [32767, 32767]
+ok     | webgl    | WebGL1 (page) RED_BITS                              | want 8                                                            | got 8
+ok     | webgl    | WebGL1 (page) GREEN_BITS                            | want 8                                                            | got 8
+ok     | webgl    | WebGL1 (page) BLUE_BITS                             | want 8                                                            | got 8
+ok     | webgl    | WebGL1 (page) ALPHA_BITS                            | want 8                                                            | got 8
+ok     | webgl    | WebGL1 (page) DEPTH_BITS                            | want 24                                                           | got 24
+ok     | webgl    | WebGL1 (page) STENCIL_BITS                          | want 0                                                            | got 0
+ok     | webgl    | WebGL1 (page) SUBPIXEL_BITS                         | want 4                                                            | got 4
+ok     | webgl    | WebGL1 (page) SAMPLES                               | want 4                                                            | got 4
+ok     | webgl    | WebGL1 (page) SAMPLE_BUFFERS                        | want 1                                                            | got 1
+ok     | webgl    | WebGL1 (page) VERSION                               | want WebGL 1.0 (OpenGL ES 2.0 Chromium)                           | got WebGL 1.0 (OpenGL ES 2.0 Chromium)
+ok     | webgl    | WebGL1 (page) SHADING_LANGUAGE_VERSION              | want WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)           | got WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)
+ok     | webgl    | WebGL1 (page) VENDOR                                | want WebKit                                                       | got WebKit
+ok     | webgl    | WebGL1 (page) RENDERER                              | want WebKit WebGL                                                 | got WebKit WebGL
+ok     | webgl    | WebGL1 (page) MAX_TEXTURE_MAX_ANISOTROPY_EXT        | want 16                                                           | got 16
+ok     | webgl    | WebGL1 (page) MAX_DRAW_BUFFERS                      | want 8                                                            | got 8
+ok     | webgl    | WebGL1 (page) MAX_COLOR_ATTACHMENTS                 | want 8                                                            | got 8
+ok     | webgl    | WebGL1 (page) MAX_3D_TEXTURE_SIZE                   | want 2048                                                         | got 2048
+ok     | webgl    | WebGL1 (page) MAX_ARRAY_TEXTURE_LAYERS              | want 2048                                                         | got 2048
+hostfit| webgl    | WebGL1 (page) extensions in profile order           | want 35 profile extensions                                        | got 33; missing ['EXT_shader_texture_lod', 'WEBGL_polygon_mode']; extra []
+ok     | webgl    | WebGL1 (page) shader precision that differs         | want []                                                           | got []
+ok     | webgl    | WebGL1 (page) MAX_TEXTURE_SIZE enforced             | want 16384: NO_ERROR at, INVALID_VALUE above                      | got 16384: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL1 (page) MAX_RENDERBUFFER_SIZE enforced        | want 16384: NO_ERROR at, INVALID_VALUE above                      | got 16384: NO_ERROR at, INVALID_VALUE above
+hostfit| webgl    | WebGL1 (page) viewport clamps to claimed MAX_VIEW...| want [32767, 32767]                                               | got [16384, 16384]
+ok     | webgl    | WebGL1 (page) MAX_VERTEX_ATTRIBS enforced           | want 16: NO_ERROR at, INVALID_VALUE above                         | got 16: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL1 (page) MAX_COMBINED_TEXTURE_IMAGE_UNITS en...| want 32: NO_ERROR at, INVALID_ENUM above                          | got 32: NO_ERROR at, INVALID_ENUM above
+ok     | webgl    | WebGL1 (page) MAX_VERTEX_UNIFORM_VECTORS + 1 unif...| want 4096: no link                                                | got 4096: no link
+ok     | webgl    | WebGL2 (page) renderer                              | want ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) D... | got ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_...
+ok     | webgl    | WebGL2 (page) vendor                                | want Google Inc. (Intel)                                          | got Google Inc. (Intel)
+ok     | webgl    | WebGL2 (page) ALIASED_LINE_WIDTH_RANGE              | want [1, 1]                                                       | got [1, 1]
+ok     | webgl    | WebGL2 (page) ALIASED_POINT_SIZE_RANGE              | want [1, 1024]                                                    | got [1, 1024]
+ok     | webgl    | WebGL2 (page) MAX_COMBINED_TEXTURE_IMAGE_UNITS      | want 32                                                           | got 32
+ok     | webgl    | WebGL2 (page) MAX_CUBE_MAP_TEXTURE_SIZE             | want 16384                                                        | got 16384
+ok     | webgl    | WebGL2 (page) MAX_FRAGMENT_UNIFORM_VECTORS          | want 1024                                                         | got 1024
+ok     | webgl    | WebGL2 (page) MAX_RENDERBUFFER_SIZE                 | want 16384                                                        | got 16384
+ok     | webgl    | WebGL2 (page) MAX_TEXTURE_IMAGE_UNITS               | want 16                                                           | got 16
+ok     | webgl    | WebGL2 (page) MAX_TEXTURE_SIZE                      | want 16384                                                        | got 16384
+ok     | webgl    | WebGL2 (page) MAX_VARYING_VECTORS                   | want 30                                                           | got 30
+ok     | webgl    | WebGL2 (page) MAX_VERTEX_ATTRIBS                    | want 16                                                           | got 16
+ok     | webgl    | WebGL2 (page) MAX_VERTEX_TEXTURE_IMAGE_UNITS        | want 16                                                           | got 16
+ok     | webgl    | WebGL2 (page) MAX_VERTEX_UNIFORM_VECTORS            | want 4096                                                         | got 4096
+ok     | webgl    | WebGL2 (page) MAX_VIEWPORT_DIMS                     | want [32767, 32767]                                               | got [32767, 32767]
+ok     | webgl    | WebGL2 (page) RED_BITS                              | want 8                                                            | got 8
+ok     | webgl    | WebGL2 (page) GREEN_BITS                            | want 8                                                            | got 8
+ok     | webgl    | WebGL2 (page) BLUE_BITS                             | want 8                                                            | got 8
+ok     | webgl    | WebGL2 (page) ALPHA_BITS                            | want 8                                                            | got 8
+ok     | webgl    | WebGL2 (page) DEPTH_BITS                            | want 24                                                           | got 24
+ok     | webgl    | WebGL2 (page) STENCIL_BITS                          | want 0                                                            | got 0
+ok     | webgl    | WebGL2 (page) SUBPIXEL_BITS                         | want 4                                                            | got 4
+ok     | webgl    | WebGL2 (page) SAMPLES                               | want 4                                                            | got 4
+ok     | webgl    | WebGL2 (page) SAMPLE_BUFFERS                        | want 1                                                            | got 1
+ok     | webgl    | WebGL2 (page) VERSION                               | want WebGL 2.0 (OpenGL ES 3.0 Chromium)                           | got WebGL 2.0 (OpenGL ES 3.0 Chromium)
+ok     | webgl    | WebGL2 (page) SHADING_LANGUAGE_VERSION              | want WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)          | got WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)
+ok     | webgl    | WebGL2 (page) VENDOR                                | want WebKit                                                       | got WebKit
+ok     | webgl    | WebGL2 (page) RENDERER                              | want WebKit WebGL                                                 | got WebKit WebGL
+ok     | webgl    | WebGL2 (page) MAX_TEXTURE_MAX_ANISOTROPY_EXT        | want 16                                                           | got 16
+ok     | webgl    | WebGL2 (page) MAX_DRAW_BUFFERS                      | want 8                                                            | got 8
+ok     | webgl    | WebGL2 (page) MAX_COLOR_ATTACHMENTS                 | want 8                                                            | got 8
+ok     | webgl    | WebGL2 (page) MAX_3D_TEXTURE_SIZE                   | want 2048                                                         | got 2048
+ok     | webgl    | WebGL2 (page) MAX_ARRAY_TEXTURE_LAYERS              | want 2048                                                         | got 2048
+ok     | webgl    | WebGL2 (page) MAX_CLIENT_WAIT_TIMEOUT_WEBGL         | want 0                                                            | got 0
+ok     | webgl    | WebGL2 (page) MAX_COMBINED_FRAGMENT_UNIFORM_COMPO...| want 200704                                                       | got 200704
+ok     | webgl    | WebGL2 (page) MAX_COMBINED_UNIFORM_BLOCKS           | want 24                                                           | got 24
+ok     | webgl    | WebGL2 (page) MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS| want 212992                                                       | got 212992
+ok     | webgl    | WebGL2 (page) MAX_ELEMENT_INDEX                     | want 4294967294                                                   | got 4294967294
+ok     | webgl    | WebGL2 (page) MAX_ELEMENTS_INDICES                  | want 2147483647                                                   | got 2147483647
+ok     | webgl    | WebGL2 (page) MAX_ELEMENTS_VERTICES                 | want 2147483647                                                   | got 2147483647
+ok     | webgl    | WebGL2 (page) MAX_FRAGMENT_INPUT_COMPONENTS         | want 120                                                          | got 120
+ok     | webgl    | WebGL2 (page) MAX_FRAGMENT_UNIFORM_BLOCKS           | want 12                                                           | got 12
+ok     | webgl    | WebGL2 (page) MAX_FRAGMENT_UNIFORM_COMPONENTS       | want 4096                                                         | got 4096
+ok     | webgl    | WebGL2 (page) MAX_PROGRAM_TEXEL_OFFSET              | want 7                                                            | got 7
+ok     | webgl    | WebGL2 (page) MIN_PROGRAM_TEXEL_OFFSET              | want -8                                                           | got -8
+ok     | webgl    | WebGL2 (page) MAX_SAMPLES                           | want 16                                                           | got 16
+ok     | webgl    | WebGL2 (page) MAX_SERVER_WAIT_TIMEOUT               | want 0                                                            | got 0
+ok     | webgl    | WebGL2 (page) MAX_TEXTURE_LOD_BIAS                  | want 2                                                            | got 2
+ok     | webgl    | WebGL2 (page) MAX_TRANSFORM_FEEDBACK_INTERLEAVED_...| want 120                                                          | got 120
+ok     | webgl    | WebGL2 (page) MAX_TRANSFORM_FEEDBACK_SEPARATE_ATT...| want 4                                                            | got 4
+ok     | webgl    | WebGL2 (page) MAX_TRANSFORM_FEEDBACK_SEPARATE_COM...| want 4                                                            | got 4
+ok     | webgl    | WebGL2 (page) MAX_UNIFORM_BLOCK_SIZE                | want 65536                                                        | got 65536
+ok     | webgl    | WebGL2 (page) MAX_UNIFORM_BUFFER_BINDINGS           | want 24                                                           | got 24
+ok     | webgl    | WebGL2 (page) MAX_VARYING_COMPONENTS                | want 120                                                          | got 120
+ok     | webgl    | WebGL2 (page) MAX_VERTEX_OUTPUT_COMPONENTS          | want 120                                                          | got 120
+ok     | webgl    | WebGL2 (page) MAX_VERTEX_UNIFORM_BLOCKS             | want 12                                                           | got 12
+ok     | webgl    | WebGL2 (page) MAX_VERTEX_UNIFORM_COMPONENTS         | want 16384                                                        | got 16384
+ok     | webgl    | WebGL2 (page) UNIFORM_BUFFER_OFFSET_ALIGNMENT       | want 256                                                          | got 256
+hostfit| webgl    | WebGL2 (page) extensions in profile order           | want 32 profile extensions                                        | got 29; missing ['OVR_multiview2', 'WEBGL_polygon_mode', 'WEBGL_provoking_vertex'...
+ok     | webgl    | WebGL2 (page) shader precision that differs         | want []                                                           | got []
+ok     | webgl    | WebGL2 (page) MAX_TEXTURE_SIZE enforced             | want 16384: NO_ERROR at, INVALID_VALUE above                      | got 16384: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL2 (page) MAX_RENDERBUFFER_SIZE enforced        | want 16384: NO_ERROR at, INVALID_VALUE above                      | got 16384: NO_ERROR at, INVALID_VALUE above
+hostfit| webgl    | WebGL2 (page) viewport clamps to claimed MAX_VIEW...| want [32767, 32767]                                               | got [16384, 16384]
+ok     | webgl    | WebGL2 (page) MAX_VERTEX_ATTRIBS enforced           | want 16: NO_ERROR at, INVALID_VALUE above                         | got 16: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL2 (page) MAX_COMBINED_TEXTURE_IMAGE_UNITS en...| want 32: NO_ERROR at, INVALID_ENUM above                          | got 32: NO_ERROR at, INVALID_ENUM above
+ok     | webgl    | WebGL2 (page) MAX_VERTEX_UNIFORM_VECTORS + 1 unif...| want 4096: no link                                                | got 4096: no link
+ok     | webgl    | WebGL2 (page) MAX_3D_TEXTURE_SIZE enforced          | want 2048: NO_ERROR at, INVALID_VALUE above                       | got 2048: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL2 (page) MAX_UNIFORM_BUFFER_BINDINGS enforced  | want 24: NO_ERROR at, INVALID_VALUE above                         | got 24: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL1 (worker) renderer                            | want ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) D... | got ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_...
+ok     | webgl    | WebGL1 (worker) vendor                              | want Google Inc. (Intel)                                          | got Google Inc. (Intel)
+ok     | webgl    | WebGL1 (worker) parameters that differ              | want []                                                           | got []
+hostfit| webgl    | WebGL1 (worker) extensions in profile order         | want 35 profile extensions                                        | got 33; missing ['EXT_shader_texture_lod', 'WEBGL_polygon_mode']; extra []
+ok     | webgl    | WebGL1 (worker) shader precision that differs       | want []                                                           | got []
+ok     | webgl    | WebGL1 (worker) MAX_TEXTURE_SIZE enforced           | want 16384: NO_ERROR at, INVALID_VALUE above                      | got 16384: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL1 (worker) MAX_RENDERBUFFER_SIZE enforced      | want 16384: NO_ERROR at, INVALID_VALUE above                      | got 16384: NO_ERROR at, INVALID_VALUE above
+hostfit| webgl    | WebGL1 (worker) viewport clamps to claimed MAX_VI...| want [32767, 32767]                                               | got [16384, 16384]
+ok     | webgl    | WebGL1 (worker) MAX_VERTEX_ATTRIBS enforced         | want 16: NO_ERROR at, INVALID_VALUE above                         | got 16: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL1 (worker) MAX_COMBINED_TEXTURE_IMAGE_UNITS ...| want 32: NO_ERROR at, INVALID_ENUM above                          | got 32: NO_ERROR at, INVALID_ENUM above
+ok     | webgl    | WebGL1 (worker) MAX_VERTEX_UNIFORM_VECTORS + 1 un...| want 4096: no link                                                | got 4096: no link
+ok     | webgl    | WebGL2 (worker) renderer                            | want ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) D... | got ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_...
+ok     | webgl    | WebGL2 (worker) vendor                              | want Google Inc. (Intel)                                          | got Google Inc. (Intel)
+ok     | webgl    | WebGL2 (worker) parameters that differ              | want []                                                           | got []
+hostfit| webgl    | WebGL2 (worker) extensions in profile order         | want 32 profile extensions                                        | got 29; missing ['OVR_multiview2', 'WEBGL_polygon_mode', 'WEBGL_provoking_vertex'...
+ok     | webgl    | WebGL2 (worker) shader precision that differs       | want []                                                           | got []
+ok     | webgl    | WebGL2 (worker) MAX_TEXTURE_SIZE enforced           | want 16384: NO_ERROR at, INVALID_VALUE above                      | got 16384: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL2 (worker) MAX_RENDERBUFFER_SIZE enforced      | want 16384: NO_ERROR at, INVALID_VALUE above                      | got 16384: NO_ERROR at, INVALID_VALUE above
+hostfit| webgl    | WebGL2 (worker) viewport clamps to claimed MAX_VI...| want [32767, 32767]                                               | got [16384, 16384]
+ok     | webgl    | WebGL2 (worker) MAX_VERTEX_ATTRIBS enforced         | want 16: NO_ERROR at, INVALID_VALUE above                         | got 16: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL2 (worker) MAX_COMBINED_TEXTURE_IMAGE_UNITS ...| want 32: NO_ERROR at, INVALID_ENUM above                          | got 32: NO_ERROR at, INVALID_ENUM above
+ok     | webgl    | WebGL2 (worker) MAX_VERTEX_UNIFORM_VECTORS + 1 un...| want 4096: no link                                                | got 4096: no link
+ok     | webgl    | WebGL2 (worker) MAX_3D_TEXTURE_SIZE enforced        | want 2048: NO_ERROR at, INVALID_VALUE above                       | got 2048: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL2 (worker) MAX_UNIFORM_BUFFER_BINDINGS enforced| want 24: NO_ERROR at, INVALID_VALUE above                         | got 24: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL1 renderer (iframe)                            | want ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) D... | got ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_...
+ok     | webgl    | WebGL1 MAX_TEXTURE_SIZE (iframe)                    | want 16384                                                        | got 16384
+ok     | webgl    | WebGL2 renderer (iframe)                            | want ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) D... | got ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_...
+ok     | webgl    | WebGL2 MAX_TEXTURE_SIZE (iframe)                    | want 16384                                                        | got 16384
+hostfit| webgl    | WebGL1 extension list hash (iframe)                 | want ee796c27                                                     | got 4f3ddfc6
+ok     | webgl    | WebGL1 renderer (crossSiteIframe)                   | want ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) D... | got ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_...
+ok     | webgl    | WebGL1 MAX_TEXTURE_SIZE (crossSiteIframe)           | want 16384                                                        | got 16384
+ok     | webgl    | WebGL2 renderer (crossSiteIframe)                   | want ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) D... | got ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_...
+ok     | webgl    | WebGL2 MAX_TEXTURE_SIZE (crossSiteIframe)           | want 16384                                                        | got 16384
+hostfit| webgl    | WebGL1 extension list hash (crossSiteIframe)        | want ee796c27                                                     | got 4f3ddfc6
+ok     | webgl    | WebGL1 renderer (sharedWorker)                      | want ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) D... | got ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_...
+ok     | webgl    | WebGL1 MAX_TEXTURE_SIZE (sharedWorker)              | want 16384                                                        | got 16384
+ok     | webgl    | WebGL2 renderer (sharedWorker)                      | want ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) D... | got ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_...
+ok     | webgl    | WebGL2 MAX_TEXTURE_SIZE (sharedWorker)              | want 16384                                                        | got 16384
+hostfit| webgl    | WebGL1 extension list hash (sharedWorker)           | want ee796c27                                                     | got 4f3ddfc6
+ok     | webgl    | WebGL1 renderer (serviceWorker)                     | want ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) D... | got ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_...
+ok     | webgl    | WebGL1 MAX_TEXTURE_SIZE (serviceWorker)             | want 16384                                                        | got 16384
+ok     | webgl    | WebGL2 renderer (serviceWorker)                     | want ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) D... | got ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_...
+ok     | webgl    | WebGL2 MAX_TEXTURE_SIZE (serviceWorker)             | want 16384                                                        | got 16384
+hostfit| webgl    | WebGL1 extension list hash (serviceWorker)          | want ee796c27                                                     | got 4f3ddfc6
+ok     | webgl    | WebGL1 renderer (dedicatedWorker)                   | want ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) D... | got ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_...
+ok     | webgl    | WebGL1 MAX_TEXTURE_SIZE (dedicatedWorker)           | want 16384                                                        | got 16384
+ok     | webgl    | WebGL2 renderer (dedicatedWorker)                   | want ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) D... | got ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_...
+ok     | webgl    | WebGL2 MAX_TEXTURE_SIZE (dedicatedWorker)           | want 16384                                                        | got 16384
+hostfit| webgl    | WebGL1 extension list hash (dedicatedWorker)        | want ee796c27                                                     | got 4f3ddfc6
+ok     | webgpu   | adapter info (page)                                 | want {"vendor": "intel", "architecture": "gen-12lp", "device":... | got {"vendor": "intel", "architecture": "gen-12lp", "device": "", "description": ...
+ok     | webgpu   | features (page)                                     | want ["bgra8unorm-storage", "clip-distances", "core-features-a... | got ["bgra8unorm-storage", "clip-distances", "core-features-and-limits", "depth-c...
+ok     | webgpu   | limits that differ (page)                           | want []                                                           | got []
+ok     | webgpu   | requestDevice above maxTextureDimension2D (page)    | want OperationError                                               | got OperationError
+ok     | webgpu   | requestDevice with texture-compression-astc (page)  | want TypeError                                                    | got TypeError
+ok     | webgpu   | adapter info (worker)                               | want {"vendor": "intel", "architecture": "gen-12lp", "device":... | got {"vendor": "intel", "architecture": "gen-12lp", "device": "", "description": ...
+ok     | webgpu   | features (worker)                                   | want ["bgra8unorm-storage", "clip-distances", "core-features-a... | got ["bgra8unorm-storage", "clip-distances", "core-features-and-limits", "depth-c...
+ok     | webgpu   | limits that differ (worker)                         | want []                                                           | got []
+ok     | webgpu   | requestDevice above maxTextureDimension2D (worker)  | want OperationError                                               | got OperationError
+ok     | webgpu   | requestDevice with texture-compression-astc (worker)| want TypeError                                                    | got TypeError
+ok     | voices   | getVoices()                                         | want [{"default": true, "lang": "en-US", "localService": true,... | got [{"default": true, "lang": "en-US", "localService": true, "name": "Microsoft ...
+ok     | voices   | speak() fires start and end                         | want true                                                         | got true
+ok     | plugins  | navigator.plugins                                   | want ["PDF Viewer", "Chrome PDF Viewer", "Chromium PDF Viewer"... | got ["PDF Viewer", "Chrome PDF Viewer", "Chromium PDF Viewer", "Microsoft Edge PD...
+ok     | plugins  | navigator.mimeTypes                                 | want ["application/pdf", "text/pdf"]                              | got ["application/pdf", "text/pdf"]
+ok     | plugins  | pdfViewerEnabled                                    | want true                                                         | got true
+ok     | plugins  | plugins (cross-site iframe)                         | want 5                                                            | got 5
+info   | noise    | canvas hash (per seed)                              | want -                                                            | got 88dc000a [info]
+info   | noise    | audio hash (per seed)                               | want -                                                            | got 172.671291049577 [info]
+ok     | platform | share present                                       | want true                                                         | got true [rule]
+ok     | platform | canShare present                                    | want true                                                         | got true [rule]
+ok     | platform | bluetooth present                                   | want true                                                         | got true [rule]
+ok     | platform | BarcodeDetector present                             | want false                                                        | got false [rule]
+ok     | platform | notificationImage present                           | want true                                                         | got true [rule]
+ok     | platform | EyeDropper present                                  | want true                                                         | got true [rule]
+ok     | platform | ContactsManager present                             | want false                                                        | got false [rule]
+ok     | platform | ContentIndex present                                | want false                                                        | got false [rule]
+ok     | platform | downlinkMax present                                 | want false                                                        | got false [rule]
+ok     | platform | getDigitalGoodsService present                      | want false                                                        | got false [rule]
+ok     | platform | NDEFReader present                                  | want false                                                        | got false [rule]
+ok     | platform | windowOrientation present                           | want false                                                        | got false [rule]
+ok     | platform | inputCapture present                                | want false                                                        | got false [rule]
+ok     | platform | notificationConstructor present                     | want true                                                         | got true [rule]
+ok     | platform | SharedWorker present                                | want true                                                         | got true [rule]
+ok     | platform | hid present                                         | want true                                                         | got true [rule]
+ok     | platform | queryLocalFonts present                             | want true                                                         | got true [rule]
+ok     | platform | getDisplayMedia present                             | want true                                                         | got true [rule]
+ok     | platform | CaptureController present                           | want true                                                         | got true [rule]
+ok     | platform | setCaptureHandleConfig present                      | want true                                                         | got true [rule]
+ok     | platform | documentPictureInPicture present                    | want true                                                         | got true [rule]
+ok     | platform | PressureObserver present                            | want true                                                         | got true [rule]
+ok     | platform | registerProtocolHandler present                     | want true                                                         | got true [rule]
+ok     | platform | sinkId present                                      | want true                                                         | got true [rule]
+ok     | platform | Summarizer present                                  | want true                                                         | got true [rule]
+ok     | platform | Translator present                                  | want true                                                         | got true [rule]
+ok     | platform | LanguageDetector present                            | want true                                                         | got true [rule]
+ok     | platform | serial present                                      | want true                                                         | got true [rule]
+ok     | platform | usb present                                         | want true                                                         | got true [rule]
+ok     | platform | IdleDetector present                                | want true                                                         | got true [rule]
+ok     | platform | windowControlsOverlay present                       | want true                                                         | got true [rule]
+ok     | platform | getInstalledRelatedApps present                     | want true                                                         | got true [rule]
+ok     | platform | setAppBadge present                                 | want true                                                         | got true [rule]
+ok     | platform | launchQueue present                                 | want true                                                         | got true [rule]
+ok     | platform | showOpenFilePicker present                          | want true                                                         | got true [rule]
+ok     | platform | getScreenDetails present                            | want true                                                         | got true [rule]
+ok     | platform | keyboard present                                    | want true                                                         | got true [rule]
+ok     | platform | webkitSpeechRecognition present                     | want true                                                         | got true [rule]
+ok     | platform | managed present                                     | want true                                                         | got true [rule]
+ok     | platform | createHandwritingRecognizer present                 | want false                                                        | got false [rule]
+ok     | platform | connection.type                                     | want undefined                                                    | got undefined [rule]
+ok     | platform | connection.downlinkMax                              | want undefined                                                    | got undefined [rule]
+ok     | platform | call shareNoActivation                              | want rejected NotAllowedError                                     | got {"outcome": "rejected", "name": "NotAllowedError", "message": "Failed to exec... [rule]
+ok     | platform | call share                                          | want rejected AbortError                                          | got {"outcome": "rejected", "name": "AbortError", "message": "Share canceled"} [rule]
+ok     | platform | call bluetoothAvailability                          | want settles                                                      | got {"outcome": "resolved", "value": true} [rule]
+ok     | masking  | exact red quad hash is Pixelscan's fixed hash       | want bf9da7959d914298f9ce9e41a480fd66f76fac5c6f5e0a9b5a99b18cf... | got bf9da7959d914298f9ce9e41a480fd66f76fac5c6f5e0a9b5a99b18cfc6fd997 [rule]
+ok     | masking  | red quad readPixels reads back exact (noNoise)      | want bf9da7959d914298f9ce9e41a480fd66f76fac5c6f5e0a9b5a99b18cf... | got bf9da7959d914298f9ce9e41a480fd66f76fac5c6f5e0a9b5a99b18cfc6fd997 [rule]
+ok     | masking  | solid blocks read back exact, 2 runs (canvasTest)   | want true                                                         | got true [rule]
+ok     | masking  | solid blocks: the 2 runs give one data URL          | want true                                                         | got true [rule]
+ok     | noise    | canvas dataUrl: two runs equal                      | want 8dbe328                                                      | got 8dbe328 [rule]
+ok     | noise    | canvas dataUrl: same seed relaunch equal            | want 8dbe328                                                      | got 8dbe328 [rule]
+ok     | noise    | canvas dataUrl: another seed differs                | want not 8dbe328                                                  | got ea6c80ad [rule]
+ok     | noise    | canvas imageData: two runs equal                    | want e5da46b59c7a1413f4cc078523da6a1dfc7f9cdeb89fc323c3d5f90e5... | got e5da46b59c7a1413f4cc078523da6a1dfc7f9cdeb89fc323c3d5f90e5066f9e4 [rule]
+ok     | noise    | canvas imageData: same seed relaunch equal          | want e5da46b59c7a1413f4cc078523da6a1dfc7f9cdeb89fc323c3d5f90e5... | got e5da46b59c7a1413f4cc078523da6a1dfc7f9cdeb89fc323c3d5f90e5066f9e4 [rule]
+ok     | noise    | canvas imageData: another seed differs              | want not e5da46b59c7a1413f4cc078523da6a1dfc7f9cdeb89fc323c3d5f... | got 59a0b881cc06fc760a0e59a33e307269c386bf39ab963ff5b327a2ef5edccfe3 [rule]
+ok     | noise    | webgl readPixels: two runs equal                    | want aa5dc75c8d4960f2991e141c8f2450d2389a0046b2793bcb550bc0bf2... | got aa5dc75c8d4960f2991e141c8f2450d2389a0046b2793bcb550bc0bf2047f798 [rule]
+ok     | noise    | webgl readPixels: same seed relaunch equal          | want aa5dc75c8d4960f2991e141c8f2450d2389a0046b2793bcb550bc0bf2... | got aa5dc75c8d4960f2991e141c8f2450d2389a0046b2793bcb550bc0bf2047f798 [rule]
+ok     | noise    | webgl readPixels: another seed differs              | want not aa5dc75c8d4960f2991e141c8f2450d2389a0046b2793bcb550bc... | got 0e846403c977ae62e1edf33c2936f05d60d803b104e236fdbfe367dfe0d56600 [rule]
+=> dell-xps-15-9530-win11-headless: hostfit 13, info 6, ok 305
+
+### samsung-galaxy-s24-android14-headless (OS key android-14-samsung, Chrome/141.0.7390.54)
+reference: none
+host fit: short of claims on this host (D9)
+  shortfall: WebGL ALIASED_LINE_WIDTH_RANGE [1,8191.875] exceeds the host [1,7.375]
+  shortfall: WebGL ALIASED_POINT_SIZE_RANGE [1,8191.875] exceeds the host [1,255]
+  shortfall: WebGL MAX_3D_TEXTURE_SIZE 8192 exceeds the host 2048
+  shortfall: WebGL MAX_COMBINED_UNIFORM_BLOCKS 48 exceeds the host 45
+  shortfall: WebGL MAX_TEXTURE_LOD_BIAS 15.99609375 exceeds the host 15
+  shortfall: WebGL extension EXT_shader_texture_lod is missing on the host
+  shortfall: WebGL2 ALIASED_LINE_WIDTH_RANGE [1,8191.875] exceeds the host [1,7.375]
+  shortfall: WebGL2 ALIASED_POINT_SIZE_RANGE [1,8191.875] exceeds the host [1,255]
+  shortfall: WebGL2 MAX_3D_TEXTURE_SIZE 8192 exceeds the host 2048
+  shortfall: WebGL2 MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS 2147483647 exceeds the host 262144
+  shortfall: WebGL2 MAX_COMBINED_UNIFORM_BLOCKS 48 exceeds the host 45
+  shortfall: WebGL2 MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS 2147483647 exceeds the host 262144
+  shortfall: WebGL2 MAX_ELEMENTS_INDICES 2147483647 exceeds the host 3000
+  shortfall: WebGL2 MAX_ELEMENTS_VERTICES 2147483647 exceeds the host 3000
+  shortfall: WebGL2 MAX_FRAGMENT_UNIFORM_BLOCKS 16 exceeds the host 15
+  shortfall: WebGL2 MAX_PROGRAM_TEXEL_OFFSET 63 exceeds the host 7
+  shortfall: WebGL2 MAX_TEXTURE_LOD_BIAS 15.99609375 exceeds the host 15
+  shortfall: WebGL2 MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS 128 exceeds the host 64
+  shortfall: WebGL2 MAX_VERTEX_UNIFORM_BLOCKS 16 exceeds the host 15
+info   | launch   | config switch is ASCII (diagnostic --ascii-config...| want true                                                         | got true [info]
+ok     | navigator| cores (page)                                        | want 10                                                           | got 10
+ok     | navigator| memory (page)                                       | want 8                                                            | got 8
+ok     | navigator| platform (page)                                     | want Linux armv81                                                 | got Linux armv81
+ok     | navigator| user agent (page)                                   | want Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KH... | got Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chr...
+ok     | navigator| cores (iframe)                                      | want 10                                                           | got 10
+ok     | navigator| memory (iframe)                                     | want 8                                                            | got 8
+ok     | navigator| platform (iframe)                                   | want Linux armv81                                                 | got Linux armv81
+ok     | navigator| user agent (iframe)                                 | want Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KH... | got Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chr...
+ok     | navigator| cores (crossSiteIframe)                             | want 10                                                           | got 10
+ok     | navigator| memory (crossSiteIframe)                            | want 8                                                            | got 8
+ok     | navigator| platform (crossSiteIframe)                          | want Linux armv81                                                 | got Linux armv81
+ok     | navigator| user agent (crossSiteIframe)                        | want Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KH... | got Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chr...
+ok     | navigator| cores (dedicatedWorker)                             | want 10                                                           | got 10
+ok     | navigator| memory (dedicatedWorker)                            | want 8                                                            | got 8
+ok     | navigator| platform (dedicatedWorker)                          | want Linux armv81                                                 | got Linux armv81
+ok     | navigator| user agent (dedicatedWorker)                        | want Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KH... | got Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chr...
+ok     | navigator| cores (serviceWorker)                               | want 10                                                           | got 10
+ok     | navigator| memory (serviceWorker)                              | want 8                                                            | got 8
+ok     | navigator| platform (serviceWorker)                            | want Linux armv81                                                 | got Linux armv81
+ok     | navigator| user agent (serviceWorker)                          | want Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KH... | got Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chr...
+ok     | navigator| memory header                                       | want 8                                                            | got 8
+ok     | navigator| user agent header                                   | want Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KH... | got Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chr...
+ok     | navigator| Sec-CH-UA-Platform header                           | want "Android"                                                    | got "Android"
+ok     | navigator| Sec-CH-UA-Mobile header                             | want ?1                                                           | got ?1
+ok     | navigator| platformVersion (page)                              | want 14.0.0                                                       | got 14.0.0
+ok     | navigator| platformVersion (worker)                            | want 14.0.0                                                       | got 14.0.0
+ok     | navigator| platformVersion header                              | want "14.0.0"                                                     | got "14.0.0"
+ok     | navigator| architecture                                        | want                                                              | got 
+ok     | navigator| architecture header                                 | want ""                                                           | got ""
+ok     | navigator| model                                               | want SM-S921B                                                     | got SM-S921B
+ok     | navigator| maxTouchPoints                                      | want 5                                                            | got 5
+ok     | navigator| languages                                           | want ["en-US", "en"]                                              | got ["en-US", "en"]
+ok     | navigator| Accept-Language header                              | want en-US,en;q=0.9                                               | got en-US,en;q=0.9
+info   | navigator| webdriver (CDP artifact)                            | want false                                                        | got true [info]
+ok     | navigator| timezone (page)                                     | want America/New_York                                             | got America/New_York
+ok     | navigator| timezone (worker)                                   | want America/New_York                                             | got America/New_York
+ok     | navigator| battery level                                       | want 0.57                                                         | got 0.57
+ok     | navigator| media device kinds                                  | want ["audioinput", "videoinput", "audiooutput"]                  | got ["audioinput", "videoinput", "audiooutput"]
+ok     | screen   | screen width x height                               | want 360x780                                                      | got 360x780
+ok     | screen   | screen avail size                                   | want 360x780                                                      | got 360x780
+ok     | screen   | colorDepth                                          | want 24                                                           | got 24
+ok     | screen   | orientation                                         | want portrait-primary                                             | got portrait-primary
+ok     | screen   | devicePixelRatio (page)                             | want 3                                                            | got 3
+ok     | screen   | devicePixelRatio (iframe)                           | want 3                                                            | got 3
+ok     | screen   | devicePixelRatio (cross-site iframe)                | want 3                                                            | got 3
+ok     | screen   | resolution media feature                            | want 3                                                            | got 3
+ok     | screen   | Sec-CH-DPR header (fetch)                           | want 3.0                                                          | got 3.0
+ok     | screen   | Sec-CH-DPR header (iframe)                          | want 3.0                                                          | got 3.0
+ok     | screen   | Sec-CH-DPR header (cross-site iframe)               | want 3.0                                                          | got 3.0
+ok     | screen   | screen.width (cross-site iframe)                    | want 360                                                          | got 360
+ok     | screen   | device-width media feature (cross-site iframe)      | want 360                                                          | got 360
+ok     | screen   | outerWidth <= availWidth                            | want <= 360                                                       | got 360
+ok     | screen   | outerHeight <= availHeight                          | want <= 780                                                       | got 724
+ok     | screen   | innerWidth <= availWidth                            | want <= 360                                                       | got 360
+ok     | screen   | screenX + outerWidth inside screen                  | want 0 <= x, x + w <= 360                                         | got [0, 360]
+ok     | screen   | screenY + outerHeight inside screen                 | want 0 <= y, y + h <= 780                                         | got [0, 724]
+ok     | screen   | device-width media feature                          | want 360                                                          | got 360
+ok     | screen   | device-height media feature                         | want 780                                                          | got 780
+info   | screen   | 100 CSS px box (phone: not covered by spec 3.3)     | want -                                                            | got null [info]
+info   | screen   | pointer media feature                               | want coarse                                                       | got coarse [info]
+info   | screen   | hover media feature                                 | want none                                                         | got none [info]
+ok     | fonts    | other-OS families absent (page)                     | want []                                                           | got []
+nodata | fonts    | device families, no OS reference (page)             | want reference run                                                | got ["sec"] [nodata]
+ok     | fonts    | device families present (page)                      | want []                                                           | got []
+ok     | fonts    | families the real OS lacks absent (page)            | want []                                                           | got []
+ok     | fonts    | known gap: no readable source (page)                | want []                                                           | got []
+ok     | fonts    | other-OS families absent (cross-site iframe)        | want []                                                           | got []
+nodata | fonts    | device families, no OS reference (cross-site iframe)| want reference run                                                | got ["sec"] [nodata]
+ok     | fonts    | device families present (cross-site iframe)         | want []                                                           | got []
+ok     | fonts    | families the real OS lacks absent (cross-site ifr...| want []                                                           | got []
+ok     | fonts    | known gap: no readable source (cross-site iframe)   | want []                                                           | got []
+ok     | fonts    | other-OS families absent (worker)                   | want []                                                           | got []
+nodata | fonts    | device families, no OS reference (worker)           | want reference run                                                | got ["sec"] [nodata]
+ok     | fonts    | device families present (worker)                    | want []                                                           | got []
+ok     | fonts    | families the real OS lacks absent (worker)          | want []                                                           | got []
+ok     | fonts    | known gap: no readable source (worker)              | want []                                                           | got []
+nodata | fonts    | test-string widths vs measured OS                   | want reference file                                               | got none [nodata]
+ok     | fonts    | sans-serif resolves to                              | want arial                                                        | got ["arial", "helvetica", "tahoma", "verdana", "sans-serif-thin", "sans-serif-li...
+ok     | fonts    | serif resolves to                                   | want times                                                        | got ["times", "times new roman", "palatino", "georgia", "baskerville", "goudy", "...
+ok     | fonts    | monospace resolves to                               | want sans-serif-monospace                                         | got ["sans-serif-monospace", "monaco"]
+ok     | fonts    | system-ui resolves to                               | want arial                                                        | got ["arial", "helvetica", "tahoma", "verdana", "sans-serif-thin", "sans-serif-li...
+ok     | fonts    | cursive resolves to                                 | want cursive                                                      | got ["cursive"]
+ok     | fonts    | fantasy resolves to                                 | want times                                                        | got ["times", "times new roman", "palatino", "georgia", "baskerville", "goudy", "...
+ok     | fonts    | queryLocalFonts exists                              | want undefined                                                    | got undefined
+ok     | emoji    | emoji face not matchable by name (unlisted)         | want []                                                           | got []
+nodata | emoji    | emoji widths and shape vs measured OS               | want reference file                                               | got none [nodata]
+ok     | webgl    | WebGL1 (page) renderer                              | want ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231                | got ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231
+ok     | webgl    | WebGL1 (page) vendor                                | want Samsung Electronics Co., Ltd.                                | got Samsung Electronics Co., Ltd.
+ok     | webgl    | WebGL1 (page) ALIASED_LINE_WIDTH_RANGE              | want [1, 8191.875]                                                | got [1, 8191.875]
+ok     | webgl    | WebGL1 (page) ALIASED_POINT_SIZE_RANGE              | want [1, 8191.875]                                                | got [1, 8191.875]
+ok     | webgl    | WebGL1 (page) ALPHA_BITS                            | want 8                                                            | got 8
+ok     | webgl    | WebGL1 (page) BLUE_BITS                             | want 8                                                            | got 8
+ok     | webgl    | WebGL1 (page) DEPTH_BITS                            | want 24                                                           | got 24
+ok     | webgl    | WebGL1 (page) GREEN_BITS                            | want 8                                                            | got 8
+ok     | webgl    | WebGL1 (page) MAX_COLOR_ATTACHMENTS                 | want 8                                                            | got 8
+ok     | webgl    | WebGL1 (page) MAX_COMBINED_TEXTURE_IMAGE_UNITS      | want 64                                                           | got 64
+ok     | webgl    | WebGL1 (page) MAX_CUBE_MAP_TEXTURE_SIZE             | want 8192                                                         | got 8192
+ok     | webgl    | WebGL1 (page) MAX_DRAW_BUFFERS                      | want 8                                                            | got 8
+ok     | webgl    | WebGL1 (page) MAX_FRAGMENT_UNIFORM_VECTORS          | want 1024                                                         | got 1024
+ok     | webgl    | WebGL1 (page) MAX_RENDERBUFFER_SIZE                 | want 16384                                                        | got 16384
+ok     | webgl    | WebGL1 (page) MAX_TEXTURE_IMAGE_UNITS               | want 32                                                           | got 32
+ok     | webgl    | WebGL1 (page) MAX_TEXTURE_MAX_ANISOTROPY_EXT        | want 16                                                           | got 16
+ok     | webgl    | WebGL1 (page) MAX_TEXTURE_SIZE                      | want 8192                                                         | got 8192
+ok     | webgl    | WebGL1 (page) MAX_VARYING_VECTORS                   | want 30                                                           | got 30
+ok     | webgl    | WebGL1 (page) MAX_VERTEX_ATTRIBS                    | want 16                                                           | got 16
+ok     | webgl    | WebGL1 (page) MAX_VERTEX_TEXTURE_IMAGE_UNITS        | want 32                                                           | got 32
+ok     | webgl    | WebGL1 (page) MAX_VERTEX_UNIFORM_VECTORS            | want 1024                                                         | got 1024
+ok     | webgl    | WebGL1 (page) MAX_VIEWPORT_DIMS                     | want [16384, 16384]                                               | got [16384, 16384]
+ok     | webgl    | WebGL1 (page) RED_BITS                              | want 8                                                            | got 8
+ok     | webgl    | WebGL1 (page) RENDERER                              | want WebKit WebGL                                                 | got WebKit WebGL
+ok     | webgl    | WebGL1 (page) SAMPLES                               | want 4                                                            | got 4
+ok     | webgl    | WebGL1 (page) SAMPLE_BUFFERS                        | want 1                                                            | got 1
+ok     | webgl    | WebGL1 (page) SHADING_LANGUAGE_VERSION              | want WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)           | got WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)
+ok     | webgl    | WebGL1 (page) STENCIL_BITS                          | want 0                                                            | got 0
+ok     | webgl    | WebGL1 (page) SUBPIXEL_BITS                         | want 4                                                            | got 4
+ok     | webgl    | WebGL1 (page) VENDOR                                | want WebKit                                                       | got WebKit
+ok     | webgl    | WebGL1 (page) VERSION                               | want WebGL 1.0 (OpenGL ES 2.0 Chromium)                           | got WebGL 1.0 (OpenGL ES 2.0 Chromium)
+ok     | webgl    | WebGL1 (page) MAX_3D_TEXTURE_SIZE                   | want 8192                                                         | got 8192
+ok     | webgl    | WebGL1 (page) MAX_ARRAY_TEXTURE_LAYERS              | want 2048                                                         | got 2048
+ok     | webgl    | WebGL1 (page) MAX_COMBINED_UNIFORM_BLOCKS           | want 48                                                           | got 48
+ok     | webgl    | WebGL1 (page) MAX_ELEMENT_INDEX                     | want 4294967294                                                   | got 4294967294
+ok     | webgl    | WebGL1 (page) MAX_FRAGMENT_UNIFORM_COMPONENTS       | want 4096                                                         | got 4096
+ok     | webgl    | WebGL1 (page) MAX_SAMPLES                           | want 4                                                            | got 4
+ok     | webgl    | WebGL1 (page) MAX_SERVER_WAIT_TIMEOUT               | want 0                                                            | got 0
+ok     | webgl    | WebGL1 (page) MAX_TEXTURE_LOD_BIAS                  | want 15.99609375                                                  | got 15.99609375
+ok     | webgl    | WebGL1 (page) MAX_TRANSFORM_FEEDBACK_SEPARATE_ATT...| want 4                                                            | got 4
+ok     | webgl    | WebGL1 (page) MAX_UNIFORM_BLOCK_SIZE                | want 65536                                                        | got 65536
+ok     | webgl    | WebGL1 (page) MAX_UNIFORM_BUFFER_BINDINGS           | want 72                                                           | got 72
+ok     | webgl    | WebGL1 (page) MAX_VARYING_COMPONENTS                | want 120                                                          | got 120
+ok     | webgl    | WebGL1 (page) MAX_VERTEX_UNIFORM_COMPONENTS         | want 4096                                                         | got 4096
+hostfit| webgl    | WebGL1 (page) extensions in profile order           | want 30 profile extensions                                        | got 29; missing ['EXT_shader_texture_lod']; extra []
+ok     | webgl    | WebGL1 (page) shader precision that differs         | want []                                                           | got []
+ok     | webgl    | WebGL1 (page) MAX_TEXTURE_SIZE enforced             | want 8192: NO_ERROR at, INVALID_VALUE above                       | got 8192: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL1 (page) MAX_RENDERBUFFER_SIZE enforced        | want 16384: NO_ERROR at, INVALID_VALUE above                      | got 16384: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL1 (page) viewport clamps to claimed MAX_VIEW...| want [16384, 16384]                                               | got [16384, 16384]
+ok     | webgl    | WebGL1 (page) MAX_VERTEX_ATTRIBS enforced           | want 16: NO_ERROR at, INVALID_VALUE above                         | got 16: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL1 (page) MAX_COMBINED_TEXTURE_IMAGE_UNITS en...| want 64: NO_ERROR at, INVALID_ENUM above                          | got 64: NO_ERROR at, INVALID_ENUM above
+ok     | webgl    | WebGL1 (page) MAX_VERTEX_UNIFORM_VECTORS + 1 unif...| want 1024: no link                                                | got 1024: no link
+ok     | webgl    | WebGL2 (page) renderer                              | want ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231                | got ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231
+ok     | webgl    | WebGL2 (page) vendor                                | want Samsung Electronics Co., Ltd.                                | got Samsung Electronics Co., Ltd.
+ok     | webgl    | WebGL2 (page) ALIASED_LINE_WIDTH_RANGE              | want [1, 8191.875]                                                | got [1, 8191.875]
+ok     | webgl    | WebGL2 (page) ALIASED_POINT_SIZE_RANGE              | want [1, 8191.875]                                                | got [1, 8191.875]
+ok     | webgl    | WebGL2 (page) ALPHA_BITS                            | want 8                                                            | got 8
+ok     | webgl    | WebGL2 (page) BLUE_BITS                             | want 8                                                            | got 8
+ok     | webgl    | WebGL2 (page) DEPTH_BITS                            | want 24                                                           | got 24
+ok     | webgl    | WebGL2 (page) GREEN_BITS                            | want 8                                                            | got 8
+ok     | webgl    | WebGL2 (page) MAX_3D_TEXTURE_SIZE                   | want 8192                                                         | got 8192
+ok     | webgl    | WebGL2 (page) MAX_ARRAY_TEXTURE_LAYERS              | want 2048                                                         | got 2048
+ok     | webgl    | WebGL2 (page) MAX_CLIENT_WAIT_TIMEOUT_WEBGL         | want 0                                                            | got 0
+ok     | webgl    | WebGL2 (page) MAX_COLOR_ATTACHMENTS                 | want 8                                                            | got 8
+ok     | webgl    | WebGL2 (page) MAX_COMBINED_FRAGMENT_UNIFORM_COMPO...| want 2147483647                                                   | got 2147483647
+ok     | webgl    | WebGL2 (page) MAX_COMBINED_TEXTURE_IMAGE_UNITS      | want 64                                                           | got 64
+ok     | webgl    | WebGL2 (page) MAX_COMBINED_UNIFORM_BLOCKS           | want 48                                                           | got 48
+ok     | webgl    | WebGL2 (page) MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS| want 2147483647                                                   | got 2147483647
+ok     | webgl    | WebGL2 (page) MAX_CUBE_MAP_TEXTURE_SIZE             | want 8192                                                         | got 8192
+ok     | webgl    | WebGL2 (page) MAX_DRAW_BUFFERS                      | want 8                                                            | got 8
+ok     | webgl    | WebGL2 (page) MAX_ELEMENTS_INDICES                  | want 2147483647                                                   | got 2147483647
+ok     | webgl    | WebGL2 (page) MAX_ELEMENTS_VERTICES                 | want 2147483647                                                   | got 2147483647
+ok     | webgl    | WebGL2 (page) MAX_ELEMENT_INDEX                     | want 4294967294                                                   | got 4294967294
+ok     | webgl    | WebGL2 (page) MAX_FRAGMENT_INPUT_COMPONENTS         | want 124                                                          | got 124
+ok     | webgl    | WebGL2 (page) MAX_FRAGMENT_UNIFORM_BLOCKS           | want 16                                                           | got 16
+ok     | webgl    | WebGL2 (page) MAX_FRAGMENT_UNIFORM_COMPONENTS       | want 4096                                                         | got 4096
+ok     | webgl    | WebGL2 (page) MAX_FRAGMENT_UNIFORM_VECTORS          | want 1024                                                         | got 1024
+ok     | webgl    | WebGL2 (page) MAX_PROGRAM_TEXEL_OFFSET              | want 63                                                           | got 63
+ok     | webgl    | WebGL2 (page) MAX_RENDERBUFFER_SIZE                 | want 16384                                                        | got 16384
+ok     | webgl    | WebGL2 (page) MAX_SAMPLES                           | want 4                                                            | got 4
+ok     | webgl    | WebGL2 (page) MAX_SERVER_WAIT_TIMEOUT               | want 0                                                            | got 0
+ok     | webgl    | WebGL2 (page) MAX_TEXTURE_IMAGE_UNITS               | want 32                                                           | got 32
+ok     | webgl    | WebGL2 (page) MAX_TEXTURE_LOD_BIAS                  | want 15.99609375                                                  | got 15.99609375
+ok     | webgl    | WebGL2 (page) MAX_TEXTURE_MAX_ANISOTROPY_EXT        | want 16                                                           | got 16
+ok     | webgl    | WebGL2 (page) MAX_TEXTURE_SIZE                      | want 8192                                                         | got 8192
+ok     | webgl    | WebGL2 (page) MAX_TRANSFORM_FEEDBACK_INTERLEAVED_...| want 128                                                          | got 128
+ok     | webgl    | WebGL2 (page) MAX_TRANSFORM_FEEDBACK_SEPARATE_ATT...| want 4                                                            | got 4
+ok     | webgl    | WebGL2 (page) MAX_TRANSFORM_FEEDBACK_SEPARATE_COM...| want 4                                                            | got 4
+ok     | webgl    | WebGL2 (page) MAX_UNIFORM_BLOCK_SIZE                | want 65536                                                        | got 65536
+ok     | webgl    | WebGL2 (page) MAX_UNIFORM_BUFFER_BINDINGS           | want 72                                                           | got 72
+ok     | webgl    | WebGL2 (page) MAX_VARYING_COMPONENTS                | want 120                                                          | got 120
+ok     | webgl    | WebGL2 (page) MAX_VARYING_VECTORS                   | want 30                                                           | got 30
+ok     | webgl    | WebGL2 (page) MAX_VERTEX_ATTRIBS                    | want 16                                                           | got 16
+ok     | webgl    | WebGL2 (page) MAX_VERTEX_OUTPUT_COMPONENTS          | want 124                                                          | got 124
+ok     | webgl    | WebGL2 (page) MAX_VERTEX_TEXTURE_IMAGE_UNITS        | want 32                                                           | got 32
+ok     | webgl    | WebGL2 (page) MAX_VERTEX_UNIFORM_BLOCKS             | want 16                                                           | got 16
+ok     | webgl    | WebGL2 (page) MAX_VERTEX_UNIFORM_COMPONENTS         | want 4096                                                         | got 4096
+ok     | webgl    | WebGL2 (page) MAX_VERTEX_UNIFORM_VECTORS            | want 1024                                                         | got 1024
+ok     | webgl    | WebGL2 (page) MAX_VIEWPORT_DIMS                     | want [16384, 16384]                                               | got [16384, 16384]
+ok     | webgl    | WebGL2 (page) MIN_PROGRAM_TEXEL_OFFSET              | want -64                                                          | got -64
+ok     | webgl    | WebGL2 (page) RED_BITS                              | want 8                                                            | got 8
+ok     | webgl    | WebGL2 (page) RENDERER                              | want WebKit WebGL                                                 | got WebKit WebGL
+ok     | webgl    | WebGL2 (page) SAMPLES                               | want 4                                                            | got 4
+ok     | webgl    | WebGL2 (page) SAMPLE_BUFFERS                        | want 1                                                            | got 1
+ok     | webgl    | WebGL2 (page) SHADING_LANGUAGE_VERSION              | want WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)          | got WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)
+ok     | webgl    | WebGL2 (page) STENCIL_BITS                          | want 0                                                            | got 0
+ok     | webgl    | WebGL2 (page) SUBPIXEL_BITS                         | want 4                                                            | got 4
+ok     | webgl    | WebGL2 (page) UNIFORM_BUFFER_OFFSET_ALIGNMENT       | want 16                                                           | got 16
+ok     | webgl    | WebGL2 (page) VENDOR                                | want WebKit                                                       | got WebKit
+ok     | webgl    | WebGL2 (page) VERSION                               | want WebGL 2.0 (OpenGL ES 3.0 Chromium)                           | got WebGL 2.0 (OpenGL ES 3.0 Chromium)
+ok     | webgl    | WebGL2 (page) extensions in profile order           | want 22 profile extensions                                        | got 22 in profile order
+ok     | webgl    | WebGL2 (page) shader precision that differs         | want []                                                           | got []
+ok     | webgl    | WebGL2 (page) MAX_TEXTURE_SIZE enforced             | want 8192: NO_ERROR at, INVALID_VALUE above                       | got 8192: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL2 (page) MAX_RENDERBUFFER_SIZE enforced        | want 16384: NO_ERROR at, INVALID_VALUE above                      | got 16384: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL2 (page) viewport clamps to claimed MAX_VIEW...| want [16384, 16384]                                               | got [16384, 16384]
+ok     | webgl    | WebGL2 (page) MAX_VERTEX_ATTRIBS enforced           | want 16: NO_ERROR at, INVALID_VALUE above                         | got 16: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL2 (page) MAX_COMBINED_TEXTURE_IMAGE_UNITS en...| want 64: NO_ERROR at, INVALID_ENUM above                          | got 64: NO_ERROR at, INVALID_ENUM above
+ok     | webgl    | WebGL2 (page) MAX_VERTEX_UNIFORM_VECTORS + 1 unif...| want 1024: no link                                                | got 1024: no link
+hostfit| webgl    | WebGL2 (page) MAX_3D_TEXTURE_SIZE enforced          | want 8192: NO_ERROR at, INVALID_VALUE above                       | got 8192: INVALID_VALUE at, INVALID_VALUE above
+ok     | webgl    | WebGL2 (page) MAX_UNIFORM_BUFFER_BINDINGS enforced  | want 72: NO_ERROR at, INVALID_VALUE above                         | got 72: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL1 (worker) renderer                            | want ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231                | got ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231
+ok     | webgl    | WebGL1 (worker) vendor                              | want Samsung Electronics Co., Ltd.                                | got Samsung Electronics Co., Ltd.
+ok     | webgl    | WebGL1 (worker) parameters that differ              | want []                                                           | got []
+hostfit| webgl    | WebGL1 (worker) extensions in profile order         | want 30 profile extensions                                        | got 29; missing ['EXT_shader_texture_lod']; extra []
+ok     | webgl    | WebGL1 (worker) shader precision that differs       | want []                                                           | got []
+ok     | webgl    | WebGL1 (worker) MAX_TEXTURE_SIZE enforced           | want 8192: NO_ERROR at, INVALID_VALUE above                       | got 8192: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL1 (worker) MAX_RENDERBUFFER_SIZE enforced      | want 16384: NO_ERROR at, INVALID_VALUE above                      | got 16384: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL1 (worker) viewport clamps to claimed MAX_VI...| want [16384, 16384]                                               | got [16384, 16384]
+ok     | webgl    | WebGL1 (worker) MAX_VERTEX_ATTRIBS enforced         | want 16: NO_ERROR at, INVALID_VALUE above                         | got 16: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL1 (worker) MAX_COMBINED_TEXTURE_IMAGE_UNITS ...| want 64: NO_ERROR at, INVALID_ENUM above                          | got 64: NO_ERROR at, INVALID_ENUM above
+ok     | webgl    | WebGL1 (worker) MAX_VERTEX_UNIFORM_VECTORS + 1 un...| want 1024: no link                                                | got 1024: no link
+ok     | webgl    | WebGL2 (worker) renderer                            | want ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231                | got ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231
+ok     | webgl    | WebGL2 (worker) vendor                              | want Samsung Electronics Co., Ltd.                                | got Samsung Electronics Co., Ltd.
+ok     | webgl    | WebGL2 (worker) parameters that differ              | want []                                                           | got []
+ok     | webgl    | WebGL2 (worker) extensions in profile order         | want 22 profile extensions                                        | got 22 in profile order
+ok     | webgl    | WebGL2 (worker) shader precision that differs       | want []                                                           | got []
+ok     | webgl    | WebGL2 (worker) MAX_TEXTURE_SIZE enforced           | want 8192: NO_ERROR at, INVALID_VALUE above                       | got 8192: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL2 (worker) MAX_RENDERBUFFER_SIZE enforced      | want 16384: NO_ERROR at, INVALID_VALUE above                      | got 16384: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL2 (worker) viewport clamps to claimed MAX_VI...| want [16384, 16384]                                               | got [16384, 16384]
+ok     | webgl    | WebGL2 (worker) MAX_VERTEX_ATTRIBS enforced         | want 16: NO_ERROR at, INVALID_VALUE above                         | got 16: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL2 (worker) MAX_COMBINED_TEXTURE_IMAGE_UNITS ...| want 64: NO_ERROR at, INVALID_ENUM above                          | got 64: NO_ERROR at, INVALID_ENUM above
+ok     | webgl    | WebGL2 (worker) MAX_VERTEX_UNIFORM_VECTORS + 1 un...| want 1024: no link                                                | got 1024: no link
+hostfit| webgl    | WebGL2 (worker) MAX_3D_TEXTURE_SIZE enforced        | want 8192: NO_ERROR at, INVALID_VALUE above                       | got 8192: INVALID_VALUE at, INVALID_VALUE above
+ok     | webgl    | WebGL2 (worker) MAX_UNIFORM_BUFFER_BINDINGS enforced| want 72: NO_ERROR at, INVALID_VALUE above                         | got 72: NO_ERROR at, INVALID_VALUE above
+ok     | webgl    | WebGL1 renderer (iframe)                            | want ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231                | got ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231
+ok     | webgl    | WebGL1 MAX_TEXTURE_SIZE (iframe)                    | want 8192                                                         | got 8192
+ok     | webgl    | WebGL2 renderer (iframe)                            | want ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231                | got ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231
+ok     | webgl    | WebGL2 MAX_TEXTURE_SIZE (iframe)                    | want 8192                                                         | got 8192
+hostfit| webgl    | WebGL1 extension list hash (iframe)                 | want 216f4116                                                     | got 2f5ea4c3
+ok     | webgl    | WebGL1 renderer (crossSiteIframe)                   | want ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231                | got ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231
+ok     | webgl    | WebGL1 MAX_TEXTURE_SIZE (crossSiteIframe)           | want 8192                                                         | got 8192
+ok     | webgl    | WebGL2 renderer (crossSiteIframe)                   | want ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231                | got ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231
+ok     | webgl    | WebGL2 MAX_TEXTURE_SIZE (crossSiteIframe)           | want 8192                                                         | got 8192
+hostfit| webgl    | WebGL1 extension list hash (crossSiteIframe)        | want 216f4116                                                     | got 2f5ea4c3
+ok     | webgl    | WebGL1 renderer (serviceWorker)                     | want ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231                | got ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231
+ok     | webgl    | WebGL1 MAX_TEXTURE_SIZE (serviceWorker)             | want 8192                                                         | got 8192
+ok     | webgl    | WebGL2 renderer (serviceWorker)                     | want ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231                | got ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231
+ok     | webgl    | WebGL2 MAX_TEXTURE_SIZE (serviceWorker)             | want 8192                                                         | got 8192
+hostfit| webgl    | WebGL1 extension list hash (serviceWorker)          | want 216f4116                                                     | got 2f5ea4c3
+ok     | webgl    | WebGL1 renderer (dedicatedWorker)                   | want ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231                | got ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231
+ok     | webgl    | WebGL1 MAX_TEXTURE_SIZE (dedicatedWorker)           | want 8192                                                         | got 8192
+ok     | webgl    | WebGL2 renderer (dedicatedWorker)                   | want ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231                | got ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231
+ok     | webgl    | WebGL2 MAX_TEXTURE_SIZE (dedicatedWorker)           | want 8192                                                         | got 8192
+hostfit| webgl    | WebGL1 extension list hash (dedicatedWorker)        | want 216f4116                                                     | got 2f5ea4c3
+ok     | webgpu   | adapter (page, no profile data: null)               | want null                                                         | got null [rule]
+ok     | webgpu   | adapter (worker, no profile data: null)             | want null                                                         | got null [rule]
+ok     | voices   | getVoices()                                         | want [{"default": true, "lang": "bg_BG", "localService": true,... | got [{"default": true, "lang": "bg_BG", "localService": true, "name": "Bulgarian ...
+ok     | voices   | speak() fires start and end                         | want true                                                         | got true
+ok     | plugins  | navigator.plugins                                   | want []                                                           | got []
+ok     | plugins  | navigator.mimeTypes                                 | want []                                                           | got []
+ok     | plugins  | pdfViewerEnabled                                    | want false                                                        | got false
+ok     | plugins  | plugins (cross-site iframe)                         | want 0                                                            | got 0
+info   | noise    | canvas hash (per seed)                              | want -                                                            | got ec926894 [info]
+info   | noise    | audio hash (per seed)                               | want -                                                            | got 172.670635246315 [info]
+ok     | platform | share present                                       | want true                                                         | got true [rule]
+ok     | platform | canShare present                                    | want true                                                         | got true [rule]
+ok     | platform | bluetooth present                                   | want true                                                         | got true [rule]
+ok     | platform | BarcodeDetector present                             | want true                                                         | got true [rule]
+ok     | platform | notificationImage present                           | want true                                                         | got true [rule]
+ok     | platform | EyeDropper present                                  | want false                                                        | got false [rule]
+ok     | platform | ContactsManager present                             | want true                                                         | got true [rule]
+ok     | platform | ContentIndex present                                | want true                                                         | got true [rule]
+ok     | platform | downlinkMax present                                 | want true                                                         | got true [rule]
+ok     | platform | getDigitalGoodsService present                      | want true                                                         | got true [rule]
+ok     | platform | NDEFReader present                                  | want true                                                         | got true [rule]
+ok     | platform | windowOrientation present                           | want true                                                         | got true [rule]
+ok     | platform | inputCapture present                                | want true                                                         | got true [rule]
+ok     | platform | notificationConstructor present                     | want false                                                        | got false [rule]
+ok     | platform | SharedWorker present                                | want false                                                        | got false [rule]
+ok     | platform | hid present                                         | want false                                                        | got false [rule]
+ok     | platform | queryLocalFonts present                             | want false                                                        | got false [rule]
+ok     | platform | getDisplayMedia present                             | want false                                                        | got false [rule]
+ok     | platform | CaptureController present                           | want false                                                        | got false [rule]
+ok     | platform | setCaptureHandleConfig present                      | want false                                                        | got false [rule]
+ok     | platform | documentPictureInPicture present                    | want false                                                        | got false [rule]
+ok     | platform | PressureObserver present                            | want false                                                        | got false [rule]
+ok     | platform | registerProtocolHandler present                     | want false                                                        | got false [rule]
+ok     | platform | sinkId present                                      | want false                                                        | got false [rule]
+ok     | platform | Summarizer present                                  | want false                                                        | got false [rule]
+ok     | platform | Translator present                                  | want false                                                        | got false [rule]
+ok     | platform | LanguageDetector present                            | want false                                                        | got false [rule]
+ok     | platform | serial present                                      | want true                                                         | got true [rule]
+ok     | platform | usb present                                         | want true                                                         | got true [rule]
+ok     | platform | IdleDetector present                                | want true                                                         | got true [rule]
+ok     | platform | windowControlsOverlay present                       | want true                                                         | got true [rule]
+ok     | platform | getInstalledRelatedApps present                     | want true                                                         | got true [rule]
+ok     | platform | setAppBadge present                                 | want true                                                         | got true [rule]
+ok     | platform | launchQueue present                                 | want true                                                         | got true [rule]
+ok     | platform | showOpenFilePicker present                          | want true                                                         | got true [rule]
+ok     | platform | getScreenDetails present                            | want true                                                         | got true [rule]
+ok     | platform | keyboard present                                    | want true                                                         | got true [rule]
+ok     | platform | webkitSpeechRecognition present                     | want true                                                         | got true [rule]
+ok     | platform | managed present                                     | want true                                                         | got true [rule]
+ok     | platform | createHandwritingRecognizer present                 | want false                                                        | got false [rule]
+ok     | platform | connection.type                                     | want wifi                                                         | got wifi [rule]
+ok     | platform | connection.downlinkMax                              | want Infinity                                                     | got Infinity [rule]
+ok     | platform | call shareNoActivation                              | want rejected NotAllowedError                                     | got {"outcome": "rejected", "name": "NotAllowedError", "message": "Failed to exec... [rule]
+ok     | platform | call share                                          | want rejected AbortError                                          | got {"outcome": "rejected", "name": "AbortError", "message": "Share canceled"} [rule]
+ok     | platform | call digitalGoods                                   | want rejected OperationError                                      | got {"outcome": "rejected", "name": "OperationError", "message": "unsupported con... [rule]
+ok     | platform | call contacts                                       | want resolved []                                                  | got {"outcome": "resolved", "value": []} [rule]
+ok     | platform | call barcodeFormats                                 | want ["aztec", "code_128", "code_39", "code_93", "codabar", "d... | got {"outcome": "resolved", "value": ["aztec", "code_128", "code_39", "code_93", ... [rule]
+ok     | platform | call barcodeDetect                                  | want resolved []                                                  | got {"outcome": "resolved", "value": []} [rule]
+ok     | platform | call nfcScan                                        | want rejected NotAllowedError                                     | got {"outcome": "rejected", "name": "NotAllowedError", "message": "Failed to exec... [rule]
+ok     | platform | call bluetoothAvailability                          | want settles                                                      | got {"outcome": "resolved", "value": true} [rule]
+ok     | masking  | exact red quad hash is Pixelscan's fixed hash       | want bf9da7959d914298f9ce9e41a480fd66f76fac5c6f5e0a9b5a99b18cf... | got bf9da7959d914298f9ce9e41a480fd66f76fac5c6f5e0a9b5a99b18cfc6fd997 [rule]
+ok     | masking  | red quad readPixels reads back exact (noNoise)      | want bf9da7959d914298f9ce9e41a480fd66f76fac5c6f5e0a9b5a99b18cf... | got bf9da7959d914298f9ce9e41a480fd66f76fac5c6f5e0a9b5a99b18cfc6fd997 [rule]
+ok     | masking  | solid blocks read back exact, 2 runs (canvasTest)   | want true                                                         | got true [rule]
+ok     | masking  | solid blocks: the 2 runs give one data URL          | want true                                                         | got true [rule]
+ok     | noise    | canvas dataUrl: two runs equal                      | want 88074251                                                     | got 88074251 [rule]
+ok     | noise    | canvas dataUrl: same seed relaunch equal            | want 88074251                                                     | got 88074251 [rule]
+ok     | noise    | canvas dataUrl: another seed differs                | want not 88074251                                                 | got a2e21902 [rule]
+ok     | noise    | canvas imageData: two runs equal                    | want 49e8e03e3b09f6ffea1ba011140835dfbfd75cf9bf00a4b1e647988fd... | got 49e8e03e3b09f6ffea1ba011140835dfbfd75cf9bf00a4b1e647988fdf1fc5aa [rule]
+ok     | noise    | canvas imageData: same seed relaunch equal          | want 49e8e03e3b09f6ffea1ba011140835dfbfd75cf9bf00a4b1e647988fd... | got 49e8e03e3b09f6ffea1ba011140835dfbfd75cf9bf00a4b1e647988fdf1fc5aa [rule]
+ok     | noise    | canvas imageData: another seed differs              | want not 49e8e03e3b09f6ffea1ba011140835dfbfd75cf9bf00a4b1e6479... | got d7f099c183531cea41aea04c441a6079dd80c72ea39b5ec87c1f49773bda35ca [rule]
+ok     | noise    | webgl readPixels: two runs equal                    | want d8128d7f3c33ea24acfb34b9ae4a48fedb0e558a76ba05e797e3bfbfc... | got d8128d7f3c33ea24acfb34b9ae4a48fedb0e558a76ba05e797e3bfbfcecc8d0e [rule]
+ok     | noise    | webgl readPixels: same seed relaunch equal          | want d8128d7f3c33ea24acfb34b9ae4a48fedb0e558a76ba05e797e3bfbfc... | got d8128d7f3c33ea24acfb34b9ae4a48fedb0e558a76ba05e797e3bfbfcecc8d0e [rule]
+ok     | noise    | webgl readPixels: another seed differs              | want not d8128d7f3c33ea24acfb34b9ae4a48fedb0e558a76ba05e797e3b... | got ef19962401dc806fb019eca8341a12cfc96da6ec13595eb6808c69682711b0c4 [rule]
+=> samsung-galaxy-s24-android14-headless: hostfit 8, info 7, nodata 5, ok 304
+
+### summary: failed rows and the number of cases where each failed
+
+### known gap: font families with no readable source; these rows fail D4 and D6
+
+### host fit: devices with claims this host cannot back (D9); their host-fit rows are expected, not engine failures
+  dell-xps-15-9530-win11-headless
+  samsung-galaxy-s24-android14-headless
+  21 host-fit rows in all
+=> dell-xps-15-9530-win11-headless: hostfit 13, info 6, ok 305
+=> samsung-galaxy-s24-android14-headless: hostfit 8, info 7, nodata 5, ok 304
+verify-hardware: PASS
+verify-hardware exit 0

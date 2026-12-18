@@ -1,0 +1,561 @@
+{
+  "osKey": "macos-12",
+  "label": "macOS 12 Monterey",
+  "voices": [
+    {
+      "default": true,
+      "lang": "en-US",
+      "localService": true,
+      "name": "Alex",
+      "voiceURI": "Alex"
+    },
+    {
+      "default": false,
+      "lang": "it-IT",
+      "localService": true,
+      "name": "Alice",
+      "voiceURI": "Alice"
+    },
+    {
+      "default": false,
+      "lang": "sv-SE",
+      "localService": true,
+      "name": "Alva",
+      "voiceURI": "Alva"
+    },
+    {
+      "default": false,
+      "lang": "fr-CA",
+      "localService": true,
+      "name": "Amelie",
+      "voiceURI": "Amelie"
+    },
+    {
+      "default": false,
+      "lang": "de-DE",
+      "localService": true,
+      "name": "Anna",
+      "voiceURI": "Anna"
+    },
+    {
+      "default": false,
+      "lang": "he-IL",
+      "localService": true,
+      "name": "Carmit",
+      "voiceURI": "Carmit"
+    },
+    {
+      "default": false,
+      "lang": "id-ID",
+      "localService": true,
+      "name": "Damayanti",
+      "voiceURI": "Damayanti"
+    },
+    {
+      "default": false,
+      "lang": "en-GB",
+      "localService": true,
+      "name": "Daniel",
+      "voiceURI": "Daniel"
+    },
+    {
+      "default": false,
+      "lang": "es-AR",
+      "localService": true,
+      "name": "Diego",
+      "voiceURI": "Diego"
+    },
+    {
+      "default": false,
+      "lang": "nl-BE",
+      "localService": true,
+      "name": "Ellen",
+      "voiceURI": "Ellen"
+    },
+    {
+      "default": false,
+      "lang": "en-SCOTLAND",
+      "localService": true,
+      "name": "Fiona",
+      "voiceURI": "Fiona"
+    },
+    {
+      "default": false,
+      "lang": "en-US",
+      "localService": true,
+      "name": "Fred",
+      "voiceURI": "Fred"
+    },
+    {
+      "default": false,
+      "lang": "ro-RO",
+      "localService": true,
+      "name": "Ioana",
+      "voiceURI": "Ioana"
+    },
+    {
+      "default": false,
+      "lang": "pt-PT",
+      "localService": true,
+      "name": "Joana",
+      "voiceURI": "Joana"
+    },
+    {
+      "default": false,
+      "lang": "es-ES",
+      "localService": true,
+      "name": "Jorge",
+      "voiceURI": "Jorge"
+    },
+    {
+      "default": false,
+      "lang": "es-MX",
+      "localService": true,
+      "name": "Juan",
+      "voiceURI": "Juan"
+    },
+    {
+      "default": false,
+      "lang": "th-TH",
+      "localService": true,
+      "name": "Kanya",
+      "voiceURI": "Kanya"
+    },
+    {
+      "default": false,
+      "lang": "en-AU",
+      "localService": true,
+      "name": "Karen",
+      "voiceURI": "Karen"
+    },
+    {
+      "default": false,
+      "lang": "ja-JP",
+      "localService": true,
+      "name": "Kyoko",
+      "voiceURI": "Kyoko"
+    },
+    {
+      "default": false,
+      "lang": "sk-SK",
+      "localService": true,
+      "name": "Laura",
+      "voiceURI": "Laura"
+    },
+    {
+      "default": false,
+      "lang": "hi-IN",
+      "localService": true,
+      "name": "Lekha",
+      "voiceURI": "Lekha"
+    },
+    {
+      "default": false,
+      "lang": "it-IT",
+      "localService": true,
+      "name": "Luca",
+      "voiceURI": "Luca"
+    },
+    {
+      "default": false,
+      "lang": "pt-BR",
+      "localService": true,
+      "name": "Luciana",
+      "voiceURI": "Luciana"
+    },
+    {
+      "default": false,
+      "lang": "ar-SA",
+      "localService": true,
+      "name": "Maged",
+      "voiceURI": "Maged"
+    },
+    {
+      "default": false,
+      "lang": "hu-HU",
+      "localService": true,
+      "name": "Mariska",
+      "voiceURI": "Mariska"
+    },
+    {
+      "default": false,
+      "lang": "zh-TW",
+      "localService": true,
+      "name": "Mei-Jia",
+      "voiceURI": "Mei-Jia"
+    },
+    {
+      "default": false,
+      "lang": "el-GR",
+      "localService": true,
+      "name": "Melina",
+      "voiceURI": "Melina"
+    },
+    {
+      "default": false,
+      "lang": "ru-RU",
+      "localService": true,
+      "name": "Milena",
+      "voiceURI": "Milena"
+    },
+    {
+      "default": false,
+      "lang": "en-IE",
+      "localService": true,
+      "name": "Moira",
+      "voiceURI": "Moira"
+    },
+    {
+      "default": false,
+      "lang": "es-ES",
+      "localService": true,
+      "name": "Monica",
+      "voiceURI": "Monica"
+    },
+    {
+      "default": false,
+      "lang": "nb-NO",
+      "localService": true,
+      "name": "Nora",
+      "voiceURI": "Nora"
+    },
+    {
+      "default": false,
+      "lang": "es-MX",
+      "localService": true,
+      "name": "Paulina",
+      "voiceURI": "Paulina"
+    },
+    {
+      "default": false,
+      "lang": "en-IN",
+      "localService": true,
+      "name": "Rishi",
+      "voiceURI": "Rishi"
+    },
+    {
+      "default": false,
+      "lang": "en-US",
+      "localService": true,
+      "name": "Samantha",
+      "voiceURI": "Samantha"
+    },
+    {
+      "default": false,
+      "lang": "da-DK",
+      "localService": true,
+      "name": "Sara",
+      "voiceURI": "Sara"
+    },
+    {
+      "default": false,
+      "lang": "fi-FI",
+      "localService": true,
+      "name": "Satu",
+      "voiceURI": "Satu"
+    },
+    {
+      "default": false,
+      "lang": "zh-HK",
+      "localService": true,
+      "name": "Sin-ji",
+      "voiceURI": "Sin-ji"
+    },
+    {
+      "default": false,
+      "lang": "en-ZA",
+      "localService": true,
+      "name": "Tessa",
+      "voiceURI": "Tessa"
+    },
+    {
+      "default": false,
+      "lang": "fr-FR",
+      "localService": true,
+      "name": "Thomas",
+      "voiceURI": "Thomas"
+    },
+    {
+      "default": false,
+      "lang": "zh-CN",
+      "localService": true,
+      "name": "Ting-Ting",
+      "voiceURI": "Ting-Ting"
+    },
+    {
+      "default": false,
+      "lang": "en-IN",
+      "localService": true,
+      "name": "Veena",
+      "voiceURI": "Veena"
+    },
+    {
+      "default": false,
+      "lang": "en-US",
+      "localService": true,
+      "name": "Victoria",
+      "voiceURI": "Victoria"
+    },
+    {
+      "default": false,
+      "lang": "nl-NL",
+      "localService": true,
+      "name": "Xander",
+      "voiceURI": "Xander"
+    },
+    {
+      "default": false,
+      "lang": "tr-TR",
+      "localService": true,
+      "name": "Yelda",
+      "voiceURI": "Yelda"
+    },
+    {
+      "default": false,
+      "lang": "ko-KR",
+      "localService": true,
+      "name": "Yuna",
+      "voiceURI": "Yuna"
+    },
+    {
+      "default": false,
+      "lang": "ru-RU",
+      "localService": true,
+      "name": "Yuri",
+      "voiceURI": "Yuri"
+    },
+    {
+      "default": false,
+      "lang": "pl-PL",
+      "localService": true,
+      "name": "Zosia",
+      "voiceURI": "Zosia"
+    },
+    {
+      "default": false,
+      "lang": "cs-CZ",
+      "localService": true,
+      "name": "Zuzana",
+      "voiceURI": "Zuzana"
+    },
+    {
+      "name": "Google Deutsch",
+      "lang": "de-DE",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google Deutsch"
+    },
+    {
+      "name": "Google US English",
+      "lang": "en-US",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google US English"
+    },
+    {
+      "name": "Google UK English Female",
+      "lang": "en-GB",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google UK English Female"
+    },
+    {
+      "name": "Google UK English Male",
+      "lang": "en-GB",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google UK English Male"
+    },
+    {
+      "name": "Google español",
+      "lang": "es-ES",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google español"
+    },
+    {
+      "name": "Google español de Estados Unidos",
+      "lang": "es-US",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google español de Estados Unidos"
+    },
+    {
+      "name": "Google français",
+      "lang": "fr-FR",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google français"
+    },
+    {
+      "name": "Google हिन्दी",
+      "lang": "hi-IN",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google हिन्दी"
+    },
+    {
+      "name": "Google Bahasa Indonesia",
+      "lang": "id-ID",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google Bahasa Indonesia"
+    },
+    {
+      "name": "Google italiano",
+      "lang": "it-IT",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google italiano"
+    },
+    {
+      "name": "Google 日本語",
+      "lang": "ja-JP",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google 日本語"
+    },
+    {
+      "name": "Google 한국의",
+      "lang": "ko-KR",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google 한국의"
+    },
+    {
+      "name": "Google Nederlands",
+      "lang": "nl-NL",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google Nederlands"
+    },
+    {
+      "name": "Google polski",
+      "lang": "pl-PL",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google polski"
+    },
+    {
+      "name": "Google português do Brasil",
+      "lang": "pt-BR",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google português do Brasil"
+    },
+    {
+      "name": "Google русский",
+      "lang": "ru-RU",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google русский"
+    },
+    {
+      "name": "Google 普通话（中国大陆）",
+      "lang": "zh-CN",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google 普通话（中国大陆）"
+    },
+    {
+      "name": "Google 粤語（香港）",
+      "lang": "zh-HK",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google 粤語（香港）"
+    },
+    {
+      "name": "Google 國語（臺灣）",
+      "lang": "zh-TW",
+      "localService": false,
+      "default": false,
+      "voiceURI": "Google 國語（臺灣）"
+    }
+  ],
+  "firstCallVoiceCount": 0,
+  "voiceTiming": {
+    "charsPerSecond": 18.66
+  },
+  "speakEvents": [
+    "start",
+    "boundary",
+    "end"
+  ],
+  "emojiFamily": "Apple Color Emoji",
+  "genericFonts": {
+    "sansSerif": "Helvetica",
+    "serif": "Times",
+    "monospace": "Menlo",
+    "systemUi": "System Font",
+    "cursive": "Apple Chancery",
+    "fantasy": "Papyrus"
+  },
+  "extraFonts": [
+    {
+      "family": "Noto Sans Gunjala Gondi",
+      "source": "Fonts included with macOS Monterey, https://support.apple.com/en-us/HT212587, Document-support fonts, read 2026-11-20; research/public/version-fonts.md"
+    },
+    {
+      "family": "Noto Sans Masaram Gondi",
+      "source": "Fonts included with macOS Monterey, https://support.apple.com/en-us/HT212587, Document-support fonts, read 2026-11-20; research/public/version-fonts.md"
+    },
+    {
+      "family": "Noto Serif Yezidi",
+      "source": "Fonts included with macOS Monterey, https://support.apple.com/en-us/HT212587, Document-support fonts, read 2026-11-20; research/public/version-fonts.md"
+    }
+  ],
+  "check": {
+    "emojiShapeHash": "f94f493a",
+    "fontWidths": "research/browserstack/macos-12.json"
+  },
+  "sources": {
+    "voices": {
+      "source": "browserstack-automate OS X Monterey",
+      "host": "BrowserStack Automate, OS X Monterey (12.5.1), ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630, Unspecified Version)",
+      "chromeVersion": "141.0.7390.55",
+      "date": "2026-11-20",
+      "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+      "file": "research/browserstack/macos-12.json",
+      "inferred": true,
+      "note": "The platform voices are the measured list. The 19 Google voices of research/macos-desktop-m4/voices-timing.json follow them, as in the runs of macos-desktop-m4 and windows-laptop-rtx4090. ChromeDriver passes --test-type=webdriver, and Chromium 141.0.7390.54 chrome/browser/extensions/component_loader.cc then skips the Google Network Speech extension, so BrowserStack lists no Google voice. The Chrome for Testing 141 runs of research/chrome141/ list none either: AddNetworkSpeechSynthesisExtension needs GOOGLE_CHROME_BRANDING, which build/config/chrome_build.gni does not allow with is_chrome_for_testing. A Google Chrome that a user starts loads the extension. chrome/browser/resources/network_speech_synthesis/manifest.json in Chromium 141.0.7390.54 lists the same 19 voices in the same order, and TtsControllerImpl::GetVoices lists the platform voices first."
+    },
+    "firstCallVoiceCount": {
+      "source": "browserstack-automate OS X Monterey",
+      "host": "BrowserStack Automate, OS X Monterey (12.5.1), ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630, Unspecified Version)",
+      "chromeVersion": "141.0.7390.55",
+      "date": "2026-11-20",
+      "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+      "file": "research/browserstack/macos-12.json",
+      "inferred": false
+    },
+    "voiceTiming": {
+      "source": "browserstack-automate OS X Monterey",
+      "host": "BrowserStack Automate, OS X Monterey (12.5.1), ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630, Unspecified Version)",
+      "chromeVersion": "141.0.7390.55",
+      "date": "2026-11-20",
+      "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+      "file": "research/browserstack/macos-12.json",
+      "inferred": false,
+      "note": "Default voice Alex, the 83-character test sentence, start to end. Chrome 141.0.7390.55."
+    },
+    "emojiFamily": {
+      "source": "browserstack-automate OS X Monterey",
+      "host": "BrowserStack Automate, OS X Monterey (12.5.1), ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630, Unspecified Version)",
+      "chromeVersion": "141.0.7390.55",
+      "date": "2026-11-20",
+      "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+      "file": "research/browserstack/macos-12.json",
+      "inferred": false
+    },
+    "genericFonts": {
+      "source": "browserstack-automate OS X Monterey",
+      "host": "BrowserStack Automate, OS X Monterey (12.5.1), ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630, Unspecified Version)",
+      "chromeVersion": "141.0.7390.55",
+      "date": "2026-11-20",
+      "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+      "file": "research/browserstack/macos-12.json",
+      "inferred": true,
+      "note": "The run matched no listed family for systemUi. system-ui is the SF NS face, whose family name in SFNS.ttf is System Font. The other families match the measured widths."
+    }
+  }
+}

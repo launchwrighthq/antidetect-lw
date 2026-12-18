@@ -1,0 +1,13 @@
+**
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!.npmrc
+!tsconfig.base.json
+!contracts/**
+!app/team-server/package.json
+!app/team-server/tsconfig.json
+!app/team-server/src/**
+!app/team-server/migrations/**
+**/node_modules
+**/.env*

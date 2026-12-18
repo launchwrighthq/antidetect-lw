@@ -1,0 +1,65 @@
+# Hardware check on a Windows host, on the windows-x64 release build of engine 141.0.7390.54
+#   (args of engine/args/win-x64.gn and common.gni).
+# Verdict: PASS after one rerun. The first run gives 46 of 47 catalog devices PASS and 1 FAIL: imac-24-m1-2021-macos14,
+#   row "speak() fires start and end" (want true, got false). The rerun of that device passes every row, speak included.
+#   The synthetic desktop touch case passes. No headful run: every engine ran headless.
+# How it ran: launch-plan.ts made each launch for win32 (run_windows.windows_plan). A runner started the engine
+#   headless on the Windows host and read the page over DevTools. compare.py made the rows. The readable-size box
+#   and the masking relaunch rows read nodata.
+# Host record: Chrome/141.0.7390.54, default backend: WebGL MAX_TEXTURE_SIZE 16384, 35 WebGL1 and 32 WebGL2 extensions,
+#   WebGPU no adapter.
+#
+# First run (48 cases):
+=> asus-rog-strix-g16-g614jv-win11-headless: info 6, nodata 9, ok 343
+=> asus-zenbook-14-oled-ux3402za-win11-headless: info 6, nodata 9, ok 343
+=> custom-desktop-7800x3d-rtx4070s-win11-headless: info 6, nodata 9, ok 343
+=> dell-inspiron-15-3520-win11-headless: info 6, nodata 9, ok 343
+=> dell-latitude-5440-win10-headless: info 6, nodata 9, ok 343
+=> dell-xps-15-9530-win11-headless: info 6, nodata 9, ok 343
+=> desktop-touch-synthetic-headless: info 6, nodata 9, ok 343
+=> google-pixel-10-android16-headless: hostfit 22, info 7, nodata 8, ok 326
+=> google-pixel-10-pro-android16-headless: hostfit 22, info 7, nodata 8, ok 326
+=> google-pixel-10-pro-xl-android16-headless: hostfit 22, info 7, nodata 8, ok 326
+=> google-pixel-6-android12-headless: hostfit 16, info 7, nodata 8, ok 332
+=> google-pixel-7-android13-headless: hostfit 16, info 7, nodata 8, ok 332
+=> google-pixel-7-pro-android13-headless: hostfit 16, info 7, nodata 8, ok 332
+=> google-pixel-8-android14-headless: hostfit 24, info 7, nodata 8, ok 324
+=> google-pixel-8-pro-android14-headless: hostfit 24, info 7, nodata 8, ok 324
+=> google-pixel-9-android15-headless: hostfit 24, info 7, nodata 8, ok 324
+=> google-pixel-9-pro-android15-headless: hostfit 24, info 7, nodata 8, ok 324
+=> google-pixel-9-pro-xl-android15-headless: hostfit 24, info 7, nodata 8, ok 324
+=> hp-elitebook-840-g9-win11-headless: info 6, nodata 9, ok 343
+=> hp-omen-16-wf0-win11-headless: info 6, nodata 9, ok 343
+=> hp-pavilion-15-eg0-win10-headless: info 6, nodata 9, ok 343
+=> imac-24-m1-2021-macos14-headless: FAIL 1, hostfit 9, info 6, nodata 12, ok 333
+=> imac-24-m3-2023-macos15-headless: hostfit 9, info 6, nodata 12, ok 334
+=> lenovo-legion-5-16irx9-win11-headless: info 6, nodata 9, ok 343
+=> lenovo-thinkpad-t14-gen4-intel-win11-headless: info 6, nodata 9, ok 343
+=> macbook-air-15-m3-2024-macos14-headless: hostfit 9, info 6, nodata 12, ok 334
+=> macbook-air-m1-2020-macos12-headless: hostfit 9, info 6, nodata 12, ok 334
+=> macbook-air-m2-2022-macos13-headless: hostfit 9, info 6, nodata 12, ok 334
+=> macbook-pro-14-m1-pro-2021-macos14-headless: hostfit 9, info 6, nodata 12, ok 334
+=> macbook-pro-14-m2-pro-2023-macos15-headless: hostfit 9, info 6, nodata 12, ok 334
+=> macbook-pro-14-m3-2023-macos15-headless: hostfit 9, info 6, nodata 12, ok 334
+=> macbook-pro-14-m4-2024-macos15-headless: hostfit 9, info 6, nodata 12, ok 334
+=> mac-mini-m2-2023-macos15-headless: hostfit 9, info 6, nodata 12, ok 334
+=> motorola-moto-g71-5g-android11-headless: hostfit 14, info 7, nodata 8, ok 326
+=> oneplus-11r-android13-headless: accepted 4, hostfit 14, info 7, nodata 8, ok 330
+=> oneplus-12r-android14-headless: accepted 4, hostfit 14, info 7, nodata 8, ok 330
+=> oneplus-13r-android15-headless: accepted 4, hostfit 14, info 7, nodata 8, ok 328
+=> samsung-galaxy-m32-android11-headless: accepted 1, hostfit 16, info 7, nodata 8, ok 323
+=> samsung-galaxy-s21-android12-headless: hostfit 20, info 7, nodata 8, ok 328
+=> samsung-galaxy-s22-android12-headless: hostfit 14, info 7, nodata 8, ok 326
+=> samsung-galaxy-s22-plus-android12-headless: hostfit 14, info 7, nodata 8, ok 326
+=> samsung-galaxy-s22-ultra-android12-headless: hostfit 14, info 7, nodata 8, ok 326
+=> samsung-galaxy-s23-android13-headless: hostfit 14, info 7, nodata 8, ok 334
+=> samsung-galaxy-s23-ultra-android13-headless: hostfit 14, info 7, nodata 8, ok 334
+=> samsung-galaxy-s24-android14-headless: accepted 5, hostfit 16, info 7, nodata 8, ok 319
+=> samsung-galaxy-s24-ultra-android14-headless: accepted 5, hostfit 14, info 7, nodata 8, ok 327
+=> samsung-galaxy-s25-android15-headless: accepted 5, hostfit 14, info 7, nodata 8, ok 327
+=> samsung-galaxy-s25-ultra-android15-headless: accepted 5, hostfit 14, info 7, nodata 8, ok 327
+
+# Rerun of the failed device:
+=> imac-24-m1-2021-macos14-headless: hostfit 9, info 6, nodata 12, ok 334
+
+TOTALS {"PASS": 47, "FAIL": 0} after the rerun; first run {"PASS": 46, "FAIL": 1}; devices with accepted rows: 8

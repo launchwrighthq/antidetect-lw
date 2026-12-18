@@ -1,0 +1,1238 @@
+# macbook-pro-14-m3-2023-macos15: L2 sections
+
+## CreepJS (https://abrahamjuliot.github.io/creepjs/)
+FP ID: <fp-id>
+Fuzzy: <fuzzy-hash>
+
+### CreepJS Screen
+Screen68386347
+...screen: 1512 x 982
+....avail: 1512 x 945
+touch: false
+depth: 30|30
+viewport:
+1512
+1504
+1489
+945
+854
+854
+browser
+landscape
+landscape-primary
+2
+60.40ms
+
+### CreepJS CSS Media Queries
+CSS Media Queriese9976bd1
+@media: 4c2f305a
+matchMedia: 4c2f305a
+touch device: unknown
+screen query: 1512 x 982
+23.40ms
+
+### CreepJS Fonts
+Fonts788319e0
+load (12/51): Like undefined
+apps: unsupported
+American Typewriter Semibold, Apple SD Gothic Neo ExtraBold, Futura Bold, Galvji, Geneva, Helvetica Neue, InaiMathi Bold, Kohinoor Devanagari Medium, Luminari, MuktaMahee Regular, STIX Two Math Regular, SignPainter-HouseScript Semibold
+
+0.23885823800000003
+😀☺♨...☑🅰🅿
+3.20ms
+
+### CreepJS WebGL
+WebGL8bf70665
+images:c4b4dc15
+pixels:e44a64b4
+params (78): 68ccd0e3
+exts (63): da1e6e62
+gpu:
+confidence: high
+Google Inc. (Apple)
+ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)
+0.00ms
+
+### CreepJS Worker
+Worker5f1cbcab
+lang/timezone:
+en-US (1 US dollar)
+America/New_York (300)
+confidence: high
+gpu:
+Google Inc. (Apple)
+ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)
+userAgent:
+ua reduction
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+device:
+Mac (MacIntel)
+macOS Catalina
+cores: 8, ram: 8
+userAgentData:
+Google Chrome 141 (141.0.7390.54)
+macOS 15.4.1 arm_64
+89.90ms
+
+### CreepJS Speech
+Speech7de4cf8b
+local (180): 263b09ec
+remote (19): 036f6dce
+lang (51): 40c40d20
+default:
+Daniel [en-GB]
+0.90ms
+
+### CreepJS Navigator
+Navigatordaaedd3b
+properties (79): c3ff6655
+dnt: null
+gpc: unsupported
+lang: en-US, en (en-US)
+mimeTypes (2): 11003d7c
+permissions (6): b02221aa
+plugins (5): 6488a554
+vendor: Google Inc.
+webgpu: c266ee28
+userAgentData:
+Google Chrome 141 (141.0.7390.54)
+macOS 15.4.1 arm_64
+device:
+Mac (MacIntel)
+macOS Catalina
+cores: 8, ram: 8, touch: 0
+ua parsed: Chrome 141
+userAgent:
+ua reduction
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+appVersion:
+5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+
+### CreepJS Headless
+Headlessb96a4bee
+chromium: true
+38% like headless: 5ff09d0d
+0% headless: 52defe05
+0% stealth: 0c019315
+platform hints:
+Arial
+0:73:100:91:91
+
+0.50ms
+
+### CreepJS Timezone
+Timezoned7dab170
+Eastern Standard Time
+America, New York
+-27028667038000
+300
+4.40ms
+
+### CreepJS result object (window.Fingerprint)
+lies: 3 {"AudioBuffer": ["audio is fake", "sample noise detected"], "CanvasRenderingContext2D.getImageData": ["pixel data modified"]}
+trash: ["AudioBuffer: suspicious frequency data", "CanvasRenderingContext2D.getImageData: suspicious pixel data"]
+captured errors: []
+headless 0%, like headless 38%, stealth 0%; like-headless flags: hasKnownBgColor, prefersLightColor, noWebShare, noContentIndex, noContactsManager, noDownlinkMax; headless flags: none
+worker scope lied: 0
+
+## BrowserLeaks javascript: Screen Object (https://browserleaks.com/javascript)
+Screen Object
+Screen Resolution	
+1512×982 30-bit TrueColor (viewport: 1489×854)
+
+## BrowserLeaks javascript: SpeechSynthesis (https://browserleaks.com/javascript)
+SpeechSynthesis
+API Status	
+✔
+Enabled
+Speech Voices	
+Daniel
+Albert
+Alice
+Alva
+Amélie
+Amira
+Anna
+Bad News
+Bahh
+Bells
+Boing
+Bubbles
+Carmit
+Cellos
+Damayanti
+Daria
+Eddy (English (United States))
+Eddy (English (United Kingdom))
+Eddy (Chinese (China mainland))
+Eddy (Chinese (Taiwan))
+Eddy (German (Germany))
+Eddy (Spanish (Spain))
+Eddy (Spanish (Mexico))
+Eddy (Finnish (Finland))
+Eddy (French (Canada))
+Eddy (French (France))
+Eddy (Italian (Italy))
+Eddy (Japanese (Japan))
+Eddy (Korean (South Korea))
+Eddy (Portuguese (Brazil))
+Ellen
+Flo (English (United States))
+Flo (English (United Kingdom))
+Flo (Chinese (China mainland))
+Flo (Chinese (Taiwan))
+Flo (German (Germany))
+Flo (Spanish (Spain))
+Flo (Spanish (Mexico))
+Flo (Finnish (Finland))
+Flo (French (Canada))
+Flo (French (France))
+Flo (Italian (Italy))
+Flo (Japanese (Japan))
+Flo (Korean (South Korea))
+Flo (Portuguese (Brazil))
+Fred
+Geeta
+Good News
+Grandma (English (United States))
+Grandma (English (United Kingdom))
+Grandma (Chinese (China mainland))
+Grandma (Chinese (Taiwan))
+Grandma (German (Germany))
+Grandma (Spanish (Spain))
+Grandma (Spanish (Mexico))
+Grandma (Finnish (Finland))
+Grandma (French (Canada))
+Grandma (French (France))
+Grandma (Italian (Italy))
+Grandma (Japanese (Japan))
+Grandma (Korean (South Korea))
+Grandma (Portuguese (Brazil))
+Grandpa (English (United States))
+Grandpa (English (United Kingdom))
+Grandpa (Chinese (China mainland))
+Grandpa (Chinese (Taiwan))
+Grandpa (German (Germany))
+Grandpa (Spanish (Spain))
+Grandpa (Spanish (Mexico))
+Grandpa (Finnish (Finland))
+Grandpa (French (Canada))
+Grandpa (French (France))
+Grandpa (Italian (Italy))
+Grandpa (Japanese (Japan))
+Grandpa (Korean (South Korea))
+Grandpa (Portuguese (Brazil))
+Ioana
+Jacques
+Jester
+Joana
+Junior
+Kanya
+Karen
+Kathy
+Kyoko
+Lana
+Laura
+Lekha
+Lesya
+Linh
+Luciana
+Majed
+Meijia
+Melina
+Milena
+Moira
+Montse
+Mónica
+Nora
+Organ
+Paulina
+Piya
+Ralph
+Reed (English (United States))
+Reed (English (United Kingdom))
+Reed (Chinese (China mainland))
+Reed (Chinese (Taiwan))
+Reed (German (Germany))
+Reed (Spanish (Spain))
+Reed (Spanish (Mexico))
+Reed (Finnish (Finland))
+Reed (French (Canada))
+Reed (Italian (Italy))
+Reed (Japanese (Japan))
+Reed (Korean (South Korea))
+Reed (Portuguese (Brazil))
+Rishi
+Rocko (English (United States))
+Rocko (English (United Kingdom))
+Rocko (Chinese (China mainland))
+Rocko (Chinese (Taiwan))
+Rocko (German (Germany))
+Rocko (Spanish (Spain))
+Rocko (Spanish (Mexico))
+Rocko (Finnish (Finland))
+Rocko (French (Canada))
+Rocko (French (France))
+Rocko (Italian (Italy))
+Rocko (Japanese (Japan))
+Rocko (Korean (South Korea))
+Rocko (Portuguese (Brazil))
+Samantha
+Sandy (English (United States))
+Sandy (English (United Kingdom))
+Sandy (Chinese (China mainland))
+Sandy (Chinese (Taiwan))
+Sandy (German (Germany))
+Sandy (Spanish (Spain))
+Sandy (Spanish (Mexico))
+Sandy (Finnish (Finland))
+Sandy (French (Canada))
+Sandy (French (France))
+Sandy (Italian (Italy))
+Sandy (Japanese (Japan))
+Sandy (Korean (South Korea))
+Sandy (Portuguese (Brazil))
+Sara
+Satu
+Shelley (English (United States))
+Shelley (English (United Kingdom))
+Shelley (Chinese (China mainland))
+Shelley (Chinese (Taiwan))
+Shelley (German (Germany))
+Shelley (Spanish (Spain))
+Shelley (Spanish (Mexico))
+Shelley (Finnish (Finland))
+Shelley (French (Canada))
+Shelley (French (France))
+Shelley (Italian (Italy))
+Shelley (Japanese (Japan))
+Shelley (Korean (South Korea))
+Shelley (Portuguese (Brazil))
+Sinji
+Soumya
+Superstar
+Tessa
+Thomas
+Tina
+Tingting
+Trinoids
+Tünde
+Vani
+Whisper
+Wobble
+Xander
+Yelda
+Yuna
+Zarvox
+Zosia
+Zuzana
+Google Deutsch
+Google US English
+Google UK English Female
+Google UK English Male
+Google español
+Google español de Estados Unidos
+Google français
+Google हिन्दी
+Google Bahasa Indonesia
+Google italiano
+Google 日本語
+Google 한국의
+Google Nederlands
+Google polski
+Google português do Brasil
+Google русский
+Google 普通话（中国大陆）
+Google 粤語（香港）
+Google 國語（臺灣）
+
+Rest of window.navigator
+scheduling	[object Scheduling]
+userActivation	[object UserActivation]
+geolocation	[object Geolocation]
+webkitTemporaryStorage	[object DeprecatedStorageQuota]
+webkitPersistentStorage	[object DeprecatedStorageQuota]
+windowControlsOverlay	[object WindowControlsOverlay]
+getGamepads	function getGamepads() { [native code] }
+javaEnabled	function javaEnabled() { [native code] }
+sendBeacon	function sendBeacon() { [native code] }
+vibrate	function vibrate() { [native code] }
+deprecatedRunAdAuctionEnforcesKAnonymity	false
+protectedAudience	[object ProtectedAudience]
+storageBuckets	[object StorageBucketManager]
+clipboard	[object Clipboard]
+credentials	[object CredentialsContainer]
+keyboard	[object Keyboard]
+managed	[object NavigatorManagedData]
+mediaDevices	[object MediaDevices]
+storage	[object StorageManager]
+serviceWorker	[object ServiceWorkerContainer]
+virtualKeyboard	[object VirtualKeyboard]
+wakeLock	[object WakeLock]
+userAgentData	[object NavigatorUAData]
+login	[object NavigatorLogin]
+ink	[object Ink]
+mediaCapabilities	[object MediaCapabilities]
+hid	[object HID]
+locks	[object LockManager]
+gpu	[object GPU]
+mediaSession	[object MediaSession]
+presentation	[object Presentation]
+serial	[object Serial]
+usb	[object USB]
+xr	[object XRSystem]
+adAuctionComponents	function adAuctionComponents() { [native code] }
+runAdAuction	function runAdAuction() { [native code] }
+canLoadAdAuctionFencedFrame	function canLoadAdAuctionFencedFrame() { [native code] }
+clearAppBadge	function clearAppBadge() { [native code] }
+getBattery	function getBattery() { [native code] }
+getUserMedia	function getUserMedia() { [native code] }
+requestMIDIAccess	function requestMIDIAccess() { [native code] }
+requestMediaKeySystemAccess	function requestMediaKeySystemAccess() { [native code] }
+setAppBadge	function setAppBadge() { [native code] }
+webkitGetUserMedia	function webkitGetUserMedia() { [native code] }
+clearOriginJoinedAdInterestGroups	function clearOriginJoinedAdInterestGroups() { [native code] }
+createAuctionNonce	function createAuctionNonce() { [native code] }
+joinAdInterestGroup	function joinAdInterestGroup() { [native code] }
+leaveAdInterestGroup	function leaveAdInterestGroup() { [native code] }
+updateAdInterestGroups	function updateAdInterestGroups() { [native code] }
+deprecatedReplaceInURN	function deprecatedReplaceInURN() { [native code] }
+deprecatedURNToURL	function deprecatedURNToURL() { [native code] }
+getInstalledRelatedApps	function getInstalledRelatedApps() { [native code] }
+getInterestGroupAdAuctionData	function getInterestGroupAdAuctionData() { [native code] }
+registerProtocolHandler	function registerProtocolHandler() { [native code] }
+unregisterProtocolHandler	function unregisterProtocolHandler() { [native code] }
+
+## BrowserLeaks webgl: WebGL Context Info (https://browserleaks.com/webgl)
+WebGL Context Info
+raw keys
+
+Supported Context Name(s)	webgl2, webgl
+GL Version	WebGL 2.0 (OpenGL ES 3.0 Chromium)
+Shading Language Version	WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)
+Vendor	WebKit
+Renderer	WebKit WebGL
+Debug Renderer Info
+Unmasked Vendor	
+!
+Google Inc. (Apple)
+Unmasked Renderer	
+!
+ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)
+Context Attributes
+Alpha Buffer	true
+Depth Buffer	true
+Stencil Buffer	false
+Desynchronized	false
+Anti-Aliasing	true
+Major Performance Caveat	false
+Power Preference	default
+Pre-multiplied Alpha	true
+Preserve Drawing Buffer	false
+XR Compatible	false
+Drawing Buffer Color Space	srgb
+Unpack Color Space	srgb
+Vertex Shader
+Max Vertex Attributes	16
+Max Vertex Uniform Vectors	1024
+Max Vertex Texture Image Units	16
+Max Varying Vectors	30
+Best Float Precision	[-2^127,2^127](23)
+Max Vertex Uniform Components	4096
+Max Vertex Uniform Blocks	12
+Max Vertex Output Components	120
+Max Varying Components	120
+Transform Feedback
+Max Interleaved Components	128
+Max Separate Attribs	4
+Max Separate Components	4
+Rasterizer
+Aliased Line Width Range	[1,1]
+Aliased Point Size Range	[1,511]
+Fragment Shader
+Max Fragment Uniform Vectors	1024
+Max Texture Image Units	16
+Float/Int Precision	highp/highp
+Best Float Precision	[-2^127,2^127](23)
+Max Fragment Uniform Components	4096
+Max Fragment Uniform Blocks	12
+Max Fragment Input Components	120
+Min Program Texel Offset	-8
+Max Program Texel Offset	7
+Framebuffer
+Max Draw Buffers	8
+Max Color Attachments	8
+Max Samples	4
+Max Color Buffers	undefined
+Max Render Buffer Size	16384
+Max Viewport Dimensions	[16384,16384]
+Red Bits	8
+Green Bits	8
+Blue Bits	8
+Alpha Bits	8
+Depth Bits	24
+Stencil Bits	0
+Textures
+Max Texture Size	16384
+Max Cube Map Texture Size	16384
+Max Combined Texture Image Units	32
+Max Anisotropy	16
+Max 3D Texture Size	2048
+Max Array Texture Layers	2048
+Max Texture LOD Bias	15
+Uniform Buffers
+Max Uniform Buffer Bindings	24
+Max Uniform Block Size	16384
+Uniform Buffer Offset Alignment	16
+Max Combined Uniform Blocks	24
+Max Combined Vertex Uniform
+Components	53248
+Max Combined Fragment Uniform
+Components	53248
+WebGL 2 Extensions
+Supported WebGL Extensions	EXT_clip_control
+WEBGL_stencil_texturing
+WEBGL_polygon_mode
+WEBGL_multi_draw
+WEBGL_lose_context
+WEBGL_debug_shaders
+WEBGL_debug_renderer_info
+WEBGL_compressed_texture_s3tc_srgb
+WEBGL_compressed_texture_s3tc
+WEBGL_compressed_texture_etc1
+WEBGL_compressed_texture_etc
+WEBGL_compressed_texture_astc
+WEBGL_clip_cull_distance
+OES_texture_float_linear
+OES_shader_multisample_interpolation
+OES_sample_variables
+OES_draw_buffers_indexed
+NV_shader_noperspective_interpolation
+EXT_texture_mirror_clamp_to_edge
+EXT_texture_filter_anisotropic
+EXT_texture_compression_rgtc
+EXT_texture_compression_bptc
+EXT_polygon_offset_clamp
+EXT_float_blend
+EXT_depth_clamp
+EXT_conservative_depth
+EXT_color_buffer_half_float
+EXT_color_buffer_float
+How to Disable WebGL in Your Web Browser
+
+## BrowserLeaks webgpu: WebGPU Adapter Info (https://browserleaks.com/webgpu)
+WebGPU Adapter Info
+raw keys
+
+Supported Adapters	#1
+Power Preference	undefined
+Is Fallback Adapter	false
+Vendor	apple
+Architecture	metal-3
+Device	empty
+Description	empty
+Driver	undefined
+Backend	undefined
+Type	undefined
+Memory Heaps	undefined
+D3D Shader Model	undefined
+Vulkan Driver Version	undefined
+Subgroup Matrix Configs	undefined
+Subgroup Max Size	64
+Subgroup Max Size	64
+Adapter Limits
+Max Texture Dimension 1D	16384
+Max Texture Dimension 2D	16384
+Max Texture Dimension 3D	2048
+Max Texture Array Layers	2048
+Max Bind Groups	4
+Max Bind Groups Plus Vertex Buffers	24
+Max Bindings Per Bind Group	1000
+Max Dynamic Uniform Buffers Per Pipeline Layout	10
+Max Dynamic Storage Buffers Per Pipeline Layout	8
+Max Sampled Textures Per Shader Stage	16
+Max Samplers Per Shader Stage	16
+Max Storage Buffers Per Shader Stage	10
+Max Storage Buffers In Vertex Stage	undefined
+Max Storage Buffers In Fragment Stage	undefined
+Max Storage Textures Per Shader Stage	8
+Max Storage Textures In Vertex Stage	undefined
+Max Storage Textures In Fragment Stage	undefined
+Max Uniform Buffers Per Shader Stage	12
+Max Uniform Buffer Binding Size	65536
+Max Storage Buffer Binding Size	1073741824
+Min Uniform Buffer Offset Alignment	256
+Min Storage Buffer Offset Alignment	256
+Max Vertex Buffers	8
+Max Buffer Size	1073741824
+Max Vertex Attributes	30
+Max Vertex Buffer Array Stride	2048
+Max Inter Stage Shader Variables	28
+Max Color Attachments	8
+Max Color Attachment Bytes Per Sample	128
+Max Compute Workgroup Storage Size	32768
+Max Compute Invocations Per Workgroup	1024
+Max Compute Workgroup Size X	1024
+Max Compute Workgroup Size Y	1024
+Max Compute Workgroup Size Z	64
+Max Compute Workgroups Per Dimension	65535
+Max Immediate Size	undefined
+Adapter Features
+core-features-and-limits	
+✔
+True
+depth-clip-control	
+✔
+True
+depth32float-stencil8	
+✔
+True
+texture-compression-bc	
+✔
+True
+texture-compression-bc-sliced-3d	
+✔
+True
+texture-compression-etc2	
+✔
+True
+texture-compression-astc	
+✔
+True
+texture-compression-astc-sliced-3d	
+✔
+True
+timestamp-query	
+✔
+True
+indirect-first-instance	
+✔
+True
+shader-f16	
+✔
+True
+rg11b10ufloat-renderable	
+✔
+True
+bgra8unorm-storage	
+✔
+True
+float32-filterable	
+✔
+True
+float32-blendable	
+✔
+True
+clip-distances	
+✔
+True
+dual-source-blending	
+✔
+True
+subgroups	
+✔
+True
+texture-component-swizzle	
+✖
+False
+subgroups-f16	
+✖
+False
+texture-formats-tier1	
+✖
+False
+texture-formats-tier2	
+✖
+False
+primitive-index	
+✖
+False
+chromium-experimental-timestamp-query-inside-passes	
+✖
+False
+chromium-experimental-multi-draw-indirect	
+✖
+False
+chromium-experimental-subgroup-matrix	
+✖
+False
+chromium-experimental-subgroups	
+✖
+False
+chromium-experimental-subgroup-uniform-control-flow	
+✖
+False
+chromium-experimental-unorm16-texture-formats	
+✖
+False
+chromium-experimental-snorm16-texture-formats	
+✖
+False
+Texture Format Capabilities
+r8unorm	
+✖
+False
+r8snorm	
+✖
+False
+r8uint	
+✖
+False
+r8sint	
+✖
+False
+r16uint	
+✖
+False
+r16sint	
+✖
+False
+r16float	
+✖
+False
+rg8unorm	
+✖
+False
+rg8snorm	
+✖
+False
+rg8uint	
+✖
+False
+rg8sint	
+✖
+False
+r32uint	
+✖
+False
+r32sint	
+✖
+False
+r32float	
+✖
+False
+rg16uint	
+✖
+False
+rg16sint	
+✖
+False
+rg16float	
+✖
+False
+rgba8unorm	
+✖
+False
+rgba8unorm-srgb	
+✖
+False
+rgba8snorm	
+✖
+False
+rgba8uint	
+✖
+False
+rgba8sint	
+✖
+False
+bgra8unorm	
+✖
+False
+bgra8unorm-srgb	
+✖
+False
+rgb9e5ufloat	
+✖
+False
+rgb10a2uint	
+✖
+False
+rgb10a2unorm	
+✖
+False
+rg11b10ufloat	
+✖
+False
+rg32uint	
+✖
+False
+rg32sint	
+✖
+False
+rg32float	
+✖
+False
+rgba16uint	
+✖
+False
+rgba16sint	
+✖
+False
+rgba16float	
+✖
+False
+rgba32uint	
+✖
+False
+rgba32sint	
+✖
+False
+rgba32float	
+✖
+False
+depth32float	
+✖
+False
+depth32float-stencil8	
+✖
+False
+depth24plus	
+✖
+False
+depth24plus-stencil8	
+✖
+False
+depth16unorm	
+✖
+False
+stencil8	
+✖
+False
+bc1-rgba-unorm	
+✖
+False
+bc1-rgba-unorm-srgb	
+✖
+False
+bc2-rgba-unorm	
+✖
+False
+bc2-rgba-unorm-srgb	
+✖
+False
+bc3-rgba-unorm	
+✖
+False
+bc3-rgba-unorm-srgb	
+✖
+False
+bc4-r-unorm	
+✖
+False
+bc4-r-snorm	
+✖
+False
+bc5-rg-unorm	
+✖
+False
+bc5-rg-snorm	
+✖
+False
+bc6h-rgb-ufloat	
+✖
+False
+bc6h-rgb-float	
+✖
+False
+bc7-rgba-unorm	
+✖
+False
+bc7-rgba-unorm-srgb	
+✖
+False
+etc2-rgb8unorm	
+✖
+False
+etc2-rgb8unorm-srgb	
+✖
+False
+etc2-rgb8a1unorm	
+✖
+False
+etc2-rgb8a1unorm-srgb	
+✖
+False
+etc2-rgba8unorm	
+✖
+False
+etc2-rgba8unorm-srgb	
+✖
+False
+eac-r11unorm	
+✖
+False
+eac-r11snorm	
+✖
+False
+eac-rg11unorm	
+✖
+False
+eac-rg11snorm	
+✖
+False
+astc-4x4-unorm	
+✖
+False
+astc-4x4-unorm-srgb	
+✖
+False
+astc-5x4-unorm	
+✖
+False
+astc-5x4-unorm-srgb	
+✖
+False
+astc-5x5-unorm	
+✖
+False
+astc-5x5-unorm-srgb	
+✖
+False
+astc-6x5-unorm	
+✖
+False
+astc-6x5-unorm-srgb	
+✖
+False
+astc-6x6-unorm	
+✖
+False
+astc-6x6-unorm-srgb	
+✖
+False
+astc-8x5-unorm	
+✖
+False
+astc-8x5-unorm-srgb	
+✖
+False
+astc-8x6-unorm	
+✖
+False
+astc-8x6-unorm-srgb	
+✖
+False
+astc-8x8-unorm	
+✖
+False
+astc-8x8-unorm-srgb	
+✖
+False
+astc-10x5-unorm	
+✖
+False
+astc-10x5-unorm-srgb	
+✖
+False
+astc-10x6-unorm	
+✖
+False
+astc-10x6-unorm-srgb	
+✖
+False
+astc-10x8-unorm	
+✖
+False
+astc-10x8-unorm-srgb	
+✖
+False
+astc-10x10-unorm	
+✖
+False
+astc-10x10-unorm-srgb	
+✖
+False
+astc-12x10-unorm	
+✖
+False
+astc-12x10-unorm-srgb	
+✖
+False
+astc-12x12-unorm	
+✖
+False
+astc-12x12-unorm-srgb	
+✖
+False
+astc-12x12-unorm-srgb	
+✖
+False
+r16unorm	
+✖
+False
+rg16unorm	
+✖
+False
+rgba16unorm	
+✖
+False
+r16snorm	
+✖
+False
+rg16snorm	
+✖
+False
+rgba16snorm	
+✖
+False
+WGSL Language Features
+packed_4x8_integer_dot_product	
+✔
+True
+unrestricted_pointer_parameters	
+✔
+True
+pointer_composite_access	
+✔
+True
+readonly_and_readwrite_storage_textures	
+✔
+True
+Miscellaneous
+Preferred Canvas Format	bgra8unorm
+GPU Canvas Alpha Mode	opaque
+GPU Canvas Tone Mapping Mode	extended
+
+## BrowserLeaks canvas: Canvas Fingerprint (https://browserleaks.com/canvas)
+Canvas Fingerprint
+WebGL Report
+Font Fingerprinting
+Geolocation API
+Features Detection
+TLS Client Test
+Content Filters
+More Tools
+Settings
+Canvas Fingerprinting
+
+The Canvas API, which is designed for drawing graphics via JavaScript and HTML, can also be used for online tracking via browser fingerprinting. This technique relies on variations in how canvas images are rendered on different web browsers and platforms to create a personalized digital fingerprint of a user's browser.
+
+Canvas Support Detection
+Canvas 2D API	
+✔
+True
+Text API for Canvas	
+✔
+True
+Canvas toDataURL	
+✔
+True
+Canvas Fingerprint
+Signature	E51E5478FF194C8CCEC14659DF6653BE
+Uniqueness	100% (The signature is unique to our database)
+Image File Details	
+
+File Size	7376 bytes
+Number of Colors	1246
+PNG Headers	Chunk	Length	CRC	Content
+	IHDR	13	477A703E	PNG image header: 220×30, 8 bits/sample, truecolor+alpha, noninterlaced
+	IDAT	4096	1D29ABBF	PNG image data
+	IDAT	3193	9664329B	PNG image data
+	IDAT	6	38685068	PNG image data
+	IEND	0	AE426082	end-of-image marker
+
+## BrowserLeaks fonts: Font Metrics (https://browserleaks.com/fonts)
+Font Metrics
+  Fingerprint✔ 33b28dfab24bde7dbb3e3bab61dc1fb0
+  Report177 fonts and 154 unique metrics found
+  4228,147	default, serif
+4272,147	sans-serif, Helvetica
+3746,149	monospace, Menlo
+4309,203	cursive, Apple Chancery
+3823,197	fantasy, Papyrus
+4200,151	system-ui
+4420,152	Academy Engraved LET
+4230,192	Al Bayan
+4199,174	Al Nile
+4199,128	Al Tarikh, Damascus, Farah
+4714,148	American Typewriter
+3790,144	Andale Mono
+4263,168	Apple Color Emoji
+4499,156	AppleGothic
+4511,152	AppleMyungjo
+4140,153	Apple SD Gothic Neo
+3276,117	Apple Symbols
+4273,143	Arial
+4231,136	Arial Hebrew
+3542,147	Arial Narrow
+4482,148	Arial Rounded MT Bold
+4249,172	Arial Unicode MS
+4343,144	Athelas
+4302,175	Avenir
+4415,175	Avenir Next
+3639,175	Avenir Next Condensed
+3777,178	Ayuthaya
+4199,175	Baghdad
+5175,234	Bangla MN
+4173,152	Bangla Sangam MN
+4271,147	Baskerville
+4199,133	Beirut
+4348,153	Big Caslon
+5675,128	Bodoni Ornaments
+4552,160	Bradley Hand
+3388,157	Brush Script MT
+4147,161	Chalkboard
+4152,181	Chalkboard SE
+5141,161	Chalkduster
+4355,156	Charter
+4282,147	Cochin
+4275,178	Comic Sans MS
+4177,130	Copperplate
+4199,119	Corsiva Hebrew
+3790,145	Courier, Courier 10 Pitch, Courier New
+4199,232	DecoType Naskh
+4202,205	Devanagari MT
+4172,174	Devanagari Sangam MN
+4560,158	Didot
+4255,149	DIN Alternate
+3147,128	DIN Condensed
+4199,241	Diwan Kufi
+4199,219	Diwan Thuluth
+4187,169	Euphemia UCAS
+4199,266	Farisi
+4224,166	Futura
+4667,151	Galvji
+4193,157	Geeza Pro
+4489,160	Geneva
+4612,145	Georgia
+4117,148	Gill Sans
+4199,197	Gujarati MT
+5036,179	Gujarati Sangam MN
+4607,153	Gurmukhi MN
+4231,167	Gurmukhi MT
+4163,166	Gurmukhi Sangam MN
+4591,128	Heiti SC, Heiti TC
+4322,149	Helvetica Neue
+4968,128	Herculanum
+4666,128	Hiragino Kaku Gothic Pro, Hiragino Kaku Gothic ProN, Hiragino Sans GB
+4566,128	Hiragino Maru Gothic Pro
+4662,128	Hiragino Mincho ProN
+4800,128	Hiragino Sans
+4498,128	Hoefler Text
+3968,156	Impact
+3731,160	InaiMathi
+4551,175	Iowan Old Style
+4210,179	ITF Devanagari
+4598,150	Kannada MN, Oriya MN, Telugu MN
+4173,165	Kannada Sangam MN
+4224,153	Kefa
+3977,232	Khmer MN
+4006,230	Khmer Sangam MN
+4338,179	Kohinoor Bangla, Kohinoor Devanagari
+4368,179	Kohinoor Telugu
+5064,163	Krungthep
+4199,181	KufiStandardGK
+4612,170	Lao MN
+4160,168	Lao Sangam MN
+4586,151	Lucida Grande
+4753,172	Luminari
+4596,160	Malayalam MN
+4093,152	Malayalam Sangam MN
+4260,128	Marion
+3986,139	Marker Felt
+4219,145	Microsoft Sans Serif
+4199,185	Mishafi, Mishafi Gold, Waseem
+3790,160	Monaco
+4199,142	Mshtakan
+4118,213	Mukta Mahee
+4199,137	Muna
+4612,181	Myanmar MN
+4160,201	Myanmar Sangam MN
+4199,176	Nadeem
+4231,131	New Peninim MT
+3589,205	Noteworthy
+4251,320	Noto Nastaliq Urdu
+4207,173	Noto Sans Kannada
+4212,279	Noto Sans Myanmar
+4207,179	Noto Sans Oriya
+4212,320	Noto Serif Myanmar
+4327,152	Optima
+4822,179	Oriya Sangam MN
+4611,141	Palatino
+2874,149	Party LET
+4150,153	Phosphate
+4637,125	Plantagenet Cherokee
+3791,143	PT Mono
+4205,150	PT Sans
+4774,150	PT Sans Caption
+3475,150	PT Sans Narrow
+4460,165	PT Serif
+4961,165	PT Serif Caption
+4231,128	Raanana
+4845,128	Rockwell
+4199,129	Sana
+4418,157	Sathu
+3028,152	Savoye LET, Savoye LET Plain:1.0, Savoye LET Plain CC.:1.0
+4349,157	Seravek
+3095,116	SignPainter
+5063,163	Silom
+4603,150	Sinhala MN
+4072,171	Sinhala Sangam MN
+4534,128	Skia
+3966,161	Snell Roundhand
+4203,180	Songti SC, Songti TC
+4165,193	STIXGeneral
+4411,128	STIX Two Math, STIX Two Text
+4061,202	Sukhumvit Set
+5460,154	Superclarendon
+4212,128	Symbol
+4310,154	Tahoma
+4596,150	Tamil MN
+4166,142	Tamil Sangam MN
+4466,205	Telugu Sangam MN
+4418,167	Thonburi
+4235,142	Times New Roman
+3632,232	Trattatello
+4192,148	Trebuchet MS
+4833,156	Verdana
+4563,128	Webdings
+5290,142	Wingdings, Wingdings 2, Wingdings 3
+4199,127	Zapf Dingbats
+5803,432	Zapfino
+  Unicode Glyphs
+  Fingerprint✔ 0428395d
+  glyph	default		sans-serif	serif		monospace	cursive		fantasy
+
+U+20B9	1123,1867	831,1840	1123,1867	912,1514	1123,2532	1123,2469
+U+2581	1656,1907	1656,1939	1656,1907	783,1514	1656,2532	1656,2469
+U+20BA	792,2021	890,1840	792,2021	644,1679	792,2532	792,2469
+U+A73D	1183,2134	1183,2134	1183,2134	961,1734	1183,2532	1183,2632
+U+FFFD	1314,1907	1314,1939	1314,1907	783,1514	1314,2532	1314,2469
+U+20B8	672,1840	890,1840	672,1840	546,1514	672,2532	672,2469
+U+05C6	565,1976	565,2008	565,1976	459,1643	565,2532	565,2469
+U+1E9E	1087,1918	1087,1950	1087,1918	883,1596	1087,2532	1087,2469
+U+097F	907,2400	907,2400	907,2400	737,1950	907,2532	907,2725
+U+F003	1155,1840	1014,1840	1155,1840	783,1514	1200,2532	800,2469
+U+1CDA	0,2304		0,2336		0,2304		0,1909		0,2652		0,2469
+U+17DD	961,2901	961,2901	961,2901	781,2357	961,3111	961,2901
+U+23AE	1098,1907	1098,1939	1098,1907	783,1514	1098,2532	1098,2469
+U+0D02	1549,2144	1549,2144	1549,2144	1259,1742	1549,2532	1549,2675
+U+0B82	1003,1918	1003,1950	1003,1918	815,1596	1003,2532	1003,2469
+U+115A	1155,1840	1014,1840	1155,1840	783,1514	1200,2532	800,2469
+U+2425	1005,1907	1005,1939	1005,1907	817,1587	1005,2532	1005,2469
+U+302E	2560,2144	2560,2144	2560,2144	2080,1742	2560,2532	2560,2675
+U+A830	374,2659	374,2659	374,2659	304,2161	374,2659	374,2773
+U+2B06	1600,1960	1600,1992	1600,1960	1300,1630	1600,2532	1600,2469
+U+21E4	1330,1907	1330,1939	1330,1907	783,1514	1330,2532	1330,2469
+U+20BD	714,1840	714,1847	714,1840	580,1514	714,2532	714,2469
+U+2C7B	652,2134	652,2134	652,2134	529,1734	652,2532	652,2632
+U+20B0	834,1874	834,1842	834,1874	783,1514	834,2532	834,2469
+U+FBEE	1184,2144	1184,2144	1184,2144	962,1742	1184,2532	1184,2675
+U+F810	1155,1840	1014,1840	1155,1840	783,1514	1200,2532	800,2469
+U+FFFF	1155,1840	1014,1840	1155,1840	783,1514	1200,2532	800,2469
+U+007F	640,1960	640,1992	640,1960	520,1630	640,2532	640,2469
+U+10A0	1059,2144	1059,2144	1059,2144	861,1742	1059,2532	1059,2675
+U+1D790	885,2021	885,2053	885,2021	719,1679	885,2532	885,2469
+U+0700	1155,1840	1014,1840	1155,1840	783,1514	1200,2532	800,2469
+U+1950	1155,1840	1014,1840	1155,1840	783,1514	1200,2532	800,2469
+U+3095	1600,2400	1600,2400	1600,2400	1300,1950	1600,2552	1600,2773
+U+532D	1591,2144	1591,2144	1591,2144	1292,1742	1591,2532	1591,2675
+U+061C	0,1840		0,1840		0,1840		0,1514		0,2532		0,2469
+U+20E3	0,1947		0,1915		0,1947		0,1564		0,2532		0,2512
+U+FFF9	0,1907		0,1939		0,1907		783,1514	0,2532		0,2469
+U+0218	890,1840	1067,1840	890,1840	783,1514	841,2532	1043,2469
+U+058F	939,2113	939,2145	939,2113	763,1754	939,2532	939,2469
+U+08E4	1155,1840	1014,1840	1155,1840	783,1514	1200,2532	800,2469
+U+09B3	1155,1840	1014,1840	1155,1840	783,1514	1200,2532	800,2469
+U+1C50	1155,1840	1014,1840	1155,1840	783,1514	1200,2532	800,2469
+U+2619	1058,1907	1058,1939	1058,1907	783,1514	1058,2532	1058,2469

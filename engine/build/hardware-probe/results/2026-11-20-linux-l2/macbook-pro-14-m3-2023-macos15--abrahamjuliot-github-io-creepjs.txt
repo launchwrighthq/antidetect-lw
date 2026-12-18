@@ -1,0 +1,227 @@
+FP ID: <fp-id>
+Fuzzy: <fuzzy-hash>
+331.70 ms
+WebRTCbeeae4f1
+host connection:
+candidate:1111111111 1 udp 2113937151 <mdns-name>.local 45192 typ host generation 0 ufrag 5Wdg network-cost 999
+foundation/ip:
+type & base ip: 1111111111
+ip: <public-ip>
+sdp capabilities: 979f41d7
+stun connection:
+candidate:2222222222 1 udp 1677729535 <public-ip> 42016 typ srflx raddr 0.0.0.0 rport 0 generation 0 ufrag 5Wdg network-cost 999
+devices (3):
+mic, audio, webcam
+11.40ms
+Timezoned7dab170
+Eastern Standard Time
+America, New York
+-27028667038000
+300
+4.40ms
+Intl23d22f8d
+en-US
+July at Eastern Daylight Time
+American English
+21 million
+next year
+0 or 1
+one
+7.20ms
+Headlessb96a4bee
+chromium: true
+38% like headless: 5ff09d0d
+0% headless: 52defe05
+0% stealth: 0c019315
+platform hints:
+Arial
+0:73:100:91:91
+
+0.50ms
+Resistanceeb6b354a
+privacy: unknown
+security: unknown
+mode: unknown
+extension: unknown
+248.80ms
+ServiceWorkerGlobalScope
+Worker5f1cbcab
+lang/timezone:
+en-US (1 US dollar)
+America/New_York (300)
+confidence: high
+gpu:
+Google Inc. (Apple)
+ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)
+userAgent:
+ua reduction
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+device:
+Mac (MacIntel)
+macOS Catalina
+cores: 8, ram: 8
+userAgentData:
+Google Chrome 141 (141.0.7390.54)
+macOS 15.4.1 arm_64
+89.90ms
+WebGL8bf70665
+images:c4b4dc15
+pixels:e44a64b4
+params (78): 68ccd0e3
+exts (63): da1e6e62
+gpu:
+confidence: high
+Google Inc. (Apple)
+ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)
+0.00ms
+Screen68386347
+...screen: 1512 x 982
+....avail: 1512 x 945
+touch: false
+depth: 30|30
+viewport:
+1512
+1504
+1489
+945
+854
+854
+browser
+landscape
+landscape-primary
+2
+60.40ms
+Canvas 2d2d7b5c8f
+data: 4a56f28e
+rendering: 16% rgba noise         
+textMetrics:
+0.0252413737487793
+😀☺♨...✴🅰🅿
+56.20ms
+Fonts788319e0
+load (12/51): Like undefined
+apps: unsupported
+American Typewriter Semibold, Apple SD Gothic Neo ExtraBold, Futura Bold, Galvji, Geneva, Helvetica Neue, InaiMathi Bold, Kohinoor Devanagari Medium, Luminari, MuktaMahee Regular, STIX Two Math Regular, SignPainter-HouseScript Semibold
+
+0.23885823800000003
+😀☺♨...☑🅰🅿
+3.20ms
+DOMRectc82560b2
+elems A: 0.24583372172851561
+elems B: 0.24583372345849988
+range A: 0.24583372172851561
+range B: 0.24583372172851561
+0.23909694549560548
+😀☺♨...☑🅰🅿
+12.80ms
+SVGRect545a8e22
+bBox: 0.07288026123046876
+char: 0.03057584991455078
+subs: 0.019980039978027345
+text: 0.019980039978027345
+0.09103124938964845
+😀☺♨...☑🅰🅿
+34.70ms
+Audio3acc8946
+sum: 124.04358483515534
+gain: -20.538288116455078
+freq: 164537.64796829224
+time: 502.5999283068122
+trap: -4.2427889246354766e-7
+unique: 4999
+data:9003f15e
+copy:9003f15e
+values: dfc44fc6
+0.70ms
+Speech7de4cf8b
+local (180): 263b09ec
+remote (19): 036f6dce
+lang (51): 40c40d20
+default:
+Daniel [en-GB]
+0.90ms
+Mediacbbc5686
+mimes (9/12): c6f564ad
+3.80ms
+Features: 113-115+
+JS/DOM: df08a511 (v114-115)
+CSS: 379baeb6 (v114-115)
+Window: 3e4205d3 (v113-115)
+6.10ms
+CSS Media Queriese9976bd1
+@media: 4c2f305a
+matchMedia: 4c2f305a
+touch device: unknown
+screen query: 1512 x 982
+23.40ms
+Computed Style412311a7
+keys (1275): 4ba46965
+system styles: 3628d046
+0.30ms
+Math54cd8264
+results: details
+0.20ms
+Error92b51d39
+results: details
+0.60ms
+Window25c516ee
+keys (1192): details
+0.00ms
+HTMLElementa66c201c
+keys (337): details
+6.50ms
+Navigatordaaedd3b
+properties (79): c3ff6655
+dnt: null
+gpc: unsupported
+lang: en-US, en (en-US)
+mimeTypes (2): 11003d7c
+permissions (6): b02221aa
+plugins (5): 6488a554
+vendor: Google Inc.
+webgpu: c266ee28
+userAgentData:
+Google Chrome 141 (141.0.7390.54)
+macOS 15.4.1 arm_64
+device:
+Mac (MacIntel)
+macOS Catalina
+cores: 8, ram: 8, touch: 0
+ua parsed: Chrome 141
+userAgent:
+ua reduction
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+appVersion:
+5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+Status21087530
+network:
+rtt: 100, downlink: 10
+effectiveType: 4g
+saveData: false
+battery:
+level: 100%
+charging: true
+charge time: fully charged
+discharge time: 0 min.
+available:
+storage: <quota>
+memory: 4GB
+[4294705152]
+timing res:
+0.09999996423721313
+0.10000002384185791
+stack: 17866
+Tests
+Workers
+Iframes
+Fonts
+Timezone
+Window Version
+Screen
+Prototype
+DOMRect
+Emojis
+Math
+Machine
+Chrome Extensions
+JS Proxy

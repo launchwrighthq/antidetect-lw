@@ -1,0 +1,66 @@
+{
+ "gpuKey": "angle-samsung-xclipse-920-on-vulkan-1-1-179",
+ "unmaskedRenderer": "ANGLE (Samsung Xclipse 920) on Vulkan 1.1.179",
+ "devices": [
+  "samsung-galaxy-s22-android12",
+  "samsung-galaxy-s22-plus-android12",
+  "samsung-galaxy-s22-ultra-android12"
+ ],
+ "osKeys": [
+  "android-12"
+ ],
+ "source": "public: Chromium 141.0.7390.54 source tree, read 2026-11-20; pci-ids.ucw.cz where named",
+ "chromeVersion": "141.0.7390.54 (source)",
+ "collectedAt": "2026-11-20",
+ "measured": {
+  "value": null,
+  "note": "No public source with measured per-GPU WebGL2 or WebGPU values was found. web3dsurvey.com publishes only aggregate shares per limit, feature and vendor, not per renderer"
+ },
+ "statusKey": {
+  "derived-from-source": "the value follows from the named Chromium code; it is not a measurement",
+  "inferred-from-gpu-family": "the Dawn table maps a device id range; the GPU family name, not its exact id, places it in the range",
+  "gap": "no measured or derivable value",
+  "not-applicable": "the surface has no value on this GPU and OS"
+ },
+ "backend": {
+  "webgl": "ANGLE on Vulkan",
+  "webgpu": null
+ },
+ "webgpu": {
+  "adapterAvailable": {
+   "value": false,
+   "status": "derived-from-source",
+   "method": "gpu/config/webgpu_blocklist_impl.cc GetWebGPUAdapterBlocklistReason: vendor 0x144d falls to the default case, AndroidLimitedSupport, on every Android version"
+  },
+  "info": {
+   "value": null,
+   "status": "not-applicable",
+   "method": "blocked. third_party/dawn/src/dawn/gpu_info.json (device id & mask -> architecture), generator js_enum_case in third_party/dawn/generator/dawn_gpu_info_generator.py. third_party/blink/renderer/modules/webgpu/gpu_adapter.cc CreateAdapterInfoForAdapter: without WebGPUDeveloperFeatures the info carries vendor, architecture, subgroupMinSize, subgroupMaxSize and isFallbackAdapter; device and description stay empty strings"
+  },
+  "limits": {
+   "value": null,
+   "status": "not-applicable",
+   "method": null
+  },
+  "features": {
+   "value": null,
+   "status": "not-applicable"
+  },
+  "subgroupSizes": {
+   "value": null,
+   "status": "not-applicable"
+  }
+ },
+ "webgl2": {
+  "value": null,
+  "status": "gap",
+  "method": "the limits and extensions come from the vendor GLES or Vulkan driver; no public per-GPU list found. A BrowserStack real-device run is the planned source (D15)"
+ },
+ "proxy": null,
+ "profile": {
+  "file": "data/gpu/angle-samsung-xclipse-920-on-vulkan-1-1-179.json",
+  "inferred": true,
+  "measuredOn": "ANGLE (Samsung Xclipse 920) on Vulkan 1.1.179 of the Samsung Galaxy S22",
+  "run": "research/browserstack/samsung-galaxy-s22-android12.json"
+ }
+}

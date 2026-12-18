@@ -1,0 +1,109 @@
+{
+  "country": "IE",
+  "language": "en",
+  "searchEngine": "https://www.google.ie/",
+  "searchTerms": [
+    "weather dublin tomorrow",
+    "gaa results",
+    "irish stew recipe",
+    "bus eireann timetable",
+    "bank holiday ireland",
+    "things to do in galway",
+    "how to make soda bread",
+    "league of ireland table",
+    "ferry to france",
+    "cinema listings dublin",
+    "electricity prices ireland"
+  ],
+  "sites": [
+    {
+      "url": "https://www.rte.ie/news/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.irishtimes.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.thejournal.ie/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.irishexaminer.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.breakingnews.ie/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.met.ie/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://en.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.gov.ie/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.citizensinformation.ie/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.dunnesstores.com/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.the42.ie/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.gaa.ie/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.rte.ie/sport/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.irishrail.ie/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.discoverireland.ie/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://entertainment.ie/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.siliconrepublic.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.donalskehan.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.newstalk.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.bbcgoodfood.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.buseireann.ie/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.rte.ie/entertainment/",
+      "theme": "entertainment"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

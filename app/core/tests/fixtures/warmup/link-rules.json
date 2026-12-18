@@ -1,0 +1,479 @@
+{
+  "context": {
+    "hosts": [
+      "www.news.example"
+    ],
+    "pageUrl": "https://www.news.example/",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "cases": [
+    {
+      "name": "same host",
+      "link": {
+        "href": "https://www.news.example/politik/artikel-1",
+        "text": "Wahl in Berlin",
+        "box": {
+          "x": 80,
+          "y": 100,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": null
+    },
+    {
+      "name": "subdomain of the bare host",
+      "link": {
+        "href": "https://sport.news.example/live",
+        "text": "Liveticker",
+        "box": {
+          "x": 80,
+          "y": 130,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": null
+    },
+    {
+      "name": "target _self",
+      "link": {
+        "href": "https://www.news.example/wetter",
+        "text": "Wetter",
+        "box": {
+          "x": 80,
+          "y": 160,
+          "width": 180,
+          "height": 22
+        },
+        "target": "_self"
+      },
+      "expect": null
+    },
+    {
+      "name": "other page with a fragment",
+      "link": {
+        "href": "https://www.news.example/politik/artikel-2#kommentare",
+        "text": "Artikel 2",
+        "box": {
+          "x": 80,
+          "y": 190,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": null
+    },
+    {
+      "name": "other site",
+      "link": {
+        "href": "https://www.other.example/",
+        "text": "Partner",
+        "box": {
+          "x": 80,
+          "y": 220,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "external"
+    },
+    {
+      "name": "lookalike host",
+      "link": {
+        "href": "https://evilnews.example/",
+        "text": "News",
+        "box": {
+          "x": 80,
+          "y": 250,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "external"
+    },
+    {
+      "name": "ad network",
+      "link": {
+        "href": "https://ads.adnet.example/click?id=7",
+        "text": "Anzeige",
+        "box": {
+          "x": 80,
+          "y": 280,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "external"
+    },
+    {
+      "name": "target _blank",
+      "link": {
+        "href": "https://www.news.example/politik/artikel-3",
+        "text": "Artikel 3",
+        "box": {
+          "x": 80,
+          "y": 310,
+          "width": 180,
+          "height": 22
+        },
+        "target": "_blank"
+      },
+      "expect": "new_tab"
+    },
+    {
+      "name": "named target",
+      "link": {
+        "href": "https://www.news.example/politik/artikel-4",
+        "text": "Artikel 4",
+        "box": {
+          "x": 80,
+          "y": 340,
+          "width": 180,
+          "height": 22
+        },
+        "target": "popup"
+      },
+      "expect": "new_tab"
+    },
+    {
+      "name": "mailto",
+      "link": {
+        "href": "mailto:redaktion@news.example",
+        "text": "Kontakt",
+        "box": {
+          "x": 80,
+          "y": 370,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "scheme"
+    },
+    {
+      "name": "javascript",
+      "link": {
+        "href": "javascript:void(0)",
+        "text": "Mehr",
+        "box": {
+          "x": 80,
+          "y": 400,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "scheme"
+    },
+    {
+      "name": "ftp",
+      "link": {
+        "href": "ftp://www.news.example/file",
+        "text": "Archiv",
+        "box": {
+          "x": 80,
+          "y": 430,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "scheme"
+    },
+    {
+      "name": "fragment only",
+      "link": {
+        "href": "https://www.news.example/#top",
+        "text": "Nach oben",
+        "box": {
+          "x": 80,
+          "y": 460,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "fragment"
+    },
+    {
+      "name": "pdf",
+      "link": {
+        "href": "https://www.news.example/media/report.pdf",
+        "text": "Bericht",
+        "box": {
+          "x": 400,
+          "y": 100,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "download"
+    },
+    {
+      "name": "zip upper case",
+      "link": {
+        "href": "https://www.news.example/media/DATA.ZIP",
+        "text": "Daten",
+        "box": {
+          "x": 400,
+          "y": 130,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "download"
+    },
+    {
+      "name": "exe",
+      "link": {
+        "href": "https://www.news.example/app/setup.exe",
+        "text": "App",
+        "box": {
+          "x": 400,
+          "y": 160,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "download"
+    },
+    {
+      "name": "dmg",
+      "link": {
+        "href": "https://www.news.example/app/setup.dmg",
+        "text": "Mac",
+        "box": {
+          "x": 400,
+          "y": 190,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "download"
+    },
+    {
+      "name": "apk",
+      "link": {
+        "href": "https://www.news.example/app/news.apk",
+        "text": "Android",
+        "box": {
+          "x": 400,
+          "y": 220,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "download"
+    },
+    {
+      "name": "msi",
+      "link": {
+        "href": "https://www.news.example/app/news.msi",
+        "text": "Windows",
+        "box": {
+          "x": 400,
+          "y": 250,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "download"
+    },
+    {
+      "name": "login path",
+      "link": {
+        "href": "https://www.news.example/login",
+        "text": "Mein Bereich",
+        "box": {
+          "x": 400,
+          "y": 280,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "denied"
+    },
+    {
+      "name": "account path",
+      "link": {
+        "href": "https://www.news.example/account/settings",
+        "text": "Einstellungen",
+        "box": {
+          "x": 400,
+          "y": 310,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "denied"
+    },
+    {
+      "name": "sign-in text",
+      "link": {
+        "href": "https://www.news.example/portal",
+        "text": "Sign in",
+        "box": {
+          "x": 400,
+          "y": 340,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "denied"
+    },
+    {
+      "name": "German sign-in text",
+      "link": {
+        "href": "https://www.news.example/portal",
+        "text": "Anmelden",
+        "box": {
+          "x": 400,
+          "y": 370,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "denied"
+    },
+    {
+      "name": "German cart path",
+      "link": {
+        "href": "https://www.news.example/warenkorb",
+        "text": "Mein Korb",
+        "box": {
+          "x": 400,
+          "y": 400,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "denied"
+    },
+    {
+      "name": "checkout path",
+      "link": {
+        "href": "https://www.news.example/shop/checkout",
+        "text": "Weiter",
+        "box": {
+          "x": 400,
+          "y": 430,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "denied"
+    },
+    {
+      "name": "subscribe text",
+      "link": {
+        "href": "https://www.news.example/plus",
+        "text": "Jetzt abonnieren",
+        "box": {
+          "x": 400,
+          "y": 460,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "denied"
+    },
+    {
+      "name": "donate path",
+      "link": {
+        "href": "https://www.news.example/donate",
+        "text": "Unterstuetzen",
+        "box": {
+          "x": 400,
+          "y": 490,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "denied"
+    },
+    {
+      "name": "register text",
+      "link": {
+        "href": "https://www.news.example/join",
+        "text": "Register",
+        "box": {
+          "x": 400,
+          "y": 520,
+          "width": 180,
+          "height": 22
+        }
+      },
+      "expect": "denied"
+    },
+    {
+      "name": "too narrow",
+      "link": {
+        "href": "https://www.news.example/politik/artikel-5",
+        "text": "5",
+        "box": {
+          "x": 700,
+          "y": 100,
+          "width": 6,
+          "height": 20
+        }
+      },
+      "expect": "small"
+    },
+    {
+      "name": "too low",
+      "link": {
+        "href": "https://www.news.example/politik/artikel-6",
+        "text": "6",
+        "box": {
+          "x": 700,
+          "y": 130,
+          "width": 60,
+          "height": 7
+        }
+      },
+      "expect": "small"
+    },
+    {
+      "name": "past the bottom",
+      "link": {
+        "href": "https://www.news.example/politik/artikel-7",
+        "text": "Artikel 7",
+        "box": {
+          "x": 700,
+          "y": 710,
+          "width": 120,
+          "height": 20
+        }
+      },
+      "expect": "outside"
+    },
+    {
+      "name": "left of the viewport",
+      "link": {
+        "href": "https://www.news.example/politik/artikel-8",
+        "text": "Artikel 8",
+        "box": {
+          "x": -20,
+          "y": 200,
+          "width": 120,
+          "height": 20
+        }
+      },
+      "expect": "outside"
+    },
+    {
+      "name": "exactly 8 by 8 at the corner",
+      "link": {
+        "href": "https://www.news.example/politik/artikel-9",
+        "text": "9",
+        "box": {
+          "x": 1272,
+          "y": 712,
+          "width": 8,
+          "height": 8
+        }
+      },
+      "expect": null
+    }
+  ]
+}

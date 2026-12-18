@@ -1,0 +1,2 @@
+# The UI tests land here. They render components with @testing-library/react in
+# the jsdom environment.

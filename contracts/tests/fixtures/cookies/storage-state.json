@@ -1,0 +1,7 @@
+{
+  "cookies": [
+    { "name": "pw", "value": "1", "domain": "localhost", "path": "/", "expires": -1, "httpOnly": false, "secure": false, "sameSite": "Lax" },
+    { "name": "pw2", "value": "2", "domain": ".example.co.uk", "path": "/", "expires": 1999999999, "httpOnly": true, "secure": true, "sameSite": "None" }
+  ],
+  "origins": [{ "origin": "https://example.co.uk", "localStorage": [] }]
+}

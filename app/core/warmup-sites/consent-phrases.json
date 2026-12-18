@@ -1,0 +1,152 @@
+{
+  "en": {
+    "accept": ["Accept all", "Accept all cookies", "Accept cookies", "Accept & close", "Accept and close", "Accept and continue", "Agree and close", "Agree and proceed", "I agree", "I accept", "Agree", "Allow all", "Allow all cookies", "Allow cookies", "Consent", "Got it", "OK"],
+    "reject": ["Reject all", "Reject all cookies", "Reject", "Decline all", "Decline", "Deny", "Deny all", "Refuse all", "Disagree and close", "Disagree", "Do not consent", "Continue without accepting", "Continue without agreeing", "Use necessary cookies only", "Necessary cookies only", "Only necessary", "Only essential cookies", "Essential cookies only"],
+    "play": ["Play", "Play video", "Watch now", "Watch video"],
+    "deny": ["sign in", "sign-in", "signin", "sign up", "signup", "log in", "log-in", "login", "log out", "logout", "register", "account", "my account", "cart", "basket", "checkout", "subscribe", "subscription", "donate", "password"]
+  },
+  "de": {
+    "accept": ["Alle akzeptieren", "Alle Cookies akzeptieren", "Akzeptieren und schließen", "Akzeptieren und weiter", "Akzeptieren", "Zustimmen und weiter", "Zustimmen", "Alle zulassen", "Alle Cookies zulassen", "Alle erlauben", "Einverstanden", "Ich stimme zu", "Alle annehmen"],
+    "reject": ["Alle ablehnen", "Ablehnen und schließen", "Ablehnen", "Nicht zustimmen", "Ohne Zustimmung fortfahren", "Nur notwendige Cookies", "Nur notwendige", "Nur erforderliche Cookies", "Nur essenzielle Cookies", "Verweigern", "Alle verweigern"],
+    "play": ["Abspielen", "Video abspielen", "Wiedergabe", "Jetzt ansehen", "Play"],
+    "deny": ["anmelden", "einloggen", "abmelden", "ausloggen", "registrieren", "registrierung", "konto", "mein konto", "kundenkonto", "warenkorb", "zur kasse", "abonnieren", "abonnement", "spenden", "passwort"]
+  },
+  "fr": {
+    "accept": ["Tout accepter", "Accepter tout", "Accepter et fermer", "Accepter et continuer", "Accepter les cookies", "J'accepte", "Autoriser tous les cookies", "Tout autoriser", "OK pour moi"],
+    "reject": ["Tout refuser", "Refuser tout", "Refuser et fermer", "Refuser", "Continuer sans accepter", "Uniquement les cookies nécessaires", "Cookies nécessaires uniquement", "Je refuse", "Rejeter", "Tout rejeter"],
+    "play": ["Lire", "Lire la vidéo", "Regarder", "Regarder maintenant"],
+    "deny": ["connexion", "se connecter", "s'identifier", "déconnexion", "se déconnecter", "inscription", "s'inscrire", "créer un compte", "mon compte", "compte", "panier", "commander", "paiement", "s'abonner", "abonnement", "faire un don", "mot de passe"]
+  },
+  "nl": {
+    "accept": ["Alles accepteren", "Alle cookies accepteren", "Accepteren en sluiten", "Akkoord", "Ik ga akkoord", "Alles toestaan", "Alle cookies toestaan", "Toestaan"],
+    "reject": ["Alles weigeren", "Alle cookies weigeren", "Weigeren", "Afwijzen", "Alles afwijzen", "Alleen noodzakelijke cookies", "Alleen noodzakelijk", "Niet akkoord", "Doorgaan zonder accepteren"],
+    "play": ["Afspelen", "Video afspelen", "Nu kijken", "Bekijk"],
+    "deny": ["inloggen", "aanmelden", "uitloggen", "afmelden", "registreren", "account", "mijn account", "winkelwagen", "winkelmand", "afrekenen", "abonneren", "abonnement", "doneren", "wachtwoord"]
+  },
+  "es": {
+    "accept": ["Aceptar todo", "Aceptar todas", "Aceptar todas las cookies", "Aceptar y cerrar", "Aceptar y continuar", "Acepto", "De acuerdo", "Permitir todas", "Permitir todo", "Entendido"],
+    "reject": ["Rechazar todo", "Rechazar todas", "Rechazar y cerrar", "Rechazar", "Continuar sin aceptar", "Solo cookies necesarias", "Solo las necesarias", "Denegar", "No acepto"],
+    "play": ["Reproducir", "Reproducir vídeo", "Reproducir video", "Ver ahora", "Ver vídeo"],
+    "deny": ["iniciar sesión", "inicia sesión", "acceder", "entrar", "cerrar sesión", "registrarse", "regístrate", "registro", "crear cuenta", "mi cuenta", "cuenta", "carrito", "cesta", "finalizar compra", "pagar", "suscribirse", "suscríbete", "suscripción", "donar", "contraseña"]
+  },
+  "pt": {
+    "accept": ["Aceitar tudo", "Aceitar todos", "Aceitar todos os cookies", "Aceitar e fechar", "Aceitar e continuar", "Aceito", "Concordo", "Permitir todos", "Permitir tudo", "Entendi"],
+    "reject": ["Rejeitar tudo", "Rejeitar todos", "Rejeitar", "Recusar tudo", "Recusar", "Continuar sem aceitar", "Apenas cookies necessários", "Somente necessários", "Não concordo"],
+    "play": ["Reproduzir", "Reproduzir vídeo", "Assistir", "Assistir agora", "Ver agora"],
+    "deny": ["entrar", "iniciar sessão", "fazer login", "sair", "terminar sessão", "cadastre-se", "cadastrar", "registar", "registrar", "criar conta", "minha conta", "conta", "carrinho", "cesto", "finalizar compra", "assinar", "assine", "subscrever", "assinatura", "doar", "senha", "palavra-passe"]
+  },
+  "it": {
+    "accept": ["Accetta tutto", "Accetta tutti", "Accetta tutti i cookie", "Accetta e chiudi", "Accetta e continua", "Accetto", "Acconsento", "Consenti tutti", "Consenti tutto", "Ho capito"],
+    "reject": ["Rifiuta tutto", "Rifiuta tutti", "Rifiuta", "Continua senza accettare", "Solo cookie necessari", "Solo necessari", "Nega", "Non accetto"],
+    "play": ["Riproduci", "Riproduci video", "Guarda", "Guarda ora"],
+    "deny": ["accedi", "accesso", "login", "disconnetti", "registrati", "registrazione", "crea account", "il mio account", "account", "carrello", "cassa", "abbonati", "abbonamento", "donazione", "password", "fai una donazione"]
+  },
+  "pl": {
+    "accept": ["Zaakceptuj wszystkie", "Akceptuj wszystkie", "Akceptuję", "Zaakceptuj i zamknij", "Zgadzam się", "Zgoda", "Przejdź do serwisu", "Zezwól na wszystkie"],
+    "reject": ["Odrzuć wszystkie", "Odrzuć", "Nie zgadzam się", "Tylko niezbędne", "Tylko niezbędne pliki cookie", "Odmów", "Kontynuuj bez akceptacji"],
+    "play": ["Odtwórz", "Odtwórz wideo", "Oglądaj", "Oglądaj teraz"],
+    "deny": ["zaloguj", "zaloguj się", "logowanie", "wyloguj", "wyloguj się", "zarejestruj", "rejestracja", "konto", "moje konto", "koszyk", "do kasy", "zamówienie", "subskrybuj", "subskrypcja", "prenumerata", "wesprzyj", "przekaż darowiznę", "hasło"]
+  },
+  "uk": {
+    "accept": ["Прийняти все", "Прийняти всі", "Погоджуюсь", "Погоджуюся", "Дозволити всі", "Згоден", "Зрозуміло"],
+    "reject": ["Відхилити все", "Відхилити всі", "Відхилити", "Лише необхідні", "Тільки необхідні", "Не погоджуюсь", "Відмовитися"],
+    "play": ["Відтворити", "Дивитися", "Дивитися зараз", "Відтворити відео"],
+    "deny": ["увійти", "вхід", "вийти", "вихід", "зареєструватися", "реєстрація", "акаунт", "обліковий запис", "мій кабінет", "кошик", "оформити замовлення", "оформлення замовлення", "підписатися", "підписка", "задонатити", "підтримати", "пароль"]
+  },
+  "cs": {
+    "accept": ["Přijmout vše", "Přijmout všechny", "Přijmout a zavřít", "Souhlasím", "Rozumím", "Povolit vše", "Povolit všechny"],
+    "reject": ["Odmítnout vše", "Odmítnout všechny", "Odmítnout", "Nesouhlasím", "Pouze nezbytné", "Jen nezbytné", "Pokračovat bez souhlasu"],
+    "play": ["Přehrát", "Přehrát video", "Sledovat", "Sledovat nyní"],
+    "deny": ["přihlásit", "přihlásit se", "přihlášení", "odhlásit", "odhlásit se", "registrace", "zaregistrovat", "účet", "můj účet", "košík", "pokladna", "objednat", "předplatné", "odebírat", "darovat", "heslo"]
+  },
+  "ro": {
+    "accept": ["Accept toate", "Acceptă toate", "Accept tot", "Acceptă tot", "Sunt de acord", "De acord", "Permite toate", "Am înțeles"],
+    "reject": ["Respinge toate", "Resping toate", "Respinge", "Refuz", "Refuză toate", "Doar cookie-urile necesare", "Doar necesare", "Nu sunt de acord", "Continuă fără acceptare"],
+    "play": ["Redă", "Redare", "Vizionează", "Urmărește acum"],
+    "deny": ["autentificare", "conectare", "intră în cont", "deconectare", "ieșire", "înregistrare", "creează cont", "contul meu", "coș", "coșul meu", "finalizează comanda", "abonează-te", "abonament", "donează", "parolă"]
+  },
+  "sv": {
+    "accept": ["Godkänn alla", "Acceptera alla", "Acceptera alla cookies", "Godkänn alla cookies", "Jag godkänner", "Tillåt alla", "Jag förstår", "OK"],
+    "reject": ["Neka alla", "Avvisa alla", "Neka", "Avvisa", "Avböj alla", "Avböj", "Endast nödvändiga", "Endast nödvändiga cookies", "Fortsätt utan att godkänna"],
+    "play": ["Spela", "Spela upp", "Spela video", "Se nu", "Titta nu"],
+    "deny": ["logga in", "logga ut", "registrera", "registrera dig", "skapa konto", "konto", "mitt konto", "kundvagn", "varukorg", "kassan", "till kassan", "prenumerera", "prenumeration", "donera", "lösenord"]
+  },
+  "da": {
+    "accept": ["Accepter alle", "Accepter alle cookies", "Tillad alle", "Tillad alle cookies", "Jeg accepterer", "Godkend alle", "OK"],
+    "reject": ["Afvis alle", "Afvis", "Kun nødvendige", "Kun nødvendige cookies", "Tillad kun nødvendige", "Fortsæt uden at acceptere", "Nej tak"],
+    "play": ["Afspil", "Afspil video", "Se nu", "Se video"],
+    "deny": ["log ind", "log på", "log ud", "opret bruger", "opret konto", "tilmeld", "konto", "min konto", "kurv", "indkøbskurv", "kassen", "til kassen", "abonner", "abonnement", "donér", "doner", "adgangskode"]
+  },
+  "nb": {
+    "accept": ["Godta alle", "Aksepter alle", "Godta alle informasjonskapsler", "Jeg godtar", "Tillat alle", "Greit", "OK"],
+    "reject": ["Avvis alle", "Avvis", "Avslå alle", "Avslå", "Bare nødvendige", "Kun nødvendige", "Godta kun nødvendige", "Fortsett uten å godta"],
+    "play": ["Spill av", "Spill av video", "Se nå", "Se video"],
+    "deny": ["logg inn", "logg på", "logg ut", "registrer deg", "opprett bruker", "opprett konto", "konto", "min konto", "min side", "handlekurv", "handlevogn", "til kassen", "kassen", "abonner", "abonnement", "doner", "gi en gave", "passord"]
+  },
+  "fi": {
+    "accept": ["Hyväksy kaikki", "Hyväksy kaikki evästeet", "Hyväksyn", "Salli kaikki", "Salli kaikki evästeet", "Sallin", "Selvä", "OK"],
+    "reject": ["Hylkää kaikki", "Hylkää", "Kiellä kaikki", "Vain välttämättömät", "Vain välttämättömät evästeet", "Hyväksy vain välttämättömät", "Jatka hyväksymättä", "En hyväksy"],
+    "play": ["Toista", "Toista video", "Katso", "Katso nyt"],
+    "deny": ["kirjaudu", "kirjaudu sisään", "kirjaudu ulos", "rekisteröidy", "luo tili", "tili", "oma tili", "omat tiedot", "ostoskori", "kassalle", "kassa", "tilaa", "tilaus", "lahjoita", "salasana"]
+  },
+  "el": {
+    "accept": ["Αποδοχή όλων", "Αποδέχομαι όλα", "Αποδέχομαι", "Συμφωνώ", "Συναινώ", "Αποδοχή και κλείσιμο", "Επιτρέψτε όλα", "Το κατάλαβα"],
+    "reject": ["Απόρριψη όλων", "Απόρριψη", "Απορρίπτω", "Διαφωνώ", "Μόνο τα απαραίτητα", "Μόνο απαραίτητα cookies", "Συνέχεια χωρίς αποδοχή"],
+    "play": ["Αναπαραγωγή", "Αναπαραγωγή βίντεο", "Δείτε τώρα", "Παρακολούθηση"],
+    "deny": ["σύνδεση", "συνδεθείτε", "είσοδος", "αποσύνδεση", "έξοδος", "εγγραφή", "δημιουργία λογαριασμού", "λογαριασμός", "ο λογαριασμός μου", "καλάθι", "ολοκλήρωση αγοράς", "ταμείο", "εγγραφείτε", "συνδρομή", "δωρεά", "κωδικός"]
+  },
+  "tr": {
+    "accept": ["Tümünü kabul et", "Tümünü Kabul Et", "Hepsini kabul et", "Kabul ediyorum", "Onaylıyorum", "Tümüne izin ver", "Anladım", "Tamam"],
+    "reject": ["Tümünü reddet", "Hepsini reddet", "Reddet", "Kabul etmiyorum", "Sadece gerekli çerezler", "Yalnızca gerekli", "Yalnızca zorunlu çerezler", "Kabul etmeden devam et"],
+    "play": ["Oynat", "Videoyu oynat", "İzle", "Şimdi izle"],
+    "deny": ["giriş yap", "oturum aç", "giriş", "çıkış yap", "oturumu kapat", "kayıt ol", "üye ol", "hesap", "hesabım", "sepet", "sepetim", "ödeme", "satın al", "abone ol", "abonelik", "bağış yap", "bağış", "şifre"]
+  },
+  "ja": {
+    "accept": ["すべて同意する", "すべて許可", "すべてのCookieを受け入れる", "すべて受け入れる", "同意する", "同意して閉じる", "同意します", "受け入れる", "許可する", "OK"],
+    "reject": ["すべて拒否", "すべて拒否する", "拒否する", "拒否", "同意しない", "必要なCookieのみ", "必須のCookieのみ", "同意せずに続行"],
+    "play": ["再生", "動画を再生", "今すぐ見る", "視聴する"],
+    "deny": ["ログイン", "サインイン", "ログアウト", "新規登録", "会員登録", "登録", "アカウント", "マイページ", "カート", "買い物かご", "購入手続き", "レジに進む", "購読", "定期購読", "寄付", "パスワード"]
+  },
+  "ko": {
+    "accept": ["모두 수락", "모두 동의", "전체 동의", "동의합니다", "수락", "모두 허용", "확인"],
+    "reject": ["모두 거부", "전체 거부", "거부", "동의하지 않음", "필수 쿠키만", "필수 쿠키만 허용", "동의 없이 계속"],
+    "play": ["재생", "동영상 재생", "지금 보기", "시청하기"],
+    "deny": ["로그인", "로그아웃", "회원가입", "가입", "계정", "내 정보", "마이페이지", "장바구니", "결제", "주문하기", "구독", "구독하기", "후원", "기부", "비밀번호"]
+  },
+  "zh": {
+    "accept": ["全部接受", "接受全部", "接受所有", "接受所有 Cookie", "同意", "我同意", "全部允許", "允許全部", "我知道了", "確定"],
+    "reject": ["全部拒絕", "拒絕全部", "拒絕所有", "拒絕", "不同意", "僅必要", "僅限必要 Cookie", "只接受必要"],
+    "play": ["播放", "播放影片", "立即觀看", "觀看"],
+    "deny": ["登入", "登錄", "登出", "註冊", "會員註冊", "帳號", "帳戶", "我的帳戶", "會員中心", "購物車", "結帳", "訂閱", "捐款", "贊助", "密碼"]
+  },
+  "id": {
+    "accept": ["Terima semua", "Setujui semua", "Setuju", "Saya setuju", "Izinkan semua", "Mengerti", "OK"],
+    "reject": ["Tolak semua", "Tolak", "Tidak setuju", "Hanya yang diperlukan", "Hanya cookie yang diperlukan", "Lanjutkan tanpa menerima"],
+    "play": ["Putar", "Putar video", "Tonton", "Tonton sekarang"],
+    "deny": ["masuk", "login", "keluar", "logout", "daftar", "registrasi", "akun", "akun saya", "keranjang", "checkout", "bayar", "berlangganan", "langganan", "donasi", "kata sandi"]
+  },
+  "vi": {
+    "accept": ["Chấp nhận tất cả", "Đồng ý tất cả", "Đồng ý", "Tôi đồng ý", "Cho phép tất cả", "Đã hiểu", "OK"],
+    "reject": ["Từ chối tất cả", "Từ chối", "Không đồng ý", "Chỉ cookie cần thiết", "Chỉ những cookie cần thiết", "Tiếp tục mà không chấp nhận"],
+    "play": ["Phát", "Phát video", "Xem ngay", "Xem"],
+    "deny": ["đăng nhập", "đăng xuất", "đăng ký", "tạo tài khoản", "tài khoản", "tài khoản của tôi", "giỏ hàng", "thanh toán", "đặt hàng", "theo dõi", "ủng hộ", "quyên góp", "mật khẩu"]
+  },
+  "th": {
+    "accept": ["ยอมรับทั้งหมด", "ยินยอมทั้งหมด", "ยินยอม", "ตกลง", "อนุญาตทั้งหมด", "เข้าใจแล้ว"],
+    "reject": ["ปฏิเสธทั้งหมด", "ปฏิเสธ", "ไม่ยอมรับ", "ไม่ยินยอม", "เฉพาะที่จำเป็น", "ยอมรับเฉพาะที่จำเป็น"],
+    "play": ["เล่น", "เล่นวิดีโอ", "ดูเลย", "รับชม"],
+    "deny": ["เข้าสู่ระบบ", "ล็อกอิน", "ออกจากระบบ", "สมัครสมาชิก", "ลงทะเบียน", "บัญชี", "บัญชีของฉัน", "ตะกร้า", "ตะกร้าสินค้า", "ชำระเงิน", "สั่งซื้อ", "สมัครรับ", "บริจาค", "รหัสผ่าน"]
+  },
+  "ar": {
+    "accept": ["قبول الكل", "قبول جميع ملفات تعريف الارتباط", "أوافق", "موافق", "السماح للكل", "الموافقة والإغلاق", "فهمت"],
+    "reject": ["رفض الكل", "رفض", "لا أوافق", "الضرورية فقط", "ملفات تعريف الارتباط الضرورية فقط", "المتابعة دون قبول"],
+    "play": ["تشغيل", "تشغيل الفيديو", "شاهد الآن", "مشاهدة"],
+    "deny": ["تسجيل الدخول", "دخول", "تسجيل الخروج", "خروج", "إنشاء حساب", "التسجيل", "سجل", "حسابي", "الحساب", "سلة التسوق", "السلة", "الدفع", "إتمام الشراء", "اشترك", "الاشتراك", "تبرع", "كلمة المرور"]
+  },
+  "he": {
+    "accept": ["אישור הכל", "קבל הכל", "קבלת הכל", "אני מסכים", "אני מסכימה", "מסכים", "אישור", "אפשר הכל", "הבנתי"],
+    "reject": ["דחה הכל", "דחיית הכל", "דחייה", "לא מסכים", "רק הכרחיים", "עוגיות הכרחיות בלבד", "המשך ללא הסכמה"],
+    "play": ["הפעל", "נגן", "הפעל סרטון", "צפה עכשיו", "צפייה"],
+    "deny": ["התחברות", "התחבר", "כניסה", "התנתקות", "התנתק", "הרשמה", "הירשם", "חשבון", "החשבון שלי", "האזור האישי", "עגלה", "סל קניות", "לתשלום", "קופה", "מינוי", "הירשמו", "תרומה", "סיסמה"]
+  }
+}

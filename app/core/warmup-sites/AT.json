@@ -1,0 +1,113 @@
+{
+  "country": "AT",
+  "language": "de",
+  "searchEngine": "https://www.google.at/",
+  "searchTerms": [
+    "wetter wien morgen",
+    "bundesliga österreich tabelle",
+    "wiener schnitzel rezept",
+    "öbb fahrplan",
+    "skigebiete geöffnet",
+    "kaiserschmarrn rezept",
+    "nachrichten österreich",
+    "ausflugsziele niederösterreich",
+    "feiertage österreich",
+    "kinoprogramm wien",
+    "apotheke notdienst"
+  ],
+  "sites": [
+    {
+      "url": "https://orf.at/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.derstandard.at/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.diepresse.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.krone.at/",
+      "theme": "news"
+    },
+    {
+      "url": "https://kurier.at/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.oe24.at/",
+      "theme": "news"
+    },
+    {
+      "url": "https://wetter.orf.at/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.geosphere.at/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://de.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.oesterreich.gv.at/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.wien.gv.at/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.willhaben.at/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.billa.at/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.laola1.at/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://sport.orf.at/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.ichkoche.at/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.gutekueche.at/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.austria.info/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.oebb.at/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://futurezone.at/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.falter.at/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.salzburg.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.kochrezepte.at/",
+      "theme": "food"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

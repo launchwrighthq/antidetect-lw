@@ -1,0 +1,164 @@
+name: core-bundle
+
+# Builds the standalone core bundle antidetect-lw-core-<version>-<platform>.tar.gz on a runner of
+# each platform with tools/build-core-bundle.sh, and attaches every tarball and one SHA256SUMS to
+# the release core-v<version> (public open-source spec 2.6). A tag core-v<version> or a manual
+# run starts it. No trigger runs on pull_request, so a fork never reaches the release token.
+
+on:
+  push:
+    tags:
+      - "core-v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Bundle version, for example 0.1.0. Empty reads app/shell/src-tauri/tauri.conf.json.
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: core-bundle-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    env:
+      VERSION_INPUT: ${{ inputs.version }}
+      REF_NAME: ${{ github.ref_name }}
+      EVENT_NAME: ${{ github.event_name }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Version
+        id: version
+        run: |
+          if [ "$EVENT_NAME" = "push" ]; then
+            version="${REF_NAME#core-v}"
+          elif [ -n "$VERSION_INPUT" ]; then
+            version="$VERSION_INPUT"
+          else
+            version=$(jq -r .version app/shell/src-tauri/tauri.conf.json)
+          fi
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$'; then
+            echo "::error::version '$version' is not <major>.<minor>.<patch>; use a tag core-v0.1.0 or the input 0.1.0"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux-x64
+            runner: ubuntu-24.04
+          - platform: mac-arm64
+            runner: macos-15
+          - platform: windows-x64
+            runner: windows-2022
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+      PLATFORM: ${{ matrix.platform }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install workspace dependencies
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+
+      - name: Plan the bundle
+        run: bash tools/build-core-bundle.sh --platform "$PLATFORM" --version "$VERSION" --out dist-core --dry-run
+
+      - name: Build the bundle
+        run: bash tools/build-core-bundle.sh --platform "$PLATFORM" --version "$VERSION" --out dist-core
+
+      # The runner's own tar and node prove that the tarball unpacks and its runtime starts.
+      - name: Check the bundle
+        run: |
+          name="antidetect-lw-core-$VERSION-$PLATFORM"
+          mkdir -p check
+          tar -xzf "dist-core/$name.tar.gz" -C check
+          runtime=$(jq -r .runtime "check/$name/bundle.json")
+          "check/$name/$runtime" --version
+          test -f "check/$name/core/src/main.ts"
+          test -f "check/$name/ui/index.html"
+
+      - name: Upload the bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-${{ matrix.platform }}
+          path: dist-core/antidetect-lw-core-*.tar.gz
+          if-no-files-found: error
+          retention-days: 3
+
+  release:
+    needs: [plan, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      statuses: read
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check the publish-audit status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          gh api -H "Accept: application/vnd.github.raw+json" "repos/$REPO/contents/tools/check-publish-audit.sh?ref=$SHA" \
+            > "$RUNNER_TEMP/check-publish-audit.sh"
+          bash "$RUNNER_TEMP/check-publish-audit.sh" "$REPO" "$SHA"
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Download the bundles
+        uses: actions/download-artifact@v4
+        with:
+          pattern: core-*
+          path: dist-core
+          merge-multiple: true
+
+      - name: Attach to the release core-v${{ needs.plan.outputs.version }}
+        run: |
+          tag="core-v$VERSION"
+          cd dist-core
+          sha256sum antidetect-lw-core-*.tar.gz > SHA256SUMS
+          cat SHA256SUMS
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+              --title "Core $VERSION" \
+              --notes "The Antidetect LW core with the UI and a pinned Node runtime, per platform, at $GITHUB_SHA. bundle.json in each tarball says how to start the core."
+          fi
+          gh release upload "$tag" --repo "$GITHUB_REPOSITORY" --clobber antidetect-lw-core-*.tar.gz SHA256SUMS
+          echo "attached $(wc -l < SHA256SUMS) bundles to $tag" >> "$GITHUB_STEP_SUMMARY"

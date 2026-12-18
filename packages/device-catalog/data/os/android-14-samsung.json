@@ -1,0 +1,526 @@
+{
+  "osKey": "android-14-samsung",
+  "label": "Android 14, Samsung",
+  "voices": [
+    {
+      "default": true,
+      "lang": "bg_BG",
+      "localService": true,
+      "name": "Bulgarian Bulgaria",
+      "voiceURI": "Bulgarian Bulgaria"
+    },
+    {
+      "default": false,
+      "lang": "bn_BD",
+      "localService": true,
+      "name": "Bangla Bangladesh",
+      "voiceURI": "Bangla Bangladesh"
+    },
+    {
+      "default": false,
+      "lang": "bn_IN",
+      "localService": true,
+      "name": "Bangla India",
+      "voiceURI": "Bangla India"
+    },
+    {
+      "default": false,
+      "lang": "bs_BA_#Cyrl",
+      "localService": true,
+      "name": "Bosnian Bosnia & Herzegovina",
+      "voiceURI": "Bosnian Bosnia & Herzegovina"
+    },
+    {
+      "default": false,
+      "lang": "bs_BA_#Latn",
+      "localService": true,
+      "name": "Bosnian Bosnia & Herzegovina",
+      "voiceURI": "Bosnian Bosnia & Herzegovina"
+    },
+    {
+      "default": false,
+      "lang": "cs_CZ",
+      "localService": true,
+      "name": "Czech Czechia",
+      "voiceURI": "Czech Czechia"
+    },
+    {
+      "default": false,
+      "lang": "da_DK",
+      "localService": true,
+      "name": "Danish Denmark",
+      "voiceURI": "Danish Denmark"
+    },
+    {
+      "default": false,
+      "lang": "de_DE",
+      "localService": true,
+      "name": "German Germany",
+      "voiceURI": "German Germany"
+    },
+    {
+      "default": false,
+      "lang": "el_GR",
+      "localService": true,
+      "name": "Greek Greece",
+      "voiceURI": "Greek Greece"
+    },
+    {
+      "default": false,
+      "lang": "en_AU",
+      "localService": true,
+      "name": "English Australia",
+      "voiceURI": "English Australia"
+    },
+    {
+      "default": false,
+      "lang": "en_GB",
+      "localService": true,
+      "name": "English United Kingdom",
+      "voiceURI": "English United Kingdom"
+    },
+    {
+      "default": false,
+      "lang": "en_IN",
+      "localService": true,
+      "name": "English India",
+      "voiceURI": "English India"
+    },
+    {
+      "default": false,
+      "lang": "en_NG",
+      "localService": true,
+      "name": "English Nigeria",
+      "voiceURI": "English Nigeria"
+    },
+    {
+      "default": false,
+      "lang": "en_US",
+      "localService": true,
+      "name": "English United States",
+      "voiceURI": "English United States"
+    },
+    {
+      "default": false,
+      "lang": "es_ES",
+      "localService": true,
+      "name": "Spanish Spain",
+      "voiceURI": "Spanish Spain"
+    },
+    {
+      "default": false,
+      "lang": "es_US",
+      "localService": true,
+      "name": "Spanish United States",
+      "voiceURI": "Spanish United States"
+    },
+    {
+      "default": false,
+      "lang": "et_EE",
+      "localService": true,
+      "name": "Estonian Estonia",
+      "voiceURI": "Estonian Estonia"
+    },
+    {
+      "default": false,
+      "lang": "fi_FI",
+      "localService": true,
+      "name": "Finnish Finland",
+      "voiceURI": "Finnish Finland"
+    },
+    {
+      "default": false,
+      "lang": "fil_PH",
+      "localService": true,
+      "name": "Filipino Philippines",
+      "voiceURI": "Filipino Philippines"
+    },
+    {
+      "default": false,
+      "lang": "fr_CA",
+      "localService": true,
+      "name": "French Canada",
+      "voiceURI": "French Canada"
+    },
+    {
+      "default": false,
+      "lang": "fr_FR",
+      "localService": true,
+      "name": "French France",
+      "voiceURI": "French France"
+    },
+    {
+      "default": false,
+      "lang": "gu_IN",
+      "localService": true,
+      "name": "Gujarati India",
+      "voiceURI": "Gujarati India"
+    },
+    {
+      "default": false,
+      "lang": "hi_IN",
+      "localService": true,
+      "name": "Hindi India",
+      "voiceURI": "Hindi India"
+    },
+    {
+      "default": false,
+      "lang": "hi_IN_#Latn",
+      "localService": true,
+      "name": "Hindi India",
+      "voiceURI": "Hindi India"
+    },
+    {
+      "default": false,
+      "lang": "hu_HU",
+      "localService": true,
+      "name": "Hungarian Hungary",
+      "voiceURI": "Hungarian Hungary"
+    },
+    {
+      "default": false,
+      "lang": "in_ID",
+      "localService": true,
+      "name": "Indonesian Indonesia",
+      "voiceURI": "Indonesian Indonesia"
+    },
+    {
+      "default": false,
+      "lang": "it_IT",
+      "localService": true,
+      "name": "Italian Italy",
+      "voiceURI": "Italian Italy"
+    },
+    {
+      "default": false,
+      "lang": "ja_JP",
+      "localService": true,
+      "name": "Japanese Japan",
+      "voiceURI": "Japanese Japan"
+    },
+    {
+      "default": false,
+      "lang": "jv_ID",
+      "localService": true,
+      "name": "Javanese Indonesia",
+      "voiceURI": "Javanese Indonesia"
+    },
+    {
+      "default": false,
+      "lang": "km_KH",
+      "localService": true,
+      "name": "Khmer Cambodia",
+      "voiceURI": "Khmer Cambodia"
+    },
+    {
+      "default": false,
+      "lang": "kn_IN",
+      "localService": true,
+      "name": "Kannada India",
+      "voiceURI": "Kannada India"
+    },
+    {
+      "default": false,
+      "lang": "ko_KR",
+      "localService": true,
+      "name": "Korean South Korea",
+      "voiceURI": "Korean South Korea"
+    },
+    {
+      "default": false,
+      "lang": "lv_LV",
+      "localService": true,
+      "name": "Latvian Latvia",
+      "voiceURI": "Latvian Latvia"
+    },
+    {
+      "default": false,
+      "lang": "ml_IN",
+      "localService": true,
+      "name": "Malayalam India",
+      "voiceURI": "Malayalam India"
+    },
+    {
+      "default": false,
+      "lang": "mr_IN",
+      "localService": true,
+      "name": "Marathi India",
+      "voiceURI": "Marathi India"
+    },
+    {
+      "default": false,
+      "lang": "ms_MY",
+      "localService": true,
+      "name": "Malay Malaysia",
+      "voiceURI": "Malay Malaysia"
+    },
+    {
+      "default": false,
+      "lang": "nb_NO",
+      "localService": true,
+      "name": "Norwegian Bokmål Norway",
+      "voiceURI": "Norwegian Bokmål Norway"
+    },
+    {
+      "default": false,
+      "lang": "ne_NP",
+      "localService": true,
+      "name": "Nepali Nepal",
+      "voiceURI": "Nepali Nepal"
+    },
+    {
+      "default": false,
+      "lang": "nl_BE",
+      "localService": true,
+      "name": "Dutch Belgium",
+      "voiceURI": "Dutch Belgium"
+    },
+    {
+      "default": false,
+      "lang": "nl_NL",
+      "localService": true,
+      "name": "Dutch Netherlands",
+      "voiceURI": "Dutch Netherlands"
+    },
+    {
+      "default": false,
+      "lang": "pa_IN_#Guru",
+      "localService": true,
+      "name": "Punjabi India",
+      "voiceURI": "Punjabi India"
+    },
+    {
+      "default": false,
+      "lang": "pl_PL",
+      "localService": true,
+      "name": "Polish Poland",
+      "voiceURI": "Polish Poland"
+    },
+    {
+      "default": false,
+      "lang": "pt_BR",
+      "localService": true,
+      "name": "Portuguese Brazil",
+      "voiceURI": "Portuguese Brazil"
+    },
+    {
+      "default": false,
+      "lang": "pt_PT",
+      "localService": true,
+      "name": "Portuguese Portugal",
+      "voiceURI": "Portuguese Portugal"
+    },
+    {
+      "default": false,
+      "lang": "ro_RO",
+      "localService": true,
+      "name": "Romanian Romania",
+      "voiceURI": "Romanian Romania"
+    },
+    {
+      "default": false,
+      "lang": "ru_RU",
+      "localService": true,
+      "name": "Russian Russia",
+      "voiceURI": "Russian Russia"
+    },
+    {
+      "default": false,
+      "lang": "si_LK",
+      "localService": true,
+      "name": "Sinhala Sri Lanka",
+      "voiceURI": "Sinhala Sri Lanka"
+    },
+    {
+      "default": false,
+      "lang": "sk_SK",
+      "localService": true,
+      "name": "Slovak Slovakia",
+      "voiceURI": "Slovak Slovakia"
+    },
+    {
+      "default": false,
+      "lang": "sq_AL",
+      "localService": true,
+      "name": "Albanian Albania",
+      "voiceURI": "Albanian Albania"
+    },
+    {
+      "default": false,
+      "lang": "su_ID_#Latn",
+      "localService": true,
+      "name": "Sundanese Indonesia",
+      "voiceURI": "Sundanese Indonesia"
+    },
+    {
+      "default": false,
+      "lang": "sv_SE",
+      "localService": true,
+      "name": "Swedish Sweden",
+      "voiceURI": "Swedish Sweden"
+    },
+    {
+      "default": false,
+      "lang": "sw_KE",
+      "localService": true,
+      "name": "Swahili Kenya",
+      "voiceURI": "Swahili Kenya"
+    },
+    {
+      "default": false,
+      "lang": "ta_IN",
+      "localService": true,
+      "name": "Tamil India",
+      "voiceURI": "Tamil India"
+    },
+    {
+      "default": false,
+      "lang": "te_IN",
+      "localService": true,
+      "name": "Telugu India",
+      "voiceURI": "Telugu India"
+    },
+    {
+      "default": false,
+      "lang": "th_TH",
+      "localService": true,
+      "name": "Thai Thailand",
+      "voiceURI": "Thai Thailand"
+    },
+    {
+      "default": false,
+      "lang": "tr_TR",
+      "localService": true,
+      "name": "Turkish Türkiye",
+      "voiceURI": "Turkish Türkiye"
+    },
+    {
+      "default": false,
+      "lang": "uk_UA",
+      "localService": true,
+      "name": "Ukrainian Ukraine",
+      "voiceURI": "Ukrainian Ukraine"
+    },
+    {
+      "default": false,
+      "lang": "ur_PK",
+      "localService": true,
+      "name": "Urdu Pakistan",
+      "voiceURI": "Urdu Pakistan"
+    },
+    {
+      "default": false,
+      "lang": "vi_VN",
+      "localService": true,
+      "name": "Vietnamese Vietnam",
+      "voiceURI": "Vietnamese Vietnam"
+    },
+    {
+      "default": false,
+      "lang": "yue_HK_#Hant",
+      "localService": true,
+      "name": "Cantonese Hong Kong",
+      "voiceURI": "Cantonese Hong Kong"
+    },
+    {
+      "default": false,
+      "lang": "zh_CN_#Hans",
+      "localService": true,
+      "name": "Chinese China",
+      "voiceURI": "Chinese China"
+    },
+    {
+      "default": false,
+      "lang": "zh_HK_#Hans",
+      "localService": true,
+      "name": "Chinese Hong Kong",
+      "voiceURI": "Chinese Hong Kong"
+    },
+    {
+      "default": false,
+      "lang": "zh_HK_#Hant",
+      "localService": true,
+      "name": "Chinese Hong Kong",
+      "voiceURI": "Chinese Hong Kong"
+    },
+    {
+      "default": false,
+      "lang": "zh_TW_#Hant",
+      "localService": true,
+      "name": "Chinese Taiwan",
+      "voiceURI": "Chinese Taiwan"
+    }
+  ],
+  "firstCallVoiceCount": 0,
+  "voiceTiming": {
+    "charsPerSecond": 15.99
+  },
+  "speakEvents": [
+    "start",
+    "end"
+  ],
+  "emojiFamily": "SamsungColorEmoji",
+  "genericFonts": {
+    "sansSerif": "arial",
+    "serif": "times",
+    "monospace": "sans-serif-monospace",
+    "systemUi": "arial",
+    "cursive": "cursive",
+    "fantasy": "times"
+  },
+  "check": {
+    "emojiShapeHash": "ea92448c",
+    "fontWidths": "research/browserstack/samsung-galaxy-s24-android14.json"
+  },
+  "sources": {
+    "voices": {
+      "source": "browserstack-automate real device Samsung Galaxy S24 Android 14.0",
+      "host": "BrowserStack real device Samsung Galaxy S24, Android 14.0.0",
+      "chromeVersion": "152.0.7977.54",
+      "date": "2026-11-20",
+      "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+      "file": "research/browserstack/samsung-galaxy-s24-android14.json",
+      "inferred": false,
+      "note": "Every catalog phone of this OS key (Samsung Galaxy S24, Samsung Galaxy S24 Ultra) gave the same list. Measured with Chrome 152.0.7977.54, the Chrome installed on the phone. The list comes from the Android speech service, not from Chrome."
+    },
+    "firstCallVoiceCount": {
+      "source": "browserstack-automate real device Samsung Galaxy S24 Android 14.0",
+      "host": "BrowserStack real device Samsung Galaxy S24, Android 14.0.0",
+      "chromeVersion": "152.0.7977.54",
+      "date": "2026-11-20",
+      "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+      "file": "research/browserstack/samsung-galaxy-s24-android14.json",
+      "inferred": false
+    },
+    "voiceTiming": {
+      "source": "browserstack-automate real device Samsung Galaxy S24 Android 14.0",
+      "host": "BrowserStack real device Samsung Galaxy S24, Android 14.0.0",
+      "chromeVersion": "152.0.7977.54",
+      "date": "2026-11-20",
+      "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+      "file": "research/browserstack/samsung-galaxy-s24-android14.json",
+      "inferred": false,
+      "note": "Default voice Bulgarian Bulgaria, the 83-character test sentence, start to end. Android fires start and end only."
+    },
+    "emojiFamily": {
+      "source": "browserstack-automate real device Samsung Galaxy S24 Android 14.0",
+      "host": "BrowserStack real device Samsung Galaxy S24, Android 14.0.0",
+      "chromeVersion": "152.0.7977.54",
+      "date": "2026-11-20",
+      "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+      "file": "research/browserstack/samsung-galaxy-s24-android14.json",
+      "inferred": true,
+      "note": "Chrome on Android matches no emoji face by name. The measured face draws U+1F600 at 56.35 px with the shape hash ea92448c. It is the Samsung emoji face, which has no redistributable file. The family is the fontconfig family of SamsungColorEmoji.ttf of One UI 5.1 in the font store (tools/collect-os-fonts.sh, add_phone_fonts). That face draws the probe emoji at 56.35 px with 909 inked pixels at 32 px, so another One UI gives another shape hash."
+    },
+    "genericFonts": {
+      "source": "browserstack-automate real device Samsung Galaxy S24 Android 14.0",
+      "host": "BrowserStack real device Samsung Galaxy S24, Android 14.0.0",
+      "chromeVersion": "152.0.7977.54",
+      "date": "2026-11-20",
+      "method": "WebDriver execute/async of engine/build/hardware-probe common.js and page.js on https://example.com/; voices by voicesInfo (5 s with no voiceschanged, 15 s cap); speak() from a WebDriver click at volume 0",
+      "file": "research/browserstack/samsung-galaxy-s24-android14.json",
+      "inferred": false,
+      "note": "The listed fonts.xml aliases that the probe widths matched: sans-serif and system-ui match arial, serif and fantasy match times, monospace matches sans-serif-monospace. Chrome on Android matches no family by the names Roboto, Noto Sans or SamsungOne. The engine resolves a generic family only through a listed family, so the profile names the alias, not the fonts.xml family sans-serif."
+    }
+  }
+}

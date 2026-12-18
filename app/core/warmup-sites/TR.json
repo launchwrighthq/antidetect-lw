@@ -1,0 +1,101 @@
+{
+  "country": "TR",
+  "language": "tr",
+  "searchEngine": "https://www.google.com.tr/",
+  "searchTerms": [
+    "yarın hava durumu istanbul",
+    "süper lig puan durumu",
+    "mercimek çorbası tarifi",
+    "tren seferleri",
+    "resmi tatiller",
+    "hafta sonu ne yapılır",
+    "maç sonuçları",
+    "bu akşam tv'de ne var",
+    "karnıyarık tarifi",
+    "benzin fiyatı",
+    "dolar kuru"
+  ],
+  "sites": [
+    {
+      "url": "https://www.hurriyet.com.tr/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.milliyet.com.tr/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.sozcu.com.tr/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.ntv.com.tr/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.cnnturk.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.trthaber.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.mgm.gov.tr/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://tr.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.hepsiburada.com/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.fanatik.com.tr/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.sporx.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.nefisyemektarifleri.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://yemek.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.beyazperde.com/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.webtekno.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.havadurumu15gunluk.net/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.haberturk.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.aa.com.tr/tr",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.migros.com.tr/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.donanimhaber.com/",
+      "theme": "tech"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "file": "content/browser/renderer_host/render_process_host_impl.cc",
+    "edit": "insert_after",
+    "marker": "antidetect-device-config",
+    "reason": "anchor not found",
+    "anchor": "static const char* const kSwitchNames[] = {\n"
+  },
+  {
+    "file": "engine/patches/0009-fonts.patch",
+    "edit": "patch",
+    "marker": "0009-fonts.patch",
+    "reason": "git apply refused: patch does not apply",
+    "anchor": ""
+  }
+]

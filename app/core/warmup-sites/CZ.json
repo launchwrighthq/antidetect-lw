@@ -1,0 +1,113 @@
+{
+  "country": "CZ",
+  "language": "cs",
+  "searchEngine": "https://www.google.cz/",
+  "searchTerms": [
+    "počasí zítra praha",
+    "tabulka fortuna ligy",
+    "recept svíčková",
+    "jízdní řády",
+    "státní svátky",
+    "co dělat o víkendu",
+    "výsledky fotbalu",
+    "tv program dnes",
+    "recept bramboračka",
+    "ceny benzínu",
+    "kam na výlet"
+  ],
+  "sites": [
+    {
+      "url": "https://www.idnes.cz/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.novinky.cz/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.seznamzpravy.cz/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.aktualne.cz/",
+      "theme": "news"
+    },
+    {
+      "url": "https://ct24.ceskatelevize.cz/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.chmi.cz/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.in-pocasi.cz/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://cs.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.gov.cz/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.datart.cz/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.czc.cz/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.sport.cz/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://isport.blesk.cz/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.toprecepty.cz/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.recepty.cz/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.cd.cz/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.kudyznudy.cz/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.csfd.cz/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.ceskatelevize.cz/ivysilani/",
+      "theme": "video"
+    },
+    {
+      "url": "https://www.denik.cz/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.lidovky.cz/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.lupa.cz/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.svetandroida.cz/",
+      "theme": "tech"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

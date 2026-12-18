@@ -1,0 +1,109 @@
+{
+  "country": "FR",
+  "language": "fr",
+  "searchEngine": "https://www.google.fr/",
+  "searchTerms": [
+    "météo demain paris",
+    "classement ligue 1",
+    "recette blanquette de veau",
+    "horaires train paris lyon",
+    "jours fériés",
+    "comment détartrer une bouilloire",
+    "idées sortie week-end",
+    "résultats foot",
+    "programme tv ce soir",
+    "recette crêpes facile",
+    "prix carburant"
+  ],
+  "sites": [
+    {
+      "url": "https://www.lemonde.fr/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.lefigaro.fr/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.francetvinfo.fr/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.ouest-france.fr/",
+      "theme": "news"
+    },
+    {
+      "url": "https://meteofrance.com/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.lachainemeteo.com/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://fr.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.larousse.fr/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.service-public.fr/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.darty.com/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.marmiton.org/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.cuisineaz.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.750g.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.routard.com/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.allocine.fr/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.dailymotion.com/",
+      "theme": "video",
+      "video": true,
+      "videoPath": "/video/"
+    },
+    {
+      "url": "https://www.arte.tv/fr/",
+      "theme": "video",
+      "video": true,
+      "videoPath": "/fr/videos/"
+    },
+    {
+      "url": "https://www.01net.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.numerama.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://rmcsport.bfmtv.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.francefootball.fr/",
+      "theme": "sport"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

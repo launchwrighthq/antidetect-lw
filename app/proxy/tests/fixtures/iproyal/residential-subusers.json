@@ -1,0 +1,21 @@
+{
+  "data": [
+    {
+      "id": 5,
+      "hash": "02JVRQ5BF83PTW19G1SRD955J0",
+      "username": "subuser123",
+      "password": "securepassword",
+      "traffic_available": 10,
+      "traffic_used": 0
+    }
+  ],
+  "meta": {
+    "current_page": 1,
+    "from": 1,
+    "last_page": 1,
+    "path": "https://resi-api.iproyal.com/v1/residential-subusers",
+    "per_page": 20,
+    "to": 1,
+    "total": 1
+  }
+}

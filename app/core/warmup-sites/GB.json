@@ -1,0 +1,118 @@
+{
+  "country": "GB",
+  "language": "en",
+  "searchEngine": "https://www.google.co.uk/",
+  "searchTerms": [
+    "weather tomorrow london",
+    "premier league table",
+    "easy chicken curry recipe",
+    "train times manchester to london",
+    "bank holiday dates",
+    "how to remove limescale",
+    "best walks in the lake district",
+    "sunset time today",
+    "cheap flights to spain",
+    "how long to boil an egg",
+    "football scores today",
+    "what's on tv tonight"
+  ],
+  "sites": [
+    {
+      "url": "https://www.bbc.co.uk/news",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.theguardian.com/uk",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.independent.co.uk/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.itv.com/news",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.metoffice.gov.uk/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.bbc.co.uk/weather",
+      "theme": "weather"
+    },
+    {
+      "url": "https://en.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.nhs.uk/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.gov.uk/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.johnlewis.com/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.marksandspencer.com/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.bbc.co.uk/sport",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.skysports.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.premierleague.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.bbcgoodfood.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.jamieoliver.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.nationalrail.co.uk/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://tfl.gov.uk/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.radiotimes.com/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.empireonline.com/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.techradar.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.theregister.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.channel4.com/news/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.nationaltrust.org.uk/",
+      "theme": "travel"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

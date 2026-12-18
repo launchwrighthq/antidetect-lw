@@ -1,0 +1,47 @@
+# gitleaks reads this file from the repository root. Each allowlist names its paths and, where a
+# value shape exists, the value. Spec: docs/specs/2026-12-13-public-open-source.md (2.4, 2.9).
+
+[extend]
+useDefault = true
+
+# Decision D5: the committed Google API key that every engine build bakes.
+[[allowlists]]
+description = "The committed Google API key of the engine builds (D5)"
+targetRules = ["gcp-api-key"]
+paths = ['''(^|/)engine/args/google-api-key$''']
+
+# Fake keys in tests: recovery keys, extension public keys, solver keys and the public
+# reCAPTCHA test site key. Only the generic rule is allowed, so a real provider token still fails.
+[[allowlists]]
+description = "Fake keys in test files and test fixtures"
+targetRules = ["generic-api-key"]
+paths = [
+  '''(^|/)app/[^/]+/tests/''',
+  '''(^|/)packages/[^/]+/tests/''',
+  '''(^|/)engine/build/fixtures/''',
+]
+
+# The harness lock file maps each harness file to its SHA-256 digest.
+[[allowlists]]
+description = "SHA-256 file digests in the agent-harness lock file"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(^|/)\.claude/agent-harness/lock\.json$''']
+regexes = ['''^[0-9a-f]{64}$''']
+
+# Device catalog records name their GPU by a label such as "adreno-tm-619".
+[[allowlists]]
+description = "GPU labels in device catalog records"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(^|/)packages/device-catalog/(data|research)/''']
+regexTarget = "line"
+regexes = ['''"gpuKey":\s*"[a-z0-9-]+"''']
+
+# The spec boards draw a made-up backup recovery key of 13 groups of 4 characters.
+[[allowlists]]
+description = "Made-up recovery keys on spec mockup boards"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(^|/)docs/specs/assets/''']
+regexes = ['''^[A-Z0-9]{4}(-[A-Z0-9]{4}){12}$''']

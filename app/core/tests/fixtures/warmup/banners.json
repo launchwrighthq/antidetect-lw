@@ -1,0 +1,109 @@
+{
+  "pages": {
+    "https://www.main-banner.example/": {
+      "title": "Main banner",
+      "elements": [
+        {
+          "ref": "b-accept",
+          "role": "button",
+          "name": "Alle akzeptieren",
+          "box": {
+            "x": 700,
+            "y": 620,
+            "width": 160,
+            "height": 36
+          }
+        },
+        {
+          "ref": "b-reject",
+          "role": "button",
+          "name": "Alle ablehnen",
+          "box": {
+            "x": 880,
+            "y": 620,
+            "width": 160,
+            "height": 36
+          }
+        },
+        {
+          "ref": "b-settings",
+          "role": "button",
+          "name": "Einstellungen",
+          "box": {
+            "x": 1060,
+            "y": 620,
+            "width": 160,
+            "height": 36
+          },
+          "forbidden": true
+        }
+      ]
+    },
+    "https://www.frame-banner.example/": {
+      "title": "Frame banner",
+      "frames": [
+        {
+          "frameId": "ads",
+          "url": "https://ads.adnet.example/slot",
+          "buttons": [
+            "Mehr erfahren"
+          ]
+        },
+        {
+          "frameId": "hidden-cmp",
+          "url": "https://consent.cmp.example/old",
+          "visible": false,
+          "buttons": [
+            "Alle akzeptieren"
+          ]
+        },
+        {
+          "frameId": "cmp",
+          "url": "https://consent.cmp.example/banner",
+          "buttons": [
+            "Alle akzeptieren",
+            "Alle ablehnen",
+            "Einstellungen"
+          ]
+        }
+      ]
+    },
+    "https://www.english-banner.example/": {
+      "title": "English banner",
+      "elements": [
+        {
+          "ref": "en-accept",
+          "role": "link",
+          "name": "Accept all cookies",
+          "box": {
+            "x": 700,
+            "y": 620,
+            "width": 160,
+            "height": 36
+          }
+        },
+        {
+          "ref": "en-reject",
+          "role": "button",
+          "name": "Reject all",
+          "box": {
+            "x": 880,
+            "y": 620,
+            "width": 160,
+            "height": 36
+          }
+        }
+      ]
+    },
+    "https://www.no-banner.example/": {
+      "title": "No banner",
+      "elements": [
+        {
+          "ref": "x",
+          "role": "button",
+          "name": "Menue"
+        }
+      ]
+    }
+  }
+}

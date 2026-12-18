@@ -1,0 +1,109 @@
+{
+  "country": "KR",
+  "language": "ko",
+  "searchEngine": "https://www.google.co.kr/",
+  "searchTerms": [
+    "내일 날씨 서울",
+    "k리그 순위",
+    "김치찌개 레시피",
+    "ktx 시간표",
+    "공휴일",
+    "주말 가볼만한곳",
+    "야구 결과",
+    "오늘 tv 편성표",
+    "된장찌개 만드는 법",
+    "휘발유 가격",
+    "단풍 명소"
+  ],
+  "sites": [
+    {
+      "url": "https://www.chosun.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.joongang.co.kr/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.donga.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.hani.co.kr/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.yna.co.kr/",
+      "theme": "news"
+    },
+    {
+      "url": "https://news.kbs.co.kr/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.weather.go.kr/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://ko.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.gov.kr/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.spotvnews.co.kr/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.koreabaseball.com/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.10000recipe.com/",
+      "theme": "food"
+    },
+    {
+      "url": "https://korean.visitkorea.or.kr/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.letskorail.com/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.cine21.com/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.etnews.com/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.bloter.net/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.naver.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.kweather.co.kr/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.khan.co.kr/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.hankookilbo.com/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.danawa.com/",
+      "theme": "shopping"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}

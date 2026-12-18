@@ -1,0 +1,117 @@
+{
+  "country": "DE",
+  "language": "de",
+  "searchEngine": "https://www.google.de/",
+  "searchTerms": [
+    "wetter morgen berlin",
+    "bundesliga tabelle",
+    "einfache rezepte abendessen",
+    "zugverbindung hamburg münchen",
+    "öffnungszeiten baumarkt",
+    "kartoffelsalat rezept",
+    "nachrichten heute",
+    "wie lange kocht man eier",
+    "ausflugsziele am wochenende",
+    "fernsehprogramm heute abend",
+    "spritpreise aktuell"
+  ],
+  "sites": [
+    {
+      "url": "https://www.tagesschau.de/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.spiegel.de/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.sueddeutsche.de/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.faz.net/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.wetter.com/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.dwd.de/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://www.wetteronline.de/",
+      "theme": "weather"
+    },
+    {
+      "url": "https://de.wikipedia.org/",
+      "theme": "reference"
+    },
+    {
+      "url": "https://www.otto.de/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.ikea.com/de/de/",
+      "theme": "shopping"
+    },
+    {
+      "url": "https://www.sportschau.de/",
+      "theme": "sport"
+    },
+    {
+      "url": "https://www.chefkoch.de/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.essen-und-trinken.de/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.ardmediathek.de/",
+      "theme": "video",
+      "video": true,
+      "videoPath": "/video/"
+    },
+    {
+      "url": "https://www.arte.tv/de/",
+      "theme": "video",
+      "video": true,
+      "videoPath": "/de/videos/"
+    },
+    {
+      "url": "https://www.heise.de/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.golem.de/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.chip.de/",
+      "theme": "tech"
+    },
+    {
+      "url": "https://www.geo.de/",
+      "theme": "travel"
+    },
+    {
+      "url": "https://www.tvspielfilm.de/",
+      "theme": "entertainment"
+    },
+    {
+      "url": "https://www.n-tv.de/",
+      "theme": "news"
+    },
+    {
+      "url": "https://www.lecker.de/",
+      "theme": "food"
+    },
+    {
+      "url": "https://www.adac.de/",
+      "theme": "travel"
+    }
+  ],
+  "checkedAt": "2026-11-23"
+}
