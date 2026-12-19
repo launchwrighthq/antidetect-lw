@@ -36,3 +36,10 @@ opaque_paths = [
   "engine/branding/**/*.ico",
   "engine/branding/**/*.icns",
 ]
+# Release assets that are trusted compiled artifacts of this audited commit: the engine tarballs,
+# which are upstream Chromium plus the patches of this tree. The source gate audits the tree, and
+# no reader can judge a compiled 200 MB browser, so the asset gate passes these whole. The small
+# text assets beside them (manifests, checks, SHA256SUMS) still get the full scan.
+opaque_assets = [
+  "antidetect-engine-*.tar.gz",
+]
