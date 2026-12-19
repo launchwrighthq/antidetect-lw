@@ -6050,7 +6050,6 @@ def integrate_google_services_off():
 
 
 WAR_INFO = "extensions/common/manifest_handlers/web_accessible_resources_info"
-WAR_INCLUDE = '#include "' + WAR_INFO + '.h"\n'
 HIDES = "WebAccessibleResourcesInfo::AntidetectHidesExtensions()"
 
 
@@ -6058,8 +6057,8 @@ def integrate_hide_extensions():
     # Spec D30. With --antidetect-hide-extensions, every web-accessible resource
     # acts as use_dynamic_url: chrome.runtime.getURL() gives the per-session guid
     # URL, and a page load by the fixed extension id fails like a missing one.
-    # Web pages also lose externally_connectable access, so no extension puts
-    # chrome.runtime on a page.
+    # externally_connectable stays stock: Chrome limits it to the sites an
+    # extension names, and a vendor sign-in page needs it.
     insert_after(
         "content/browser/renderer_host/render_process_host_impl.cc",
         "static const char* const kSwitchNames[] = {\n",
@@ -6116,37 +6115,6 @@ def integrate_hide_extensions():
         "    return false;\n"
         "  }\n",
         marker="target_url.host() != extension->guid()",
-    )
-    insert_after(
-        "extensions/renderer/native_extension_bindings_system.cc",
-        '#include "extensions/common/manifest_handlers/externally_connectable.h"\n',
-        WAR_INCLUDE,
-        marker=WAR_INCLUDE,
-    )
-    insert_after(
-        "extensions/renderer/native_extension_bindings_system.cc",
-        "bool CanWebpageContextConnectExternally(ScriptContext* context) {\n",
-        "  if (" + HIDES + ") {\n"
-        "    return false;\n"
-        "  }\n",
-        marker="if (" + HIDES + ")",
-    )
-    insert_after(
-        "extensions/browser/api/messaging/message_service.cc",
-        '#include "extensions/common/manifest_handlers/externally_connectable.h"\n',
-        WAR_INCLUDE,
-        marker=WAR_INCLUDE,
-    )
-    replace_once(
-        "extensions/browser/api/messaging/message_service.cc",
-        "        is_externally_connectable = externally_connectable->matches.MatchesURL(\n"
-        "            util::GetURLForExtensionPermissionCheck(source_render_frame_host));\n",
-        "        is_externally_connectable =\n"
-        "            !" + HIDES + " &&\n"
-        "            externally_connectable->matches.MatchesURL(\n"
-        "                util::GetURLForExtensionPermissionCheck(\n"
-        "                    source_render_frame_host));\n",
-        marker="!" + HIDES,
     )
 
 

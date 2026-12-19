@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # Prove --antidetect-hide-extensions (spec D30, R40, R41) on a compiled chrome.
 # It loads a test extension with a web-accessible image and an
-# externally_connectable match, serves a probe page on 127.0.0.1, and runs the
-# binary with the switch and without it.
+# externally_connectable match for 127.0.0.1, serves a probe page on 127.0.0.1
+# (listed) and on localhost (unlisted), and runs the binary with the switch and
+# without it.
 #
 # With the switch: the page cannot load the image by the fixed extension id,
 # the content script still loads it through chrome.runtime.getURL() (a guid
-# host), and the page has no chrome.runtime. Without it: stock behavior.
+# host), the listed page messages the extension and gets the reply, and the
+# unlisted page has no chrome.runtime. Without it: stock behavior.
 #
 # Usage: verify-hide-extensions.sh <chrome-binary>
 set -euo pipefail
@@ -44,9 +46,15 @@ cat > "$work/ext/manifest.json" <<JSON
   "key": "$pub_b64",
   "web_accessible_resources": [{"resources": ["probe.png"], "matches": ["<all_urls>"]}],
   "externally_connectable": {"matches": ["http://127.0.0.1/*"]},
-  "content_scripts": [{"matches": ["http://127.0.0.1/*"], "js": ["content.js"], "run_at": "document_idle"}]
+  "background": {"service_worker": "worker.js"},
+  "content_scripts": [{"matches": ["http://127.0.0.1/*", "http://localhost/*"], "js": ["content.js"], "run_at": "document_idle"}]
 }
 JSON
+cat > "$work/ext/worker.js" <<'JS'
+chrome.runtime.onMessageExternal.addListener((message, sender, reply) => {
+  reply(message === "ping" ? "pong" : "unexpected");
+});
+JS
 cat > "$work/ext/content.js" <<'JS'
 const url = chrome.runtime.getURL("probe.png");
 const img = new Image();
@@ -61,6 +69,13 @@ cat > "$work/site/probe.html" <<'HTML'
 const out = document.getElementById("out");
 const id = new URLSearchParams(location.search).get("id");
 out.dataset.runtime = typeof (window.chrome && window.chrome.runtime);
+if (window.chrome && chrome.runtime && chrome.runtime.sendMessage) {
+  chrome.runtime.sendMessage(id, "ping", (reply) => {
+    out.dataset.msg = reply || "error " + (chrome.runtime.lastError || {}).message;
+  });
+} else {
+  out.dataset.msg = "none";
+}
 const img = new Image();
 img.onload = () => { out.dataset.page = "loaded"; };
 img.onerror = () => { out.dataset.page = "failed"; };
@@ -76,14 +91,16 @@ for _ in $(seq 50); do
   sleep 0.1
 done
 
-url="http://127.0.0.1:$port/probe.html?id=$ext_id"
-wait_expr='new Promise((resolve) => { const t = setInterval(() => { const d = document.getElementById("out").dataset; if (d.page && d.cs) { clearInterval(t); resolve(d.page + "|" + d.cs + "|" + d.runtime); } }, 100); setTimeout(() => resolve("timeout|" + JSON.stringify(document.getElementById("out").dataset)), 15000); })'
+listed="http://127.0.0.1:$port/probe.html?id=$ext_id"
+unlisted="http://localhost:$port/probe.html?id=$ext_id"
+wait_expr='new Promise((resolve) => { const t = setInterval(() => { const d = document.getElementById("out").dataset; if (d.page && d.cs && d.msg) { clearInterval(t); resolve(d.page + "|" + d.cs + "|" + d.runtime + "|" + d.msg); } }, 100); setTimeout(() => resolve("timeout|" + JSON.stringify(document.getElementById("out").dataset)), 15000); })'
 
+# run <profile> <url> [chrome args...]
 run() {
-  python3 "$here/cdp-eval.py" "$bin" "$url" "$wait_expr" \
+  python3 "$here/cdp-eval.py" "$bin" "$2" "$wait_expr" \
     --user-data-dir="$work/profile-$1" \
     --disable-features=DisableLoadExtensionCommandLineSwitch \
-    --load-extension="$work/ext" "${@:2}" | tr -d '"'
+    --load-extension="$work/ext" "${@:3}" | tr -d '"'
 }
 
 fail=0
@@ -96,7 +113,7 @@ check() {
   fi
 }
 
-IFS='|' read -r page cs runtime <<<"$(run hidden --antidetect-hide-extensions)"
+IFS='|' read -r page cs runtime msg <<<"$(run hidden "$listed" --antidetect-hide-extensions)"
 check "hidden: page load by fixed id" "$page" "failed"
 check "hidden: content script getURL load" "${cs%% *}" "loaded"
 if [ "${cs#* }" = "$ext_id" ]; then
@@ -104,11 +121,17 @@ if [ "${cs#* }" = "$ext_id" ]; then
 else
   echo "ok   hidden: getURL host is the session guid ${cs#* }"
 fi
-check "hidden: page chrome.runtime" "$runtime" "undefined"
+check "hidden: listed page chrome.runtime" "$runtime" "object"
+check "hidden: listed page message reply" "$msg" "pong"
 
-IFS='|' read -r page cs runtime <<<"$(run shown)"
+IFS='|' read -r page cs runtime msg <<<"$(run unlisted "$unlisted" --antidetect-hide-extensions)"
+check "hidden: unlisted page chrome.runtime" "$runtime" "undefined"
+check "hidden: unlisted page message" "$msg" "none"
+
+IFS='|' read -r page cs runtime msg <<<"$(run shown "$listed")"
 check "shown: page load by fixed id" "$page" "loaded"
 check "shown: content script getURL load" "$cs" "loaded $ext_id"
-check "shown: page chrome.runtime" "$runtime" "object"
+check "shown: listed page chrome.runtime" "$runtime" "object"
+check "shown: listed page message reply" "$msg" "pong"
 
 exit "$fail"
