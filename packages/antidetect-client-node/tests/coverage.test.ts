@@ -4,7 +4,7 @@
 
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { Capture, Client, Locator, ResponseWait, Session, Tab } from "../src/index.ts";
+import { Capture, Client, Downloads, Locator, ResponseWait, Session, Tab } from "../src/index.ts";
 import { Keyboard, Mouse, Touch } from "../src/input_devices.ts";
 
 const DOCUMENT_FILE = new URL("../../../contracts/openapi/client-api.json", import.meta.url);
@@ -21,7 +21,7 @@ interface Exclusion {
   reason: string;
 }
 
-const CLASSES: Record<string, { prototype: object }> = { Capture, Client, Keyboard, Locator, Mouse, ResponseWait, Session, Tab, Touch };
+const CLASSES: Record<string, { prototype: object }> = { Capture, Client, Downloads, Keyboard, Locator, Mouse, ResponseWait, Session, Tab, Touch };
 
 /** The Node method that sends each tool, as Class.method. */
 const TOOL_METHODS: Record<string, string> = {
@@ -92,6 +92,12 @@ const TOOL_METHODS: Record<string, string> = {
   read_captured_requests: "Capture.requests",
   read_console: "Session.readConsole",
   read_dialogs: "Session.dialogs",
+  read_downloads: "Downloads.list",
+  read_download_body: "Downloads.body",
+  cancel_download: "Downloads.cancel",
+  save_download: "Downloads.start",
+  start_download: "Downloads.start",
+  wait_for_download: "Downloads.waitFor",
   read_extension_prompts: "Session.readExtensionPrompts",
   read_network: "Session.readNetwork",
   read_response_body: "Capture.body",

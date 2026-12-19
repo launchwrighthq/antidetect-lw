@@ -8,6 +8,7 @@
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import type { A11yNode, EvaluateWorld, HistoryAction, LoadWaitState, Snapshot } from "@antidetect/contracts";
 import type { EngineController, ToolHandler } from "./engineController.ts";
+import { downloadToolHandlers } from "./downloadToolHandlers.ts";
 import { extensionToolHandlers } from "./extensionToolHandlers.ts";
 import { dropFiles, getCookies, setInputFiles } from "./fileToolHandlers.ts";
 import { heldInputToolHandlers } from "./heldInputToolHandlers.ts";
@@ -139,6 +140,7 @@ const coreToolHandlers: Readonly<Record<string, ToolHandler>> = {
 export const toolHandlers: Readonly<Record<string, ToolHandler>> = {
   ...coreToolHandlers,
   ...networkToolHandlers,
+  ...downloadToolHandlers,
   ...pageToolHandlers,
   ...heldInputToolHandlers,
   ...sessionToolHandlers,

@@ -16,6 +16,7 @@
 #include "chrome/browser/antidetect/automation/capture_hub.h"
 #include "chrome/browser/antidetect/automation/cookie_startup_import.h"
 #include "chrome/browser/antidetect/automation/dialog_manager.h"
+#include "chrome/browser/antidetect/automation/download_hub.h"
 #include "chrome/browser/antidetect/automation/form_fill.h"
 #include "chrome/browser/antidetect/automation/tab_driver.h"
 #include "chrome/browser/antidetect/extension_data_purge.h"
@@ -135,6 +136,7 @@ void Close(const base::DictValue& params, AutomationResponder responder) {
   }
   ResetNetworkCapture();
   ResetDialogPolicy();
+  ResetDownloads();
   responder.ReplyOk();
   MarkStopByCore();
   // As Exit of the browser menu: session restore keeps the tabs. The quit

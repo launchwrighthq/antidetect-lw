@@ -322,5 +322,29 @@
   {
     "id": "tab.a_call_on_a_closed_tab_gives_no_such_tab",
     "title": "a call on a closed tab gives NoSuchTab"
+  },
+  {
+    "id": "downloads.memory_reads_bytes",
+    "title": "A memory-policy download reads back byte for byte with nothing on disk"
+  },
+  {
+    "id": "downloads.streams_in_progress",
+    "title": "A download still arriving reads in chunks with a growing total and eof at the end"
+  },
+  {
+    "id": "downloads.start_by_url",
+    "title": "start_download fetches a URL with no page link and returns its bytes"
+  },
+  {
+    "id": "downloads.save_to_folder",
+    "title": "A save-policy download lands in the named folder, a clash gets a suffix, overwrite replaces"
+  },
+  {
+    "id": "downloads.too_large_interrupts",
+    "title": "A memory download over the cap interrupts with download_too_large"
+  },
+  {
+    "id": "downloads.wait_and_cancel",
+    "title": "wait_for_download returns the match and cancel_download stops a download"
   }
 ]

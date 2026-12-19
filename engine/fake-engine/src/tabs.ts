@@ -11,6 +11,7 @@
 import { NEW_WINDOW, type ConsoleMessage, type DeviceConfig, type FrameId, type HistoryAction, type TabId, type TabInfo, type TabKind } from "@antidetect/contracts";
 import type { CookieJar } from "./cookieJar.ts";
 import { DialogLog } from "./dialogLog.ts";
+import { TabDownloads } from "./downloads.ts";
 import { EngineRpcError } from "./errors.ts";
 import { FileChooserSlot } from "./fileChooser.ts";
 import { LoadTracker } from "./loadTracker.ts";
@@ -37,6 +38,7 @@ export interface FakeTab {
   readonly traffic: PageTraffic;
   readonly capture: NetworkCapture;
   readonly waits: ResponseWaits;
+  readonly downloads: TabDownloads;
   readonly tracker: LoadTracker;
   readonly dialogs: DialogLog;
   readonly loader: PageLoader;
@@ -83,6 +85,7 @@ function disposeTab(tab: FakeTab): void {
   tab.traffic.reset();
   tab.capture.reset();
   tab.waits.clear();
+  tab.downloads.reset();
   tab.tracker.reset();
   tab.dialogs.reset();
 }
@@ -418,6 +421,7 @@ export class TabSet {
     const traffic = new PageTraffic(cookieJar, now, (query) => this.routeFor(tab, query));
     const capture = new NetworkCapture();
     const waits = new ResponseWaits();
+    const downloads = new TabDownloads(now);
     const tracker = new LoadTracker(now);
     for (const observer of [capture, waits, tracker]) traffic.observe(observer);
     traffic.observe({
@@ -437,6 +441,7 @@ export class TabSet {
       traffic,
       capture,
       waits,
+      downloads,
       tracker,
       dialogs: new DialogLog(now, random),
       loader,

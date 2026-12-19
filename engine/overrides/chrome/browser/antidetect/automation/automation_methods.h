@@ -84,6 +84,22 @@ void ArmResponseWait(const base::DictValue& params,
 void ResponseWaitOutcome(const base::DictValue& params,
                          AutomationResponder responder);
 
+// download_methods.cc
+void SetDownloadPolicy(const base::DictValue& params,
+                       AutomationResponder responder);
+void ClearDownloadPolicy(const base::DictValue& params,
+                         AutomationResponder responder);
+void StartDownload(const base::DictValue& params,
+                   AutomationResponder responder);
+void ReadDownloads(const base::DictValue& params,
+                   AutomationResponder responder);
+void ReadDownloadBody(const base::DictValue& params,
+                      AutomationResponder responder);
+void WaitForDownload(const base::DictValue& params,
+                     AutomationResponder responder);
+void CancelDownload(const base::DictValue& params,
+                    AutomationResponder responder);
+
 // frame_methods.cc
 void ListFrames(const base::DictValue& params, AutomationResponder responder);
 void ReadFrameEvents(const base::DictValue& params,

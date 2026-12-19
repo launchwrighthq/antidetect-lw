@@ -4,6 +4,7 @@
 
 import { Capture } from "./capture.ts";
 import { captchaState, solveCaptcha, SOLVE_CAPTCHA_TIMEOUT_MS } from "./captcha.ts";
+import { Downloads, type DownloadPolicyKind, type DownloadPolicyOptions } from "./downloads.ts";
 import { field, readAfter, withoutNone, type ToolArgs, type ToolDriver } from "./driver.ts";
 import { NoSuchFrame } from "./errors.ts";
 import { extensionMenuItems, runExtensionCommand, runExtensionMenuItem, type ExtensionMenuOptions } from "./extensions.ts";
@@ -186,6 +187,11 @@ export abstract class PageMembers<TTab extends { id: string }> extends LocatorFa
     });
     const startedAt = field<number>(await this._tool("start_network_capture", args), "startedAt", "capture");
     return new Capture(this, startedAt);
+  }
+
+  /** A Downloads handle with the policy armed. start, list, body, waitFor and cancel drive the download subsystem. */
+  downloads(policy: DownloadPolicyKind = "memory", options: DownloadPolicyOptions = {}): Downloads {
+    return new Downloads(this, policy, options);
   }
 
   async setDialogPolicy(options: DialogPolicyOptions = {}): Promise<void> {

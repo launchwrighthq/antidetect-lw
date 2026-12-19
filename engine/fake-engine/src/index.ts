@@ -82,6 +82,16 @@ export {
   type ChallengeModel,
 } from "./pageModel.ts";
 export { buildPage, BIG_BODY_BYTES } from "./pageFixtures.ts";
+export {
+  DOWNLOAD_PAGE_PATH,
+  DOWNLOAD_ORDER_PATH,
+  DOWNLOAD_REPORT_PATH,
+  DOWNLOAD_OVERSIZE_PATH,
+  DOWNLOAD_DANGEROUS_PATH,
+  DOWNLOAD_STREAM_PATH,
+  downloadContentFor,
+  isDownloadFileUrl,
+} from "./fixtureRequests.ts";
 export { CHALLENGE_FRAME_URL, TURNSTILE_FRAME_URL } from "./frameFixture.ts";
 export { FAKE_SCREEN, FAKE_WORK_AREA } from "./windowBounds.ts";
 export { FAKE_ONE_WINDOW_METHOD, NO_ONE_WINDOW_SWITCH, type OneWindowRecord } from "./oneWindow.ts";

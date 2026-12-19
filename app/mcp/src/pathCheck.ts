@@ -28,6 +28,27 @@ function requireAbsolutePaths(value: unknown): string[] {
   return value as string[];
 }
 
+// Returns the real path of an existing folder. A relative path, a missing path
+// or a non-directory throws path_refused, the code a save download reports.
+export async function checkDownloadFolder(folder: string): Promise<string> {
+  if (!isAbsolute(folder)) {
+    throw new ToolError("path_refused", `folder ${JSON.stringify(folder)} is not an absolute path`);
+  }
+  let real: string;
+  try {
+    real = await realpath(folder);
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException).code;
+    if (code === "ENOENT" || code === "ENOTDIR") {
+      throw new ToolError("path_refused", `folder ${folder} does not exist`);
+    }
+    throw new Error(`could not resolve folder ${folder}: ${(err as Error).message}`, { cause: err });
+  }
+  const info = await stat(real);
+  if (!info.isDirectory()) throw new ToolError("path_refused", `folder ${folder} is not a directory`);
+  return real;
+}
+
 async function regularFile(path: string): Promise<string> {
   let real: string;
   try {

@@ -10,6 +10,7 @@
 //   /frames     frameFixture.ts
 //   /big        a 20 MiB response, for the capture caps
 //   /opener     a target=_blank link that opens /popup in a new tab
+//   /download   a link and a button that each start a download of a fixture file
 //   /long       a page three viewports tall, with a button at its foot and
 //               one past the right edge, which the wheel never reaches
 //   /states     one control per snapshot state (snapshot-element-states spec 2.4)
@@ -18,7 +19,7 @@
 import type { Box, FrameId } from "@antidetect/contracts";
 import { formElements, formLoadRequests } from "./formFixture.ts";
 import { frameDocument, frameOwners, frameSlots, turnstileSlot, type FrameSlot } from "./frameFixture.ts";
-import { getRequest, resolveUrl, textResponse } from "./fixtureRequests.ts";
+import { DOWNLOAD_ORDER_PATH, DOWNLOAD_REPORT_PATH, getRequest, resolveUrl, textResponse } from "./fixtureRequests.ts";
 import type { PageElement, PageModel } from "./pageModel.ts";
 import type { RequestSpec } from "./traffic.ts";
 import { warmupPage } from "./warmupFixture.ts";
@@ -128,6 +129,18 @@ function popupLink(): PageElement {
   };
 }
 
+// e5 is a link and e6 a button. A click on either starts a download of a
+// fixture file. The engine diverts the navigation to the download subsystem.
+function downloadElements(): PageElement[] {
+  return [
+    {
+      ref: "e5", role: "link", name: "Download order", box: { x: 16, y: 216, width: 160, height: 24 },
+      focusable: true, editable: false, value: "", action: { kind: "navigate", url: DOWNLOAD_ORDER_PATH },
+    },
+    { ...button("e6", "Download report", { x: 16, y: 256, width: 160, height: 40 }), action: { kind: "navigate", url: DOWNLOAD_REPORT_PATH } },
+  ];
+}
+
 function longPageElements(): PageElement[] {
   return [
     button("e5", "Far button", { x: 16, y: 2400, width: 120, height: 40 }),
@@ -189,6 +202,7 @@ export function buildPage(url: string, options: BuildOptions = {}): PageModel {
     page.loadRequests.push(...formLoadRequests(url));
   }
   if (pathStartsWith(url, "/opener")) page.elements.push(popupLink());
+  if (pathStartsWith(url, "/download")) page.elements.push(...downloadElements());
   if (pathStartsWith(url, "/long")) page.elements.push(...longPageElements());
   if (pathStartsWith(url, "/states")) page.elements.push(...stateElements());
   if (pathStartsWith(url, "/big")) page.loadRequests.push(...bigLoadRequests(url));

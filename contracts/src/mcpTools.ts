@@ -7,6 +7,7 @@
 import { BACKUP_TOOL_NAMES, backupTools } from "./mcpBackupTools.ts";
 import { captchaTools } from "./mcpCaptchaTools.ts";
 import { cookieFileTools } from "./mcpCookieTools.ts";
+import { downloadTools } from "./mcpDownloadTools.ts";
 import { EXTENSION_LIFECYCLE_TOOL_NAMES, EXTENSION_TAB_TOOL_NAMES, EXTENSION_TOOL_NAMES, extensionTools } from "./mcpExtensionTools.ts";
 import { locatorTools } from "./mcpLocatorTools.ts";
 import { networkTools } from "./mcpNetworkTools.ts";
@@ -326,6 +327,7 @@ const toolsWithoutProfile: readonly McpToolDefinition[] = [
     },
   },
   ...networkTools,
+  ...downloadTools,
   ...pageTools,
   ...heldInputTools,
   ...cookieFileTools,

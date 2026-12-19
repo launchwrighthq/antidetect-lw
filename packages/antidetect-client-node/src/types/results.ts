@@ -354,6 +354,33 @@ export interface ResponseWaitOutcome {
   body: { dataBase64: string; size: number; truncated: boolean };
 }
 
+export type DownloadState = "started" | "receiving" | "complete" | "interrupted" | "canceled";
+
+export interface DownloadRecord {
+  downloadId: string;
+  seq: number;
+  url: string;
+  suggestedFilename: string;
+  mimeType: string;
+  totalBytes: number | null;
+  receivedBytes: number;
+  state: DownloadState;
+  proxyRule: string | null;
+  savedPath: string | null;
+  danger: string | null;
+  startedAt: number;
+  endedAt: number | null;
+}
+
+export interface DownloadBodyChunk {
+  downloadId: string;
+  offset: number;
+  size: number;
+  totalSize: number;
+  dataBase64: string;
+  eof: boolean;
+}
+
 export interface LocatorQueryResult {
   count: number;
   visible?: boolean;

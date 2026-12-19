@@ -14,6 +14,7 @@
 import { AntidetectError, ButtonHeld, KeyHeld, NoSuchTab, NoToolbarWindow } from "./errors.ts";
 import { AnswerBook, type Handler } from "./fake_answers.ts";
 import { FakeCaptchas } from "./fake_captchas.ts";
+import { FakeDownloads } from "./fake_downloads.ts";
 import { FakeLocators } from "./fake_locators.ts";
 import { FakeNetwork } from "./fake_network.ts";
 import { FakePageState } from "./fake_page.ts";
@@ -38,6 +39,7 @@ export class FakeTabPage {
   readonly state = new FakePageState();
   readonly locators = new FakeLocators();
   readonly network = new FakeNetwork();
+  readonly downloads = new FakeDownloads();
   readonly captchas = new FakeCaptchas();
   readonly handlers: ReadonlyMap<string, Handler>;
   readonly answers = new AnswerBook();
@@ -49,7 +51,7 @@ export class FakeTabPage {
     this.windowId = windowId;
     this.kind = kind;
     this.extensionId = extensionId;
-    this.handlers = new Map(Object.entries({ ...this.state.tools(), ...this.locators.tools(), ...this.network.tools(), ...this.captchas.tools() }));
+    this.handlers = new Map(Object.entries({ ...this.state.tools(), ...this.locators.tools(), ...this.network.tools(), ...this.downloads.tools(), ...this.captchas.tools() }));
   }
 }
 

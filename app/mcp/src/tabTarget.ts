@@ -40,6 +40,13 @@ const TAB_SCOPED_METHODS: ReadonlySet<EngineMethod> = new Set<EngineMethod>([
   "runExtensionCommand",
   "listExtensionMenuItems",
   "runExtensionMenuItem",
+  "setDownloadPolicy",
+  "clearDownloadPolicy",
+  "startDownload",
+  "readDownloads",
+  "readDownloadBody",
+  "waitForDownload",
+  "cancelDownload",
 ]);
 
 export function isTabScopedMethod(method: EngineMethod): boolean {

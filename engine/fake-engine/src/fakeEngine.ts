@@ -23,6 +23,9 @@ import {
   type DeviceConfig,
   type DialogPolicy,
   type DispatchGestureParams,
+  type DownloadBodyChunk,
+  type DownloadWaitParams,
+  type DownloadWaitResult,
   type DropFilesParams,
   type ElementRef,
   type EngineHandlers,
@@ -57,6 +60,9 @@ import {
   type ReadCapturedRequestsParams,
   type ReadCapturedRequestsResult,
   type ReadDialogsResult,
+  type ReadDownloadBodyParams,
+  type ReadDownloadsParams,
+  type ReadDownloadsResult,
   type ReadFrameEventsResult,
   type ReadInputEventsParams,
   type ReadInputEventsResult,
@@ -72,6 +78,8 @@ import {
   type ScreenshotResult,
   type ScrollAction,
   type SetCookieResult,
+  type SetDownloadPolicyParams,
+  type SetDownloadPolicyResult,
   type SetProxyRoutesParams,
   type SetTabProxyParams,
   type SetTabProxyResult,
@@ -80,6 +88,8 @@ import {
   type SetOneWindowParams,
   type SetOneWindowResult,
   type Snapshot,
+  type StartDownloadParams,
+  type StartDownloadResult,
   type StartInputCaptureResult,
   type StartNetworkCaptureResult,
   type TabId,
@@ -104,6 +114,7 @@ import { PersistentCookieJar } from "./cookieFile.ts";
 import { DesktopPresenceState, FAKE_DESKTOP_PRESENCE_METHOD, type DesktopPresenceRecord } from "./desktopPresence.ts";
 import type { DocumentRoute } from "./documentRoutes.ts";
 import { EngineRpcError } from "./errors.ts";
+import { isDownloadFileUrl } from "./fixtureRequests.ts";
 import { readUploadedFiles } from "./fileChooser.ts";
 import { listFrames } from "./frameList.ts";
 import { HeldInputSet, type HeldSnapshot } from "./heldInput.ts";
@@ -701,6 +712,44 @@ export class FakeEngine {
     return tab.waits.outcome(params);
   }
 
+  setDownloadPolicy(params: SetDownloadPolicyParams & TabTarget): SetDownloadPolicyResult {
+    const { tab, ...policy } = params;
+    return this.tab(tab).downloads.setPolicy(policy);
+  }
+
+  clearDownloadPolicy(params: TabTarget = {}): Ok {
+    this.tab(params.tab).downloads.clearPolicy();
+    return OK;
+  }
+
+  // The explicit download of a URL with no page link. With no policy armed it
+  // holds the bytes in memory.
+  startDownload(params: StartDownloadParams & TabTarget): StartDownloadResult {
+    const { tab: id, url, ...policy } = params;
+    const tab = this.tab(id);
+    return this.startTabDownload(tab, this.downloadUrl(url), policy, "memory");
+  }
+
+  readDownloads(params: ReadDownloadsParams & TabTarget): ReadDownloadsResult {
+    return this.tab(params.tab).downloads.read(params);
+  }
+
+  readDownloadBody(params: ReadDownloadBodyParams & TabTarget): DownloadBodyChunk {
+    return this.tab(params.tab).downloads.body(params);
+  }
+
+  waitForDownload(params: DownloadWaitParams & TabTarget): Promise<DownloadWaitResult> {
+    const { tab: id, ...wait } = params;
+    const tab = this.tab(id);
+    requireMs(params.waitMs, "waitMs");
+    return tab.downloads.waitFor(wait);
+  }
+
+  cancelDownload(params: { downloadId: string } & TabTarget): Ok {
+    this.tab(params.tab).downloads.cancel(params.downloadId);
+    return OK;
+  }
+
   listFrames(params: TabTarget = {}): ListFramesResult {
     const tab = this.tab(params.tab);
     return listFrames(tab.page, tab.tracker.state().phase);
@@ -1061,9 +1110,36 @@ export class FakeEngine {
     tab.dialogs.open(effect.defaultPrompt === undefined ? opening : { ...opening, defaultPrompt: effect.defaultPrompt });
   }
 
-  // A link navigates its own frame. A failed main-frame navigation shows in
-  // the load state and the frame events; the click itself succeeds.
+  // The route and the bytes of a download, then the tab store applies the
+  // policy. A download keeps the tab's proxy route and cookies.
+  private startTabDownload(tab: FakeTab, url: string, policy: Partial<SetDownloadPolicyParams>, fallback: "memory" | "default"): StartDownloadResult {
+    const content = tab.loader.downloadFor(url);
+    const route = this.proxyRoutes.take(url, tab.proxyRule);
+    return tab.downloads.start(content, policy, route.rule, fallback);
+  }
+
+  // startDownload takes an absolute http or https URL.
+  private downloadUrl(rawUrl: string): string {
+    let parsed: URL;
+    try {
+      parsed = new URL(rawUrl);
+    } catch {
+      throw new EngineRpcError("invalid_argument", `${rawUrl} is not an absolute URL`);
+    }
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      throw new EngineRpcError("invalid_argument", `${rawUrl} is not an http or https URL`);
+    }
+    return parsed.toString();
+  }
+
+  // A link navigates its own frame. A link to a download file starts a download
+  // with the tab's policy instead. A failed main-frame navigation shows in the
+  // load state and the frame events; the click itself succeeds.
   private followLink(tab: FakeTab, url: string, doc: DocumentModel): void {
+    if (isDownloadFileUrl(url)) {
+      this.startTabDownload(tab, url, {}, "default");
+      return;
+    }
     const { page } = tab;
     if (doc === page) {
       tab.page = tab.loader.navigateMain(page, url, page.url).page;
@@ -1209,6 +1285,13 @@ export function makeHandlers(engine: FakeEngine): EngineHandlers & { [FAKE_SERVE
     readResponseBody: (params) => engine.readResponseBody(params),
     armResponseWait: (params) => engine.armResponseWait(params),
     responseWaitOutcome: (params) => engine.responseWaitOutcome(params),
+    setDownloadPolicy: (params) => engine.setDownloadPolicy(params),
+    clearDownloadPolicy: (params) => engine.clearDownloadPolicy(params),
+    startDownload: (params) => engine.startDownload(params),
+    readDownloads: (params) => engine.readDownloads(params),
+    readDownloadBody: (params) => engine.readDownloadBody(params),
+    waitForDownload: (params) => engine.waitForDownload(params),
+    cancelDownload: (params) => engine.cancelDownload(params),
     listFrames: (params) => engine.listFrames(params),
     readFrameEvents: (params) => engine.readFrameEvents(params),
     readLoadState: (params) => engine.readLoadState(params),

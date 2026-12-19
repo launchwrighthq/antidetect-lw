@@ -11,6 +11,7 @@ from typing import Any, Literal
 
 from . import page_scripts
 from .capture import Capture
+from .downloads import Downloads, PolicyKind
 from .driver import field, read_after, without_none
 from .errors import NoSuchFrame
 from .frame import Frame, World
@@ -179,6 +180,28 @@ class PageMembers(LocatorFactory):
         })
         started = field(self._tool("start_network_capture", args), "startedAt", "capture")
         return Capture(self, started)
+
+    def downloads(
+        self,
+        policy: PolicyKind = "memory",
+        *,
+        folder: str | None = None,
+        filename: str | None = None,
+        overwrite: bool | None = None,
+        max_download_bytes: int | None = None,
+        accept_danger: bool | None = None,
+    ) -> Downloads:
+        """A Downloads handle with the policy armed. start, list, body, wait_for and cancel drive
+        the download subsystem."""
+        return Downloads(
+            self,
+            policy,
+            folder=folder,
+            filename=filename,
+            overwrite=overwrite,
+            max_download_bytes=max_download_bytes,
+            accept_danger=accept_danger,
+        )
 
     def set_dialog_policy(
         self,

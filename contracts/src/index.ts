@@ -5,6 +5,7 @@
 export * from "./deviceConfig.ts";
 export * from "./engineIpc.ts";
 export * from "./engineCapture.ts";
+export * from "./engineDownloads.ts";
 export * from "./engineFrames.ts";
 export * from "./engineInput.ts";
 export * from "./extensionAutomation.ts";

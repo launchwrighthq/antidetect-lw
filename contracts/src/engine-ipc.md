@@ -72,6 +72,13 @@ to a request by `id`.
 | `readResponseBody` | `requestId`, optional `offset`, `length` | a `CapturedBody` chunk |
 | `armResponseWait` | `url`, optional `method`, `status`, `maxBodyBytes`, `expireMs` | `waitId` |
 | `responseWaitOutcome` | `waitId`, `waitMs` | `request` and `body` |
+| `setDownloadPolicy` | `policy` (`memory`, `save` or `default`); with `save` also `folder` and optional `filename`, `overwrite`, `maxDownloadBytes`, `acceptDanger` | `policy` |
+| `clearDownloadPolicy` | none | `ok` |
+| `startDownload` | `url`, and the policy fields of `setDownloadPolicy` when none is armed | `downloadId` |
+| `readDownloads` | optional `since`, `limit` | `downloads`, `cursor`, `truncated` |
+| `readDownloadBody` | `downloadId`, optional `offset`, `length` | a `DownloadBodyChunk` |
+| `waitForDownload` | `waitMs`, optional `since`, `url` | `download` |
+| `cancelDownload` | `downloadId` | `ok` |
 | `listFrames` | none | `frames` |
 | `readFrameEvents` | optional `since`, `limit` | `events`, `cursor`, `truncated` |
 | `readLoadState` | none | a `LoadState` |
@@ -789,6 +796,86 @@ frame `url`, the `action` taken, `promptText`, `outcome` (`accepted`, `dismissed
 while a shown dialog waits), `openedAt` and `closedAt`. The engine keeps the last 200 dialogs
 (`DIALOG_HISTORY_ENTRIES`).
 
+### Downloads
+
+The browser routes a download to its download manager, not to a renderer, so the network capture
+skips it. The engine installs a download manager delegate for a launch. With nothing armed the
+delegate keeps the stock behavior: the file saves to the profile's default folder and the client
+sees nothing. This is the `default` policy, and `readDownloads` tracks no such download. Each
+download method takes the optional `tab`.
+
+`setDownloadPolicy` arms the subsystem for the session, or for one tab with the optional `tab`. A
+later call replaces the policy.
+
+| `policy` | Where the bytes go | Disk | Reads |
+|---|---|---|---|
+| `memory` | Process memory, up to `maxDownloadBytes`. | None. | `readDownloadBody` streams from memory. |
+| `save` | A file under `folder`. | The named folder. | `readDownloadBody` streams from the file while it writes; `savedPath` holds the final path. |
+| `default` | The profile's default folder, stock shelf and prompts. | The profile folder. | None. The record is absent. |
+
+Under `save` the policy also takes `folder`, an absolute path, optional `filename` and optional
+`overwrite`. The default `filename` is the server's suggested name, cleaned of path separators.
+`overwrite` false keeps an existing file and adds a numeric suffix, `name (1).txt`; true replaces
+it. The engine checks `folder` with the path guard of the file tools (`pathCheck.ts`). A folder
+that fails the check interrupts the download with `path_refused` before any byte is written. A
+write error, such as a full disk, interrupts with `save_failed`. `clearDownloadPolicy` returns the
+session to `default` and drops each held body.
+
+`startDownload` takes `url`, the optional `tab` (default the active tab), and the policy fields of
+`setDownloadPolicy` when the session armed none yet. It issues a download for the URL and returns
+the `downloadId`. A `url` that is not `http:` or `https:` fails with `invalid_argument`. A `tab`
+that names no open tab fails with `no_such_tab`. This is the method for a file behind a login that
+no page link points at: navigate the tab to the authenticated area first, then call
+`startDownload` with the file URL.
+
+A download keeps the tab's identity. It takes the tab's proxy route, which the engine sets on the
+download request and `AntidetectDownloadRule` reads, then the host's domain rule, then the launch
+proxy. It carries the tab's cookies for the URL's host. The resume and the retry keep the route the
+download started with; with that rule gone, the resume fails rather than take another exit IP.
+
+A `DownloadRecord` holds `downloadId`, `seq`, the final `url`, `suggestedFilename`, `mimeType`,
+`totalBytes` (the announced size or null), `receivedBytes`, `state`, `proxyRule` (the rule the
+download took, or null for the launch proxy), `savedPath` (the file under `save`, else null),
+`danger` (the flag reason, else null), and the times `startedAt` and `endedAt` in milliseconds
+since the Unix epoch. `endedAt` is null until the download ends. `state` goes from `started` to
+`receiving` to `complete`, or to `interrupted` or `canceled`. A record gets a new `seq` at each
+state change, so a reader merges records by `downloadId`.
+
+`readDownloads` takes optional `since` and `limit` and returns `downloads`, `cursor` and
+`truncated`, the shape of `readCapturedRequests`. `readDownloadBody` returns one chunk of the
+bytes: `offset`, `size`, `totalSize`, `dataBase64` and `eof`. A chunk holds 4 MiB at most. A reader
+goes on from `offset + size` until `eof`. While the download is `receiving`, the read returns the
+bytes held so far with `eof` false, and `totalSize` grows with each read. When the state reaches
+`complete`, the last chunk sets `eof` true. A reader that catches up to the live edge gets `size`
+zero and `eof` false, and reads again. Under `save` the read streams from the file on disk; under
+`memory` it streams from memory.
+
+`waitForDownload` arms before the action that starts the download. It takes `waitMs`, optional
+`since`, optional `url` (a glob the final URL must match) and the optional `tab`. It matches the
+first download that starts after the call and returns the record when the download reaches
+`complete`, or at `waitMs` with the record as it stands. A `startDownload` returns its `downloadId`
+at once, so it needs no arm.
+
+`cancelDownload` takes `downloadId` and stops the download. The record goes to `canceled` and the
+held body or the partial file is dropped. An unknown `downloadId` fails with `no_such_download`.
+
+The browser flags some downloads as dangerous, such as an executable. No person is at the
+automation path, so the delegate accepts a flagged download under `memory` and `save` and records
+the reason on `danger`. `acceptDanger: false` on the policy reverses this: a flagged download
+interrupts with `download_dangerous`, and nothing is held or written.
+
+### Download limits
+
+| Limit | Value | Field |
+|---|---|---|
+| Bytes per `memory` download | 64 MiB default, 256 MiB maximum | `maxDownloadBytes` |
+| Bytes per `readDownloadBody` chunk | 4 MiB | `length` |
+| Records in the ring | 200 | none |
+
+`DOWNLOAD_LIMITS` in `engineDownloads.ts` holds the numbers. A `memory` download over
+`maxDownloadBytes` interrupts with `download_too_large`, and the record names the cap and the
+`save` option.
+
 ### The fake engine page
 
 `engine/fake-engine/` builds the same four elements `e1` to `e4` on every page. The tab that
@@ -820,6 +907,9 @@ its whole box, and a click on it also fills the input of `e5`.
 
 A URL whose path starts with `/bare` keeps only the heading `e1`, so a lookup of the field `e2` or
 the button `e3` finds nothing.
+
+A URL whose path starts with `/download` adds a link and a button that each start a download of a
+fixture file, so a test exercises the download subsystem with no Chrome.
 
 The fake engine starts each window normal at the work area `{ x: 0, y: 0, width: 1920, height: 1040 }`
 and always gives `positioned: true` and `minimized: false`. A maximized window gives the work area
@@ -882,6 +972,11 @@ and `innerWidth` and `innerHeight` are the `availWidth` and `availHeight` of the
 | `no_such_request` | The `requestId` names no entry in the capture ring. |
 | `no_such_wait` | The `waitId` names no armed response wait: unknown, finished, cleared or expired. The HTTP tool route answers 422. |
 | `body_evicted` | The session body budget dropped the body of this request. The entry stays. |
+| `download_too_large` | A `memory` download passed `maxDownloadBytes`. The record names the cap and the `save` option. |
+| `path_refused` | The `save` `folder` failed the path guard. No byte is written. |
+| `save_failed` | The engine could not write the `save` file, such as a full disk. |
+| `download_dangerous` | The browser flagged the download and the policy set `acceptDanger: false`. Nothing is held or written. |
+| `no_such_download` | The `downloadId` names no download of the launch. |
 | `no_such_frame` | The `frameId` names no frame of the driven tab, or the frame is gone. |
 | `no_history` | `goHistory` has no history entry to go to. The HTTP tool route answers 422. |
 | `button_held` | A pointer gesture of kind `down` named a button that the window holds already, or `moveTab` moved a tab that holds a button into another window. The HTTP tool route answers 422. |

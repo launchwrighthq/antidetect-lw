@@ -284,6 +284,9 @@ describe("POST /api/profiles/:id/tools/:name", { timeout: 30_000 }, () => {
       ...BACKUP_TOOL_NAMES,
       ...PROXY_TOOL_NAMES,
       "read_network",
+      // The download records carry a fresh id and times per run, like read_network.
+      // The client daemon suites drive the download tools over HTTP.
+      ...["read_downloads", "start_download", "save_download", "wait_for_download", "read_download_body", "cancel_download"],
     ]);
     expect(covered).toEqual(new Set(mcpToolNames));
 

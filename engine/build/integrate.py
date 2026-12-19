@@ -2487,6 +2487,18 @@ AUTOMATION_NETWORK_FILES = [
     "url_glob.cc",
     "url_glob.h",
 ]
+# The download access subsystem: the store, its download manager delegate and
+# the seven download methods. They compile in chrome/browser:core, so no
+# separate BUILD.gn target is needed.
+AUTOMATION_DOWNLOAD_FILES = [
+    "download_delegate.cc",
+    "download_delegate.h",
+    "download_hub.cc",
+    "download_hub.h",
+    "download_methods.cc",
+    "download_store.cc",
+    "download_store.h",
+]
 # The frames, load state and cookie write of browser-client spec 2.5 to 2.7.
 AUTOMATION_FRAME_FILES = [
     "cookie_write_methods.cc",
@@ -2757,6 +2769,7 @@ def integrate_automation_endpoint():
     integrate_automation_input()
     integrate_automation_file_chooser()
     integrate_automation_network()
+    integrate_automation_download()
     integrate_automation_frames()
     integrate_automation_dialogs()
     integrate_automation_tabs()
@@ -3328,6 +3341,27 @@ def integrate_automation_network():
         "\n"
         "  // WARNING: This must be the last wrapper in the chain for\n",
         marker="antidetect::MaybeProxyURLLoaderFactory",
+    )
+
+
+def integrate_automation_download():
+    # The download access subsystem. The download store, its download manager
+    # delegate and the seven download methods join chrome/browser:core. The
+    # store attaches to the profile's download manager the first time a policy
+    # or a startDownload needs it, so no stock file changes to install it. A
+    # startDownload routes through the tab proxy rule that
+    # content/browser/antidetect/download_rule.cc already reads, which the proxy
+    # routes step integrates.
+    for name in AUTOMATION_DOWNLOAD_FILES:
+        copy_override(AUTOMATION_DIR + name, AUTOMATION_DIR + name)
+    insert_after(
+        AUTOMATION_BUILD,
+        '    "//' + AUTOMATION_DIR + 'snapshot_method.cc",\n',
+        "".join(
+            '    "//' + AUTOMATION_DIR + name + '",\n'
+            for name in AUTOMATION_DOWNLOAD_FILES
+        ),
+        marker="//" + AUTOMATION_DIR + AUTOMATION_DOWNLOAD_FILES[0],
     )
 
 

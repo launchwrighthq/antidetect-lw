@@ -18,6 +18,18 @@ import type {
   StartNetworkCaptureResult,
 } from "./engineCapture.ts";
 import type {
+  DownloadBodyChunk,
+  DownloadWaitParams,
+  DownloadWaitResult,
+  ReadDownloadBodyParams,
+  ReadDownloadsParams,
+  ReadDownloadsResult,
+  SetDownloadPolicyParams,
+  SetDownloadPolicyResult,
+  StartDownloadParams,
+  StartDownloadResult,
+} from "./engineDownloads.ts";
+import type {
   CursorParams,
   FrameId,
   ListFramesResult,
@@ -706,6 +718,13 @@ export interface EngineRequestMap {
     params: ResponseWaitOutcomeParams & TabTarget;
     result: ResponseWaitOutcome;
   };
+  setDownloadPolicy: { params: SetDownloadPolicyParams & TabTarget; result: SetDownloadPolicyResult };
+  clearDownloadPolicy: { params: TabTarget; result: Ok };
+  startDownload: { params: StartDownloadParams & TabTarget; result: StartDownloadResult };
+  readDownloads: { params: ReadDownloadsParams & TabTarget; result: ReadDownloadsResult };
+  readDownloadBody: { params: ReadDownloadBodyParams & TabTarget; result: DownloadBodyChunk };
+  waitForDownload: { params: DownloadWaitParams & TabTarget; result: DownloadWaitResult };
+  cancelDownload: { params: { downloadId: string } & TabTarget; result: Ok };
   listFrames: { params: TabTarget; result: ListFramesResult };
   readFrameEvents: { params: CursorParams & TabTarget; result: ReadFrameEventsResult };
   readLoadState: { params: TabTarget; result: LoadState };
@@ -797,6 +816,11 @@ export type EngineErrorCode =
   | "not_normal_window"
   | "no_such_window"
   | "timeout"
+  | "download_too_large"
+  | "path_refused"
+  | "save_failed"
+  | "download_dangerous"
+  | "no_such_download"
   | ProxyRuleErrorCode
   | ExtensionToolErrorCode;
 
@@ -850,6 +874,13 @@ export const ENGINE_METHODS: readonly EngineMethod[] = [
   "readResponseBody",
   "armResponseWait",
   "responseWaitOutcome",
+  "setDownloadPolicy",
+  "clearDownloadPolicy",
+  "startDownload",
+  "readDownloads",
+  "readDownloadBody",
+  "waitForDownload",
+  "cancelDownload",
   "listFrames",
   "readFrameEvents",
   "readLoadState",

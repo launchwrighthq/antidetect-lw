@@ -59,6 +59,7 @@ async function nodeObjects(): Promise<Record<string, [object, object]>> {
     Capture: new api.Capture(stub, 0),
     Client: new api.Client(),
     Dialog: new api.Dialog(dialogRecord),
+    Downloads: new api.Downloads(stub),
     Frame: new api.Frame(stub, { frameId: "f1", url: "u" } as never),
     Locator: new api.Locator(stub, "x"),
     NavigationResult: new api.NavigationResult("u"),

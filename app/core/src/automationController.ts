@@ -144,6 +144,13 @@ export function automationController(
       case "setProfileBarKeys":
       case "readProfileBarKeys":
       case "loadExtensions":
+      case "setDownloadPolicy":
+      case "clearDownloadPolicy":
+      case "startDownload":
+      case "readDownloads":
+      case "readDownloadBody":
+      case "waitForDownload":
+      case "cancelDownload":
         return (await client.direct(routed, params as EngineParams<typeof routed>)) as EngineResult<M>;
       default: {
         const never: never = routed;

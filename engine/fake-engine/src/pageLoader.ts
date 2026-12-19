@@ -6,10 +6,11 @@
 import type { CaptureSource, DeviceConfig, FrameEventKind, FrameId } from "@antidetect/contracts";
 import { navigationCookies } from "./cookieJar.ts";
 import { routeDocument, type DocumentRoute } from "./documentRoutes.ts";
+import { downloadContentFor } from "./fixtureRequests.ts";
 import { frameDocument } from "./frameFixture.ts";
 import type { LoadTracker } from "./loadTracker.ts";
 import { buildPage, titleForUrl, type BuildOptions } from "./pageFixtures.ts";
-import type { ChildFrame, DocumentModel, PageModel } from "./pageModel.ts";
+import type { ChildFrame, DocumentModel, DownloadContent, PageModel } from "./pageModel.ts";
 import { renderDocument } from "./pageRender.ts";
 import type { PageTraffic, RequestContext } from "./pageTraffic.ts";
 import type { RequestSpec } from "./traffic.ts";
@@ -48,6 +49,11 @@ export class PageLoader {
 
   blankPage(): PageModel {
     return buildPage("about:blank", this.buildOptions());
+  }
+
+  // The file a download of the URL serves. startDownload reads the bytes.
+  downloadFor(url: string): DownloadContent {
+    return downloadContentFor(url);
   }
 
   // The request context of a document: worker sources outside a frame carry

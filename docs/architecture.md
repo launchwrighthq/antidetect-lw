@@ -905,6 +905,61 @@ A restore of a backup on another install queues the archived cookies as a pendin
 import with mode `replace` (`app/core/src/transfer/pendingCookieImport.ts`). That
 row has no stored report, so the launch builds one from the payload.
 
+## Downloads
+
+The browser routes a download to its download manager, not to a renderer, so the network capture
+never sees it. The engine installs one download manager delegate per launch
+(`contracts/src/engine-ipc.md`, the Downloads section). A policy on the delegate decides where the
+bytes go, the engine records each download, and the client reads the record and the bytes back over
+the private IPC. The types are `contracts/src/engineDownloads.ts`.
+
+### The policy
+
+`setDownloadPolicy` arms the delegate for the session, or for one tab with the optional `tab`. A
+later call replaces the policy.
+
+| Policy | Where the bytes go | Record |
+|---|---|---|
+| `memory` | Process memory, up to `maxDownloadBytes` (64 MiB default, 256 MiB maximum). | Yes, with the bytes. |
+| `save` | A file under the named `folder`. | Yes, with `savedPath`. |
+| `default` | The profile's default folder, the stock shelf and the prompts. | No record. |
+
+With nothing armed the delegate keeps the `default` behavior, and `readDownloads` tracks no such
+download. A `memory` download over `maxDownloadBytes` interrupts with `download_too_large` and holds
+no bytes. A `save` `folder` that fails the path guard of the file tools (`pathCheck.ts`) interrupts
+with `path_refused` before any byte is written, and a write error interrupts with `save_failed`. The
+browser flags some downloads as dangerous, such as an executable, and the delegate accepts a flagged
+download and records the reason on `danger`; `acceptDanger: false` reverses this with
+`download_dangerous`.
+
+### The record ring and the body read
+
+The engine keeps one `DownloadRecord` per download in a ring of the last 200
+(`DOWNLOAD_LIMITS.recordRing`). A record carries the final `url`, `suggestedFilename`, `mimeType`,
+`totalBytes`, `receivedBytes`, `state`, `proxyRule`, `savedPath`, `danger` and the times. `state`
+goes from `started` to `receiving` to `complete`, or to `interrupted` or `canceled`, and the record
+gets a new `seq` at each change, so a reader merges records by `downloadId`.
+
+A download keeps the tab's identity. It takes the tab's proxy route, then the host's domain rule,
+then the launch proxy, and it carries the tab's cookies for the URL's host. So a file behind a login
+arrives as the signed-in browser gets it. `startDownload` fetches a URL that no page link points at:
+the caller navigates the tab to the authenticated area first, then starts the download.
+
+`readDownloads` returns the records in `seq` order with a `cursor` for the next call.
+`readDownloadBody` streams one 4 MiB chunk at a time with `offset`, `size`, `totalSize` and `eof`.
+While the download is `receiving`, the read returns the bytes held so far with `eof` false, and
+`totalSize` grows with each read; `save` reads the file on disk and `memory` reads memory.
+`waitForDownload` matches the first download that starts after the call against an optional `url`
+glob, and `cancelDownload` stops a download and drops its body.
+
+### The client and the agent surface
+
+The MCP tools `read_downloads`, `start_download`, `save_download`, `wait_for_download`,
+`read_download_body` and `cancel_download` map to these methods
+(`contracts/src/mcpDownloadTools.ts`). The Python and the Node client reach the same methods
+through a `Downloads` handle, `page.downloads()`, which mirrors the capture handle of
+`page.capture()`. The client READMEs describe each member.
+
 ## The warm-up service
 
 The warm-up service browses a new profile like a person for a few days, so the

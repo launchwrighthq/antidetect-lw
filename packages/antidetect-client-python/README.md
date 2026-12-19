@@ -354,6 +354,53 @@ Capture limits: a response body up to 1 MiB by default and 16 MiB at most, a req
 The oldest body goes first. Not captured: answers from the Blink memory cache and from service
 worker CacheStorage, `data:` and `blob:` URLs, and WebSocket frames.
 
+### Downloads
+
+The browser sends a download to its download manager, so the network capture does not see it. A
+`Downloads` handle drives the download subsystem of the profile, the way `capture()` drives a
+network capture. `page.downloads()` returns the handle, and a `Tab` has `downloads()` too. The
+contract is `contracts/src/engine-ipc.md`, the Downloads section.
+
+| Call | What it does |
+|---|---|
+| `set_policy(policy, *, folder=None, filename=None, overwrite=False, max_download_bytes=None, accept_danger=True)` | Arms the policy for the session, or for the tab of a `Tab` handle. `policy` is `memory`, `save` or `default`. A later call replaces it. |
+| `start(url, *, folder=None, filename=None, overwrite=False, max_download_bytes=None)` | Starts a download of `url` and returns its `DownloadRecord`. With no policy and no `folder` the bytes go to memory; with `folder` the engine writes the file there. A `url` that is not http or https raises code `invalid_argument`. |
+| `list(since=None, limit=None)` | Returns the download records in `seq` order. A record comes again after each state change, so merge records by `downloadId`. `cursor` on the handle is the highest `seq` read. |
+| `body(download_id)` | Returns the full bytes, reading every 4 MiB chunk to `eof`. A download still arriving returns the bytes held so far. |
+| `wait_for(url=None, since=None, wait_ms=30000)` | Waits for the first download that starts after the call. `url` is a glob the final URL must match. Returns the record at `wait_ms` even while it still arrives, and raises `TimeoutError` on no match. |
+| `cancel(download_id)` | Stops the download and drops its held body or its partial file. |
+
+The two held policies are `memory` and `save`:
+
+| Policy | Where the bytes go | Read |
+|---|---|---|
+| `memory` | Process memory, up to `max_download_bytes` (64 MiB by default, 256 MiB at most). | `body()` reads from memory. A download over the cap raises code `download_too_large`; pass a `folder` for a large file. |
+| `save` | A file under `folder`, an absolute path on the daemon host. `overwrite` false adds a numeric suffix such as `name (1).csv`, true replaces the file. | `body()` reads the file as it writes, and the record's `savedPath` holds the final path. A folder outside the allowed root raises `path_refused`. |
+
+A `DownloadRecord` has `downloadId`, `url`, `suggestedFilename`, `mimeType`, `totalBytes`,
+`receivedBytes`, `state` (`started`, `receiving`, `complete`, `interrupted` or `canceled`),
+`proxyRule`, `savedPath`, `danger` and the times. A download keeps the tab's session cookies and
+proxy route, so a file behind a login arrives as the signed-in browser gets it.
+
+```python
+with client.open(profile_id) as page:
+    page.navigate("https://app.example.com/dashboard")
+    downloads = page.downloads()
+    record = downloads.start("https://app.example.com/reports/april.csv")
+    data = downloads.body(record["downloadId"])
+    print(record["suggestedFilename"], len(data))
+```
+
+The profile already holds the sign-in cookies, so the navigation lands on the authenticated page
+and the download carries the same session. For a file too large to hold in memory, set the save
+policy first:
+
+```python
+downloads.set_policy("save", folder="/var/lib/worker/out")
+saved = downloads.start("https://app.example.com/exports/full.zip")
+print(saved["savedPath"])
+```
+
 ### Cookies, dialogs and input
 
 | Call | What it does |

@@ -94,6 +94,23 @@ export interface PageElement {
 
 export const CHALLENGE_TOKEN = "fake-challenge-token";
 
+// The file a download URL serves. byteLength is the announced size; readBytes
+// yields the full bytes and runs only when the policy keeps them, so an oversize
+// file names a size without allocating it. danger is the browser flag reason,
+// null for a safe file. arrivalMs over 0 makes the file arrive in chunks parts,
+// so a reader sees a growing total before the end.
+export interface DownloadContent {
+  url: string;
+  suggestedFilename: string;
+  mimeType: string;
+  byteLength: number;
+  totalBytes: number | null;
+  danger: string | null;
+  arrivalMs: number;
+  chunks: number;
+  readBytes: () => Buffer;
+}
+
 export interface DocumentModel {
   frameId: FrameId;
   url: string;

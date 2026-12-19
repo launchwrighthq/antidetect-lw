@@ -4,6 +4,7 @@
 import type { BackendSource } from "../backend.ts";
 import { captchaSuite } from "./captcha.spec.ts";
 import { coreSuite } from "./core.spec.ts";
+import { downloadsSuite } from "./downloads.spec.ts";
 import { flowSuite } from "./flow.spec.ts";
 import { locatorSuite } from "./locator.spec.ts";
 import { networkSuite } from "./network.spec.ts";
@@ -14,6 +15,7 @@ import { tabSuite } from "./tab.spec.ts";
 export function sharedSuites(backend: BackendSource): void {
   coreSuite(backend);
   captchaSuite(backend);
+  downloadsSuite(backend);
   flowSuite(backend);
   locatorSuite(backend);
   networkSuite(backend);

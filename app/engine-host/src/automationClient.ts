@@ -93,7 +93,14 @@ export type DirectMethod =
   | "setOneWindow"
   | "setProfileBarKeys"
   | "readProfileBarKeys"
-  | "loadExtensions";
+  | "loadExtensions"
+  | "setDownloadPolicy"
+  | "clearDownloadPolicy"
+  | "startDownload"
+  | "readDownloads"
+  | "readDownloadBody"
+  | "waitForDownload"
+  | "cancelDownload";
 
 export interface KeyPressOptions extends TabOptions {
   modifiers?: KeyModifier[];

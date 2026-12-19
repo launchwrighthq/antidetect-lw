@@ -2,6 +2,7 @@
 
 from .capture import Capture
 from .client import Client
+from .downloads import Downloads
 from .errors import (
     ActionDisabled,
     AntidetectError,
@@ -86,6 +87,7 @@ __all__ = [
     "Dialog",
     "DiskFull",
     "DomainTaken",
+    "Downloads",
     "EngineLacksProxyRules",
     "EngineWithoutExtensionAutomation",
     "EvaluateError",

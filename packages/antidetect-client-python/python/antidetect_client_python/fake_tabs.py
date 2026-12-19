@@ -19,6 +19,7 @@ from typing import Any
 
 from .errors import AntidetectError, ButtonHeld, KeyHeld, NoSuchTab, NoToolbarWindow
 from .fake_captchas import FakeCaptchas
+from .fake_downloads import FakeDownloads
 from .fake_locators import FakeLocators
 from .fake_network import FakeNetwork
 from .fake_page import FakePageState, Handler
@@ -45,10 +46,11 @@ class FakeTabPage:
         self.state = FakePageState()
         self.locators = FakeLocators()
         self.network = FakeNetwork()
+        self.downloads = FakeDownloads()
         self.captchas = FakeCaptchas()
         self.handlers: dict[str, Handler] = {
             **self.state.tools(), **self.locators.tools(), **self.network.tools(),
-            **self.captchas.tools(),
+            **self.downloads.tools(), **self.captchas.tools(),
         }
         self.text: str | None = None
         self.inputs: dict[str, str | None] | None = None

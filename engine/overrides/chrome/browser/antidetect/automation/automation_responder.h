@@ -45,6 +45,12 @@ inline constexpr char kNoSuchWait[] = "no_such_wait";
 inline constexpr char kBodyEvicted[] = "body_evicted";
 inline constexpr char kTimeout[] = "timeout";
 inline constexpr char kInvalidArgument[] = "invalid_argument";
+// The download access error codes.
+inline constexpr char kDownloadTooLarge[] = "download_too_large";
+inline constexpr char kPathRefused[] = "path_refused";
+inline constexpr char kSaveFailed[] = "save_failed";
+inline constexpr char kDownloadDangerous[] = "download_dangerous";
+inline constexpr char kNoSuchDownload[] = "no_such_download";
 // The frame and screenshot codes of browser-client spec 2.5.
 inline constexpr char kNoSuchFrame[] = "no_such_frame";
 inline constexpr char kOutOfViewport[] = "out_of_viewport";

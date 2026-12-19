@@ -129,7 +129,7 @@ members.
 | `Session` and `Tab`, input | `click(ref)`, `doubleClick(ref)`, `hover(ref)`, `type(ref, text)`, `pressKey(ref, key)`, `scroll(dx, dy)`, `clickAt(x, y)`, `mouseMove(x, y)`, `setInputFiles(ref, files)`, `dropFiles(ref, paths)`, `keyboard`, `mouse`, `touch` |
 | `Session` and `Tab`, locators | `locator(selector)`, `getByRole(role, { name })`, `getByText(text)`, `getByLabel(text)`, `getByPlaceholder(text)` |
 | `Session` and `Tab`, frames | `frames()`, `frame({ url, name })`, `frameEvents()` |
-| `Session` and `Tab`, network | `expectResponse(url, action)`, `capture(options)`, which returns a `Capture` |
+| `Session` and `Tab`, network | `expectResponse(url, action)`, `capture(options)` which returns a `Capture`, `downloads()` which returns a `Downloads` |
 | `Session` and `Tab`, dialogs, captchas, popups | `setDialogPolicy()`, `dialogs()`, `captchaState()`, `solveCaptcha()`, `expectNavigation(action)`, `expectPopup(action)` |
 | `Session` and `Tab`, extensions | `runExtensionCommand(extension, command)`, `extensionMenuItems(x, y, { frame })`, `runExtensionMenuItem(x, y, extension, item, { frame })` |
 | `Session` only, the whole profile | `getCookies()`, `addCookies(cookies)`, `clearCookies()`, `tabs()`, `newTab({ url, window, proxy })`, `tab(id)`, `tabId`, `close()` |
@@ -140,6 +140,7 @@ members.
 | `Tab` | `id`, `windowId`, `active`, `default`, `kind`, `extensionId`, `pinned`, `index`, `proxy`, `close()`, `pin()`, `unpin()`, `move({ index, window })`, `setProxy(proxy)`, `clearProxy()` |
 | `Locator` | `nth()`, `first`, `last`, `filter()`, `count()`, `isVisible()`, `isChecked()`, `boundingBox()`, `text()`, `innerText()`, `inputValue()`, `getAttribute()`, `evaluate()`, `waitFor()`, `click()`, `doubleClick()`, `hold()`, `hover()`, `fill()`, `type()`, `press()`, `focus()`, `blur()`, `check()`, `uncheck()`, `selectOption()`, `setInputFiles()`, `dragTo()`, `dragBy()`, `screenshot()`, `scrollIntoView()` |
 | `Capture` | `requests()`, `body()`, `stop()`, and `await using` stops it |
+| `Downloads` | `setPolicy(policy, options)`, `start(url, options)`, `list(options)`, `body(downloadId)`, `waitFor(options)`, `cancel(downloadId)` |
 | `Request`, `Response` | `postData()`, `postDataJson()`, `postDataForm()`, `response`; `ok`, `body()`, `text()`, `json()` |
 | `Proxy` | `new Proxy({ type, host, port, username, password })`. `type` is `HTTP`, `HTTPS` or `SOCKS5`. `toString()` hides the password. |
 | `ProviderProxy`, `ScriptProxy` | `new ProviderProxy({ provider, country, account, lifetimeMinutes })`, `new ScriptProxy({ scriptId, country, params })`, for a tab or a domain |
@@ -203,6 +204,31 @@ reads the job once a second. `backup({ wait: false })` returns the running job, 
 const job = await session.backup();
 const [newest] = await session.listBackups();
 console.log(job.size, newest?.live);
+```
+
+The section "Downloads" of `packages/antidetect-client-python/README.md` describes the download
+members. `session.downloads()` returns a `Downloads`, and a `Tab` has `downloads()` too. The handle
+mirrors `capture()`: `setPolicy(policy, options)` arms the `memory`, `save` or `default` policy,
+`start(url, options)` starts a download and returns its record, `list(options)` returns the records,
+`body(downloadId)` reads the full bytes, `waitFor(options)` waits for the next download, and
+`cancel(downloadId)` stops one. With no policy and no `folder` the bytes go to memory, up to 64 MiB;
+with `folder` the engine saves the file there. A download keeps the tab's session cookies and proxy
+route, so a file behind a login arrives signed in.
+
+```ts
+await session.navigate("https://app.example.com/dashboard");
+const downloads = session.downloads();
+const record = await downloads.start("https://app.example.com/reports/april.csv");
+const bytes = await downloads.body(record.downloadId);
+console.log(record.suggestedFilename, bytes.length);
+```
+
+For a file too large to hold in memory, set the save policy first:
+
+```ts
+await downloads.setPolicy("save", { folder: "/var/lib/worker/out" });
+const saved = await downloads.start("https://app.example.com/exports/full.zip");
+console.log(saved.savedPath);
 ```
 
 The result types, such as `Snapshot`, `Cookie` and `TabInfo`, are exported as TypeScript types.

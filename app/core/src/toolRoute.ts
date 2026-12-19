@@ -79,6 +79,12 @@ const STATUS_BY_CODE: Record<EngineErrorCode, 408 | 422> = {
   domain_taken: 422,
   too_many_rules: 422,
   engine_lacks_proxy_rules: 422,
+  // download access.
+  download_too_large: 422,
+  path_refused: 422,
+  save_failed: 422,
+  download_dangerous: 422,
+  no_such_download: 422,
 };
 
 // The path names the profile; the session can end while the call waits, and

@@ -38,6 +38,12 @@ SESSION = {
     ),
     'count': "(self, selector: 'str') -> 'int'",
     'dialogs': "(self, since: 'int | None' = None) -> 'list[Dialog]'",
+    'downloads': (
+        "(self, policy: 'PolicyKind' = 'memory', *, folder: 'str | None' = None, "
+        "filename: 'str | None' = None, overwrite: 'bool | None' = None, "
+        "max_download_bytes: 'int | None' = None, accept_danger: 'bool | None' = None) -> "
+        "'Downloads'"
+    ),
     'double_click': "(self, ref: 'str') -> 'None'",
     'drop_files': "(self, ref: 'str', paths: 'list[str]') -> 'None'",
     'evaluate': (
@@ -410,7 +416,7 @@ PROXY_EXPORTS = {
 }
 EXPORTS = EXTENSION_EXPORTS | BACKUP_EXPORTS | PROXY_EXPORTS | {
     "AntidetectError", "Busy", "ButtonHeld", "ButtonNotHeld", "Capture", "Client",
-    "DaemonUnreachable", "Dialog", "EvaluateError", "FileChooserNotOpened", "Frame",
+    "DaemonUnreachable", "Dialog", "Downloads", "EvaluateError", "FileChooserNotOpened", "Frame",
     "KeyHeld", "KeyNotHeld", "Locator", "NavigationFailed", "NavigationResult",
     "NavigationWait", "NoHistory", "NoSuchFrame", "NoSuchRef", "NoSuchTab", "NotLaunched",
     "OutOfViewport", "PopupWait", "Proxy", "Request", "Response", "ResponseWait", "Session",

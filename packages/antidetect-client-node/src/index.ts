@@ -6,6 +6,14 @@ export { Capture, type CaptureReadOptions } from "./capture.ts";
 export { Client, type ClientOptions, type DeviceSummary, type OpenEphemeralOptions, type ProfileOptions, type ProfileSummary } from "./client.ts";
 export type { CookieExportResult, CookiePath, ExportCookiesOptions, ImportCookiesOptions } from "./cookie_files.ts";
 export {
+  Downloads,
+  type DownloadListOptions,
+  type DownloadPolicyKind,
+  type DownloadPolicyOptions,
+  type DownloadWaitOptions,
+  type StartDownloadOptions,
+} from "./downloads.ts";
+export {
   ActionDisabled,
   AntidetectError,
   BackupError,
