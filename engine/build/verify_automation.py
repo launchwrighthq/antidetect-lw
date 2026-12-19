@@ -3333,6 +3333,11 @@ TAB_CALL_PARAMS = {
     "setTabProxy": {"rule": None},
     "dropFiles": {"ref": "f0n0", "paths": [SYSTEM_FILE],
                   "path": [{"x": 0, "y": 0, "offsetMs": 0}]},
+    "setDownloadPolicy": {"policy": "memory"},
+    "startDownload": {"url": "about:blank"},
+    "readDownloadBody": {"downloadId": "dl-0"},
+    "waitForDownload": {"waitMs": 0},
+    "cancelDownload": {"downloadId": "dl-0"},
 }
 
 
