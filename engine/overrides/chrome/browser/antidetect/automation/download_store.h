@@ -154,7 +154,8 @@ class DownloadStore : public content::DownloadManager::Observer,
                          size_t offset,
                          size_t length);
   void ArmWait(int32_t tab,
-               DownloadWait wait,
+               std::string url,
+               uint64_t since,
                base::TimeDelta wait_for,
                base::OnceCallback<void(DownloadReply)> reply);
   DownloadReply Cancel(int32_t tab, const std::string& download_id);

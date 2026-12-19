@@ -189,21 +189,21 @@ void WaitForDownload(const base::DictValue& params,
     responder.Fail(kInvalidParams, "waitMs is a number of 0 or more");
     return;
   }
-  DownloadWait wait;
-  wait.since = static_cast<uint64_t>(since.value_or(0));
+  std::string url_glob;
   if (const base::Value* url = params.Find("url")) {
     if (!url->is_string()) {
       responder.Fail(kInvalidParams, "url is a URL glob");
       return;
     }
-    wait.url = url->GetString();
+    url_glob = url->GetString();
   }
   content::WebContents* tab = ResolveTab(params, responder);
   if (!tab) {
     return;
   }
   DownloadStoreInstance().ArmWait(
-      TabKeyOf(tab), std::move(wait), base::Milliseconds(*wait_ms),
+      TabKeyOf(tab), std::move(url_glob),
+      static_cast<uint64_t>(since.value_or(0)), base::Milliseconds(*wait_ms),
       base::BindOnce(&Answer, std::move(responder)));
 }
 
