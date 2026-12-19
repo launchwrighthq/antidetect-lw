@@ -31,7 +31,7 @@ void AntidetectDownloadDelegate::GetNextId(
 
 bool AntidetectDownloadDelegate::DetermineDownloadTarget(
     download::DownloadItem* item,
-    content::DownloadTargetCallback* callback) {
+    download::DownloadTargetCallback* callback) {
   bool accept_danger = true;
   bool path_refused = false;
   const base::FilePath target =

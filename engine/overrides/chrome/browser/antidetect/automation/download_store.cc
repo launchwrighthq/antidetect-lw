@@ -9,7 +9,6 @@
 #include "base/files/file_util.h"
 #include "base/functional/bind.h"
 #include "base/strings/string_number_conversions.h"
-#include "base/strings/utf_string_conversions.h"
 #include "base/time/time.h"
 #include "chrome/browser/antidetect/automation/automation_responder.h"
 #include "chrome/browser/antidetect/automation/download_delegate.h"
@@ -308,8 +307,7 @@ void DownloadStore::OnDownloadCreated(content::DownloadManager* manager,
   record->download_id = download_id;
   record->policy = *policy;
   record->url = item->GetURL().spec();
-  record->suggested_filename =
-      base::UTF16ToUTF8(item->GetSuggestedFilename());
+  record->suggested_filename = item->GetSuggestedFilename();
   record->mime_type = item->GetMimeType();
   record->started_at = NowMs();
   record->state = "started";
@@ -396,7 +394,7 @@ base::FilePath DownloadStore::TargetForItem(download::DownloadItem* item,
       return base::FilePath();
     }
     std::string name = record->policy.filename.empty()
-                           ? base::UTF16ToUTF8(item->GetSuggestedFilename())
+                           ? item->GetSuggestedFilename()
                            : record->policy.filename;
     base::FilePath target = folder.Append(base::FilePath::FromUTF8Unsafe(name));
     if (!record->policy.overwrite) {
@@ -481,12 +479,15 @@ DownloadReply DownloadStore::ReadBody(int32_t tab,
 }
 
 void DownloadStore::ArmWait(int32_t tab,
-                            DownloadWait wait,
+                            std::string url,
+                            uint64_t since,
                             base::TimeDelta wait_for,
                             base::OnceCallback<void(DownloadReply)> reply) {
   const std::string wait_id = "wait-" + base::NumberToString(++next_wait_);
-  auto held = std::make_unique<DownloadWait>(std::move(wait));
+  auto held = std::make_unique<DownloadWait>();
   held->tab = tab;
+  held->url = std::move(url);
+  held->since = since;
   held->reply = std::move(reply);
   held->timer.Start(FROM_HERE, wait_for,
                     base::BindOnce(&DownloadStore::OnWaitTimeout,
