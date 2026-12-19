@@ -696,9 +696,9 @@ private Xvfb, and `xte` (XTest) clicks and types into its window. A
 
 The core adds `--antidetect-hide-extensions` when a profile turns Hide extensions on (spec D30).
 The browser forwards the switch to every renderer through `kSwitchNames`. `integrate.py` makes
-every web-accessible resource need the per-session guid URL, and it removes
-`externally_connectable` access for web pages. `verify-hide-extensions.sh` proves both on a
-compiled binary.
+every web-accessible resource need the per-session guid URL. `externally_connectable` keeps
+stock behavior, so a vendor sign-in page can still message its extension.
+`verify-hide-extensions.sh` proves both on a compiled binary.
 
 ## Headless cookie read
 
