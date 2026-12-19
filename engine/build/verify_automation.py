@@ -4570,10 +4570,15 @@ INPUT_PARAMS = {
     "getWindowBounds": {},
     "setWindowBounds": {"bounds": {"x": 0, "y": 0, "width": 1200,
                                    "height": 900}},
+    "setDownloadPolicy": {"policy": "memory"},
 }
 # Methods whose required params name a thing that does not exist.
 MISSING_PARAMS = {
     "readResponseBody": ("no_such_request", {"requestId": "cap-0"}),
+    "startDownload": ("invalid_params", {}),
+    "readDownloadBody": ("invalid_params", {}),
+    "waitForDownload": ("invalid_params", {}),
+    "cancelDownload": ("invalid_params", {}),
     "setProfileBarKeys": ("invalid_params", {}),
     "setDesktopPresence": ("invalid_params", {}),
     "setOneWindow": ("invalid_params", {}),
