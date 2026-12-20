@@ -7,7 +7,7 @@ import { useState } from "react";
 import type { LeaseDto, LeaseEventDto } from "../api/types.ts";
 import { useCoreClient } from "../app/CoreClientContext.tsx";
 import { useAsync } from "../app/useAsync.ts";
-import { clockTime, expiresIn } from "../app/formatLease.ts";
+import { clockTime, expiresIn, recoveringText } from "../app/formatLease.ts";
 import { Button } from "../ui/Button.tsx";
 import { CheckItem } from "./ProxyCheck.tsx";
 import { GateResult } from "./GateResult.tsx";
@@ -27,7 +27,7 @@ interface LeaseData {
 const SHOWN_EVENTS = 5;
 
 // Events of a lease that works as planned. Every other fault shows in red.
-const ROUTINE_EVENTS = new Set(["acquired", "reused", "expired", "manual"]);
+const ROUTINE_EVENTS = new Set(["acquired", "reused", "expired", "manual", "recovered"]);
 
 export function LeasePanel({ profileId, now = Date.now }: LeasePanelProps) {
   const client = useCoreClient();
@@ -89,6 +89,8 @@ export function LeasePanel({ profileId, now = Date.now }: LeasePanelProps) {
       <div className="lease-head">
         {failure ? (
           <Chip tone="danger">Failed</Chip>
+        ) : lease.recovering ? (
+          <Chip tone="warn">{recoveringText(lease.nextAttemptAt)}</Chip>
         ) : left === "expired" ? (
           <Chip tone="warn">Expired</Chip>
         ) : (

@@ -4,6 +4,7 @@
 import { localeById } from "@antidetect/contracts";
 import type { ProfileSummary, ProxyState, TileStatus } from "../api/types.ts";
 import type { ScoreBand } from "../app/formatDevice.ts";
+import { recoveringText } from "../app/formatLease.ts";
 import { matchLocale } from "../app/localeMatch.ts";
 import { LocaleBadge } from "../components/LocaleBadge.tsx";
 import { Chip, ChipButton, type Tone } from "../ui/layout.tsx";
@@ -52,6 +53,7 @@ export const proxyTones: Record<ProxyState, Tone> = {
   fail: "danger",
   unchecked: "neutral",
   none: "warn",
+  recovering: "warn",
 };
 
 export const bandTones: Record<ScoreBand, Tone> = {
@@ -63,11 +65,13 @@ export const bandTones: Record<ScoreBand, Tone> = {
 
 // The proxy chip (spec section 2.3, R23). A checked proxy reads its exit country
 // and latency, "US 182 ms"; a failed check reads "US proxy failed" in the danger
-// tone; a proxy with no check yet reads "proxy, not checked".
+// tone; a proxy with no check yet reads "proxy, not checked". A recovering lease reads
+// "Recovering, next try 14:32".
 export function proxyChipText(
   state: ProxyState,
   exitCountry: string | null,
   latencyMs: number | null,
+  nextAttemptAt: string | null = null,
 ): string {
   const country = exitCountry ?? "";
   switch (state) {
@@ -80,6 +84,8 @@ export function proxyChipText(
       return "proxy, not checked";
     case "none":
       return "no proxy";
+    case "recovering":
+      return recoveringText(nextAttemptAt);
   }
 }
 

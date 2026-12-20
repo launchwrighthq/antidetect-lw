@@ -176,7 +176,7 @@ function ProfileRow({ profile, ...props }: ProfileTableProps & { profile: Profil
       </td>
       <td className="col-proxy">
         <Chip tone={proxyTones[profile.proxyState]}>
-          {proxyChipText(profile.proxyState, profile.exitCountry, profile.proxyLatencyMs)}
+          {proxyChipText(profile.proxyState, profile.exitCountry, profile.proxyLatencyMs, profile.proxyNextAttemptAt ?? null)}
         </Chip>
       </td>
       <td className="col-device">

@@ -998,6 +998,12 @@
   gap: 16px;
 }
 
+.recovery-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
 .lease-panel {
   display: flex;
   flex-direction: column;
@@ -1158,6 +1164,39 @@
 .account-head .actions,
 .account-head .field-hint {
   margin-left: auto;
+}
+
+.account-lease {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.account-lease-fields {
+  display: grid;
+  grid-template-columns: 160px 160px 180px auto;
+  gap: 16px;
+  align-items: end;
+}
+
+.account-lease-fields > button {
+  justify-self: start;
+  margin-bottom: 4px;
+}
+
+.account-pool {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.account-pool-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--type-body);
 }
 
 .scripts-shell {
@@ -1440,6 +1479,8 @@
   .grid-2,
   .proxy-endpoint,
   .source-fields,
+  .account-lease-fields,
+  .recovery-fields,
   .scripts-shell,
   .secret-row {
     grid-template-columns: 1fr;

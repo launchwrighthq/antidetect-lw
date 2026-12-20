@@ -4,6 +4,7 @@
 import type { Ref } from "react";
 import type { ProfileSummary } from "../api/types.ts";
 import { chromeLabel } from "../app/formatDevice.ts";
+import { recoveringText } from "../app/formatLease.ts";
 import { ProfileAvatar } from "../ui/ProfileAvatar.tsx";
 
 export interface HoverCardProps {
@@ -40,6 +41,7 @@ export function HoverCard({ profile, position, ref }: HoverCardProps) {
 
 function proxyText(profile: ProfileSummary): string {
   if (profile.proxyState === "none") return "No proxy";
+  if (profile.proxyState === "recovering") return recoveringText(profile.proxyNextAttemptAt);
   const country = profile.exitCountry ?? "Unknown country";
   return profile.proxyLatencyMs === null ? country : `${country}, ${profile.proxyLatencyMs} ms`;
 }

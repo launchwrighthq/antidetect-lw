@@ -77,6 +77,10 @@ export function ConfigTab({ tabs }: { tabs: ReactNode }) {
                 onRemove={(account) => setDialog({ kind: "remove", account })}
                 onChanged={reloadAll}
                 onCopied={onCopied}
+                onLeaseSaved={(account) => {
+                  toasts.show({ tone: "ok", text: `Saved the lease settings of ${account.label}` });
+                  accounts.reload();
+                }}
               />
             ))
           : null}

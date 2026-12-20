@@ -46,6 +46,8 @@ import type {
   ProviderEndpoint,
   ProviderKeyDto,
   ProxyAccountDto,
+  ProxyAccountPatch,
+  ProxyPoolDto,
   ProxyCheckResult,
   ProxyScriptDto,
   ProxyScriptTestResult,
@@ -342,6 +344,9 @@ export function sampleSettings(): AppSettings {
     bulkLaunchConcurrency: 2,
     windowMode: "separate",
     profileBarDock: "bottom",
+    leaseRecovery: true,
+    leaseRecoverySeconds: 30,
+    leaseRecoveryMaxSeconds: 300,
   };
 }
 
@@ -474,13 +479,18 @@ export function sampleLease(): LeaseDto {
     renewals: 3,
     lastFault: "expired",
     gate: null,
+    recovering: false,
+    recoveringSince: null,
+    nextAttemptAt: null,
+    pinned: false,
+    assignment: null,
   };
 }
 
 export function sampleLeaseEvents(): LeaseEventDto[] {
   return [
-    { at: "2026-11-19T12:02:00Z", fault: "expired", fromExit: "203.0.113.1", toExit: "203.0.113.9", message: null },
-    { at: "2026-11-19T10:02:00Z", fault: "acquired", fromExit: null, toExit: "203.0.113.1", message: null },
+    { at: "2026-11-19T12:02:00Z", fault: "expired", fromExit: "203.0.113.1", toExit: "203.0.113.9", message: null, reason: null },
+    { at: "2026-11-19T10:02:00Z", fault: "acquired", fromExit: null, toExit: "203.0.113.1", message: null, reason: null },
   ];
 }
 
@@ -571,6 +581,9 @@ export function sampleAccounts(): ProxyAccountDto[] {
       builtin: true,
       profileCount: 1,
       secrets: [{ name: "webshare.apiKey", set: true }],
+      assignment: "random",
+      maxProfilesPerAddress: 1,
+      onFault: "next",
     },
     {
       id: "acc-team-b",
@@ -580,6 +593,9 @@ export function sampleAccounts(): ProxyAccountDto[] {
       builtin: false,
       profileCount: 2,
       secrets: [{ name: "webshare.team-b.apiKey", set: false }],
+      assignment: "unique",
+      maxProfilesPerAddress: 2,
+      onFault: "same",
     },
     {
       id: "default-iproyal",
@@ -593,8 +609,25 @@ export function sampleAccounts(): ProxyAccountDto[] {
         { name: "iproyal.password", set: true },
         { name: "iproyal.apiToken", set: false },
       ],
+      assignment: "random",
+      maxProfilesPerAddress: 1,
+      onFault: "next",
     },
   ];
+}
+
+// The pool of a Webshare account: US and DE for Default, US for Team B.
+export function samplePool(id: string): ProxyPoolDto {
+  const countries =
+    id === "default-webshare"
+      ? [
+          { country: "DE", addresses: 4, held: 4, free: 0 },
+          { country: "US", addresses: 20, held: 12, free: 8 },
+        ]
+      : [{ country: "US", addresses: 10, held: 2, free: 8 }];
+  const account = sampleAccounts().find((entry) => entry.id === id);
+  if (account === undefined) throw new Error(`samplePool: no sample account ${id}`);
+  return { accountId: id, provider: account.provider, maxProfilesPerAddress: account.maxProfilesPerAddress, countries };
 }
 
 export function sampleProviderKeys(): ProviderKeyDto[] {
@@ -1457,9 +1490,14 @@ export function makeFakeClient(
         name: `${input.provider}.${input.slug}.${field}`,
         set: false,
       })),
+      assignment: "random" as const,
+      maxProfilesPerAddress: 1,
+      onFault: "next" as const,
     })),
     renameProxyAccount: vi.fn(async (id: string, label: string) => ({ ...sampleAccounts().find((account) => account.id === id)!, label })),
+    updateProxyAccount: vi.fn(async (id: string, patch: ProxyAccountPatch) => ({ ...sampleAccounts().find((account) => account.id === id)!, ...patch })),
     deleteProxyAccount: vi.fn(async () => undefined),
+    getProxyPool: vi.fn(async (id: string) => samplePool(id)),
     ...fakeProxyRuleCore(),
     runSelfTest: vi.fn(async (id: string) => sampleSelfTest(id)),
     getLatestSelfTest: vi.fn(async (id: string) => sampleSelfTest(id)),

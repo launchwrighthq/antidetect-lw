@@ -2,7 +2,8 @@
 // 2.9). Provider takes the provider, the account when the provider has two or
 // more or the saved slug is missing (proxy screen spec 2.4), the country and, for IPRoyal mobile, the
 // lifetime. Script takes a saved script, an optional country and JSON params.
-// Both take the launch policy: reuse the stored lease or acquire a fresh one.
+// Both take the launch policy: reuse the stored lease or acquire a fresh one, and the recovery
+// and fault fields that override the account and the core settings.
 
 import type { LeaseProvider, ProxyAccountDto, ProxyCountriesQuery, ProxyScriptDto } from "../api/types.ts";
 import { useCoreClient } from "../app/CoreClientContext.tsx";
@@ -15,6 +16,7 @@ import {
 } from "../app/proxySourceDraft.ts";
 import { Field, FieldGroup, Segmented } from "../ui/controls.tsx";
 import { ProxyCountryField } from "./ProxyCountryField.tsx";
+import { RecoveryPolicyFields } from "./RecoveryPolicyFields.tsx";
 
 export interface SourceFieldsProps {
   draft: ProxySourceDraft;
@@ -75,6 +77,11 @@ export function ProviderSourceFields({ draft, onChange }: SourceFieldsProps) {
         ) : null}
       </div>
       <LaunchPolicy draft={draft} onChange={onChange} />
+      <RecoveryPolicyFields
+        draft={draft}
+        onChange={onChange}
+        account={accounts.find((account) => account.slug === draft.account) ?? null}
+      />
     </>
   );
 }
@@ -129,6 +136,7 @@ export function ScriptSourceFields({ draft, onChange }: SourceFieldsProps) {
         />
       </Field>
       <LaunchPolicy draft={draft} onChange={onChange} />
+      <RecoveryPolicyFields draft={draft} onChange={onChange} account={null} />
     </>
   );
 }

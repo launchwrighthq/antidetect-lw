@@ -111,8 +111,8 @@ describe("LeasePanel", () => {
 
   it("shows the reputation and exit_changed events with their messages", async () => {
     const events: LeaseEventDto[] = [
-      { at: "2026-11-19T12:02:00Z", fault: "reputation", fromExit: "198.51.100.17", toExit: "203.0.113.9", message: "google: 302 to /sorry/index" },
-      { at: "2026-11-19T12:01:00Z", fault: "exit_changed", fromExit: "203.0.113.1", toExit: "198.51.100.17", message: "the reused session came back on 198.51.100.17" },
+      { at: "2026-11-19T12:02:00Z", fault: "reputation", fromExit: "198.51.100.17", toExit: "203.0.113.9", message: "google: 302 to /sorry/index", reason: null },
+      { at: "2026-11-19T12:01:00Z", fault: "exit_changed", fromExit: "203.0.113.1", toExit: "198.51.100.17", message: "the reused session came back on 198.51.100.17", reason: "reused" },
     ];
     renderWithClient(<LeasePanel profileId="p-shop" now={() => NOW} />, makeFakeClient({ listProxyEvents: vi.fn(async () => events) }));
 

@@ -1,6 +1,7 @@
 // The card of one lease provider on the Config tab (proxy screen spec 2.3). Each account shows
 // its label, slug, the number of profiles that use it and one secret row per field. The Default
-// account is built in: no Rename and no Remove.
+// account is built in: no Rename and no Remove. A Webshare account also sets its lease assignment
+// and shows its pool. An IPRoyal gateway has no address list, so its card has neither.
 
 import type { LeaseProvider, ProxyAccountDto } from "../../api/types.ts";
 import { useCoreClient } from "../../app/CoreClientContext.tsx";
@@ -8,6 +9,7 @@ import { ACCOUNT_PROVIDER_LABELS } from "../../app/proxyAccounts.ts";
 import { Button } from "../../ui/Button.tsx";
 import { Section } from "../../ui/layout.tsx";
 import { proxySecretActions, SecretRow } from "../scripts/SecretsForm.tsx";
+import { AccountLeaseSettings } from "./AccountLeaseSettings.tsx";
 
 const PROVIDER_NOTES: Record<LeaseProvider, string> = {
   webshare: "A lease reads the API key of the account that the profile picks.",
@@ -21,9 +23,10 @@ export interface AccountCardProps {
   onRemove(account: ProxyAccountDto): void;
   onChanged(): void;
   onCopied(label: string): void;
+  onLeaseSaved(account: ProxyAccountDto): void;
 }
 
-export function AccountCard({ provider, accounts, onRename, onRemove, onChanged, onCopied }: AccountCardProps) {
+export function AccountCard({ provider, accounts, onRename, onRemove, onChanged, onCopied, onLeaseSaved }: AccountCardProps) {
   const client = useCoreClient();
   const providerLabel = ACCOUNT_PROVIDER_LABELS[provider];
   return (
@@ -61,6 +64,7 @@ export function AccountCard({ provider, accounts, onRename, onRemove, onChanged,
                 />
               ))}
             </ul>
+            {provider === "webshare" ? <AccountLeaseSettings account={account} onSaved={onLeaseSaved} /> : null}
           </div>
         ))}
       </div>

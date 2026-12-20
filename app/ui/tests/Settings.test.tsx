@@ -37,6 +37,9 @@ describe("Settings", () => {
       backupFolder: "/home/user/.local/share/antidetect-lw/backups",
       exportFolder: "/home/user/Downloads",
       warmupConcurrency: 2,
+      leaseRecovery: true,
+      leaseRecoverySeconds: 30,
+      leaseRecoveryMaxSeconds: 300,
     });
     expect(await findToast("Settings saved")).toHaveAttribute("data-tone", "ok");
   });
@@ -119,11 +122,11 @@ describe("Settings", () => {
     expect(await screen.findByText('agentDisplay "always" is not hidden, auto or visible')).toBeInTheDocument();
   });
 
-  it("groups the settings into six sections with Team above Engines", async () => {
+  it("groups the settings into seven sections with Team above Engines", async () => {
     renderWithClient(<Settings />, makeFakeClient());
     await screen.findByRole("heading", { name: "Backups" });
     const titles = screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent);
-    expect(titles).toEqual(["General", "Profiles", "Warm-up", "Backups", "Team", "Engines"]);
+    expect(titles).toEqual(["General", "Profiles", "Lease recovery", "Warm-up", "Backups", "Team", "Engines"]);
   });
 
   it("folds the data locations into the General section", async () => {

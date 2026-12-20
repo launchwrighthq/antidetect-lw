@@ -169,7 +169,8 @@ function tileChips(props: ProfileTileProps, model: TeamTileModel, hidden: boolea
     chips.push({ key: "status", label: status, node: <StateChip profile={profile} status={status} onRaise={props.onRaise} /> });
   }
   for (const lead of model.lead) chip(`lead-${lead.key}`, lead.text, lead.tone);
-  chip("proxy", proxyChipText(profile.proxyState, profile.exitCountry, profile.proxyLatencyMs), proxyTones[profile.proxyState]);
+  const proxyText = proxyChipText(profile.proxyState, profile.exitCountry, profile.proxyLatencyMs, profile.proxyNextAttemptAt ?? null);
+  chip("proxy", proxyText, proxyTones[profile.proxyState]);
   if (props.statusLabel) chip("user-status", props.statusLabel.name, undefined, props.statusLabel.color);
   if (profile.engine.behindStable) chip("behind", "behind stable", "warn");
   chip("trust", trustScoreLabel(profile.trustScore), bandTones[scoreBand(profile.trustScore)]);

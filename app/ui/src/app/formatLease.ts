@@ -15,6 +15,11 @@ export function expiresIn(expiresAt: string | null, now: number): string {
   return hours > 0 ? `${hours} h ${rest} min` : `${rest} min`;
 }
 
+// The proxy text of a recovering profile. A core that sends no next try time gives the word alone.
+export function recoveringText(nextAttemptAt: string | null | undefined): string {
+  return nextAttemptAt ? `Recovering, next try ${clockTime(nextAttemptAt)}` : "Recovering";
+}
+
 export function clockTime(at: string): string {
   const date = new Date(at);
   if (Number.isNaN(date.getTime())) return at;

@@ -76,6 +76,8 @@ import type {
   ProviderKeyDto,
   ProxyAccountDto,
   ProxyAccountInput,
+  ProxyAccountPatch,
+  ProxyPoolDto,
   ProxyCheckResult,
   ProxyInput,
   ProxyProvider,
@@ -246,7 +248,11 @@ export interface CoreClient {
   listProxyAccounts(): Promise<ProxyAccountDto[]>;
   createProxyAccount(input: ProxyAccountInput): Promise<ProxyAccountDto>;
   renameProxyAccount(id: string, label: string): Promise<ProxyAccountDto>;
+  // The lease settings, also of a Default account. unique on IPRoyal throws 422.
+  updateProxyAccount(id: string, patch: ProxyAccountPatch): Promise<ProxyAccountDto>;
   deleteProxyAccount(id: string): Promise<void>;
+  // Reads the provider list once: a provider fault throws 502 with its message.
+  getProxyPool(id: string): Promise<ProxyPoolDto>;
 
   // The tab and domain proxies of a profile (tab-and-domain-proxy spec 2.9). A set on a running
   // profile checks the proxy first: a dead one throws proxy_unreachable and changes nothing.
@@ -910,8 +916,16 @@ export class HttpCoreClient implements CoreClient {
     return this.request("PATCH", `/proxy-accounts/${encodeURIComponent(id)}`, { label });
   }
 
+  updateProxyAccount(id: string, patch: ProxyAccountPatch): Promise<ProxyAccountDto> {
+    return this.request("PATCH", `/proxy-accounts/${encodeURIComponent(id)}`, patch);
+  }
+
   deleteProxyAccount(id: string): Promise<void> {
     return this.request("DELETE", `/proxy-accounts/${encodeURIComponent(id)}`);
+  }
+
+  getProxyPool(id: string): Promise<ProxyPoolDto> {
+    return this.request("GET", `/proxy-accounts/${encodeURIComponent(id)}/pool`);
   }
 
   listProxyRules(profileId: string): Promise<ProxyRulesDto> {

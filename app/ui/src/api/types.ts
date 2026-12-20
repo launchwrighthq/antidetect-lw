@@ -175,7 +175,8 @@ export const proxyTypes: readonly ProxyType[] = ["HTTP", "HTTPS", "SOCKS5", "SSH
 // The proxy check never reaches the local resolver first; the daemon resolves
 // and reads the exit through the proxy, then compares the exit geo with the
 // profile timezone (spec section 2.5).
-export type ProxyState = "ok" | "warn" | "fail" | "unchecked" | "none";
+// recovering: the lease failed, the relay fails closed and the core keeps trying.
+export type ProxyState = "ok" | "warn" | "fail" | "unchecked" | "none" | "recovering";
 
 // The live tile state (spec section 2.4). The core reports idle and running; the
 // background-service and proxy layers drive launching and paused.
@@ -360,6 +361,8 @@ export interface ProfileSummary {
   proxyState: ProxyState;
   exitCountry: string | null;
   proxyLatencyMs: number | null;
+  // The next recovery try while proxyState is recovering. A core that does not send it leaves it out.
+  proxyNextAttemptAt?: string | null;
   trustScore: number | null;
   lastLaunchedAt: string | null;
   // The effective locale id: options.locale, or the device's own locale. null
@@ -449,6 +452,19 @@ export interface LeasePolicy {
   maxAttempts: number;
 }
 
+export type LeaseAssignment = "random" | "unique";
+
+// same: a fault checks the same address again while the provider lists it. next: a fault moves.
+export type LeaseOnFault = "same" | "next";
+
+// An absent field reads the account or the core setting at launch.
+export interface StoredPolicy extends LeasePolicy {
+  onFault?: LeaseOnFault;
+  recovery?: boolean;
+  recoverySeconds?: number;
+  recoveryMaxSeconds?: number;
+}
+
 export interface ProxySourceConfig {
   provider?: LeaseProvider;
   // The slug of a provider account (proxy screen spec D3). Absent means "default".
@@ -457,7 +473,7 @@ export interface ProxySourceConfig {
   country?: string;
   lifetimeMinutes?: number;
   params?: Record<string, unknown>;
-  policy: LeasePolicy;
+  policy: StoredPolicy;
   // Absent means null: no gate of the profile's own.
   gate?: GateConfig | null;
 }
@@ -524,7 +540,7 @@ export interface ProviderProxyInput {
   account?: string;
   country: string;
   lifetimeMinutes?: number;
-  policy?: Partial<LeasePolicy>;
+  policy?: Partial<StoredPolicy>;
   gate?: GateConfig | null;
 }
 
@@ -533,7 +549,7 @@ export interface ScriptProxyInput {
   scriptId: string;
   country?: string;
   params?: Record<string, unknown>;
-  policy?: Partial<LeasePolicy>;
+  policy?: Partial<StoredPolicy>;
   gate?: GateConfig | null;
 }
 
@@ -584,6 +600,13 @@ export interface LeaseDto {
   lastFault: string | null;
   // The gate report of the installed lease; null when it ran no gate.
   gate: GateReport | null;
+  // While recovering, the fields describe the recovery base.
+  recovering: boolean;
+  recoveringSince: string | null;
+  nextAttemptAt: string | null;
+  pinned: boolean;
+  // null for a script source.
+  assignment: LeaseAssignment | null;
 }
 
 export interface LeaseEventDto {
@@ -592,6 +615,8 @@ export interface LeaseEventDto {
   fromExit: string | null;
   toExit: string | null;
   message: string | null;
+  // Why exit_changed moved the lease: reused or unique.
+  reason: string | null;
 }
 
 export interface ProxyScriptMeta {
@@ -663,6 +688,27 @@ export interface ProxyAccountDto {
   builtin: boolean;
   profileCount: number;
   secrets: { name: string; set: boolean }[];
+  // The effective lease settings. unique is Webshare only.
+  assignment: LeaseAssignment;
+  maxProfilesPerAddress: number;
+  onFault: LeaseOnFault;
+}
+
+// PATCH /api/proxy-accounts/:id. The Default account refuses label.
+export interface ProxyAccountPatch {
+  label?: string;
+  assignment?: LeaseAssignment;
+  maxProfilesPerAddress?: number;
+  onFault?: LeaseOnFault;
+}
+
+// GET /api/proxy-accounts/:id/pool, sorted by country. held: listed addresses with a hold.
+// free: listed addresses below the holder cap.
+export interface ProxyPoolDto {
+  accountId: string;
+  provider: LeaseProvider;
+  maxProfilesPerAddress: number;
+  countries: { country: string; addresses: number; held: number; free: number }[];
 }
 
 export interface ProxyAccountInput {
@@ -971,6 +1017,11 @@ export interface AppSettings {
   windowMode: WindowMode;
   // The side of the window group that the profile bar takes (one-window spec D14).
   profileBarDock: ProfileBarDock;
+  // Retry a failed lease of a running profile. The gap starts at leaseRecoverySeconds (5 to 3600)
+  // and doubles up to leaseRecoveryMaxSeconds (leaseRecoverySeconds to 3600).
+  leaseRecovery: boolean;
+  leaseRecoverySeconds: number;
+  leaseRecoveryMaxSeconds: number;
 }
 
 // Export, backup and restore (profile-backup-transfer spec 2.13). The core owns these shapes in

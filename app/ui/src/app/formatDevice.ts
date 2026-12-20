@@ -23,6 +23,7 @@ const proxyStateLabels: Record<ProxyState, string> = {
   fail: "proxy fail",
   unchecked: "proxy unchecked",
   none: "no proxy",
+  recovering: "proxy recovering",
 };
 
 export function proxyStateLabel(state: ProxyState): string {

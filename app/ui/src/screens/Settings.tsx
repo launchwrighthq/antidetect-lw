@@ -5,7 +5,7 @@
 // 2.15), Team (team-sharing spec 2.15, above Engines) and Engines (engine-version-updates D17).
 // Save settings saves the draft fields of every card at once. Window mode, launches at once,
 // the status and tag lists, the site lists and the engines save on their own. Long lists fold
-// under a summary row.
+// under a summary row. Lease recovery sits between Profiles and Warm-up.
 
 import { useState } from "react";
 import { CoreApiError } from "../api/client.ts";
@@ -19,6 +19,7 @@ import { EngineList } from "./EngineList.tsx";
 import { BulkLaunchRow } from "./settings/BulkLaunchRow.tsx";
 import { WindowModeRow } from "./settings/WindowModeRow.tsx";
 import { GeneralSection, type GeneralFields } from "./settings/GeneralSection.tsx";
+import { LeaseRecoverySection, leaseRecoveryErrors, type LeaseRecoveryFields } from "./settings/LeaseRecoverySection.tsx";
 import { MAX_RETENTION_DAYS, OrganisationRows } from "./settings/OrganisationSection.tsx";
 import { BackupSettings, backupErrors, backupFields, type BackupFields } from "./BackupSettings.tsx";
 import { WarmupSites } from "./WarmupSites.tsx";
@@ -62,9 +63,10 @@ function SettingsForm({ initial }: { initial: AppSettings }) {
     Number.isInteger(draft.trashRetentionDays) &&
     draft.trashRetentionDays >= 0 &&
     draft.trashRetentionDays <= MAX_RETENTION_DAYS;
+  const recoveryValid = Object.keys(leaseRecoveryErrors(draft)).length === 0;
 
   async function save() {
-    if (!retentionValid) return;
+    if (!retentionValid || !recoveryValid) return;
     setInvalid(null);
     if (Object.keys(errors).length > 0) {
       setShowErrors(true);
@@ -81,6 +83,9 @@ function SettingsForm({ initial }: { initial: AppSettings }) {
         autostart: draft.autostart,
         trashRetentionDays: draft.trashRetentionDays,
         warmupConcurrency: draft.warmupConcurrency,
+        leaseRecovery: draft.leaseRecovery,
+        leaseRecoverySeconds: draft.leaseRecoverySeconds,
+        leaseRecoveryMaxSeconds: draft.leaseRecoveryMaxSeconds,
         ...backupFields(draft),
         backupFolder: draft.backupFolder.trim(),
         exportFolder: draft.exportFolder.trim(),
@@ -102,7 +107,7 @@ function SettingsForm({ initial }: { initial: AppSettings }) {
         title="Settings"
         help="Save settings keeps the changes of every section. Lists save each change at once."
         actions={
-          <Button variant="primary" disabled={saving || !retentionValid} onClick={save}>
+          <Button variant="primary" disabled={saving || !retentionValid || !recoveryValid} onClick={save}>
             {saving ? "Saving" : "Save settings"}
           </Button>
         }
@@ -121,6 +126,11 @@ function SettingsForm({ initial }: { initial: AppSettings }) {
           />
         </SettingList>
       </Section>
+
+      <LeaseRecoverySection
+        fields={draft}
+        onChange={(patch: Partial<LeaseRecoveryFields>) => setDraft({ ...draft, ...patch })}
+      />
 
       <Section title="Warm-up" note="The robot browses sites of the profile country before you use a profile.">
         <WarmupSites

@@ -4,12 +4,14 @@
 
 import type {
   GateConfig,
+  LeaseOnFault,
   LeasePolicy,
   LeaseProvider,
   ProfileProxyInput,
   ProxyInput,
   ProxyRecord,
   ProxySource,
+  StoredPolicy,
 } from "../api/types.ts";
 import { DEFAULT_ACCOUNT } from "./proxyAccounts.ts";
 import { proxyForSave } from "./proxyDraft.ts";
@@ -24,6 +26,11 @@ export interface ProxySourceDraft {
   scriptId: string;
   paramsText: string;
   onLaunch: LeasePolicy["onLaunch"];
+  // Empty inherits the account or the core setting, and the save leaves the field out.
+  recovery: "" | "on" | "off";
+  recoverySeconds: string;
+  recoveryMaxSeconds: string;
+  onFault: "" | LeaseOnFault;
   // The profile's own gate (proxy exit gate spec 2.8). null leaves a script on its
   // meta.gate, and leaves a provider with no gate.
   gate: GateConfig | null;
@@ -41,9 +48,16 @@ export function emptySourceDraft(): ProxySourceDraft {
     scriptId: "",
     paramsText: "",
     onLaunch: "reuse",
+    recovery: "",
+    recoverySeconds: "",
+    recoveryMaxSeconds: "",
+    onFault: "",
     gate: null,
   };
 }
+
+export const RECOVERY_SECONDS_MAX = 3600;
+const RECOVERY_SECONDS_MIN = 5;
 
 export function sourceDraftFromRecord(record: ProxyRecord | null): ProxySourceDraft {
   const draft = emptySourceDraft();
@@ -58,6 +72,10 @@ export function sourceDraftFromRecord(record: ProxyRecord | null): ProxySourceDr
     scriptId: config.scriptId ?? "",
     paramsText: config.params && Object.keys(config.params).length > 0 ? JSON.stringify(config.params) : "",
     onLaunch: config.policy.onLaunch,
+    recovery: config.policy.recovery === undefined ? "" : config.policy.recovery ? "on" : "off",
+    recoverySeconds: config.policy.recoverySeconds === undefined ? "" : String(config.policy.recoverySeconds),
+    recoveryMaxSeconds: config.policy.recoveryMaxSeconds === undefined ? "" : String(config.policy.recoveryMaxSeconds),
+    onFault: config.policy.onFault ?? "",
     gate: config.gate ?? null,
   };
 }
@@ -85,8 +103,34 @@ export function paramsError(text: string): string | null {
   }
 }
 
+// An empty value inherits. The core also checks the longest retry against an inherited first retry.
+export function recoverySecondsError(text: string, floor: number = RECOVERY_SECONDS_MIN): string | null {
+  if (text.trim().length === 0) return null;
+  const seconds = Number(text);
+  return Number.isInteger(seconds) && seconds >= floor && seconds <= RECOVERY_SECONDS_MAX
+    ? null
+    : `Use whole seconds from ${floor} to ${RECOVERY_SECONDS_MAX}, or leave it empty.`;
+}
+
+export function recoveryMaxFloor(draft: ProxySourceDraft): number {
+  return recoverySecondsError(draft.recoverySeconds) === null && draft.recoverySeconds.trim().length > 0
+    ? Number(draft.recoverySeconds)
+    : RECOVERY_SECONDS_MIN;
+}
+
+function policyProblem(draft: ProxySourceDraft): string | null {
+  const first = recoverySecondsError(draft.recoverySeconds);
+  if (first) return `First retry: ${first}`;
+  const longest = recoverySecondsError(draft.recoveryMaxSeconds, recoveryMaxFloor(draft));
+  return longest ? `Longest retry: ${longest}` : null;
+}
+
 // The first reason the source cannot be saved, or null when it can.
 export function sourceProblem(draft: ProxySourceDraft): string | null {
+  if (draft.source !== "static") {
+    const policy = policyProblem(draft);
+    if (policy) return policy;
+  }
   if (draft.source === "provider") {
     const country = countryError(draft.country, true);
     if (country) return `Proxy country: ${country}`;
@@ -108,7 +152,7 @@ export function sourceProblem(draft: ProxySourceDraft): string | null {
 
 // The proxy body of the save. A static source sends the manual proxy unchanged.
 export function sourceForSave(draft: ProxySourceDraft, manual: ProxyInput | null): ProfileProxyInput | null {
-  const policy = { onLaunch: draft.onLaunch };
+  const policy = policyForSave(draft);
   if (draft.source === "provider") {
     return {
       source: "provider",
@@ -133,6 +177,17 @@ export function sourceForSave(draft: ProxySourceDraft, manual: ProxyInput | null
     };
   }
   return proxyForSave(manual);
+}
+
+// Only the fields the profile sets, so an absent one reads the account or the core setting.
+function policyForSave(draft: ProxySourceDraft): Partial<StoredPolicy> {
+  return {
+    onLaunch: draft.onLaunch,
+    ...(draft.recovery !== "" ? { recovery: draft.recovery === "on" } : {}),
+    ...(draft.recoverySeconds.trim() !== "" ? { recoverySeconds: Number(draft.recoverySeconds) } : {}),
+    ...(draft.recoveryMaxSeconds.trim() !== "" ? { recoveryMaxSeconds: Number(draft.recoveryMaxSeconds) } : {}),
+    ...(draft.onFault !== "" ? { onFault: draft.onFault } : {}),
+  };
 }
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
