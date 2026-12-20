@@ -1,13 +1,14 @@
-/* The home table view (home-layout spec 2.3, V3). The fixed columns add up to 724 px, and Name
-   keeps 160 px at least. Each step hides one column where the table stops fitting: Device below
-   an 884 px list, Trust below 744 px and Group below 688 px. */
+/* The home table view. The default columns add up to 724 px, and Name keeps 160 px at least.
+   Without a saved layout (.profile-table-narrow), each step hides one column where the table
+   stops fitting: Device below an 884 px list, Trust below 744 px and Group below 688 px. A saved
+   layout sets its own min-width inline, and the list scrolls sideways. ProfileTable.tsx sets the
+   width of each resizable column on its col. */
 .profile-table-box {
   container-type: inline-size;
 }
 
 .profile-table {
   width: 100%;
-  min-width: 884px;
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
@@ -15,32 +16,12 @@
   color: var(--ink);
 }
 
+.profile-table-narrow {
+  min-width: 884px;
+}
+
 .profile-table .col-select {
   width: 36px;
-}
-
-.profile-table .col-locale {
-  width: 60px;
-}
-
-.profile-table .col-group {
-  width: 100px;
-}
-
-.profile-table .col-state {
-  width: 88px;
-}
-
-.profile-table .col-proxy {
-  width: 108px;
-}
-
-.profile-table .col-device {
-  width: 140px;
-}
-
-.profile-table .col-trust {
-  width: 56px;
 }
 
 .profile-table .col-actions {
@@ -63,6 +44,8 @@
   text-align: left;
   text-transform: uppercase;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .profile-table-selecting th {
@@ -167,33 +150,96 @@
   gap: 4px;
 }
 
+.table-head-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* The th sets its own letter case and weight; the menu reads as every other menu. */
+.columns-menu .menu {
+  font: var(--type-body);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.columns-menu-item {
+  gap: 8px;
+}
+
+.columns-menu-box {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+}
+
+.columns-menu-item[aria-checked="true"] .columns-menu-box {
+  border-color: var(--accent);
+}
+
+/* The window splitter on the right edge of a header, as .sidebar-resizer. The th is sticky, so
+   it holds the handle. */
+.column-handle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.column-handle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 2px;
+  background: transparent;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.column-handle:hover::after,
+.column-handle:focus-visible::after,
+.column-handle[data-dragging]::after {
+  background: var(--accent);
+}
+
+.column-handle:focus-visible {
+  outline: none;
+}
+
 @container (max-width: 883px) {
-  .profile-table {
+  .profile-table-narrow {
     min-width: 744px;
   }
 
-  .profile-table .col-device {
+  .profile-table-narrow .col-device {
     display: none;
   }
 }
 
 @container (max-width: 743px) {
-  .profile-table {
+  .profile-table-narrow {
     min-width: 688px;
   }
 
-  .profile-table .col-trust {
+  .profile-table-narrow .col-trust {
     display: none;
   }
 }
 
 /* The 900 px window gives a 620 px list, so Group hides there. */
 @container (max-width: 687px) {
-  .profile-table {
+  .profile-table-narrow {
     min-width: 588px;
   }
 
-  .profile-table .col-group {
+  .profile-table-narrow .col-group {
     display: none;
   }
 }
