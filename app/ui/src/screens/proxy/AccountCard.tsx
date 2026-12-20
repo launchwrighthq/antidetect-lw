@@ -64,7 +64,7 @@ export function AccountCard({ provider, accounts, onRename, onRemove, onChanged,
                 />
               ))}
             </ul>
-            {provider === "webshare" ? <AccountLeaseSettings account={account} onSaved={onLeaseSaved} /> : null}
+            <AccountLeaseSettings account={account} webshare={provider === "webshare"} onSaved={onLeaseSaved} />
           </div>
         ))}
       </div>

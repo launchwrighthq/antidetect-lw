@@ -6,7 +6,10 @@ import type { AppSettings } from "../../api/types.ts";
 import { Switch } from "../../ui/controls.tsx";
 import { Section, SettingList, SettingRow } from "../../ui/layout.tsx";
 
-export type LeaseRecoveryFields = Pick<AppSettings, "leaseRecovery" | "leaseRecoverySeconds" | "leaseRecoveryMaxSeconds">;
+export type LeaseRecoveryFields = Pick<
+  AppSettings,
+  "leaseRecovery" | "leaseRecoverySeconds" | "leaseRecoveryMaxSeconds" | "leaseLaunchRecovery"
+>;
 
 export const RECOVERY_SECONDS = { min: 5, max: 3600 } as const;
 
@@ -61,6 +64,17 @@ export function LeaseRecoverySection({ fields, onChange }: LeaseRecoverySectionP
           disabled={!fields.leaseRecovery}
           onChange={(seconds) => onChange({ leaseRecoveryMaxSeconds: seconds })}
         />
+        <SettingRow
+          label="Recover at launch"
+          description="A launch during an outage opens the browser with all traffic blocked, and recovery brings the saved address back."
+        >
+          <Switch
+            label="Recover at launch"
+            checked={fields.leaseLaunchRecovery}
+            disabled={!fields.leaseRecovery}
+            onChange={(next) => onChange({ leaseLaunchRecovery: next })}
+          />
+        </SettingRow>
       </SettingList>
     </Section>
   );

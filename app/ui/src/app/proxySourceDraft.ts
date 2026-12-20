@@ -31,6 +31,7 @@ export interface ProxySourceDraft {
   recoverySeconds: string;
   recoveryMaxSeconds: string;
   onFault: "" | LeaseOnFault;
+  launchRecovery: "" | "on" | "off";
   // The profile's own gate (proxy exit gate spec 2.8). null leaves a script on its
   // meta.gate, and leaves a provider with no gate.
   gate: GateConfig | null;
@@ -52,6 +53,7 @@ export function emptySourceDraft(): ProxySourceDraft {
     recoverySeconds: "",
     recoveryMaxSeconds: "",
     onFault: "",
+    launchRecovery: "",
     gate: null,
   };
 }
@@ -76,6 +78,7 @@ export function sourceDraftFromRecord(record: ProxyRecord | null): ProxySourceDr
     recoverySeconds: config.policy.recoverySeconds === undefined ? "" : String(config.policy.recoverySeconds),
     recoveryMaxSeconds: config.policy.recoveryMaxSeconds === undefined ? "" : String(config.policy.recoveryMaxSeconds),
     onFault: config.policy.onFault ?? "",
+    launchRecovery: config.policy.launchRecovery === undefined ? "" : config.policy.launchRecovery ? "on" : "off",
     gate: config.gate ?? null,
   };
 }
@@ -187,6 +190,7 @@ function policyForSave(draft: ProxySourceDraft): Partial<StoredPolicy> {
     ...(draft.recoverySeconds.trim() !== "" ? { recoverySeconds: Number(draft.recoverySeconds) } : {}),
     ...(draft.recoveryMaxSeconds.trim() !== "" ? { recoveryMaxSeconds: Number(draft.recoveryMaxSeconds) } : {}),
     ...(draft.onFault !== "" ? { onFault: draft.onFault } : {}),
+    ...(draft.launchRecovery !== "" ? { launchRecovery: draft.launchRecovery === "on" } : {}),
   };
 }
 

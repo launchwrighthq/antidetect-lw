@@ -52,6 +52,19 @@ describe("Settings, Lease recovery", () => {
     );
   });
 
+  it("saves Recover at launch, and disables it while recovery is off", async () => {
+    const client = await open();
+
+    const atLaunch = screen.getByRole("switch", { name: "Recover at launch" });
+    expect(atLaunch).toBeChecked();
+    fireEvent.click(atLaunch);
+    fireEvent.click(screen.getByRole("button", { name: "Save settings" }));
+    await waitFor(() => expect(client.updateSettings).toHaveBeenCalledWith(expect.objectContaining({ leaseLaunchRecovery: false })));
+
+    fireEvent.click(screen.getByRole("switch", { name: "Recover failed leases" }));
+    expect(screen.getByRole("switch", { name: "Recover at launch" })).toBeDisabled();
+  });
+
   it("turns recovery off and disables the gaps", async () => {
     const client = await open();
 
@@ -159,6 +172,20 @@ describe("Profile editor, inherited policy fields", () => {
     const proxy = vi.mocked(client.updateProfile).mock.calls.at(-1)![1].proxy;
     expect(proxy).toMatchObject({ source: "provider", policy: { onLaunch: "reuse" } });
     expect(Object.keys((proxy as ProviderProxyInput).policy ?? {})).toEqual(["onLaunch"]);
+  });
+
+  it("names the inherited Recover at launch, and saves a profile value", async () => {
+    const { client, onSaved } = await openProxy(webshareRecord);
+
+    const atLaunch = screen.getByLabelText("Lease recovery at launch");
+    expect(atLaunch).toHaveValue("");
+    expect(await within(atLaunch).findByRole("option", { name: "On (core setting)" })).toBeInTheDocument();
+    fireEvent.change(atLaunch, { target: { value: "off" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+
+    await waitFor(() => expect(onSaved).toHaveBeenCalled());
+    const proxy = vi.mocked(client.updateProfile).mock.calls.at(-1)![1].proxy as ProviderProxyInput;
+    expect(proxy.policy).toMatchObject({ launchRecovery: false });
   });
 
   it("blocks the save for a longest retry under the first retry", async () => {

@@ -40,6 +40,7 @@ describe("Settings", () => {
       leaseRecovery: true,
       leaseRecoverySeconds: 30,
       leaseRecoveryMaxSeconds: 300,
+      leaseLaunchRecovery: true,
     });
     expect(await findToast("Settings saved")).toHaveAttribute("data-tone", "ok");
   });

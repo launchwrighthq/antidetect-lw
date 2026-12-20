@@ -86,6 +86,7 @@ function SettingsForm({ initial }: { initial: AppSettings }) {
         leaseRecovery: draft.leaseRecovery,
         leaseRecoverySeconds: draft.leaseRecoverySeconds,
         leaseRecoveryMaxSeconds: draft.leaseRecoveryMaxSeconds,
+        leaseLaunchRecovery: draft.leaseLaunchRecovery,
         ...backupFields(draft),
         backupFolder: draft.backupFolder.trim(),
         exportFolder: draft.exportFolder.trim(),

@@ -1,5 +1,6 @@
 // The lease settings and the pool use on the Config tab account cards: Assignment, Profiles per
-// address, On fault, Save through PATCH /api/proxy-accounts/:id, and the Pool lines.
+// address, On fault, Recover at launch, Save through PATCH /api/proxy-accounts/:id, and the Pool
+// lines.
 
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
@@ -23,7 +24,7 @@ async function open(client: CoreClient = makeFakeClient()) {
 }
 
 const card = (name: string) => screen.getByRole("group", { name });
-const save = () => screen.getByRole("button", { name: "Save the lease settings of Default" });
+const save = () => within(card("Webshare Default")).getByRole("button", { name: "Save the lease settings of Default" });
 
 describe("Webshare account lease settings", () => {
   it("shows the effective settings of each Webshare account", async () => {
@@ -48,6 +49,22 @@ describe("Webshare account lease settings", () => {
     expect(iproyal.queryByLabelText(/^Assignment of/)).toBeNull();
     expect(iproyal.queryByLabelText(/^On fault of/)).toBeNull();
     expect(iproyal.queryByRole("group", { name: /^Pool of/ })).toBeNull();
+  });
+
+  it("shows Recover at launch on every card, and saves a pick or a return to Inherit", async () => {
+    const client = await open();
+
+    const iproyal = within(card("IPRoyal Default"));
+    const iproyalLaunch = iproyal.getByLabelText("Recover at launch of Default");
+    expect(iproyalLaunch).toHaveValue("inherit");
+    fireEvent.change(iproyalLaunch, { target: { value: "off" } });
+    fireEvent.click(iproyal.getByRole("button", { name: "Save the lease settings of Default" }));
+    await waitFor(() => expect(client.updateProxyAccount).toHaveBeenCalledWith("default-iproyal", { launchRecovery: false }));
+
+    const webshare = within(await screen.findByRole("group", { name: "Webshare Default" }));
+    fireEvent.change(webshare.getByLabelText("Recover at launch of Default"), { target: { value: "on" } });
+    fireEvent.click(webshare.getByRole("button", { name: "Save the lease settings of Default" }));
+    await waitFor(() => expect(client.updateProxyAccount).toHaveBeenCalledWith("default-webshare", { launchRecovery: true }));
   });
 
   it("moves On fault to Same address with Unique and saves only the changed fields", async () => {

@@ -463,6 +463,7 @@ export interface StoredPolicy extends LeasePolicy {
   recovery?: boolean;
   recoverySeconds?: number;
   recoveryMaxSeconds?: number;
+  launchRecovery?: boolean;
 }
 
 export interface ProxySourceConfig {
@@ -692,6 +693,8 @@ export interface ProxyAccountDto {
   assignment: LeaseAssignment;
   maxProfilesPerAddress: number;
   onFault: LeaseOnFault;
+  // null inherits leaseLaunchRecovery of the core settings.
+  launchRecovery: boolean | null;
 }
 
 // PATCH /api/proxy-accounts/:id. The Default account refuses label.
@@ -700,6 +703,7 @@ export interface ProxyAccountPatch {
   assignment?: LeaseAssignment;
   maxProfilesPerAddress?: number;
   onFault?: LeaseOnFault;
+  launchRecovery?: boolean | null;
 }
 
 // GET /api/proxy-accounts/:id/pool, sorted by country. held: listed addresses with a hold.
@@ -816,6 +820,8 @@ export interface LaunchAck {
   // Extensions the launch left out, each named (extensions spec 2.5, R4).
   warnings: string[];
   cdp: CdpEndpoint | null;
+  // Set when the profile opened while its proxy lease recovers.
+  proxy?: { state: "recovering"; recoveringSince: string | null; nextAttemptAt: string | null };
 }
 
 // POST /show (agent-display spec 2.7). restarted is true when an engine without the live move
@@ -1022,6 +1028,9 @@ export interface AppSettings {
   leaseRecovery: boolean;
   leaseRecoverySeconds: number;
   leaseRecoveryMaxSeconds: number;
+  // A launch whose pinned stored lease fails only on faults that say nothing about the address
+  // opens fail-closed and recovers. An account or a profile setting overrides it.
+  leaseLaunchRecovery: boolean;
 }
 
 // Export, backup and restore (profile-backup-transfer spec 2.13). The core owns these shapes in

@@ -1,5 +1,6 @@
-// The lease settings of one Webshare account and its pool use per country. The settings save
-// through PATCH /api/proxy-accounts/:id. Each pool read costs one provider list call.
+// The lease settings of one provider account, and for Webshare its pool use per country. The
+// settings save through PATCH /api/proxy-accounts/:id. Each pool read costs one provider list
+// call. An IPRoyal account builds each session on a gateway, so it shows only Recover at launch.
 
 import { useState } from "react";
 import type { LeaseAssignment, LeaseOnFault, ProxyAccountDto, ProxyAccountPatch, ProxyPoolDto } from "../../api/types.ts";
@@ -13,25 +14,30 @@ export const MAX_PROFILES_PER_ADDRESS = 100;
 
 const ON_FAULT_DEFAULT: Record<LeaseAssignment, LeaseOnFault> = { random: "next", unique: "same" };
 
+type LaunchChoice = "inherit" | "on" | "off";
+
 export interface AccountLeaseSettingsProps {
   account: ProxyAccountDto;
+  // Webshare shows the assignment, the cap, On fault and the pool.
+  webshare: boolean;
   onSaved(account: ProxyAccountDto): void;
 }
 
-export function AccountLeaseSettings({ account, onSaved }: AccountLeaseSettingsProps) {
+export function AccountLeaseSettings({ account, webshare, onSaved }: AccountLeaseSettingsProps) {
   const client = useCoreClient();
   const [assignment, setAssignment] = useState(account.assignment);
   const [cap, setCap] = useState(String(account.maxProfilesPerAddress));
   const [onFault, setOnFault] = useState(account.onFault);
   const [faultTouched, setFaultTouched] = useState(false);
+  const [launch, setLaunch] = useState(launchChoice(account.launchRecovery));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const pool = useAsync<ProxyPoolDto | null>(
-    () => (keySet(account) ? client.getProxyPool(account.id) : Promise.resolve(null)),
-    [client, account.id, account.maxProfilesPerAddress, keySet(account)],
+    () => (webshare && keySet(account) ? client.getProxyPool(account.id) : Promise.resolve(null)),
+    [client, account.id, account.maxProfilesPerAddress, webshare, keySet(account)],
   );
   const capError = capProblem(cap);
-  const patch = changes(account, assignment, Number(cap), onFault);
+  const patch = changes(account, { assignment, cap: Number(cap), onFault, launchRecovery: launchValue(launch) });
 
   function pickAssignment(next: LeaseAssignment) {
     setAssignment(next);
@@ -55,38 +61,53 @@ export function AccountLeaseSettings({ account, onSaved }: AccountLeaseSettingsP
   return (
     <div className="account-lease">
       <div className="account-lease-fields">
-        <Field label="Assignment">
+        {webshare ? (
+          <>
+            <Field label="Assignment">
+              <select
+                aria-label={`Assignment of ${account.label}`}
+                value={assignment}
+                onChange={(event) => pickAssignment(event.target.value as LeaseAssignment)}
+              >
+                <option value="random">Random</option>
+                <option value="unique">Unique</option>
+              </select>
+            </Field>
+            <Field label="Profiles per address" error={capError}>
+              <input
+                aria-label={`Profiles per address of ${account.label}`}
+                type="number"
+                min={1}
+                max={MAX_PROFILES_PER_ADDRESS}
+                value={cap}
+                aria-invalid={capError !== null}
+                onChange={(event) => setCap(event.target.value)}
+              />
+            </Field>
+            <Field label="On fault">
+              <select
+                aria-label={`On fault of ${account.label}`}
+                value={onFault}
+                onChange={(event) => {
+                  setFaultTouched(true);
+                  setOnFault(event.target.value as LeaseOnFault);
+                }}
+              >
+                <option value="same">Same address</option>
+                <option value="next">Next address</option>
+              </select>
+            </Field>
+          </>
+        ) : null}
+        <Field label="Recover at launch">
           <select
-            aria-label={`Assignment of ${account.label}`}
-            value={assignment}
-            onChange={(event) => pickAssignment(event.target.value as LeaseAssignment)}
+            aria-label={`Recover at launch of ${account.label}`}
+            value={launch}
+            onChange={(event) => setLaunch(event.target.value as LaunchChoice)}
           >
-            <option value="random">Random</option>
-            <option value="unique">Unique</option>
-          </select>
-        </Field>
-        <Field label="Profiles per address" error={capError}>
-          <input
-            aria-label={`Profiles per address of ${account.label}`}
-            type="number"
-            min={1}
-            max={MAX_PROFILES_PER_ADDRESS}
-            value={cap}
-            aria-invalid={capError !== null}
-            onChange={(event) => setCap(event.target.value)}
-          />
-        </Field>
-        <Field label="On fault">
-          <select
-            aria-label={`On fault of ${account.label}`}
-            value={onFault}
-            onChange={(event) => {
-              setFaultTouched(true);
-              setOnFault(event.target.value as LeaseOnFault);
-            }}
-          >
-            <option value="same">Same address</option>
-            <option value="next">Next address</option>
+            <option value="inherit">Inherit (core setting)</option>
+            <option value="on">On</option>
+            <option value="off">Off</option>
           </select>
         </Field>
         <Button
@@ -100,7 +121,7 @@ export function AccountLeaseSettings({ account, onSaved }: AccountLeaseSettingsP
         </Button>
       </div>
       {error ? <span className="field-error" role="alert">{error}</span> : null}
-      <PoolLines account={account} state={pool.state} onRefresh={pool.reload} />
+      {webshare ? <PoolLines account={account} state={pool.state} onRefresh={pool.reload} /> : null}
     </div>
   );
 }
@@ -155,11 +176,27 @@ function capProblem(text: string): string | null {
     : `Use a whole number from 1 to ${MAX_PROFILES_PER_ADDRESS}.`;
 }
 
+function launchChoice(value: boolean | null): LaunchChoice {
+  return value === null ? "inherit" : value ? "on" : "off";
+}
+
+function launchValue(choice: LaunchChoice): boolean | null {
+  return choice === "inherit" ? null : choice === "on";
+}
+
+interface Draft {
+  assignment: LeaseAssignment;
+  cap: number;
+  onFault: LeaseOnFault;
+  launchRecovery: boolean | null;
+}
+
 // Only the fields that differ from the saved account.
-function changes(account: ProxyAccountDto, assignment: LeaseAssignment, cap: number, onFault: LeaseOnFault): ProxyAccountPatch {
+function changes(account: ProxyAccountDto, draft: Draft): ProxyAccountPatch {
   return {
-    ...(assignment !== account.assignment ? { assignment } : {}),
-    ...(cap !== account.maxProfilesPerAddress ? { maxProfilesPerAddress: cap } : {}),
-    ...(onFault !== account.onFault ? { onFault } : {}),
+    ...(draft.assignment !== account.assignment ? { assignment: draft.assignment } : {}),
+    ...(draft.cap !== account.maxProfilesPerAddress ? { maxProfilesPerAddress: draft.cap } : {}),
+    ...(draft.onFault !== account.onFault ? { onFault: draft.onFault } : {}),
+    ...(draft.launchRecovery !== account.launchRecovery ? { launchRecovery: draft.launchRecovery } : {}),
   };
 }

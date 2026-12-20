@@ -28,6 +28,7 @@ export function RecoveryPolicyFields({ draft, onChange, account }: RecoveryPolic
   const { state } = useAsync<AppSettings>(() => client.getSettings(), [client]);
   const core = state.status === "ready" ? state.data : null;
   const fault = inheritedFault(draft, account);
+  const launch = inheritedLaunch(account, core);
   return (
     <div className="recovery-fields" role="group" aria-label="Recovery and faults">
       <Field label="Recovery">
@@ -50,6 +51,17 @@ export function RecoveryPolicyFields({ draft, onChange, account }: RecoveryPolic
           <option value="">{inherited(fault.value === null ? null : ON_FAULT_LABELS[fault.value], fault.level)}</option>
           <option value="same">{ON_FAULT_LABELS.same}</option>
           <option value="next">{ON_FAULT_LABELS.next}</option>
+        </select>
+      </Field>
+      <Field label="Recover at launch">
+        <select
+          aria-label="Lease recovery at launch"
+          value={draft.launchRecovery}
+          onChange={(event) => onChange({ launchRecovery: event.target.value as ProxySourceDraft["launchRecovery"] })}
+        >
+          <option value="">{inherited(launch.value === null ? null : launch.value ? "On" : "Off", launch.level)}</option>
+          <option value="on">On</option>
+          <option value="off">Off</option>
         </select>
       </Field>
       <Field label="First retry (seconds)" error={recoverySecondsError(draft.recoverySeconds)}>
@@ -81,6 +93,12 @@ export function RecoveryPolicyFields({ draft, onChange, account }: RecoveryPolic
 // "30 (core setting)", or the level alone while the value loads.
 function inherited(value: string | number | null, level: string): string {
   return value === null ? `(${level})` : `${value} (${level})`;
+}
+
+// An account value wins over the core setting. A script source has no account.
+function inheritedLaunch(account: ProxyAccountDto | null, core: AppSettings | null): { value: boolean | null; level: string } {
+  if (account?.launchRecovery != null) return { value: account.launchRecovery, level: "account setting" };
+  return { value: core?.leaseLaunchRecovery ?? null, level: CORE };
 }
 
 // A script source has no account, and the core then reads next.

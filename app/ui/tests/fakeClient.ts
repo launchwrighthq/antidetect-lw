@@ -347,6 +347,7 @@ export function sampleSettings(): AppSettings {
     leaseRecovery: true,
     leaseRecoverySeconds: 30,
     leaseRecoveryMaxSeconds: 300,
+    leaseLaunchRecovery: true,
   };
 }
 
@@ -584,6 +585,7 @@ export function sampleAccounts(): ProxyAccountDto[] {
       assignment: "random",
       maxProfilesPerAddress: 1,
       onFault: "next",
+      launchRecovery: null,
     },
     {
       id: "acc-team-b",
@@ -596,6 +598,7 @@ export function sampleAccounts(): ProxyAccountDto[] {
       assignment: "unique",
       maxProfilesPerAddress: 2,
       onFault: "same",
+      launchRecovery: null,
     },
     {
       id: "default-iproyal",
@@ -612,6 +615,7 @@ export function sampleAccounts(): ProxyAccountDto[] {
       assignment: "random",
       maxProfilesPerAddress: 1,
       onFault: "next",
+      launchRecovery: null,
     },
   ];
 }
@@ -1493,6 +1497,7 @@ export function makeFakeClient(
       assignment: "random" as const,
       maxProfilesPerAddress: 1,
       onFault: "next" as const,
+      launchRecovery: null,
     })),
     renameProxyAccount: vi.fn(async (id: string, label: string) => ({ ...sampleAccounts().find((account) => account.id === id)!, label })),
     updateProxyAccount: vi.fn(async (id: string, patch: ProxyAccountPatch) => ({ ...sampleAccounts().find((account) => account.id === id)!, ...patch })),
