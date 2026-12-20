@@ -119,6 +119,7 @@ import type {
   WarmupVerdict,
 } from "./types.ts";
 import type {
+  MoveProfileBarTabRequest,
   ProfileBarNotice,
   ProfileBarState,
   ProfileBarStep,
@@ -357,6 +358,7 @@ export interface CoreClient {
   switchProfileBarTab(id: string): Promise<ProfileBarState>;
   stepProfileBar(direction: ProfileBarStep): Promise<ProfileBarState>;
   removeProfileBarTab(id: string): Promise<ProfileBarState>;
+  moveProfileBarTab(id: string, index: number): Promise<ProfileBarState>;
   dismissProfileBarNotice(code: ProfileBarNotice): Promise<ProfileBarState>;
   // Warm-up (warm-up spec 2.14). A refused plan throws CoreApiError with code
   // profiles_refused and the verdicts in fields.profiles.
@@ -1191,6 +1193,10 @@ export class HttpCoreClient implements CoreClient {
 
   removeProfileBarTab(id: string): Promise<ProfileBarState> {
     return this.request("DELETE", `/profile-bar/tabs/${encodeURIComponent(id)}`);
+  }
+
+  moveProfileBarTab(id: string, index: number): Promise<ProfileBarState> {
+    return this.request("POST", `/profile-bar/tabs/${encodeURIComponent(id)}/move`, { index } satisfies MoveProfileBarTabRequest);
   }
 
   dismissProfileBarNotice(code: ProfileBarNotice): Promise<ProfileBarState> {

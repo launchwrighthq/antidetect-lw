@@ -12,6 +12,8 @@ export interface BarActions {
   select(tab: ProfileBarTab): void;
   // The cross: remove a stopped tab, else stop the profile.
   close(tab: ProfileBarTab): void;
+  // A drop of a dragged tab at a 0-based place. Settles when the bar shows the answer or the failure.
+  move(tab: ProfileBarTab, index: number): Promise<void>;
   dismiss(code: ProfileBarNotice): void;
   key(key: BarKey): void;
 }
@@ -63,6 +65,7 @@ export function useBarActions(
       if (tab.state === "stopped") runBar(() => client.removeProfileBarTab(tab.id));
       else run(() => client.stopProfile(tab.id));
     },
+    move: (tab, index) => client.moveProfileBarTab(tab.id, index).then(setBar, report),
     dismiss: (code) => runBar(() => client.dismissProfileBarNotice(code)),
     key,
   };

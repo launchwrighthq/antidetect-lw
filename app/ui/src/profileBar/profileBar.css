@@ -82,6 +82,8 @@ html.profile-bar-page #root,
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   color: var(--ink-2);
+  touch-action: none;
+  user-select: none;
 }
 
 .pbar-tab:not(.pbar-tab-active)::after {
@@ -197,6 +199,32 @@ html.profile-bar-page #root,
 .pbar-tab:hover .pbar-tab-close,
 .pbar-tab:focus-within .pbar-tab-close {
   visibility: visible;
+}
+
+.pbar-tab-place {
+  position: relative;
+  flex: none;
+  height: 30px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--accent-wash);
+}
+
+.pbar-tab-lifted,
+.pbar-tab-lifted:hover {
+  position: absolute;
+  z-index: 2;
+  inset: -1px;
+  height: auto;
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  color: var(--ink);
+  cursor: grabbing;
+}
+
+.pbar-tab-lifted::after {
+  display: none;
 }
 
 .pbar-tab-close:hover {

@@ -1595,6 +1595,7 @@ export function makeFakeClient(
     removeProfileBarTab: vi.fn(async (id: string) =>
       sampleProfileBar({ tabs: sampleProfileBar().tabs.filter((tab) => tab.id !== id) }),
     ),
+    moveProfileBarTab: vi.fn(async () => sampleProfileBar()),
     dismissProfileBarNotice: vi.fn(async () => sampleProfileBar()),
     ...teamMethods(),
   };

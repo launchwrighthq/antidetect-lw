@@ -90,6 +90,33 @@ export function stubBox(rect: DOMRect) {
   vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(rect);
 }
 
+// The boxes of a tab strip: the tab list starts at `start` px along the strip, and each tab is
+// `size` px long with the 4 px gap after it. Across the strip every box is 30 px from 4 px.
+export const STRIP = { start: 40, size: 200, slot: 204 };
+export const COLUMN = { start: 50, size: 30, slot: 34 };
+
+export function stubStrip(vertical: boolean) {
+  const { start, size, slot } = vertical ? COLUMN : STRIP;
+  const box = (offset: number, length: number) =>
+    vertical ? new DOMRect(4, start + offset, 30, length) : new DOMRect(start + offset, 4, length, 30);
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+    if (this.classList.contains("pbar-tablist")) return box(0, this.children.length * slot - 4);
+    const place = this.parentElement?.classList.contains("pbar-tab-place") ? this.parentElement : this;
+    const index = Array.from(place.parentElement?.children ?? []).indexOf(place);
+    return box(index * slot, size);
+  });
+}
+
+// jsdom has no pointer capture.
+export function stubPointerCapture() {
+  const captured = new Set<number>();
+  Object.assign(HTMLElement.prototype, {
+    setPointerCapture: (id: number) => captured.add(id),
+    hasPointerCapture: (id: number) => captured.has(id),
+    releasePointerCapture: (id: number) => captured.delete(id),
+  });
+}
+
 export function unstubLayout() {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();

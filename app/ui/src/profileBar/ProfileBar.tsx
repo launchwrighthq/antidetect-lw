@@ -91,6 +91,7 @@ export function ProfileBar({ host = null, openEngine = openEnginePath }: Profile
           onLaunchMenu={() => openMenu("launch", launchButton.current)}
           onSelect={actions.select}
           onClose={actions.close}
+          onMove={actions.move}
           onHoverStart={hover.start}
           onHoverEnd={hover.end}
         />
