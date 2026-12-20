@@ -292,8 +292,11 @@ The board draws each row of the table above, with a numbered pin on each change.
 4. A stored profile policy keeps its fields. The new fields are absent, so they read the account
    and core values.
 5. Recovery is on for every lease after the update (Q1).
-6. A backup carries the account settings and the holds of the profiles it holds. A restore
-   reseeds the holds from the restored lease rows.
+6. A backup with proxy secrets carries the account settings, the Default account included, and
+   the hold of each lease slot. A lease never travels, so the hold travels in its place. A
+   restore that keeps the profile id writes the holds back, and a copy gets none. A target that
+   has settings for the account keeps its own. A launch then claims the held address first,
+   and a core start keeps a hold that has no lease row.
 
 ### 3.2 Documentation
 

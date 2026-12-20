@@ -95,7 +95,7 @@ describe("the provider account of a restore (proxy screen accounts R2)", () => {
     const profile = await seedProfile(source, { proxy: { source: "provider", config: TEAM_B_SOURCE } });
     const path = await writeArchive(source, profile.id, {
       edit: (manifest) => {
-        manifest.proxy!.account = { provider: "webshare", slug: "default", label: "Team B" };
+        manifest.proxy!.account = { provider: "webshare", slug: "Team B!", label: "Team B" };
       },
     });
     await expect(target.restoreService().restore(createReadStream(path), { passphrase: PASSPHRASE }, undefined, "file")).rejects.toMatchObject({

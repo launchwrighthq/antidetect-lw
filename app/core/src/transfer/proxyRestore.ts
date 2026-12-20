@@ -7,7 +7,7 @@
 
 import { randomUUID } from "node:crypto";
 import type { Db } from "@antidetect/profiles";
-import type { KeychainStore } from "@antidetect/proxy";
+import { DEFAULT_ACCOUNT_SLUG, type KeychainStore } from "@antidetect/proxy";
 import { newProxyId, newProxyScriptId } from "../ids.ts";
 import type { ArchivedProxy, ArchiveManifest, ArchiveSecrets } from "./archiveManifest.ts";
 
@@ -52,10 +52,24 @@ function restoreScript(db: Db, proxy: ArchivedProxy, restored: Map<string, strin
   return { scriptId: id, created: id };
 }
 
-// A target that holds the slug keeps its own row and label.
+// A target that holds the slug keeps its own row, label and settings. The Default account has no
+// row, so only its settings come back, and only when the target has none.
 function restoreAccount(db: Db, proxy: ArchivedProxy): string | null {
   const account = proxy.account;
   if (proxy.source !== "provider" || !account) return null;
+  if (account.slug === DEFAULT_ACCOUNT_SLUG) {
+    const settings = account.settings;
+    if (settings) {
+      db.prepare("INSERT OR IGNORE INTO proxy_account_settings (provider, slug, assignment, max_per_address, on_fault) VALUES (?, ?, ?, ?, ?)").run(
+        account.provider,
+        account.slug,
+        settings.assignment,
+        settings.maxProfilesPerAddress,
+        settings.onFault,
+      );
+    }
+    return null;
+  }
   const found = db.prepare("SELECT 1 FROM proxy_accounts WHERE provider = ? AND slug = ?").get(account.provider, account.slug);
   if (found) return null;
   const id = `account-${randomUUID()}`;

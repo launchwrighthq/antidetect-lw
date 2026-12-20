@@ -88,6 +88,8 @@ export interface LeaseEvent {
   message?: string;
   // Set on exit_changed only.
   reason?: "reused" | "unique";
+  // Set on acquire_failed when the stored lease stays the base of the next launch.
+  storedKept?: true;
 }
 
 // The recovery of a lease whose renewal failed while its profile runs. The relay refuses

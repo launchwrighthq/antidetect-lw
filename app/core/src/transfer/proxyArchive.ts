@@ -5,7 +5,7 @@
 // A lease and its password never travel.
 
 import type { Db } from "@antidetect/profiles";
-import { accountSecretNames, DEFAULT_ACCOUNT_SLUG, type KeychainStore, type ParsedScript } from "@antidetect/proxy";
+import { accountSecretNames, DEFAULT_ACCOUNT_SLUG, DEFAULT_PROVIDER_ACCOUNT, type KeychainStore, type ParsedScript } from "@antidetect/proxy";
 import { isAccountProvider } from "../proxyAccounts.ts";
 import type {
   ArchivedAccountSettings,
@@ -59,16 +59,22 @@ function providerSecretNames(config: SourceFields): string[] {
   return isAccountProvider(config.provider) ? accountSecretNames(config.provider, config.account ?? DEFAULT_ACCOUNT_SLUG) : [];
 }
 
-// The account row of an added account. A source that names a missing row carries none.
+// The account row of an added account, or the Default account when it has a settings row. A
+// source that names a missing row carries none.
 function archivedAccount(db: Db, config: SourceFields): ArchivedProxyAccount | null {
-  if (!isAccountProvider(config.provider) || config.account === undefined || config.account === DEFAULT_ACCOUNT_SLUG) return null;
-  const row = db.prepare("SELECT slug, label FROM proxy_accounts WHERE provider = ? AND slug = ?").get(config.provider, config.account) as
-    | { slug: string; label: string }
-    | undefined;
+  if (!isAccountProvider(config.provider)) return null;
+  const slug = config.account ?? DEFAULT_ACCOUNT_SLUG;
+  const row =
+    slug === DEFAULT_ACCOUNT_SLUG
+      ? { slug, label: DEFAULT_PROVIDER_ACCOUNT.label }
+      : (db.prepare("SELECT slug, label FROM proxy_accounts WHERE provider = ? AND slug = ?").get(config.provider, slug) as
+          | { slug: string; label: string }
+          | undefined);
   if (!row) return null;
   const settings = db
     .prepare("SELECT assignment, max_per_address, on_fault FROM proxy_account_settings WHERE provider = ? AND slug = ?")
     .get(config.provider, row.slug) as { assignment: ArchivedAccountSettings["assignment"]; max_per_address: number; on_fault: ArchivedAccountSettings["onFault"] } | undefined;
+  if (!settings && slug === DEFAULT_ACCOUNT_SLUG) return null;
   const account: ArchivedProxyAccount = { provider: config.provider, slug: row.slug, label: row.label };
   if (settings) account.settings = { assignment: settings.assignment, maxProfilesPerAddress: settings.max_per_address, onFault: settings.on_fault };
   return account;

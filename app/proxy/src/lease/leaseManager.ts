@@ -27,6 +27,16 @@ interface Obtained {
   exitIp: string | null;
 }
 
+// A round that a fault of the host network ended. The base stays, and recovery retries it.
+class NetworkRoundError extends Error {}
+
+// A stored lease that did not pass its reuse check. checkError is set when the check itself
+// failed, which says nothing about the address.
+interface ReuseFailure {
+  reason: string;
+  checkError?: unknown;
+}
+
 const realClock: LeaseClock = {
   now: () => Date.now(),
   setTimeout: (fn, ms) => setTimeout(fn, ms).unref(),
@@ -88,6 +98,14 @@ export function createLeaseManager(deps: LeaseManagerDeps): LeaseManager {
     const event: LeaseEvent = { at: clock.now(), fault, fromExit, toExit };
     if (message !== undefined) event.message = message;
     if (fault === "exit_changed") event.reason = "reused";
+    await deps.onEvent?.(event);
+  };
+
+  // storedKept tells the store to keep the stored lease as the base of the next launch.
+  const emitLaunchFailure = async (message: string, storedKept: boolean): Promise<void> => {
+    if (stopped) return;
+    const event: LeaseEvent = { at: clock.now(), fault: "acquire_failed", fromExit: null, toExit: null, message };
+    if (storedKept) event.storedKept = true;
     await deps.onEvent?.(event);
   };
 
@@ -156,8 +174,9 @@ export function createLeaseManager(deps: LeaseManagerDeps): LeaseManager {
 
   // Up to maxAttempts tries, FIRST_BACKOFF_MS * 2^n apart. A try after a country
   // mismatch or a gate rejection renews that lease with country_mismatch or reputation.
-  // A pinned renewal checks base again while the source still lists it. With recovery on,
-  // a network error ends a renewal at once, so the caller retries the same base later.
+  // A pinned renewal, and any renewal for a network fault, checks base again while the source
+  // still lists it. With recovery on, a network error ends a renewal at once, so the caller
+  // retries the same base later.
   const obtain = async (
     base: Lease | null,
     cause: LeaseFault | null,
@@ -168,8 +187,8 @@ export function createLeaseManager(deps: LeaseManagerDeps): LeaseManager {
     let basis = base;
     let fault = cause;
     let lastError = "no attempt ran";
-    const pinned =
-      base !== null && cause !== null && policy.onFault === "same" && PINNED_FAULTS.has(cause) && reusable(base);
+    const pinnedFault = cause === "network" || (policy.onFault === "same" && cause !== null && PINNED_FAULTS.has(cause));
+    const pinned = base !== null && pinnedFault && reusable(base);
     // null until stillValid answers.
     let stillListed: boolean | null = pinned ? (source.stillValid ? null : true) : false;
     const networkEnds = recoveryOn && renewal && base !== null;
@@ -202,7 +221,7 @@ export function createLeaseManager(deps: LeaseManagerDeps): LeaseManager {
         return { lease: candidate, exitIp: check.exitIp };
       } catch (error) {
         if (networkEnds && isNetworkError(error)) {
-          return new Error(`the ${source.name} source met a network fault of this host: ${errorMessage(error)}`);
+          return new NetworkRoundError(`the ${source.name} source met a network fault of this host: ${errorMessage(error)}`);
         }
         lastError = errorMessage(error);
         // A failed list read says nothing about the address, so the round keeps it.
@@ -313,7 +332,7 @@ export function createLeaseManager(deps: LeaseManagerDeps): LeaseManager {
     if (outcome instanceof Error) {
       const text = message ? `${message}; ${outcome.message}` : outcome.message;
       if (recoveryOn && from) {
-        await enterRecovery(from, fromExit, fault, text);
+        await enterRecovery(from, fromExit, outcome instanceof NetworkRoundError ? "network" : fault, text);
         return null;
       }
       fail();
@@ -326,7 +345,7 @@ export function createLeaseManager(deps: LeaseManagerDeps): LeaseManager {
   };
 
   // A stored lease that fails its check gives the reason, and start() acquires.
-  const reuseStored = async (): Promise<Obtained | string | null> => {
+  const reuseStored = async (): Promise<Obtained | ReuseFailure | null> => {
     const stored = deps.storedLease;
     if (policy.onLaunch !== "reuse" || !stored) return null;
     if (stored.expiresAt !== undefined && stored.expiresAt <= clock.now() + leadMs) return null;
@@ -335,15 +354,15 @@ export function createLeaseManager(deps: LeaseManagerDeps): LeaseManager {
     try {
       check = await deps.check(stored);
     } catch (error) {
-      return `the stored lease failed its check: ${errorMessage(error)}`;
+      return { reason: `the stored lease failed its check: ${errorMessage(error)}`, checkError: error };
     }
     const storedExit = deps.storedExitIp ?? null;
     if (storedExit !== null && check.exitIp !== null && check.exitIp !== storedExit) {
       await emit("exit_changed", storedExit, check.exitIp);
     }
     const wrongCountry = mismatch(check);
-    if (wrongCountry) return `the stored lease failed its check: ${wrongCountry}`;
-    if (check.rejected) return `the stored lease failed its gate: ${check.rejected}`;
+    if (wrongCountry) return { reason: `the stored lease failed its check: ${wrongCountry}` };
+    if (check.rejected) return { reason: `the stored lease failed its gate: ${check.rejected}` };
     return { lease: stored, exitIp: check.exitIp };
   };
 
@@ -369,20 +388,27 @@ export function createLeaseManager(deps: LeaseManagerDeps): LeaseManager {
       if (source.plainPac) return null;
       const reused = await reuseStored();
       if (stopped) throw stoppedError();
-      if (reused && typeof reused !== "string") {
+      if (reused && "lease" in reused) {
         await install(reused);
         await emit("reused", null, reused.exitIp);
         return reused.lease;
       }
-      const outcome = await obtain(null, null);
+      // A check that failed for a pinned lease, or on the host network, tries the stored lease
+      // again: the address moves only when the source no longer lists it.
+      const stored = deps.storedLease ?? null;
+      const failed = reused?.checkError;
+      const retryFault: LeaseFault | null =
+        stored === null || failed === undefined ? null : isNetworkError(failed) ? "network" : policy.onFault === "same" ? "timeout" : null;
+      const outcome = await obtain(retryFault === null ? null : stored, retryFault, undefined, false, deps.storedExitIp ?? null);
       if (stopped) throw stoppedError();
       if (outcome instanceof Error) {
         fail();
-        await emit("acquire_failed", null, null, reused ? `${reused}; ${outcome.message}` : outcome.message);
+        const message = reused ? `${reused.reason}; ${outcome.message}` : outcome.message;
+        await emitLaunchFailure(message, retryFault !== null);
         throw outcome;
       }
       await install(outcome);
-      await emit("acquired", null, outcome.exitIp, reused ?? undefined);
+      await emit("acquired", null, outcome.exitIp, reused?.reason);
       return outcome.lease;
     },
     current: () => lease,

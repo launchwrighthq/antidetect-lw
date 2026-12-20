@@ -371,3 +371,77 @@ describe("recovery policy", () => {
     expect(() => harness([], { recovery }, { end: 0, error: timeoutError() })).toThrow(message);
   });
 });
+
+describe("a network fault with onFault next", () => {
+  it("keeps the address: no renew for the network fault, and the same lease after the outage", async () => {
+    const h = await startedPinned({ end: START + 10 * MINUTE, error: dnsError() }, [], { recovery: RECOVERY });
+    await expect(h.manager.fault("network")).resolves.toBeNull();
+    expect(h.manager.recovery()).toMatchObject({ fault: "network", base: fakeLease(1) });
+    await runFor(h, 10 * MINUTE + RECOVERY.maxSeconds * SECOND);
+    expect(h.manager.current()).toEqual(fakeLease(1));
+    expect(h.source.renewals).toEqual([]);
+  });
+
+  it("recovers a timeout renewal that met the network on the same lease", async () => {
+    const h = await startedPinned({ end: START + 10 * MINUTE, error: dnsError() }, [dnsError()], { recovery: RECOVERY });
+    await h.manager.fault("timeout");
+    expect(h.source.renewals).toEqual([{ lease: fakeLease(1), fault: "timeout" }]);
+    expect(h.manager.recovery()).toMatchObject({ fault: "network" });
+    await runFor(h, 10 * MINUTE + RECOVERY.maxSeconds * SECOND);
+    expect(h.manager.current()).toEqual(fakeLease(1));
+    expect(h.source.renewals).toHaveLength(1);
+  });
+});
+
+describe("a launch on a stored pinned lease", () => {
+  function launch(policy: Partial<LeasePolicy>, checkError: Error, listed: boolean) {
+    const source = createFakeSource([fakeLease(2)]);
+    source.stillValid = async () => listed;
+    const events: LeaseEvent[] = [];
+    const manager = createLeaseManager({
+      source,
+      request: { profileId: "p1", params: {} },
+      policy: { ...DEFAULT_LEASE_POLICY, ...policy },
+      storedLease: fakeLease(1),
+      clock: createFakeClock(START),
+      sleep: async () => undefined,
+      check: async (lease) => {
+        if (lease.port === 1) throw checkError;
+        return { exitIp: `exit-${lease.port}`, country: null };
+      },
+      onEvent: (event) => {
+        events.push(event);
+      },
+    });
+    return { source, events, manager };
+  }
+
+  it("tries the stored address again on a failed check, and keeps it when the launch fails", async () => {
+    const l = launch({ onFault: "same" }, timeoutError(), true);
+    await expect(l.manager.start()).rejects.toThrow("gave no working lease after 3 attempts");
+    expect(l.source.acquires).toEqual([]);
+    expect(l.source.renewals).toEqual([]);
+    expect(l.events.at(-1)).toMatchObject({ fault: "acquire_failed", storedKept: true });
+  });
+
+  it("moves when the source no longer lists the stored address", async () => {
+    const l = launch({ onFault: "same" }, timeoutError(), false);
+    await expect(l.manager.start()).resolves.toEqual(fakeLease(2));
+    expect(l.source.renewals).toEqual([{ lease: fakeLease(1), fault: "timeout" }]);
+  });
+
+  it("keeps the stored address on a network fault at launch with onFault next", async () => {
+    const l = launch({}, dnsError(), true);
+    await expect(l.manager.start()).rejects.toThrow();
+    expect(l.source.acquires).toEqual([]);
+    expect(l.source.renewals).toEqual([]);
+    expect(l.events.at(-1)).toMatchObject({ fault: "acquire_failed", storedKept: true });
+  });
+
+  it("acquires as today on a failed check with onFault next", async () => {
+    const l = launch({}, timeoutError(), true);
+    await expect(l.manager.start()).resolves.toEqual(fakeLease(2));
+    expect(l.source.acquires).toHaveLength(1);
+    expect(l.events.at(-1)).toMatchObject({ fault: "acquired" });
+  });
+});

@@ -59,6 +59,10 @@ export class AddressHolds {
         const leases = candidates.reduce((sum, key) => sum + holdersOf(key), 0);
         throw unprocessable(describe({ leases, addresses: candidates.length, cap }));
       }
+      // The slot keeps the address it already holds, such as a restored hold with no lease row.
+      const own = this.holdOf(profileId, ruleId);
+      const kept = own === null ? undefined : free.find((key) => addressOf(key) === addressOf(own));
+      if (kept) return kept;
       const fewest = Math.min(...free.map(holdersOf));
       const ties = free.filter((key) => holdersOf(key) === fewest);
       const chosen = ties[randomInt(ties.length)]!;
@@ -92,6 +96,13 @@ export class AddressHolds {
     })();
   }
 
+  holdOf(profileId: string, ruleId: string): AddressKey | null {
+    const row = this.db.prepare("SELECT host, port FROM proxy_address_holds WHERE profile_id = ? AND rule_id = ?").get(profileId, ruleId) as
+      | AddressKey
+      | undefined;
+    return row ?? null;
+  }
+
   // Oldest claim first.
   holdersOf(key: AddressKey): AddressHolder[] {
     const rows = this.db
@@ -102,8 +113,8 @@ export class AddressHolds {
     return rows.map((row) => ({ profileId: row.profile_id, ruleId: row.rule_id, claimedAt: row.claimed_at }));
   }
 
-  // One hold per Webshare lease row, claimed at its acquired_at, and no hold without a lease
-  // row: a pick that never became a lease leaves one. It changes no lease row.
+  // One hold per Webshare lease row, claimed at its acquired_at. A hold with no lease row stays:
+  // a restore brings holds without leases. It changes no lease row.
   seedFromLeases(): void {
     this.db.transaction(() => {
       this.db
@@ -114,12 +125,6 @@ export class AddressHolds {
              THEN (SELECT proxy_id FROM profiles WHERE id = l.profile_id)
              ELSE (SELECT proxy_id FROM proxy_rules WHERE profile_id = l.profile_id AND id = l.rule_id) END
            WHERE p.source = 'provider' AND json_extract(p.source_json, '$.provider') = 'webshare'`,
-        )
-        .run();
-      this.db
-        .prepare(
-          `DELETE FROM proxy_address_holds WHERE NOT EXISTS
-             (SELECT 1 FROM proxy_leases l WHERE l.profile_id = proxy_address_holds.profile_id AND l.rule_id = proxy_address_holds.rule_id)`,
         )
         .run();
     })();

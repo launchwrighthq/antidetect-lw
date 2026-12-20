@@ -93,7 +93,7 @@ describe("the address holds migration", () => {
     migrated.close();
   });
 
-  it("drops a hold whose lease row is gone", async () => {
+  it("keeps a hold whose lease row is gone, as a restore leaves one", async () => {
     const keychain = createInMemoryKeychain();
     const db = openDatabase(join(dir, "app.db"));
     const profileId = (await new SqliteProfileStore({ db, dataRoot: dir }).create({ name: "Orphan", deviceProfileId: "dev" })).id;
@@ -108,7 +108,7 @@ describe("the address holds migration", () => {
       checker: stubLeaseChecker(),
       identityFor: async () => ({ userAgent: "Mozilla/5.0 Test", acceptLanguage: "en-US" }),
     });
-    expect(control.addressHolds.holderCounts().size).toBe(0);
+    expect(control.addressHolds.holderCounts().get("198.51.100.4:6000")).toBe(1);
     db.close();
   });
 });

@@ -338,10 +338,11 @@ export class ProxyLeaseService {
         await leases.save(profileId, setting.kind, lease, exitIp, report, slot.ruleId);
         if (holdsAddress) holds.set(profileId, slot.ruleId, lease);
       },
-      // A recovering manager keeps the row: it is the base of each round.
+      // A recovering manager keeps the row: it is the base of each round. A failed launch that
+      // kept the stored lease keeps it as the base of the next launch.
       onEvent: async (event) => {
         leases.recordEvent(profileId, event, slot.ruleId);
-        if (manager.state() === "fail") await leases.clear(profileId, false, slot.ruleId);
+        if (manager.state() === "fail" && !event.storedKept) await leases.clear(profileId, false, slot.ruleId);
       },
       // A failed round may have picked another address, so the hold goes back to the base.
       onRecovery: (state) => {

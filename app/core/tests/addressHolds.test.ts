@@ -61,6 +61,14 @@ describe("address holds", () => {
     expect(holds.holdersOf(A)).toEqual([]);
   });
 
+  it("keeps the address the slot already holds while it is below the cap", () => {
+    const holds = new AddressHolds(first);
+    holds.set(ids[1]!, "", A);
+    holds.set(ids[0]!, "", B, "2026-01-01T00:00:00.000Z");
+    expect(holds.claim(ids[0]!, "", [A, B], 2, describeCounts)).toEqual(B);
+    expect(holds.holdersOf(B)).toEqual([{ profileId: ids[0], ruleId: "", claimedAt: "2026-01-01T00:00:00.000Z" }]);
+  });
+
   it("picks the address with the fewest holders, and counts a rule slot apart", () => {
     const holds = new AddressHolds(first);
     holds.set(ids[0]!, "", A);

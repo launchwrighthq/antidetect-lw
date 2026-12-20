@@ -7,7 +7,7 @@ import { platform } from "node:os";
 import { Readable } from "node:stream";
 import { normalizeRuleDomain, PROXY_RULE_KINDS, type DeviceConfig } from "@antidetect/contracts";
 import type { Db } from "@antidetect/profiles";
-import { ACCOUNT_SLUG_PATTERN, DEFAULT_ACCOUNT_SLUG } from "@antidetect/proxy";
+import { ACCOUNT_SLUG_PATTERN } from "@antidetect/proxy";
 import type { DeviceDb } from "../deviceDb.ts";
 import { NO_SHORTFALLS } from "../deviceFit.ts";
 import { unprocessable } from "../errors.ts";
@@ -36,12 +36,13 @@ function damagedManifest(message: string): Error {
   return unprocessable(`the archive manifest ${message}`, { code: "archive_damaged" });
 }
 
-// The restore inserts an archived account row, so its fields must fit the table rules.
+// The restore inserts an archived account row, so its fields must fit the table rules. The
+// Default account carries only its settings.
 function checkArchivedAccount(account: ArchivedProxyAccount | undefined): void {
   if (account === undefined) return;
   const label = typeof account.label === "string" ? account.label.trim() : "";
   const slug = String(account.slug);
-  const slugValid = ACCOUNT_SLUG_PATTERN.test(slug) && slug !== DEFAULT_ACCOUNT_SLUG;
+  const slugValid = ACCOUNT_SLUG_PATTERN.test(slug);
   if (!isAccountProvider(account.provider) || !slugValid || label.length === 0 || label.length > ACCOUNT_LABEL_MAX) {
     throw damagedManifest("names a proxy account with no valid provider, slug or label");
   }

@@ -5,7 +5,7 @@
 
 import type { Db } from "@antidetect/profiles";
 import type { ProxyType } from "@antidetect/contracts";
-import type { GateReport, KeychainStore, Lease, LeaseEvent, LeaseFault, LeaseRecoveryState } from "@antidetect/proxy";
+import type { GateReport, KeychainStore, Lease, LeaseEvent, LeaseRecoveryState } from "@antidetect/proxy";
 import { AddressHolds } from "./addressHolds.ts";
 import type { ProxyState } from "./proxyStore.ts";
 
@@ -76,13 +76,16 @@ interface EventRow {
 
 // Faults that mean the upstream misbehaved. A renewal for one of them leaves the
 // profile in the warn state. expired and manual are routine renewals.
-const WARN_FAULTS: ReadonlySet<string> = new Set<LeaseFault>([
+// A failed launch that kept the stored lease leaves it in the warn state too.
+const WARN_FAULTS: ReadonlySet<string> = new Set<LeaseEvent["fault"]>([
   "auth_rejected",
   "unavailable",
   "connect_failed",
   "timeout",
   "country_mismatch",
   "reputation",
+  "network",
+  "acquire_failed",
 ]);
 
 const EVENT_LIMIT = 100;

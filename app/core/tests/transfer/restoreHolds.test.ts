@@ -62,6 +62,24 @@ describe("account settings and address holds across a backup and a restore", () 
     expect(target.db.prepare("SELECT 1 FROM proxy_leases WHERE profile_id = ?").all(id)).toEqual([]);
   });
 
+  it("carries the Default account settings to a core without them, and keeps a target's own", async () => {
+    const source = await openDataDir();
+    const defaultSource = { provider: "webshare" as const, country: "US", policy: readPolicy(undefined) };
+    source.db.prepare("INSERT INTO proxy_account_settings (provider, slug, assignment, max_per_address, on_fault) VALUES ('webshare', 'default', 'unique', 1, NULL)").run();
+    const profile = await seedProfile(source, { proxy: { source: "provider", config: defaultSource } });
+    const path = await writeArchive(source, profile.id);
+
+    const fresh = await openDataDir();
+    await fresh.restoreService().restore(createReadStream(path), { passphrase: PASSPHRASE }, undefined, "file");
+    expect(settingsRows(fresh.db)).toEqual([{ provider: "webshare", slug: "default", assignment: "unique", max_per_address: 1, on_fault: null }]);
+    expect(fresh.db.prepare("SELECT 1 FROM proxy_accounts").all()).toEqual([]);
+
+    const own = await openDataDir();
+    own.db.prepare("INSERT INTO proxy_account_settings (provider, slug, assignment, max_per_address, on_fault) VALUES ('webshare', 'default', 'random', 3, 'next')").run();
+    await own.restoreService().restore(createReadStream(path), { passphrase: PASSPHRASE }, undefined, "file");
+    expect(settingsRows(own.db)).toEqual([{ provider: "webshare", slug: "default", assignment: "random", max_per_address: 3, on_fault: "next" }]);
+  });
+
   it("puts the holds back on a Replace, keeps the target's settings, and gives a copy no hold", async () => {
     const dir = await openDataDir();
     const { id, leased } = await heldProfile(dir);

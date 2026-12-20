@@ -137,6 +137,29 @@ describe("unique assignment", () => {
     expect(await hostOf(id)).toBe(first);
     expect(harness.relayManagers.at(-1)!.current()!.host).toBe(first);
   });
+
+  it("keeps the stored address and its hold when a relaunch fails in an outage", async () => {
+    setAccountSettings(harness.db, { assignment: "unique" });
+    const id = await createProfile("Outage");
+    await launch(id);
+    const first = await hostOf(id);
+    await harness.request("POST", `/api/profiles/${id}/stop`);
+    const answer = harness.checker.check;
+    harness.checker.check = async () => ({
+      reachable: false,
+      timezoneMismatch: false,
+      dnsThroughProxy: false,
+      webrtcExitOnly: true,
+      error: "cannot reach the HTTP proxy: connect timed out",
+      errorCode: "ETIMEDOUT",
+    });
+    expect((await launch(id)).status).toBe(502);
+    expect(await hostOf(id)).toBe(first);
+    expect(harness.control.addressHolds.holdOf(id, "")).toMatchObject({ host: first });
+    harness.checker.check = answer;
+    expect((await launch(id)).status).toBe(200);
+    expect(await hostOf(id)).toBe(first);
+  });
 });
 
 describe("the policy of a profile on a unique account", () => {
