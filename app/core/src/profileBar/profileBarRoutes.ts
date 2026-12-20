@@ -24,6 +24,13 @@ function direction(body: unknown): ProfileBarStep {
   throw unprocessable(`direction ${JSON.stringify(value)} is not "next" or "previous"`, { code: "invalid_direction" });
 }
 
+// Past the end is valid: the tab goes last.
+function moveIndex(body: unknown): number {
+  const value = bodyField(body, "index");
+  if (typeof value === "number" && Number.isInteger(value) && value >= 0) return value;
+  throw unprocessable(`index ${JSON.stringify(value)} is not a whole number from 0; send { "index": <0-based place> }`, { code: "invalid_index" });
+}
+
 function param(request: { params: unknown }, name: string): string {
   return (request.params as Record<string, string>)[name] ?? "";
 }
@@ -47,6 +54,7 @@ export function registerProfileBarRoutes(app: FastifyInstance, bar: () => Profil
   app.post("/api/profile-bar/step", (request) => bar().step(direction(request.body)));
   app.post("/api/profile-bar/show", () => bar().show());
   app.delete("/api/profile-bar/tabs/:id", (request) => bar().removeTab(param(request, "id")));
+  app.post("/api/profile-bar/tabs/:id/move", (request) => bar().moveTab(param(request, "id"), moveIndex(request.body)));
   app.post("/api/profile-bar/notices/:code/dismiss", (request) => bar().dismissNotice(param(request, "code")));
   // A long poll of the desktop shell. A poll that the shell drops gives back its turn.
   app.get("/api/shell/requests", (request, reply) => {

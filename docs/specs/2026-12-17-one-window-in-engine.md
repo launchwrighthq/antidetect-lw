@@ -9,6 +9,12 @@ Status note: the build fixed four details that the first text left open. The eng
 home button reaches the shell through a long poll of the core (2.17). The core never reattached
 running engines after its own restart, so D16 runs each time the group forms (2.16).
 
+Status note: [Bar windows and table columns](2026-12-20-bar-windows-and-table-columns.md) changes
+the close and adds extra windows. A close of a profile's only window stops that profile, and the
+tab to its left takes the window's place (its D1, in place of D6 here). A second or later window
+of a profile closes alone and reports no `windowClose` (its D2). The bar tabs keep launch order
+until a person moves one (its D4).
+
 One window mode works today with two kinds of windows. The app shell draws the profile bar in its
 own window. Each profile is a separate browser window. The desktop sees unrelated windows, so the
 core holds them together with a different tool on each desktop: a KWin script on KDE, owned windows

@@ -1,7 +1,8 @@
 // The profile bar of the one-window mode (one-window spec 2.2 to 2.16). It keeps one tab per member
-// in launch order, gives each member the bar view, keeps one member on the desktop, and reads the
-// event ring of each engine. Only a person's input switches the group: the bar routes, the raise
-// route, the tray, the keys and a person's launch or show. No agent call does (D11).
+// in launch order until a person moves one, gives each member the bar view, keeps one member on
+// the desktop, and reads the event ring of each engine. Only a person's input switches the group:
+// the bar routes, the raise route, the tray, the keys and a person's launch or show. No agent call
+// does.
 // The state describes this core's own engines on this desktop, so it stays in process memory.
 
 import {
@@ -24,11 +25,14 @@ import { createBarSwitch } from "./barSwitch.ts";
 import { createShellRequests } from "./shellRequests.ts";
 
 export interface ProfileBarDeps {
-  sessions: Pick<SessionManager, "get" | "listActive" | "focused">;
+  sessions: Pick<SessionManager, "get" | "listActive" | "focused" | "stop">;
   mode: () => WindowMode;
   dock: () => ProfileBarDock;
   // A launch by the person (origin "ui", display visible), for a switch to a stopped tab.
   relaunch: (profileId: string) => Promise<unknown>;
+  // A person's stop, after a close of the profile's last window: the stop of the home screen.
+  // Default: the session stop, which ends no warm-up and keeps an ephemeral profile.
+  stop?: (profileId: string) => Promise<unknown>;
   inSync: (profileId: string) => boolean;
   // The core's HTTP port for the barUrl of setOneWindow.
   corePort: () => number | null;
@@ -55,6 +59,9 @@ export interface ProfileBarService {
   // Before a person's stop of the shown member: the tab to its left takes its place (spec 2.6).
   frontLeftOf(id: string): Promise<void>;
   removeTab(id: string): ProfileBarState;
+  // A person's drag: the tab goes to the 0-based place index, or last past the end. No active tab
+  // and no window changes.
+  moveTab(id: string, index: number): ProfileBarState;
   dismissNotice(code: string): ProfileBarState;
   modeChanged(mode: WindowMode): Promise<void>;
   dockChanged(): Promise<void>;
@@ -103,6 +110,7 @@ export function createProfileBarService(deps: ProfileBarDeps): ProfileBarService
   const tokens = createActivationTokens();
   const shell = createShellRequests();
   const waitsForToken = Boolean(deps.env.WAYLAND_DISPLAY);
+  const stopProfile = deps.stop ?? ((profileId: string) => deps.sessions.stop(profileId));
 
   function notice(code: ProfileBarNotice): void {
     if (raised.has(code)) return;
@@ -192,6 +200,30 @@ export function createProfileBarService(deps: ProfileBarDeps): ProfileBarService
     return target ? switchTab(target.id, token) : state();
   }
 
+  // The count of normal browser windows, or null when the engine did not answer.
+  async function normalWindows(session: LaunchedSession): Promise<number | null> {
+    try {
+      const { tabs: open } = await session.controller.call("listTabs", {});
+      return new Set(open.filter((tab) => (tab.kind ?? "tab") === "tab").map((tab) => tab.windowId)).size;
+    } catch (error) {
+      log(`profile bar: listing the windows of profile ${session.profileId} after a close failed: ${errorText(error)}`);
+      return null;
+    }
+  }
+
+  // A close of the profile's last normal window stops the profile, after the tab to its left takes
+  // the window's place. An engine without lastWindow also holds the close of an extra window, so
+  // there the core counts the windows: with more than one, or a failed count, the group hides and
+  // no profile stops.
+  async function closeWindow(session: LaunchedSession, lastWindow: boolean): Promise<void> {
+    const id = session.profileId;
+    if (!lastWindow && (await normalWindows(session)) !== 1) return moves.serial(() => moves.hideAll());
+    if (deps.sessions.get(id) !== session) return;
+    const next = group.lastShownId === id && !group.hidden ? neighbour(id) : undefined;
+    if (next) await moves.serial(() => moves.show(next, tokens.take()));
+    await stopProfile(id);
+  }
+
   async function onEvent(event: ProfileBarKeyEvent, session: LaunchedSession): Promise<void> {
     switch (event.action) {
       case "barInput":
@@ -204,7 +236,7 @@ export function createProfileBarService(deps: ProfileBarDeps): ProfileBarService
         group.putExit(session.profileId, { bounds: event.restoredBounds, state: event.state });
         return;
       case "windowClose":
-        if (oneWindow()) await moves.serial(() => moves.hideAll());
+        if (oneWindow()) await closeWindow(session, event.lastWindow === true);
         return;
       case "index": {
         const tab = tabs.at(event.index);
@@ -305,6 +337,10 @@ export function createProfileBarService(deps: ProfileBarDeps): ProfileBarService
       if (!tab) throw noSuchTab(id);
       if (tab.state !== "stopped") throw conflict(`profile ${id} runs; stop it to close its tab`, { code: "tab_running" });
       tabs.remove(id);
+      return state();
+    },
+    moveTab(id, index) {
+      if (!tabs.move(id, index)) throw noSuchTab(id);
       return state();
     },
     dismissNotice(code) {

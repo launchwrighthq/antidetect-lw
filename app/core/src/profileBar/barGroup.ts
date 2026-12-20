@@ -15,7 +15,8 @@ export interface ExitPlace {
 
 export class BarGroup {
   readonly tabs = new BarTabs();
-  // Every member is off the desktop after a close of the window (D6).
+  // Every member is off the desktop, for example after a close while the profile has two or more
+  // normal windows.
   hidden = false;
   // The member whose window the next shown member takes the place of.
   lastShownId: string | null = null;

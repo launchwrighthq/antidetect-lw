@@ -133,6 +133,25 @@ A `failed` job raises the subclass of `BackupError` of its code, such as `LiveCo
 `list_backups` and `backup_job`, because the members call the routes. No client member restores,
 exports or deletes a backup.
 
+## One window mode
+
+In One window mode, the person can close the window of a profile that a client drives. A close of
+the profile's only window stops that profile, with the ordinary stop and its cookie flush. The
+next call of the client then fails with `not_launched`, as after a stop from the app. The design is
+in `docs/specs/2026-12-20-bar-windows-and-table-columns.md`.
+
+`new_tab` with `window` true opens a second window of the profile. Once the engine holds the
+change of that spec, a close of the second window closes only that window, and the profile keeps
+running. An older engine keeps every window open on a close and takes every profile of the group
+off the desktop. No profile stops then.
+
+The bar page moves a tab with `POST /api/profile-bar/tabs/{id}/move` and the body
+`{ "index": <0-based place> }`. The answer is the bar state of `GET /api/profile-bar`. An index past
+the end puts the tab last. An unknown id answers 404 `no_such_tab`, and an index that is not a
+whole number from 0 answers 422 `invalid_index`. A move changes no active tab and moves no window.
+`Ctrl+Alt+1` to `9`, next and previous follow the new order. No client member calls the profile
+bar routes.
+
 ## The naming scheme
 
 Every client folder is `antidetect-client-<language>`. The language is the lowercase name of the

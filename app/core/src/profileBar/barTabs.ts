@@ -1,4 +1,4 @@
-// The tabs of the profile bar in launch order, and the active tab (one-window spec 2.4, D3).
+// The tabs of the profile bar in launch order until a person moves one, and the active tab.
 
 import type { ProfileBarStep, ProfileBarTab, ProfileBarTabState } from "@antidetect/contracts";
 
@@ -32,6 +32,15 @@ export class BarTabs {
     this.tabs.splice(index, 1);
     if (this.activeId !== id) return;
     this.activeId = (this.tabs[index - 1] ?? this.tabs[0])?.id ?? null;
+  }
+
+  // Puts the tab at the 0-based place index, or last past the end. False for an unknown id.
+  move(id: string, index: number): boolean {
+    const from = this.tabs.findIndex((tab) => tab.id === id);
+    if (from < 0) return false;
+    const [tab] = this.tabs.splice(from, 1);
+    this.tabs.splice(Math.min(index, this.tabs.length), 0, tab!);
+    return true;
   }
 
   clear(): void {

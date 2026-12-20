@@ -431,6 +431,7 @@ export async function buildCoreParts(config: CoreConfig): Promise<CoreServiceDep
     mode: () => settings.windowMode(),
     dock: () => settings.profileBarDock(),
     relaunch: (profileId) => new CoreApi(context).launchProfile(profileId, "visible", true, false, "ui"),
+    stop: (profileId) => new CoreApi(context).stopProfile(profileId, "ui"),
     inSync: (profileId) => sync.roleOf(profileId) !== undefined,
     corePort: listenPort.get,
     ...(iconPaths ? { appIdFor: (profileIds: readonly string[]) => linuxGroupAppId(profileIds, iconPaths, launcher) } : {}),

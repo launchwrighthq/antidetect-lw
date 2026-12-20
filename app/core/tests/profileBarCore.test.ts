@@ -31,7 +31,8 @@ describe("one-window group", () => {
   let dir: string;
   let harness: CoreHarness | undefined;
   let calls: EngineCall[];
-  let answers: Map<string, (params: unknown) => unknown>;
+  // An answer replaces the engine's answer. It gets the engine client to pass a call on.
+  let answers: Map<string, (params: unknown, engine: EngineClient) => unknown>;
   let logs: string[];
 
   function recordingHost(host: EngineHost): EngineHost {
@@ -42,7 +43,7 @@ describe("one-window group", () => {
           call: async (method, params) => {
             calls.push({ dir: options.userDataDir, method, params });
             const answer = answers.get(method);
-            return (answer ? answer(params) : engine.client.call(method, params)) as never;
+            return (answer ? answer(params, engine.client) : engine.client.call(method, params)) as never;
           },
           close: () => engine.client.close(),
         };
@@ -188,6 +189,17 @@ describe("one-window group", () => {
       sessionResolver({ sessions: core().sessions, profileNames: names, engine: "fake", queryProfiles: (query) => api.listProfiles(query) }),
       { profiles: profileLifecycle({ profileNames: names, api: () => api, sessions: core().sessions, agentDisplay: () => "auto" }) },
     );
+  }
+
+  // Every listTabs answers two normal windows of one tab each.
+  function twoWindows(): void {
+    const tab = (id: string, windowId: string) => ({ id, url: "about:blank", title: "", windowId, active: true, default: id === "t1" });
+    answers.set("listTabs", () => ({ tabs: [tab("t1", "w1"), tab("t2", "w2")] }));
+  }
+
+  // The status of the profile's row in the home table.
+  async function tileStatus(id: string): Promise<string | undefined> {
+    return (await requestJson<ProfileSummary[]>(core().base, "GET", "/api/profiles")).body.find((row) => row.id === id)?.tileStatus;
   }
 
   async function personKeys(id: string, key: string, modifiers: KeyModifier[] = ["Control", "Alt"]): Promise<void> {
@@ -387,7 +399,64 @@ describe("one-window group", () => {
     }
   }, 60_000);
 
-  it("Close: a windowClose takes every member off and stops none, and Show profiles brings the active one back", async () => {
+  it("Close: a close of the only window shows the tab to its left at that window's place, then stops the profile", async () => {
+    await start();
+    await setMode("one-window");
+    const first = await profile("First");
+    const second = await profile("Second");
+    await personLaunch(first);
+    await personLaunch(second);
+    await core().sessions.get(second)!.controller.call("setWindowBounds", { bounds: WIDE, state: "maximized" });
+    const secondSocket = await socket(second);
+    const runningAtPlace: boolean[] = [];
+    answers.set("setWindowBounds", async (params, engine) => {
+      runningAtPlace.push(await fakeDesktopPresence(secondSocket).then(() => true, () => false));
+      return engine.call("setWindowBounds", params as never);
+    });
+
+    const before = calls.length;
+    await fakeWindowClose(secondSocket);
+    await waitFor(() => core().sessions.get(second) === undefined, "the stop of the closed profile");
+    await quiet();
+    expect((await windowCalls([first, second], before)).slice(0, 4)).toEqual([
+      [second, "getWindowBounds", {}],
+      [first, "setWindowBounds", { bounds: WIDE, state: "maximized" }],
+      [first, "setDesktopPresence", { onDesktop: true }],
+      [first, "activateWindow", {}],
+    ]);
+    expect(runningAtPlace).toEqual([true]);
+    expect(await bar()).toMatchObject({ hidden: false, activeId: first, tabs: [{ id: first, state: "running" }] });
+    expect(await shownOf([first])).toEqual([first]);
+    expect(await tileStatus(second)).toBe("idle");
+  });
+
+  it("Close: a close that the engine marks as the last window stops the profile while a popup is listed", async () => {
+    await start();
+    await setMode("one-window");
+    const only = await profile("Only");
+    await personLaunch(only);
+    twoWindows();
+
+    await fakeWindowClose(await socket(only));
+    await waitFor(() => core().sessions.get(only) === undefined, "the stop of the only profile");
+    await quiet();
+    expect(await bar()).toMatchObject({ open: false, tabs: [] });
+  });
+
+  it("Close: a close of the only profile's window stops it, and the group has no tab", async () => {
+    await start();
+    await setMode("one-window");
+    const only = await profile("Only");
+    await personLaunch(only);
+
+    await fakeWindowClose(await socket(only));
+    await waitFor(() => core().sessions.get(only) === undefined, "the stop of the only profile");
+    await quiet();
+    expect(await bar()).toMatchObject({ open: false, tabs: [], activeId: null });
+    expect(await tileStatus(only)).toBe("idle");
+  });
+
+  it("Close: an older engine with two normal windows: a close takes every member off and stops none, and Show profiles brings the active one back", async () => {
     await start();
     await setMode("one-window");
     const first = await profile("First");
@@ -395,8 +464,9 @@ describe("one-window group", () => {
     await personLaunch(first);
     await personLaunch(second);
     expect(await shownOf([first, second])).toEqual([second]);
+    twoWindows();
 
-    await fakeWindowClose(await socket(second));
+    await fakeWindowClose(await socket(second), undefined, { olderEngine: true });
     await waitFor(async () => (await bar()).hidden, "the hidden group");
     await quiet();
     expect(await shownOf([first, second])).toEqual([]);
@@ -411,6 +481,23 @@ describe("one-window group", () => {
     expect(await methodsOf(second, "activateWindow")).toHaveLength(activations + 1);
   });
 
+  it("Close: an older engine whose window count fails: the core logs it, takes every member off and stops none", async () => {
+    await start();
+    await setMode("one-window");
+    const first = await profile("First");
+    const second = await profile("Second");
+    await personLaunch(first);
+    await personLaunch(second);
+    answers.set("listTabs", () => Promise.reject(new EngineCallError("timeout", "the tab list broke")));
+
+    await fakeWindowClose(await socket(second), undefined, { olderEngine: true });
+    await waitFor(async () => (await bar()).hidden, "the hidden group");
+    await quiet();
+    expect(await shownOf([first, second])).toEqual([]);
+    expect(core().sessions.get(second)).toBeDefined();
+    expect(logs.some((line) => line.includes(`listing the windows of profile ${second}`) && line.includes("the tab list broke"))).toBe(true);
+  });
+
   it("Running badge: a raise of a member switches to it and shows a hidden group", async () => {
     await start();
     await setMode("one-window");
@@ -418,7 +505,8 @@ describe("one-window group", () => {
     const second = await profile("Second");
     await personLaunch(first);
     await personLaunch(second);
-    await fakeWindowClose(await socket(second));
+    twoWindows();
+    await fakeWindowClose(await socket(second), undefined, { olderEngine: true });
     await waitFor(async () => (await bar()).hidden, "the hidden group");
     await quiet();
 
@@ -650,6 +738,66 @@ describe("one-window group", () => {
     expect((await requestJson<ProfileBarState>(core().base, "DELETE", `/api/profile-bar/tabs/${removed}`)).body.tabs).toEqual([{ id: a, state: "running" }]);
     expect(await requestJson(core().base, "DELETE", `/api/profile-bar/tabs/${removed}`)).toMatchObject({ status: 404, body: { code: "no_such_tab" } });
   });
+
+  it("Move route: a tab moves to the index, past the end to the end, with no switch and no window call", async () => {
+    await start();
+    await setMode("one-window");
+    const [a, b, c] = [await profile("A"), await profile("B"), await profile("C")];
+    for (const id of [a, b, c]) await personLaunch(id);
+    const move = (id: string, body: unknown) => post<ProfileBarState>(`/api/profile-bar/tabs/${id}/move`, body);
+    const order = (state: ProfileBarState) => state.tabs.map((tab) => tab.id);
+
+    const before = calls.length;
+    const moved = await move(c, { index: 0 });
+    expect(moved.status).toBe(200);
+    expect(order(moved.body)).toEqual([c, a, b]);
+    expect(moved.body.activeId).toBe(c);
+    expect(order((await move(c, { index: 99 })).body)).toEqual([a, b, c]);
+    expect(order((await move(a, { index: 1 })).body)).toEqual([b, a, c]);
+    await quiet();
+    expect(await windowCalls([a, b, c], before)).toEqual([]);
+    expect(await shownOf([a, b, c])).toEqual([c]);
+
+    expect(await move("no-such-profile", { index: 0 })).toMatchObject({ status: 404, body: { code: "no_such_tab" } });
+    for (const body of [{ index: -1 }, { index: 1.5 }, { index: "1" }, {}, undefined]) {
+      expect(await move(a, body), JSON.stringify(body)).toMatchObject({ status: 422, body: { code: "invalid_index" } });
+    }
+    expect(order(await bar())).toEqual([b, a, c]);
+  });
+
+  it("Order after a move: Ctrl+Alt+n, next and previous follow it, and a relaunched stopped tab keeps its place", async () => {
+    await start();
+    await setMode("one-window");
+    const [a, b, c] = [await profile("A"), await profile("B"), await profile("C")];
+    for (const id of [a, b, c]) await personLaunch(id);
+    expect((await post(`/api/profile-bar/tabs/${a}/move`, { index: 2 })).status).toBe(200);
+    expect((await bar()).tabs.map((tab) => tab.id)).toEqual([b, c, a]);
+
+    await personKeys(c, "1");
+    await waitFor(async () => (await bar()).activeId === b, "the switch to the new first tab");
+    await quiet();
+    await personKeys(b, "PageDown");
+    await waitFor(async () => (await bar()).activeId === c, "the next tab");
+    await quiet();
+    await personKeys(c, "PageDown");
+    await waitFor(async () => (await bar()).activeId === a, "the next tab after it");
+    await quiet();
+    await personKeys(a, "PageUp");
+    await waitFor(async () => (await bar()).activeId === c, "the previous tab");
+    await quiet();
+
+    await fakeExiting(await socket(c), WIDE, "normal");
+    await waitFor(async () => (await bar()).tabs[1]?.state === "stopped", "the stopped tab");
+    await quiet();
+    const relaunched = await post<ProfileBarState>("/api/profile-bar/switch", { id: c });
+    expect(relaunched.body.tabs.map((tab) => tab.id)).toEqual([b, c, a]);
+    await joined(c);
+    expect((await bar()).tabs).toEqual([
+      { id: b, state: "running" },
+      { id: c, state: "running" },
+      { id: a, state: "running" },
+    ]);
+  }, 20_000);
 
   it("raises each notice once per core run, and a dismiss removes it for good", async () => {
     await start();
