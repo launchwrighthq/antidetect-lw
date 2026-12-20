@@ -101,6 +101,20 @@ When the pool has no free address in the country, the launch fails with HTTP 502
 The client raises it as `AntidetectError` with `status` 502. Buy more addresses, or raise
 `maxProfilesPerAddress`.
 
+A launch during an outage still opens a profile that has a pinned address. When every check of
+the stored address fails on a timeout, a failed connect, a busy proxy or the host network, the
+launch answers 200 with:
+
+```json
+{ "proxy": { "state": "recovering", "recoveringSince": "2026-12-20T18:14:02.000Z", "nextAttemptAt": "2026-12-20T18:14:32.000Z" } }
+```
+
+The browser opens with all traffic blocked, and the core retries the address until it works. Wait
+for `GET /api/profiles/:id/proxy/lease` to read `recovering: false` before the integration loads a
+page. A first launch, a rejected login, a wrong country, a full pool or an address that the
+provider no longer lists still fails at once with 502. The core setting `leaseLaunchRecovery`,
+the account field `launchRecovery` and the profile policy field `launchRecovery` turn it off.
+
 ## Backup members
 
 Each client has three backup members of `docs/specs/2026-12-15-live-backup-and-agent-backup.md`

@@ -214,6 +214,14 @@ The core settings `leaseRecovery` (default `true`), `leaseRecoverySeconds` (30) 
 `recoverySeconds` and `recoveryMaxSeconds` of a profile override them. With recovery off, a failed
 renewal ends in `fail`, and a `network` fault counts as an attempt.
 
+A launch recovers too. The stored lease must be pinned (`onFault: "same"`), or its check must meet
+a `network` fault. When every attempt fails only with `timeout`, `connect_failed`, `unavailable` or
+`network`, and the source still lists the address, the profile opens in `recovering`. It takes the
+exit time zone and location of the last passed check of that lease. A lease with no such check,
+any other fault, and a proxy rule of a tab or a domain fail the launch as before. The core setting
+`leaseLaunchRecovery` (default `true`), the account field `launchRecovery` and the policy field
+`launchRecovery` turn it on and off, and it needs recovery on.
+
 ## Gate
 
 The exit gate checks the reputation of an exit before the relay uses it. The design is in

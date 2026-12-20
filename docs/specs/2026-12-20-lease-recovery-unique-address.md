@@ -1,7 +1,7 @@
 # Proxy leases: unique, pinned addresses that recover after an outage
 
 Date: 2026-12-20
-Status: in-progress - every row open, branch lease-recovery
+Status: in-progress - D9, D10 and R6 open, branch launch-recovery
 
 Two problems hit an operator who runs many account profiles on one provider pool:
 
@@ -28,6 +28,8 @@ This spec delivers:
    moves nothing.
 5. **Settings in the core.** These behaviors are settings of the core and of the proxy account,
    with a per-profile override. A caller sends no policy.
+6. **Recovery at launch.** A launch during an outage opens the browser fail-closed on the saved
+   address, and the same recovery brings the traffic back.
 
 ## 1. Scope and current behavior
 
@@ -104,8 +106,8 @@ To reproduce:
 - No change to static proxies.
 - No unique assignment for IPRoyal or for a script source. Both build sessions on a gateway, so
   the core has no list of addresses to divide (Q4).
-- No recovery for a launch. A launch whose first lease fails still fails with 502. Recovery
-  serves a profile that runs.
+- No recovery for a first launch. A launch with no stored lease still fails with 502. A launch on
+  a stored pinned lease recovers since A3 (2.9).
 
 ## 2. Proposed behavior
 
@@ -121,6 +123,8 @@ To reproduce:
 | D6 | The settings live in core settings and on the proxy account. A profile may override each one. A caller sends no policy (2.6). | One place changes the behavior of every profile. Integrations stay thin. | Per-profile policy only, as today: every caller must repeat it. |
 | D7 | The proxy state, the lease route, the account pool route, the check route and the lease events report assignment and recovery (2.7). | A caller and the UI must tell "failed, still trying" from "gave up", and see the pool use. | A log line only: a caller cannot act on a log line. |
 | D8 | The Proxy screen edits the account settings and shows the pool use. Settings edits the recovery fields. The profile shows `recovering` (2.8). | An operator sets the behavior once, where the account lives. | Settings only through the API: the operator cannot see which mode an account has. |
+| D9 | A launch whose stored lease is pinned, or meets a network fault, and fails only on faults that say nothing about the address, opens the browser fail-closed and enters recovery on that lease (2.9). | An outage at launch is the same outage as during a run, and the same recovery ends it. | Failing the launch, as before: the caller must relaunch after the outage, which is the watchdog this spec removes. A launch that blocks until the lease works: an HTTP call that waits minutes. |
+| D10 | A launch in recovery takes the exit region of the last passed check of the stored lease, and the launch answer reports the recovery (2.9). | The fingerprint needs a time zone before the first page, and a caller must know at once that the page has no network yet. | A launch with no region: the fingerprint would not match the exit when traffic returns. |
 
 ### 2.2 Unique assignment (D1, D2)
 
@@ -228,9 +232,9 @@ recovery off, a `network` fault counts as a try, as today.
 
 | Level | Fields | Applies to | Storage |
 |---|---|---|---|
-| Core settings | `leaseRecovery` (default `true`), `leaseRecoverySeconds` (30), `leaseRecoveryMaxSeconds` (300) | Every lease | Rows of the `settings` table |
-| Proxy account | `assignment`, `maxProfilesPerAddress`, `onFault` | Every profile on that account | A new `proxy_account_settings` table keyed by `provider` and `slug`, so the Default account has a row too |
-| Profile proxy policy | `recovery`, `recoverySeconds`, `recoveryMaxSeconds`, `onFault`, and today's `onLaunch`, `leadSeconds`, `maxAttempts` | That profile only | `source_json` of the proxy row |
+| Core settings | `leaseRecovery` (default `true`), `leaseRecoverySeconds` (30), `leaseRecoveryMaxSeconds` (300), `leaseLaunchRecovery` (default `true`, 2.9) | Every lease | Rows of the `settings` table |
+| Proxy account | `assignment`, `maxProfilesPerAddress`, `onFault`, `launchRecovery` (unset inherits the core value) | Every profile on that account | A new `proxy_account_settings` table keyed by `provider` and `slug`, so the Default account has a row too |
+| Profile proxy policy | `recovery`, `recoverySeconds`, `recoveryMaxSeconds`, `onFault`, `launchRecovery`, and today's `onLaunch`, `leadSeconds`, `maxAttempts` | That profile only | `source_json` of the proxy row |
 
 The narrowest level that sets a field wins. `readPolicy` stores a new field only when the input
 sets it, so an absent field reads the account or the core value at launch. `assignment` and
@@ -248,6 +252,7 @@ Validation, with a 400 or 422 that names the field and the fix:
 | `recoverySeconds`, `leaseRecoverySeconds` | A whole number from 5 to 3600 |
 | `recoveryMaxSeconds`, `leaseRecoveryMaxSeconds` | A whole number from the first gap to 3600 |
 | `onFault` | `"same"` or `"next"` |
+| `launchRecovery`, `leaseLaunchRecovery` | `true` or `false`, and `null` on the account to inherit |
 | `assignment` | `"random"` or `"unique"`, and `"unique"` only on a Webshare account |
 
 ### 2.7 Reporting (D7)
@@ -262,6 +267,8 @@ Validation, with a 400 or 422 that names the field and the fix:
 | `GET` and `PATCH /api/settings` | The three recovery fields. |
 | Lease events | New faults `network` and `recovered`. A new `reason` field: `exit_changed` names `reused` or `unique`. |
 | `POST /api/profiles/:id/proxy/check` | While recovering it checks the recovery base, because the lease row stays. |
+| `POST /api/profiles/:id/launch` | Adds `proxy: { state: "recovering", recoveringSince, nextAttemptAt }` when the profile opened in recovery (D10). The agent launch tool returns the same answer. |
+| Lease events | The start event of a launch in recovery carries `recovering: true` (D10). |
 
 The pool counts sit on their own route because each one costs a provider list call. The account
 list stays a database read, so the Proxy screen does not call Webshare once per account.
@@ -272,13 +279,69 @@ list stays a database read, so the Proxy screen does not call Webshare once per 
 |---|---|
 | Proxy, Config tab, Webshare account card | An Assignment select (Random, Unique), a Profiles per address field, an On fault select (Same address, Next address), and a Pool line per country: `US: 20 addresses, 12 held, 8 free`. |
 | Proxy, Config tab, IPRoyal account card | No assignment controls. |
-| Settings | A Lease recovery group: a switch, First retry (seconds) and Longest retry (seconds). |
-| Profile editor, proxy source | The policy fields show the inherited value and its level as a placeholder, such as `30 (core setting)`. |
+| Proxy, Config tab, every account card | A Recover at launch select: Inherit, On, Off (D9). |
+| Settings | A Lease recovery group: a switch, First retry (seconds), Longest retry (seconds), and a Recover at launch switch (D9). |
+| Profile editor, proxy source | The policy fields show the inherited value and its level as a placeholder, such as `30 (core setting)`. A Recover at launch select: Inherit, On, Off (D9). |
 | Profile tile, table and hover card | A `Recovering` chip with the next try time, in the warn tone. |
 
 ![The account cards, the pool states, Lease recovery, the editor fields and the Recovering chip (screens.svg, drawn by 2026-12-20-lease-recovery-unique-address-boards.py)](assets/2026-12-20-lease-recovery-unique-address/screens.svg)
 
-The board draws each row of the table above, with a numbered pin on each change.
+The board draws each row of the table above, with a numbered pin on each change. The Recover at
+launch controls are one select or switch beside the other recovery fields, so the board does not
+draw them.
+
+### 2.9 Recovery at launch (D9, D10)
+
+The same integration proposed this change in a follow-up (A3). A launch of a profile with a
+stored lease checks that lease first. A pinned lease, or one whose check met a network
+fault, is tried again (2.3, 2.5). When that fast round
+fails and every condition below holds, the launch goes on in recovery:
+
+| Condition | Value |
+|---|---|
+| Recovery | on, at the level that decides (2.6) |
+| Recovery at launch | on, at the level that decides (2.6) |
+| A stored lease | exists, its expiry is not past, and a unique launch need not leave it |
+| The lease | is pinned, or its check met a `network` fault |
+| Every failed check and try | `timeout`, `connect_failed`, `unavailable` or `network` |
+| `stillValid` of the stored lease | true, or the source has no `stillValid` |
+| A stored exit region | the last passed check of the lease saved its exit time zone |
+| The lease | belongs to the profile proxy, not to a proxy rule of a tab or a domain |
+
+1. The manager enters recovery with the stored lease as the base, as in 2.4. `start()` returns
+   null, the status is `recovering`, and `current()` returns null.
+2. The engine opens with the relay on the manager. The relay refuses every request. Nothing goes
+   direct.
+3. The launch takes the exit time zone and location of the last passed check of the lease. The
+   lease row saves them at each install, in `exit_region`.
+4. The launch answer adds `proxy: { state: "recovering", recoveringSince, nextAttemptAt }`, and
+   the start event carries `recovering: true`.
+5. The same timer runs: the first gap `recoverySeconds`, doubled up to `recoveryMaxSeconds`. A
+   relay request starts a round early. Each round checks the stored lease, with the exit gate
+   when the profile has one. A round that passes installs the lease, sets `ok` and records
+   `recovered`.
+
+A failed check maps to a fault by its code and status: a code of 2.5 is `network`, `ETIMEDOUT`,
+an undici timeout or an abort by a deadline is `timeout`, HTTP 503 or SOCKS reply 1 or 2 is
+`unavailable`, HTTP 407 or a refused SOCKS login is `auth_rejected`, and another socket code is
+`connect_failed`. An error with no code and no status maps to no fault. The check result carries
+the upstream status in a new `errorStatus` field for this.
+
+The launch fails at once with 502, as before, in these cases:
+
+| Case | Why |
+|---|---|
+| No stored lease, such as at a first launch or after a purge. | Nothing to recover to. |
+| `auth_rejected`, a wrong exit country, a gate rejection, or an error that maps to no fault. | The address or the password is wrong. |
+| `stillValid` answers false, and no other address passes. Under `"unique"` a full pool gives the no-free-address message. | The address is gone. |
+| The stored lease expired. | A past expiry cannot be checked again. |
+| A lease that is not pinned meets a timeout. | A `"next"` lease moves to a fresh address, as before. |
+| No stored exit region, such as a lease row from before this change with no passed check since. | The fingerprint has no time zone to open with. |
+| A proxy rule lease. | The proposal covers the profile proxy only. |
+| Recovery, or recovery at launch, is off. | The setting turns it off. |
+
+`launchRecovery` resolves like the other fields of 2.6: the profile, then the account, then
+`leaseLaunchRecovery` of the core.
 
 ## 3. Delivery and validation
 
@@ -297,6 +360,9 @@ The board draws each row of the table above, with a numbered pin on each change.
    restore that keeps the profile id writes the holds back, and a copy gets none. A target that
    has settings for the account keeps its own. A launch then claims the held address first,
    and a core start keeps a hold that has no lease row.
+7. Recovery at launch (D9) adds `launch_recovery` to `proxy_account_settings` and
+   `exit_timezone` to `proxy_leases`, both nullable. An existing lease row has no saved exit time
+   zone until its next passed check. The account setting travels in a backup with the others.
 
 ### 3.2 Documentation
 
@@ -334,6 +400,18 @@ The lease manager takes a fake `clock` and `sleep`, so each case runs in millise
 | Account pool route | The counts match the fixture list and the holds. |
 | Daemon start | No row reports `recovering`. |
 | Existing lease manager tests | Pass unchanged. |
+| Launch, pinned stored lease, every try times out | The start resolves, the state is `recovering` with the stored lease as the base, and a later round installs the same address. |
+| Launch, stored lease, `EAI_AGAIN` with `onFault: "next"` | The same, with the start fault `network`. |
+| Launch, pinned stored lease, a refused connect or HTTP 503 | The same. |
+| Launch route in an outage | 200 with `proxy.state` `recovering`, the relay refuses traffic, the start event carries `recovering: true`, and the same address carries traffic after the outage. |
+| Launch, no stored lease, network down | 502. |
+| Launch, stored lease, HTTP 407 | 502, and the stored lease stays. |
+| Launch, stored lease no longer listed, pool full | 502 with the no-free-address message. |
+| Launch, `"next"` lease, every candidate times out | 502, as before. |
+| Launch, no stored exit region | 502. |
+| Launch of a proxy rule lease in an outage | 502. |
+| Each level of `launchRecovery`, and recovery off | The narrowest level decides, and recovery off fails the launch. |
+| The exit region | The launch answer of the lease service carries the saved exit time zone. |
 
 ### 3.4 Live qualification
 
@@ -379,6 +457,7 @@ user named (A2). A firewall rule on the test core made the outage.
 |---|---|
 | A1 | The core owns unique assignment, pinning and recovery, and holds their settings. An integration only asks for a unique address (user, 2026-12-20). |
 | A2 | Build the spec, then run the live cases on a Webshare account that the user names (user, 2026-12-20). |
+| A3 | A launch of a profile with a saved address, whose check fails only on a timeout or a network fault, opens the browser with all traffic blocked, reports `recovering` with the next try, and runs the same recovery timer. It is a setting in the core, on the proxy account and on the profile. A launch with no saved address, or with a fault that needs a person, still fails at once. The user then named the integration's follow-up proposal as the request: "this" (user, 2026-12-20). |
 
 ## 5. Done means
 
@@ -397,3 +476,6 @@ user named (A2). A firewall rule on the test core made the outage.
 | R3 | An existing database migrates with every lease row intact and one hold per provider lease. | A migration test on a database with leases. | merged |
 | R4 | The account settings and the holds survive a backup and a restore. | A transfer test. | merged |
 | R5 | The client docs show an integration how to get a unique, pinned address with only an account name. | `docs/clients.md` holds the example, and its account field matches the client input types. | merged |
+| D9 | A launch whose stored lease is pinned, or meets a network fault, and fails only on `timeout`, `connect_failed`, `unavailable` or `network`, opens fail-closed and installs the same lease when the fault ends. Every other case of 2.9 fails at once with 502. | The launch cases of 3.3. | merged |
+| D10 | A launch in recovery carries the exit region of the last passed check of the stored lease, the launch answer reports `proxy.state` `recovering`, and the start event carries `recovering: true`. | The launch route and exit region cases of 3.3. | merged |
+| R6 | Recovery at launch is a setting of the core, the proxy account and the profile, the narrowest level wins, and Settings, the account card and the profile editor edit it. | A test for each level, the settings and account API tests, and UI tests. | merged |
