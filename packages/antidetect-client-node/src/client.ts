@@ -4,7 +4,7 @@ import { randomBytes } from "node:crypto";
 import * as backups from "./backups.ts";
 import * as cookieFiles from "./cookie_files.ts";
 import { AntidetectError } from "./errors.ts";
-import type { Proxy } from "./proxy.ts";
+import type { ProviderProxy, Proxy, ScriptProxy } from "./proxy.ts";
 import { Session } from "./session.ts";
 import { Transport } from "./transport.ts";
 import type { BackupJob, CookieImportReport } from "./types/results.ts";
@@ -18,7 +18,7 @@ export interface ClientOptions {
 }
 
 export interface ProfileOptions {
-  proxy?: Proxy;
+  proxy?: Proxy | ProviderProxy | ScriptProxy;
   name?: string;
 }
 

@@ -11,7 +11,7 @@ import { AnswerBook, checkAnswerName, type FakeCall } from "./fake_answers.ts";
 import { exportFile, parseCookieFile, report, withStatus } from "./fake_cookie_files.ts";
 import { FakeSession } from "./fake_session.ts";
 import type { DeviceSummary, OpenEphemeralOptions, ProfileOptions, ProfileSummary } from "./client.ts";
-import type { Proxy } from "./proxy.ts";
+import { Proxy } from "./proxy.ts";
 import type { BackupJob, CookieImportMode, CookieImportReport, CookieInput } from "./types/results.ts";
 
 export interface PendingImport {
@@ -152,8 +152,9 @@ export class FakeClient {
     return this.sessions.filter((session) => session.profileId === profileId && !session.closed).at(-1) ?? null;
   }
 
-  #keepProxy(profileId: string, proxy: Proxy | undefined): void {
-    if (proxy !== undefined) this.#profileProxies.set(profileId, proxy);
+  // Only a static proxy has a host and port for the session label.
+  #keepProxy(profileId: string, proxy: ProfileOptions["proxy"]): void {
+    if (proxy instanceof Proxy) this.#profileProxies.set(profileId, proxy);
   }
 
   #handOut(profileId: string, ephemeral: boolean): FakeSession {
