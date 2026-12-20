@@ -276,8 +276,9 @@ list stays a database read, so the Proxy screen does not call Webshare once per 
 | Profile editor, proxy source | The policy fields show the inherited value and its level as a placeholder, such as `30 (core setting)`. |
 | Profile tile, table and hover card | A `Recovering` chip with the next try time, in the warn tone. |
 
-The board `assets/2026-12-20-lease-recovery-unique-address/screens.svg` draws each change before
-the UI work starts.
+![The account cards, the pool states, Lease recovery, the editor fields and the Recovering chip (screens.svg, drawn by 2026-12-20-lease-recovery-unique-address-boards.py)](assets/2026-12-20-lease-recovery-unique-address/screens.svg)
+
+The board draws each row of the table above, with a numbered pin on each change.
 
 ## 3. Delivery and validation
 
@@ -300,8 +301,9 @@ the UI work starts.
   for renewal, faults and Webshare picks.
 - `docs/proxy-scripts.md` lists the `network` and `recovered` faults, and says that recovery
   also serves a script lease.
-- The Python and Node clients document `recovering` in their proxy state type, and the new lease
-  and account fields.
+- `docs/clients.md` tells an integration to name a unique account in its provider proxy and to
+  send no policy. The Python and Node clients already send `account`, so their code does not
+  change.
 
 ### 3.3 Synthetic checks
 
@@ -337,6 +339,15 @@ The lease manager takes a fake `clock` and `sleep`, so each case runs in millise
   no connection from the profile to a public host, and the profile carries traffic again on the
   same exit within 5 minutes after the block ends.
 - **L2. Unique pool.** Launch every profile of a Webshare account at cap 1. No two exits match.
+
+Results on 2026-12-20, on a test core with the Chrome 159 engine and a Webshare account that the
+user named (A2). A firewall rule on the test core made the outage.
+
+| Case | Observation |
+|---|---|
+| L2 | One country of the account held 3 addresses. Three profiles launched on 3 different exits. The fourth launch failed with 502 and the no-free-address message. The pool route then read 3 held and 0 free in that country. |
+| L1 | The rule blocked all traffic of the core for 10 minutes. During the block the relay answered 502 and the lease route read `recovering: true`. The profile carried traffic again on the same exit 224 s after the block ended, inside the 5-minute bound. The log holds one `timeout` start event and one `recovered` event. |
+| L1 capture | During the block the core and its engines reached the leased proxy addresses, the provider's servers and two hosting addresses that DNS could not name. No address of the probed target site appears. |
 
 ### 3.5 Risks
 
@@ -382,4 +393,4 @@ The lease manager takes a fake `clock` and `sleep`, so each case runs in millise
 | R2 | `assignment: "random"`, `onFault: "next"` and `recovery: false` keep today's behavior. | The recovery-off case, and the existing lease manager tests pass unchanged. | merged |
 | R3 | An existing database migrates with every lease row intact and one hold per provider lease. | A migration test on a database with leases. | merged |
 | R4 | The account settings and the holds survive a backup and a restore. | A transfer test. | merged |
-| R5 | The Python and Node clients accept `recovering` and the new lease and account fields. | Client tests. | merged |
+| R5 | The client docs show an integration how to get a unique, pinned address with only an account name. | `docs/clients.md` holds the example, and its account field matches the client input types. | merged |

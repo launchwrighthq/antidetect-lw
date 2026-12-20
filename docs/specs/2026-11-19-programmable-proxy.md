@@ -6,6 +6,11 @@ Status: approved
 Status note: the owner decided to build all three parts in one go. The mockup board for the changed
 screens (R14) is drawn at the start of the UI work, not before review.
 
+Status note: [Lease recovery and unique addresses](2026-12-20-lease-recovery-unique-address.md)
+changes renewal. A failed renewal enters recovery, and the faults `network` and `recovered` are
+new. A pinned address tries the same address first after a fault, and a Webshare account with
+unique assignment picks only an address below its holder cap.
+
 A profile proxy is a fixed `host:port:user:pass` today. A mobile sticky session dies when its
 lifetime ends, and the profile loses its exit with no warning. This spec delivers:
 

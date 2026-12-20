@@ -70,6 +70,37 @@ The contract daemon has no proxy check service, so it refuses each set on a runn
 `proxy_unreachable`. The shared contract suite covers the refusals and a domain rule that the core
 saved for a stopped profile. The unit tests of each client cover the answer of an accepted set.
 
+## A unique, pinned address
+
+An integration that needs one address per profile, kept across launches and outages, sets it on
+the Webshare account. The core then assigns the addresses, so the integration keeps no table.
+
+1. Set the account to unique assignment. Use Proxy, Config, or
+   `PATCH /api/proxy-accounts/:id` with `{ "assignment": "unique" }`. `maxProfilesPerAddress`
+   (default 1) caps the profiles on one address. `onFault` then defaults to `"same"`.
+2. Create the profile with a provider proxy that names only the provider, the account and the
+   country. Send no policy, so the account and core settings apply.
+
+```python
+from antidetect_client_python import ProviderProxy
+
+profile_id = client.create_profile(
+    device_id, proxy=ProviderProxy(provider="webshare", account="team-b", country="US"))
+```
+
+```ts
+import { ProviderProxy } from "@launchwrighthq/antidetect-lw";
+
+const profileId = await client.createProfile(deviceId, {
+  proxy: new ProviderProxy({ provider: "webshare", account: "team-b", country: "US" }),
+});
+```
+
+When the pool has no free address in the country, the launch fails with HTTP 502 and the message
+`webshare <account label>: no free address in <cc>; <n> leases hold <m> addresses at <k> per address`.
+The client raises it as `AntidetectError` with `status` 502. Buy more addresses, or raise
+`maxProfilesPerAddress`.
+
 ## Backup members
 
 Each client has three backup members of `docs/specs/2026-12-15-live-backup-and-agent-backup.md`

@@ -173,6 +173,8 @@ A fault is the cause of a renewal. The relay passes it to `renew`, and the lease
 | `country_mismatch` | The post-acquire check finds an exit outside the requested country. |
 | `manual` | `POST /api/profiles/:id/proxy/renew` or the Renew button. |
 | `reputation` | The lease failed the exit gate (see Gate). |
+| `network` | The host's own network fails: `EAI_AGAIN`, `ENETUNREACH`, `ENETDOWN` or `EHOSTUNREACH` on the connect, a provider call or the check. `ENOTFOUND` stays a proxy fault. |
+| `recovered` | A recovery round succeeds. The event records the outage length in seconds. |
 
 A script hook that throws gives a fault with the error message, redacted.
 
@@ -198,6 +200,19 @@ not relaunch.
 
 Each renewal writes a lease event: the time, the fault, the old exit and the new exit.
 A launch whose acquire fails writes the event `acquire_failed`, and the profile shows `fail`.
+
+### Recovery
+
+Recovery also serves a script lease. When the fast attempts of a renewal fail, the profile shows
+proxy state `recovering`, not `fail`. The relay stays fail-closed and refuses every request. A
+timer then runs one round of attempts after each retry interval. The interval doubles after each
+failed round, up to the cap. A `network` fault ends the fast attempts at once, uses up no attempt
+and never calls `renew`.
+
+The core settings `leaseRecovery` (default `true`), `leaseRecoverySeconds` (30) and
+`leaseRecoveryMaxSeconds` (300) set recovery for every lease. The policy fields `recovery`,
+`recoverySeconds` and `recoveryMaxSeconds` of a profile override them. With recovery off, a failed
+renewal ends in `fail`, and a `network` fault counts as an attempt.
 
 ## Gate
 
