@@ -216,7 +216,7 @@ EDITS = {
     one_window.LAYOUT_VIEWS: ["raw_ptr<views::View> antidetect_bar = nullptr;"],
     one_window.BROWSER_VIEW: [one_window.CLOSE_INCLUDE + one_window.HOST_INCLUDE,
                               "::antidetect::AddProfileBarHost(this)",
-                              "::antidetect::OneWindowHoldsClose()"],
+                              "::antidetect::OneWindowHoldsClose(browser())"],
     one_window.TABBED_LAYOUT: [one_window.HOST_INCLUDE,
                                "params.Inset(antidetect_bar);",
                                "height + antidetect_bar.height()"],
@@ -305,7 +305,28 @@ class IntegrateOneWindowTest(unittest.TestCase):
     def test_the_close_check_runs_first(self):
         view = self.integrate()[one_window.BROWSER_VIEW]
         body = view[view.index("BrowserView::OnWindowCloseRequested() {"):]
-        self.assertLess(body.index("OneWindowHoldsClose()"), body.index("kCanClose"))
+        self.assertLess(body.index("OneWindowHoldsClose(browser())"), body.index("kCanClose"))
+
+    def test_the_tab_strip_names_itself_to_each_last_tab_check(self):
+        strip = self.integrate()[one_window.TAB_STRIP]
+        self.assertEqual(strip.count("OneWindowKeepsLastTab("), 2)
+        self.assertEqual(
+            strip.count("this, close_types & TabCloseTypes::CLOSE_USER_GESTURE)"), 2)
+
+    def test_an_older_close_edit_gives_way_to_the_current_one(self):
+        view = one_window.BROWSER_VIEW
+        (self.src / view).write_text(STOCK[view].replace(
+            one_window.CLOSE_ANCHOR, one_window.CLOSE_ANCHOR + one_window.OLDER_HOLD))
+        strip = one_window.TAB_STRIP
+        (self.src / strip).write_text(
+            STOCK[strip]
+            .replace(one_window.LAST_TAB_STOCK, one_window.OLDER_LAST_TAB)
+            .replace(one_window.ALL_TABS_STOCK, one_window.OLDER_ALL_TABS))
+        texts = self.integrate()
+        self.assertNotIn("OneWindowHoldsClose()", texts[view])
+        self.assertEqual(texts[view].count("OneWindowHoldsClose(browser())"), 1)
+        self.assertNotIn("OneWindowKeepsLastTab(\n          close_types", texts[strip])
+        self.assertEqual(texts[strip].count("OneWindowKeepsLastTab("), 2)
 
     def test_the_last_tab_is_kept_outside_the_reentrancy_check(self):
         strip = self.integrate()[one_window.TAB_STRIP]

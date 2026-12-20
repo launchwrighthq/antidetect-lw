@@ -18,6 +18,7 @@ export const PROFILE_BAR_KEY_RING_ENTRIES = 64;
 // The test-only requests that put the window events of one-window-in-engine spec 2.4 and 2.6 in
 // the ring. They are not in ENGINE_METHODS.
 export const FAKE_WINDOW_CLOSE_METHOD = "fakeWindowClose";
+export const FAKE_TAB_CLOSE_METHOD = "fakeTabClose";
 export const FAKE_BAR_INPUT_METHOD = "fakeBarInput";
 export const FAKE_SHOW_MAIN_METHOD = "fakeShowMain";
 export const FAKE_EXITING_METHOD = "fakeExiting";

@@ -124,6 +124,7 @@ import {
   FAKE_BAR_INPUT_METHOD,
   FAKE_EXITING_METHOD,
   FAKE_SHOW_MAIN_METHOD,
+  FAKE_TAB_CLOSE_METHOD,
   FAKE_WINDOW_CLOSE_METHOD,
   ProfileBarKeys,
 } from "./profileBarKeys.ts";
@@ -872,10 +873,36 @@ export class FakeEngine {
     return this.oneWindow.record();
   }
 
-  // Test-only: the person closed the window, and the engine kept it (spec D6).
-  fakeWindowClose(): Ok {
+  // Test-only: the person presses the close button of the window, by default the window of the
+  // default tab. The only normal window stays and reports windowClose with lastWindow. Any other
+  // window closes and reports nothing. olderEngine keeps any normal window and reports
+  // windowClose without lastWindow, as an engine before the last-window rule does.
+  fakeWindowClose(params: { window?: string; olderEngine?: boolean } = {}): Ok {
+    const windowId = this.windowOf(params?.window);
+    if (params?.olderEngine === true && this.tabs.isNormalWindow(windowId)) {
+      this.barKeys.report({ action: "windowClose" });
+      return OK;
+    }
+    if (this.tabs.isNormalWindow(windowId) && this.tabs.normalWindowCount() === 1) {
+      this.barKeys.report({ action: "windowClose", lastWindow: true });
+      return OK;
+    }
+    for (const tab of this.tabs.closeWindow(windowId)) this.held.releaseTab(tab);
+    return OK;
+  }
+
+  // Test-only: the person closes a tab of a normal window by its cross. The last tab of the only
+  // normal window leaves a new tab page and reports windowClose. The last tab of any other window
+  // closes that window.
+  fakeTabClose(params: { tab: TabId }): Ok {
     this.requireLaunched();
-    this.barKeys.report({ action: "windowClose" });
+    if (typeof params?.tab !== "string") throw new EngineRpcError("invalid_argument", "tab must be a tab id");
+    const tab = this.tabs.normalTab(params.tab);
+    const keepsWindow = this.tabs.stripSize(tab.windowId) === 1 && this.tabs.normalWindowCount() === 1;
+    if (keepsWindow) this.tabs.open(false, undefined, true);
+    this.tabs.closeByPerson(tab.id);
+    this.held.releaseTab(tab.id);
+    if (keepsWindow) this.barKeys.report({ action: "windowClose", lastWindow: true });
     return OK;
   }
 
@@ -1241,7 +1268,8 @@ export function makeHandlers(engine: FakeEngine): EngineHandlers & { [FAKE_SERVE
       },
       [FAKE_DESKTOP_PRESENCE_METHOD]: () => engine.desktopPresence(),
       [FAKE_ONE_WINDOW_METHOD]: () => engine.oneWindowRecord(),
-      [FAKE_WINDOW_CLOSE_METHOD]: () => engine.fakeWindowClose(),
+      [FAKE_WINDOW_CLOSE_METHOD]: (params) => engine.fakeWindowClose(params as { window?: string; olderEngine?: boolean } | undefined),
+      [FAKE_TAB_CLOSE_METHOD]: (params) => engine.fakeTabClose(params as { tab: TabId }),
       [FAKE_BAR_INPUT_METHOD]: (params) => engine.fakeBarEvent("barInput", (params as { activationToken?: unknown } | undefined)?.activationToken),
       [FAKE_SHOW_MAIN_METHOD]: (params) => engine.fakeBarEvent("showMain", (params as { activationToken?: unknown } | undefined)?.activationToken),
       [FAKE_EXITING_METHOD]: (params) => engine.fakeExiting(params as { restoredBounds: WindowBounds; state: WindowShowState }),

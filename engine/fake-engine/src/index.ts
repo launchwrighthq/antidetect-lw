@@ -15,6 +15,7 @@ export {
   fakePersonInput,
   fakeProxyRouteOf,
   fakeProxyRoutes,
+  fakeTabClose,
   fakeTabFetch,
   fakeShowMain,
   fakeTabProxyMenu,

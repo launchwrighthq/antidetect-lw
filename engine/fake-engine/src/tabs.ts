@@ -293,6 +293,33 @@ export class TabSet {
     return this.activeByWindow.has(windowId);
   }
 
+  // An extension window is not a normal window.
+  isNormalWindow(windowId: string): boolean {
+    return this.activeByWindow.has(windowId) && !this.appWindows.has(windowId);
+  }
+
+  normalWindowCount(): number {
+    return this.windowOrder.filter((windowId) => this.isNormalWindow(windowId)).length;
+  }
+
+  stripSize(windowId: string): number {
+    return this.stripOf(windowId).length;
+  }
+
+  // Closes the window with every tab, its popup and its panel, as its close
+  // button does. The answer names each closed tab.
+  closeWindow(windowId: string): TabId[] {
+    const members = this.tabs.filter((tab) => tab.windowId === windowId);
+    for (const tab of members.filter((member) => !member.surface)) this.remove(tab);
+    return members.map((tab) => tab.id);
+  }
+
+  // A close by the person has no last_tab refusal: the engine keeps the last
+  // window before the close comes here.
+  closeByPerson(id: TabId): void {
+    this.remove(this.normalTab(id));
+  }
+
   defaultWindowId(): string {
     return this.resolve().windowId;
   }

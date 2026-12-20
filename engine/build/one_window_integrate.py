@@ -2,8 +2,9 @@
 
 integrate(tree) runs from integrate.py, which passes itself as `tree`, after
 the profile bar automation files. Each profile window draws the profile bar
-as a view on its dock side, opens the bar menus in a bubble, keeps the window
-on a close by the person, takes one app id, and on Linux one frame and theme.
+as a view on its dock side, opens the bar menus in a bubble, keeps the last
+normal window on a close by the person, takes one app id, and on Linux one
+frame and theme.
 """
 
 ONE_WINDOW_DIR = "chrome/browser/antidetect/one_window/"
@@ -120,20 +121,69 @@ def bar_view_layout(tree):
     )
 
 
+CLOSE_ANCHOR = "views::CloseRequestResult BrowserView::OnWindowCloseRequested() {\n"
+LAST_TAB_STOCK = (
+    "  CHECK_NE(GetIndexOfWebContents(contents), kNoTab);\n"
+    "  CloseTabs({contents}, close_types);\n"
+)
+ALL_TABS_STOCK = (
+    "    uint32_t close_types) {\n"
+    "  ReentrancyCheck reentrancy_check(&reentrancy_guard_);\n"
+    "  const std::vector<tabs::TabHandle> tab_handles_to_close =\n"
+)
+# The forms before the close took the window, which an earlier run left.
+OLDER_HOLD = (
+    "  // Antidetect LW: in one-window mode a close by the person keeps the\n"
+    "  // window, and the core hides the group (one-window-in-engine 2.6, D6).\n"
+    "  if (browser_->GetType() == BrowserWindowInterface::Type::TYPE_NORMAL &&\n"
+    "      ::antidetect::OneWindowHoldsClose()) {\n"
+    "    return views::CloseRequestResult::kCannotClose;\n"
+    "  }\n"
+    "\n"
+)
+OLDER_LAST_TAB = (
+    "  CHECK_NE(GetIndexOfWebContents(contents), kNoTab);\n"
+    "  // Antidetect LW: in one-window mode the last tab leaves a new tab page,\n"
+    "  // so the window stays (one-window-in-engine spec 2.6, D6).\n"
+    "  if (count() == 1 && delegate_->IsNormalWindow() &&\n"
+    "      ::antidetect::OneWindowKeepsLastTab(\n"
+    "          close_types & TabCloseTypes::CLOSE_USER_GESTURE)) {\n"
+    "    delegate_->AddTabAt(GURL(), -1, /*foreground=*/false);\n"
+    "  }\n"
+    "  CloseTabs({contents}, close_types);\n"
+)
+OLDER_ALL_TABS = (
+    "    uint32_t close_types) {\n"
+    "  // Antidetect LW: the last tabs leave a new tab page (one-window D6).\n"
+    "  if (delegate_->IsNormalWindow() &&\n"
+    "      static_cast<int>(get_tabs_to_close.Run().size()) == count() &&\n"
+    "      ::antidetect::OneWindowKeepsLastTab(\n"
+    "          close_types & TabCloseTypes::CLOSE_USER_GESTURE)) {\n"
+    "    delegate_->AddTabAt(GURL(), -1, /*foreground=*/false);\n"
+    "  }\n"
+    "  ReentrancyCheck reentrancy_check(&reentrancy_guard_);\n"
+    "  const std::vector<tabs::TabHandle> tab_handles_to_close =\n"
+)
+
+
 def window_close(tree):
-    # D6: a close by the person keeps the window and reports windowClose. An
-    # exit of the engine reports exiting, then closes.
+    # A close by the person keeps the last normal window of the profile and
+    # reports windowClose. Any other window closes as in plain Chrome. An exit
+    # of the engine reports exiting, then closes.
+    tree.revert_edit(BROWSER_VIEW, CLOSE_ANCHOR + OLDER_HOLD, CLOSE_ANCHOR)
+    tree.revert_edit(TAB_STRIP, OLDER_LAST_TAB, LAST_TAB_STOCK)
+    tree.revert_edit(TAB_STRIP, OLDER_ALL_TABS, ALL_TABS_STOCK)
     tree.insert_after(
         BROWSER_VIEW,
-        "views::CloseRequestResult BrowserView::OnWindowCloseRequested() {\n",
-        "  // Antidetect LW: in one-window mode a close by the person keeps the\n"
-        "  // window, and the core hides the group (one-window-in-engine 2.6, D6).\n"
+        CLOSE_ANCHOR,
+        "  // Antidetect LW: in one-window mode the last normal window of the\n"
+        "  // profile keeps a close by the person and reports windowClose.\n"
         "  if (browser_->GetType() == BrowserWindowInterface::Type::TYPE_NORMAL &&\n"
-        "      ::antidetect::OneWindowHoldsClose()) {\n"
+        "      ::antidetect::OneWindowHoldsClose(browser())) {\n"
         "    return views::CloseRequestResult::kCannotClose;\n"
         "  }\n"
         "\n",
-        marker="::antidetect::OneWindowHoldsClose()",
+        marker="::antidetect::OneWindowHoldsClose(browser())",
     )
     # The new tab page goes in before the ReentrancyCheck of the caller of
     # CloseTabs, as CloseAllTabsInGroup adds its fallback tab. It goes in the
@@ -141,14 +191,13 @@ def window_close(tree):
     tree.include_after_own_header(TAB_STRIP, CLOSE_INCLUDE)
     tree.replace_once(
         TAB_STRIP,
+        LAST_TAB_STOCK,
         "  CHECK_NE(GetIndexOfWebContents(contents), kNoTab);\n"
-        "  CloseTabs({contents}, close_types);\n",
-        "  CHECK_NE(GetIndexOfWebContents(contents), kNoTab);\n"
-        "  // Antidetect LW: in one-window mode the last tab leaves a new tab page,\n"
-        "  // so the window stays (one-window-in-engine spec 2.6, D6).\n"
+        "  // Antidetect LW: in one-window mode the last tab of the last normal\n"
+        "  // window of the profile leaves a new tab page, so the window stays.\n"
         "  if (count() == 1 && delegate_->IsNormalWindow() &&\n"
         "      ::antidetect::OneWindowKeepsLastTab(\n"
-        "          close_types & TabCloseTypes::CLOSE_USER_GESTURE)) {\n"
+        "          this, close_types & TabCloseTypes::CLOSE_USER_GESTURE)) {\n"
         "    delegate_->AddTabAt(GURL(), -1, /*foreground=*/false);\n"
         "  }\n"
         "  CloseTabs({contents}, close_types);\n",
@@ -156,15 +205,14 @@ def window_close(tree):
     )
     tree.replace_once(
         TAB_STRIP,
+        ALL_TABS_STOCK,
         "    uint32_t close_types) {\n"
-        "  ReentrancyCheck reentrancy_check(&reentrancy_guard_);\n"
-        "  const std::vector<tabs::TabHandle> tab_handles_to_close =\n",
-        "    uint32_t close_types) {\n"
-        "  // Antidetect LW: the last tabs leave a new tab page (one-window D6).\n"
+        "  // Antidetect LW: the last tabs of the last normal window of the\n"
+        "  // profile leave a new tab page.\n"
         "  if (delegate_->IsNormalWindow() &&\n"
         "      static_cast<int>(get_tabs_to_close.Run().size()) == count() &&\n"
         "      ::antidetect::OneWindowKeepsLastTab(\n"
-        "          close_types & TabCloseTypes::CLOSE_USER_GESTURE)) {\n"
+        "          this, close_types & TabCloseTypes::CLOSE_USER_GESTURE)) {\n"
         "    delegate_->AddTabAt(GURL(), -1, /*foreground=*/false);\n"
         "  }\n"
         "  ReentrancyCheck reentrancy_check(&reentrancy_guard_);\n"

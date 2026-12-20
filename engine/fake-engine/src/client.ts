@@ -4,7 +4,7 @@
 // fakePersonInput, fakeLoadedExtensions, fakeExtensionPermissionRequest,
 // fakeOpenExtensionWindow, fakeExtensionPolicy, fakeDesktopPresence,
 // fakeProxyRoutes, fakeProxyRouteOf, fakeTabFetch, fakeTabProxyMenu, fakeOneWindow,
-// fakeWindowClose, fakeBarInput, fakeShowMain and fakeExiting send the test-only
+// fakeWindowClose, fakeTabClose, fakeBarInput, fakeShowMain and fakeExiting send the test-only
 // requests of the same names.
 
 import net from "node:net";
@@ -33,7 +33,13 @@ import {
 import { FAKE_EXTENSION_POLICY_METHOD, type ExtensionPolicyRecord } from "./extensionPolicy.ts";
 import { FAKE_LOADED_EXTENSIONS_METHOD } from "./loadedExtensions.ts";
 import { FAKE_ONE_WINDOW_METHOD, type OneWindowRecord } from "./oneWindow.ts";
-import { FAKE_BAR_INPUT_METHOD, FAKE_EXITING_METHOD, FAKE_SHOW_MAIN_METHOD, FAKE_WINDOW_CLOSE_METHOD } from "./profileBarKeys.ts";
+import {
+  FAKE_BAR_INPUT_METHOD,
+  FAKE_EXITING_METHOD,
+  FAKE_SHOW_MAIN_METHOD,
+  FAKE_TAB_CLOSE_METHOD,
+  FAKE_WINDOW_CLOSE_METHOD,
+} from "./profileBarKeys.ts";
 import { FAKE_PROXY_ROUTE_OF_METHOD, FAKE_PROXY_ROUTES_METHOD, type ProxyRoutesRecord, type TakenRoute } from "./proxyRoutes.ts";
 import { FAKE_TAB_FETCH_METHOD, type TabFetchResult } from "./routedFetch.ts";
 import { FAKE_TAB_PROXY_MENU_METHOD } from "./tabProxyRequests.ts";
@@ -189,9 +195,19 @@ export async function fakeOneWindow(socketPath: string): Promise<OneWindowRecord
   return (await fakeRequest(socketPath, FAKE_ONE_WINDOW_METHOD, {})) as OneWindowRecord;
 }
 
-// The person closes the window. The engine keeps it and reports windowClose.
-export async function fakeWindowClose(socketPath: string): Promise<Ok> {
-  return (await fakeRequest(socketPath, FAKE_WINDOW_CLOSE_METHOD, {})) as Ok;
+// The person presses the close button of the window, by default the window of the default tab.
+// The only normal window stays and reports windowClose. Any other window closes.
+// olderEngine acts as an engine before the last-window rule: any normal window stays and reports
+// windowClose without lastWindow.
+export async function fakeWindowClose(socketPath: string, window?: string, options: { olderEngine?: boolean } = {}): Promise<Ok> {
+  const params = { ...(window === undefined ? {} : { window }), ...(options.olderEngine ? { olderEngine: true } : {}) };
+  return (await fakeRequest(socketPath, FAKE_WINDOW_CLOSE_METHOD, params)) as Ok;
+}
+
+// The person closes a tab by its cross. The last tab of the only normal window leaves a new tab
+// page and reports windowClose. The last tab of any other window closes that window.
+export async function fakeTabClose(socketPath: string, tab: TabId): Promise<Ok> {
+  return (await fakeRequest(socketPath, FAKE_TAB_CLOSE_METHOD, { tab })) as Ok;
 }
 
 function withToken(activationToken: string | undefined): { activationToken?: string } {

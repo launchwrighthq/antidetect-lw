@@ -6,6 +6,7 @@
 #include "chrome/browser/lifetime/browser_shutdown.h"
 #include "chrome/browser/ui/browser_window/public/browser_collection.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
+#include "chrome/browser/ui/browser_window/public/desktop_browser_window_capabilities.h"
 #include "chrome/browser/ui/browser_window/public/global_browser_collection.h"
 #include "ui/base/base_window.h"
 #include "ui/gfx/geometry/rect.h"
@@ -64,14 +65,54 @@ void ReportExitingOnce() {
           .Set("state", ShowStateOf(window)));
 }
 
+// lastWindow tells the core that this engine holds only the close of the
+// last normal window, so a popup in its tab list is no second window.
 void ReportWindowClose() {
-  ProfileBarKeys::Get().ReportNow(
-      base::DictValue().Set("action", "windowClose"));
+  ProfileBarKeys::Get().ReportNow(base::DictValue()
+                                      .Set("action", "windowClose")
+                                      .Set("lastWindow", true));
+}
+
+bool Closing(BrowserWindowInterface* browser) {
+  return browser->capabilities()->IsAttemptingToCloseBrowser();
+}
+
+// One engine runs one profile, so each normal window of the process is a
+// window of the profile.
+bool OtherNormalWindowOpen(const BrowserWindowInterface* browser) {
+  bool found = false;
+  GlobalBrowserCollection::GetInstance()->ForEach(
+      [&](BrowserWindowInterface* other) {
+        found = other != browser &&
+                other->GetType() == BrowserWindowInterface::Type::TYPE_NORMAL &&
+                !Closing(other);
+        return !found;
+      });
+  return found;
+}
+
+// Closing windows included: a window that closes closes its tabs last.
+BrowserWindowInterface* WindowOfStrip(const TabStripModel* strip) {
+  BrowserWindowInterface* found = nullptr;
+  GlobalBrowserCollection::GetInstance()->ForEach(
+      [&](BrowserWindowInterface* browser) {
+        if (browser->GetTabStripModel() == strip) {
+          found = browser;
+        }
+        return !found;
+      });
+  return found;
+}
+
+// A window that already closes, as a second window does after its close
+// button, is no last window: its tabs and its frame go.
+bool LastWindowOfProfile(BrowserWindowInterface* browser) {
+  return browser && !Closing(browser) && !OtherNormalWindowOpen(browser);
 }
 
 }  // namespace
 
-bool OneWindowHoldsClose() {
+bool OneWindowHoldsClose(BrowserWindowInterface* browser) {
   if (!OneWindowEnabled()) {
     return false;
   }
@@ -79,12 +120,16 @@ bool OneWindowHoldsClose() {
     ReportExitingOnce();
     return false;
   }
+  if (!LastWindowOfProfile(browser)) {
+    return false;
+  }
   ReportWindowClose();
   return true;
 }
 
-bool OneWindowKeepsLastTab(bool by_person) {
-  if (!OneWindowEnabled() || browser_shutdown::IsTryingToQuit()) {
+bool OneWindowKeepsLastTab(const TabStripModel* strip, bool by_person) {
+  if (!OneWindowEnabled() || browser_shutdown::IsTryingToQuit() ||
+      !LastWindowOfProfile(WindowOfStrip(strip))) {
     return false;
   }
   if (by_person && !AgentClosesTab()) {

@@ -14,6 +14,7 @@ import {
   fakeExiting,
   fakeOneWindow,
   fakeShowMain,
+  fakeTabClose,
   fakeWindowClose,
   type EngineClient,
 } from "../src/client.ts";
@@ -84,7 +85,7 @@ describe("window events in process", () => {
     engine.fakeBarEvent("showMain", "token-2");
     expect(await engine.readProfileBarKeys({})).toEqual({
       events: [
-        { seq: 1, at: 7000, action: "windowClose" },
+        { seq: 1, at: 7000, action: "windowClose", lastWindow: true },
         { seq: 2, at: 7000, action: "barInput", activationToken: "token-1" },
         { seq: 3, at: 7000, action: "barInput" },
         { seq: 4, at: 7000, action: "showMain", activationToken: "token-2" },
@@ -97,7 +98,7 @@ describe("window events in process", () => {
     const engine = launchedOn("", { now: () => 7000 });
     const pending = engine.readProfileBarKeys({ waitMs: 5000 });
     engine.fakeWindowClose();
-    expect((await pending).events).toEqual([{ seq: 1, at: 7000, action: "windowClose" }]);
+    expect((await pending).events).toEqual([{ seq: 1, at: 7000, action: "windowClose", lastWindow: true }]);
   });
 
   it("puts exiting in the ring, then calls exitProcess after the delay", async () => {
@@ -130,6 +131,93 @@ describe("window events in process", () => {
     expect((await engine.readProfileBarKeys({})).events).toEqual([]);
     expect(() => new FakeEngine().fakeWindowClose()).toThrowError(expect.objectContaining({ code: "not_launched" }));
     expect(exitProcess).not.toHaveBeenCalled();
+  });
+});
+
+describe("a close by the person with one or more normal windows", () => {
+  function windowsOf(engine: FakeEngine): string[] {
+    return [...new Set(engine.listTabs().tabs.map((tab) => tab.windowId))];
+  }
+
+  async function ringActions(engine: FakeEngine): Promise<string[]> {
+    return (await engine.readProfileBarKeys({})).events.map((event) => event.action);
+  }
+
+  it("closes the second of two windows by its close button and reports nothing", async () => {
+    const engine = launchedOn("https://example.com/");
+    const first = engine.listTabs().tabs[0]!;
+    const second = engine.newTab({ url: "https://example.org/", window: true }).tab;
+    expect(windowsOf(engine)).toEqual([first.windowId, second.windowId]);
+    engine.fakeWindowClose({ window: second.windowId });
+    expect(windowsOf(engine)).toEqual([first.windowId]);
+    expect(engine.listTabs().tabs.map((tab) => tab.id)).toEqual([first.id]);
+    expect(await ringActions(engine)).toEqual([]);
+  });
+
+  it("as an older engine keeps the second of two windows and reports windowClose without lastWindow", async () => {
+    const engine = launchedOn("https://example.com/");
+    const first = engine.listTabs().tabs[0]!;
+    const second = engine.newTab({ url: "https://example.org/", window: true }).tab;
+    engine.fakeWindowClose({ window: second.windowId, olderEngine: true });
+    expect(windowsOf(engine)).toEqual([first.windowId, second.windowId]);
+    expect((await engine.readProfileBarKeys({})).events).toEqual([expect.objectContaining({ action: "windowClose" })]);
+    expect((await engine.readProfileBarKeys({})).events[0]).not.toHaveProperty("lastWindow");
+  });
+
+  it("closes the second of two windows with its last tab and reports nothing", async () => {
+    const engine = launchedOn("https://example.com/");
+    const first = engine.listTabs().tabs[0]!;
+    const second = engine.newTab({ url: "https://example.org/", window: true }).tab;
+    engine.fakeTabClose({ tab: second.id });
+    expect(windowsOf(engine)).toEqual([first.windowId]);
+    expect(engine.listTabs().tabs.map((tab) => tab.id)).toEqual([first.id]);
+    expect(await ringActions(engine)).toEqual([]);
+  });
+
+  it("keeps the only window on its close button and reports windowClose", async () => {
+    const engine = launchedOn("https://example.com/");
+    const before = engine.listTabs().tabs;
+    engine.fakeWindowClose();
+    expect(engine.listTabs().tabs).toEqual(before);
+    expect(await ringActions(engine)).toEqual(["windowClose"]);
+  });
+
+  it("leaves a new tab page in the only window after its last tab and reports windowClose", async () => {
+    const engine = launchedOn("https://example.com/");
+    const only = engine.listTabs().tabs[0]!;
+    engine.fakeTabClose({ tab: only.id });
+    const after = engine.listTabs().tabs;
+    expect(after).toHaveLength(1);
+    expect(after[0]).toMatchObject({ windowId: only.windowId, url: "about:blank", active: true });
+    expect(after[0]!.id).not.toBe(only.id);
+    expect(await ringActions(engine)).toEqual(["windowClose"]);
+  });
+
+  it("closes a tab that is not the last one of its window and reports nothing", async () => {
+    const engine = launchedOn("https://example.com/");
+    const only = engine.listTabs().tabs[0]!;
+    const added = engine.newTab({ url: "https://example.org/", window: false }).tab;
+    engine.fakeTabClose({ tab: added.id });
+    expect(engine.listTabs().tabs.map((tab) => tab.id)).toEqual([only.id]);
+    expect(await ringActions(engine)).toEqual([]);
+  });
+
+  it("keeps the last window after the other one closed", async () => {
+    const engine = launchedOn("https://example.com/");
+    const first = engine.listTabs().tabs[0]!;
+    const second = engine.newTab({ window: true }).tab;
+    engine.fakeWindowClose({ window: first.windowId });
+    engine.fakeWindowClose({ window: second.windowId });
+    expect(windowsOf(engine)).toEqual([second.windowId]);
+    expect(await ringActions(engine)).toEqual(["windowClose"]);
+  });
+
+  it("refuses an unknown window, a bad tab and a call before launch", () => {
+    const engine = launchedOn("");
+    expect(() => engine.fakeWindowClose({ window: "window-99" })).toThrowError(expect.objectContaining({ code: "invalid_argument" }));
+    expect(() => engine.fakeTabClose({ tab: 7 as never })).toThrowError(expect.objectContaining({ code: "invalid_argument" }));
+    expect(() => engine.fakeTabClose({ tab: "tab-99" })).toThrowError(expect.objectContaining({ code: "no_such_tab" }));
+    expect(() => new FakeEngine().fakeTabClose({ tab: "tab-1" })).toThrowError(expect.objectContaining({ code: "not_launched" }));
   });
 });
 
@@ -176,6 +264,21 @@ describe("one window in the fake engine process", () => {
     expect(events.map((event) => event.action)).toEqual(["windowClose", "barInput", "showMain"]);
     expect(events[1]).toMatchObject({ activationToken: "token-1" });
     expect(events[2]).not.toHaveProperty("activationToken");
+  }, 30_000);
+
+  it("closes a second window over the socket and keeps the only one", async () => {
+    const { client } = await start([]);
+    const second = (await client.call("newTab", { window: true })).tab;
+    await fakeWindowClose(socketPath, second.windowId);
+    const third = (await client.call("newTab", { window: true })).tab;
+    await fakeTabClose(socketPath, third.id);
+    const { tabs } = await client.call("listTabs", {});
+    expect(new Set(tabs.map((tab) => tab.windowId)).size).toBe(1);
+    expect((await client.call("readProfileBarKeys", {})).events).toEqual([]);
+    await fakeTabClose(socketPath, tabs[0]!.id);
+    await fakeWindowClose(socketPath);
+    const { events } = await client.call("readProfileBarKeys", {});
+    expect(events.map((event) => event.action)).toEqual(["windowClose", "windowClose"]);
   }, 30_000);
 
   it("answers unknown_method with the older-engine switch", async () => {

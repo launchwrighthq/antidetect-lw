@@ -92,11 +92,12 @@ export type ProfileBarNotice = "placement_unsupported" | "activation_failed";
 export interface ProfileBarState {
   mode: WindowMode;
   dock: ProfileBarDock;
-  // Every member is off the desktop after a close of the window (D6).
+  // Every member is off the desktop, for example after a close while the profile has two or more
+  // normal windows.
   hidden: boolean;
   // True in one-window mode while the bar has a tab.
   open: boolean;
-  // Launch order.
+  // Launch order until a person moves a tab.
   tabs: ProfileBarTab[];
   activeId: string | null;
   // The running profiles on the hidden display, which get no tab.
@@ -111,13 +112,22 @@ export interface ProfileBarState {
 
 export type ProfileBarStep = "next" | "previous";
 
+// The body of POST /api/profile-bar/tabs/:id/move. index is the 0-based place, and past the end
+// puts the tab last. Refusals: 404 no_such_tab, 422 invalid_index.
+export interface MoveProfileBarTabRequest {
+  index: number;
+}
+
 // The event ring of the engine in one-window mode (spec 2.4, 2.6):
 // - A reserved key: Ctrl+Alt+1 to 9 give "index" with index 1 to 9, Ctrl+Alt+PageDown "next",
 //   Ctrl+Alt+PageUp "previous".
 // - "barInput": a mouse press in the bar view or its bubble.
 // - "showMain": the bar page asked for the home screen (ENGINE_SHOW_MAIN_PATH).
 // - "windowClose": a close of the window by the person (the close button, Alt+F4,
-//   Ctrl+Shift+W, or the close of the last tab). The engine kept the window (D6).
+//   Ctrl+Shift+W, or the close of the last tab). The engine kept the window. lastWindow true
+//   comes from an engine that holds only the close of the profile's last normal window, and the
+//   core stops the profile. An older engine sends none: the core then counts the windows, stops
+//   with one and hides the group with more.
 // - "exiting": the engine quits by the person (Exit of the browser menu). restoredBounds and
 //   state are those of its last active normal window, so the next member takes them.
 // activationToken is an xdg_activation_v1 token that the engine took for the input on a
@@ -126,7 +136,7 @@ export type ProfileBarKeyEvent =
   | { seq: number; at: number; action: "index"; index: number; activationToken?: string }
   | { seq: number; at: number; action: ProfileBarStep; activationToken?: string }
   | { seq: number; at: number; action: "barInput" | "showMain"; activationToken?: string }
-  | { seq: number; at: number; action: "windowClose" }
+  | { seq: number; at: number; action: "windowClose"; lastWindow?: true }
   | {
       seq: number;
       at: number;
