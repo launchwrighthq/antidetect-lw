@@ -61,9 +61,13 @@ describe("Webshare account lease settings", () => {
     fireEvent.click(iproyal.getByRole("button", { name: "Save the lease settings of Default" }));
     await waitFor(() => expect(client.updateProxyAccount).toHaveBeenCalledWith("default-iproyal", { launchRecovery: false }));
 
-    const webshare = within(await screen.findByRole("group", { name: "Webshare Default" }));
-    fireEvent.change(webshare.getByLabelText("Recover at launch of Default"), { target: { value: "on" } });
-    fireEvent.click(webshare.getByRole("button", { name: "Save the lease settings of Default" }));
+    // The save reloads the accounts and draws the cards again, so each try reads the card anew.
+    await waitFor(() => {
+      const webshare = within(card("Webshare Default"));
+      fireEvent.change(webshare.getByLabelText("Recover at launch of Default"), { target: { value: "on" } });
+      expect(webshare.getByRole("button", { name: "Save the lease settings of Default" })).toBeEnabled();
+    });
+    fireEvent.click(within(card("Webshare Default")).getByRole("button", { name: "Save the lease settings of Default" }));
     await waitFor(() => expect(client.updateProxyAccount).toHaveBeenCalledWith("default-webshare", { launchRecovery: true }));
   });
 
