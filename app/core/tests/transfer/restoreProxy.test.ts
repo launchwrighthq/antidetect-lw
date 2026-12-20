@@ -5,7 +5,7 @@
 
 import { createReadStream } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
-import { DEFAULT_LEASE_POLICY } from "@antidetect/proxy";
+import { readPolicy } from "../../src/proxySourceConfig.ts";
 import type { RestoreReport } from "../../src/transfer/restoreTypes.ts";
 import type { Db } from "@antidetect/profiles";
 import { closeDataDirs, openDataDir, PASSPHRASE, profileRow, PROXY_PASSWORD, seedProfile, writeArchive, type DataDir } from "./restoreFixtures.ts";
@@ -47,7 +47,7 @@ function accountRows(db: Db): Array<{ provider: string; slug: string; label: str
   return db.prepare("SELECT provider, slug, label FROM proxy_accounts ORDER BY slug").all() as Array<{ provider: string; slug: string; label: string }>;
 }
 
-const TEAM_B_SOURCE = { provider: "webshare" as const, account: "team-b", country: "US", policy: { ...DEFAULT_LEASE_POLICY } };
+const TEAM_B_SOURCE = { provider: "webshare" as const, account: "team-b", country: "US", policy: readPolicy(undefined) };
 
 describe("the provider account of a restore (proxy screen accounts R2)", () => {
   it("carries the account names and row with Include proxy secrets, and makes the row on a core without the slug", async () => {
@@ -122,7 +122,7 @@ describe("the proxy of a restore", () => {
   it("writes a missing provider secret and keeps the target's own value", async () => {
     const source = await openDataDir();
     const target = await openDataDir();
-    const config = { provider: "iproyal" as const, country: "US", policy: { ...DEFAULT_LEASE_POLICY } };
+    const config = { provider: "iproyal" as const, country: "US", policy: readPolicy(undefined) };
     const profile = await seedProfile(source, { proxy: { source: "provider", config } });
     await source.keychain.set("proxy-secret/iproyal.username", "source-user");
     await source.keychain.set("proxy-secret/iproyal.password", "source-pass");
@@ -143,7 +143,7 @@ describe("the proxy of a restore", () => {
     const source = await openDataDir();
     const target = await openDataDir();
     const script = await source.scripts.create({ source: GATEWAY_SCRIPT });
-    const profile = await seedProfile(source, { proxy: { source: "script", config: { scriptId: script.id, policy: { ...DEFAULT_LEASE_POLICY } } } });
+    const profile = await seedProfile(source, { proxy: { source: "script", config: { scriptId: script.id, policy: readPolicy(undefined) } } });
     await source.keychain.set("proxy-secret/gw.token", "gw-SECRET");
 
     const report = await restoreInto(source, target, profile.id);
@@ -158,7 +158,7 @@ describe("the proxy of a restore", () => {
   it("reuses a target script with the same id and source, and adds a renamed copy for another source", async () => {
     const source = await openDataDir();
     const script = await source.scripts.create({ source: GATEWAY_SCRIPT });
-    const profile = await seedProfile(source, { proxy: { source: "script", config: { scriptId: script.id, policy: { ...DEFAULT_LEASE_POLICY } } } });
+    const profile = await seedProfile(source, { proxy: { source: "script", config: { scriptId: script.id, policy: readPolicy(undefined) } } });
     const row = source.db.prepare("SELECT * FROM proxy_scripts WHERE id = ?").get(script.id) as Record<string, unknown>;
     const insert = "INSERT INTO proxy_scripts (id, name, source, meta_json, created_at, updated_at, builtin, version) VALUES (@id, @name, @source, @meta_json, @created_at, @updated_at, @builtin, @version)";
 
@@ -182,7 +182,7 @@ describe("the proxy of a restore", () => {
     const source = await openDataDir();
     const target = await openDataDir();
     const builtinId = "builtin:iproyal-sticky-gated";
-    const profile = await seedProfile(source, { proxy: { source: "script", config: { scriptId: builtinId, policy: { ...DEFAULT_LEASE_POLICY } } } });
+    const profile = await seedProfile(source, { proxy: { source: "script", config: { scriptId: builtinId, policy: readPolicy(undefined) } } });
     const scriptsBefore = target.scripts.list().length;
     const report = await restoreInto(source, target, profile.id);
     expect(target.scripts.list()).toHaveLength(scriptsBefore);

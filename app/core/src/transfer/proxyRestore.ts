@@ -1,14 +1,15 @@
 // The proxy side of a restore (profile-backup-transfer spec 2.11, D10). The row
 // comes back with a new id. A user script with the same id and source is reused,
 // another source becomes a new script, and a built-in matches by id. An added
-// provider account the target lacks gets its row (proxy screen accounts 2.4). A
-// named secret is written only when the target has no value; no lease travels.
+// provider account the target lacks gets its row and its lease settings (proxy screen
+// accounts 2.4). A named secret is written only when the target has no value; no lease
+// travels, and the address hold of each lease slot does.
 
 import { randomUUID } from "node:crypto";
 import type { Db } from "@antidetect/profiles";
 import type { KeychainStore } from "@antidetect/proxy";
 import { newProxyId, newProxyScriptId } from "../ids.ts";
-import type { ArchivedProxy, ArchiveSecrets } from "./archiveManifest.ts";
+import type { ArchivedProxy, ArchiveManifest, ArchiveSecrets } from "./archiveManifest.ts";
 
 export interface RestoredProxyRow {
   proxyId: string;
@@ -65,7 +66,42 @@ function restoreAccount(db: Db, proxy: ArchivedProxy): string | null {
     account.label,
     new Date().toISOString(),
   );
+  const settings = account.settings;
+  if (settings) {
+    db.prepare("INSERT OR REPLACE INTO proxy_account_settings (provider, slug, assignment, max_per_address, on_fault) VALUES (?, ?, ?, ?, ?)").run(
+      account.provider,
+      account.slug,
+      settings.assignment,
+      settings.maxProfilesPerAddress,
+      settings.onFault,
+    );
+  }
   return id;
+}
+
+// The holds of the profile proxy and of each rule, only for a restore that keeps the archived
+// profile id: a copy is another profile, and the original holds the address. Runs after the
+// rules are written. A hold over the cap of a unique account resolves at launch.
+export function insertRestoredHolds(db: Db, profileId: string, manifest: Pick<ArchiveManifest, "profile" | "proxy" | "proxyRules">): void {
+  if (manifest.profile.id !== profileId) return;
+  const slots = [
+    { ruleId: "", hold: manifest.proxy?.hold },
+    ...(manifest.proxyRules ?? []).map((rule) => ({ ruleId: rule.id, hold: rule.proxy.hold })),
+  ];
+  const insert = db.prepare(
+    "INSERT OR REPLACE INTO proxy_address_holds (profile_id, rule_id, host, port, claimed_at) VALUES (?, ?, ?, ?, ?)",
+  );
+  for (const { ruleId, hold } of slots) {
+    if (hold) insert.run(profileId, ruleId, hold.host, hold.port, hold.claimedAt);
+  }
+}
+
+// The settings row of each account a restore inserted goes with the row on a rollback.
+export function deleteRestoredAccount(db: Db, accountId: string): void {
+  db.prepare(
+    "DELETE FROM proxy_account_settings WHERE EXISTS (SELECT 1 FROM proxy_accounts a WHERE a.id = ? AND a.provider = proxy_account_settings.provider AND a.slug = proxy_account_settings.slug)",
+  ).run(accountId);
+  db.prepare("DELETE FROM proxy_accounts WHERE id = ?").run(accountId);
 }
 
 function withScriptId(sourceJson: string | null, scriptId: string | null): string | null {

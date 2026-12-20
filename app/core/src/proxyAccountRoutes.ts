@@ -46,7 +46,8 @@ export function registerProxyAccountRoutes(app: FastifyInstance, api: CoreApi, c
     reply.code(201);
     return account;
   });
-  app.patch("/api/proxy-accounts/:id", (request) => api.renameProxyAccount(param(request, "id"), request.body));
+  app.patch("/api/proxy-accounts/:id", (request) => api.updateProxyAccount(param(request, "id"), request.body));
+  app.get("/api/proxy-accounts/:id/pool", (request) => api.proxyAccountPool(param(request, "id")));
   app.delete("/api/proxy-accounts/:id", async (request, reply) => {
     await api.deleteProxyAccount(param(request, "id"));
     reply.code(204).send();

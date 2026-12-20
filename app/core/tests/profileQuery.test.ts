@@ -22,6 +22,7 @@ function record(id: string, over: Partial<ProfileSummary> = {}, extra: Partial<P
     device: { os: "Windows 11", osShort: "Win 11", chromeVersion: "141", formFactor: "desktop" },
     engine: { mode: "latest", major: 141, behindStable: false, dataVersion: null, snapshot: null },
     proxyState: "unchecked",
+    proxyNextAttemptAt: null,
     exitCountry: null,
     proxyLatencyMs: null,
     locale: "en-US",

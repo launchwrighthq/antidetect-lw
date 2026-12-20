@@ -208,7 +208,15 @@ export async function buildCoreParts(config: CoreConfig): Promise<CoreServiceDep
   const intelCache = new IpIntelCache(db, (ip) => intelLookup.lookup(ip));
   const proxyChecker: ProxyChecker = withIpIntel(createCheckerForConfig(config), (ip) => intelCache.intelFor(ip));
   const identityFor = probeIdentityReader({ profiles, deviceDb, engines, optionsFor: (profileId) => profileOptions.get(profileId) });
-  const proxyControl = createProxyControl({ db, keychain, proxyStore, checker: proxyChecker, identityFor, engineArgs: config.engineArgs });
+  const proxyControl = createProxyControl({
+    db,
+    keychain,
+    proxyStore,
+    checker: proxyChecker,
+    identityFor,
+    recoverySettings: () => settings.leaseRecovery(),
+    engineArgs: config.engineArgs,
+  });
   await proxyControl.proxyScripts.seedBuiltins(BUILTIN_SCRIPTS);
   // Linux desktops pick a window's dock icon from a desktop entry, so each
   // profile window gets its own class and icon there (spec D37).

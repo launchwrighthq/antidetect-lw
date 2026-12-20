@@ -34,6 +34,7 @@ import {
   type SettingsDefaults,
 } from "./config.ts";
 import { unprocessable } from "./errors.ts";
+import { LEASE_RECOVERY_SECONDS } from "./proxySourceConfig.ts";
 import type { TorEndpoint } from "./sessionManager.ts";
 import { parseTorEndpoint } from "./torEndpoint.ts";
 import { defaultExportFolder } from "./transfer/exportFolder.ts";
@@ -67,6 +68,11 @@ export interface AppSettings extends BackupSettings {
   windowMode: WindowMode;
   // The side of the window group that the strip takes (one-window spec 2.12, D14).
   profileBarDock: ProfileBarDock;
+  // A failed lease of a running profile retries, fail-closed, from the first gap in seconds,
+  // doubling up to the longest gap. A profile policy field overrides each one.
+  leaseRecovery: boolean;
+  leaseRecoverySeconds: number;
+  leaseRecoveryMaxSeconds: number;
   dataDir: string;
   deviceDbPath: string;
 }
@@ -124,6 +130,44 @@ function validBulkLaunch(value: unknown): value is number {
 
 const WINDOW_MODE_KEY = "windowMode";
 const PROFILE_BAR_DOCK_KEY = "profileBarDock";
+
+const LEASE_RECOVERY_KEY = "leaseRecovery";
+const LEASE_RECOVERY_SECONDS_KEY = "leaseRecoverySeconds";
+const LEASE_RECOVERY_MAX_KEY = "leaseRecoveryMaxSeconds";
+
+export interface LeaseRecoverySettings {
+  enabled: boolean;
+  firstSeconds: number;
+  maxSeconds: number;
+}
+
+function isWholeSeconds(value: unknown, min: number): value is number {
+  return typeof value === "number" && Number.isInteger(value) && value >= min && value <= LEASE_RECOVERY_SECONDS.max;
+}
+
+// Throws invalid_setting for a recovery field of the patch. The longest gap is checked against
+// the first gap after the patch.
+function checkLeaseRecoveryPatch(patch: Partial<StoredSettings>, current: LeaseRecoverySettings): void {
+  const { min, max } = LEASE_RECOVERY_SECONDS;
+  const refuse = (setting: string, message: string): never => {
+    throw unprocessable(message, { code: "invalid_setting", fields: { setting } });
+  };
+  if (patch.leaseRecovery !== undefined && typeof patch.leaseRecovery !== "boolean") {
+    refuse("leaseRecovery", `leaseRecovery ${JSON.stringify(patch.leaseRecovery)} is not a boolean; send true or false`);
+  }
+  const first = patch.leaseRecoverySeconds ?? current.firstSeconds;
+  if (patch.leaseRecoverySeconds !== undefined && !isWholeSeconds(first, min)) {
+    refuse("leaseRecoverySeconds", `leaseRecoverySeconds ${JSON.stringify(first)} is not valid; send a whole number of seconds from ${min} to ${max}`);
+  }
+  const longest = patch.leaseRecoveryMaxSeconds ?? current.maxSeconds;
+  if (!isWholeSeconds(longest, first)) {
+    const setting = patch.leaseRecoveryMaxSeconds !== undefined ? "leaseRecoveryMaxSeconds" : "leaseRecoverySeconds";
+    refuse(
+      setting,
+      `leaseRecoveryMaxSeconds ${JSON.stringify(longest)} is not valid with leaseRecoverySeconds ${first}; send a whole number of seconds from ${first} to ${max}`,
+    );
+  }
+}
 
 const INSTALL_ID_KEY = "installId";
 const BACKUPS_ENABLED_KEY = "backupsEnabled";
@@ -256,6 +300,16 @@ export class SettingsStore {
     return isProfileBarDock(stored) ? stored : DEFAULT_PROFILE_BAR_DOCK;
   }
 
+  // A missing or bad row reads as its default. The longest gap never reads below the first.
+  leaseRecovery(): LeaseRecoverySettings {
+    const { min, default: firstDefault, maxDefault } = LEASE_RECOVERY_SECONDS;
+    const stored = Number(this.read(LEASE_RECOVERY_SECONDS_KEY) ?? Number.NaN);
+    const firstSeconds = isWholeSeconds(stored, min) ? stored : firstDefault;
+    const storedMax = Number(this.read(LEASE_RECOVERY_MAX_KEY) ?? Number.NaN);
+    const maxSeconds = isWholeSeconds(storedMax, firstSeconds) ? storedMax : Math.max(maxDefault, firstSeconds);
+    return { enabled: this.read(LEASE_RECOVERY_KEY) !== "false", firstSeconds, maxSeconds };
+  }
+
   get(): StoredSettings {
     const mcpEnabled = this.read(MCP_ENABLED_KEY);
     const mcpAddress = this.read(MCP_ADDRESS_KEY);
@@ -272,10 +326,16 @@ export class SettingsStore {
       agentDisplay: this.agentDisplay(),
       windowMode: this.windowMode(),
       profileBarDock: this.profileBarDock(),
+      ...this.leaseRecoveryFields(),
       dataDir: this.config.dataRoot,
       deviceDbPath: this.config.deviceDbPath,
       ...this.backupSettings(),
     };
+  }
+
+  private leaseRecoveryFields(): Pick<StoredSettings, "leaseRecovery" | "leaseRecoverySeconds" | "leaseRecoveryMaxSeconds"> {
+    const recovery = this.leaseRecovery();
+    return { leaseRecovery: recovery.enabled, leaseRecoverySeconds: recovery.firstSeconds, leaseRecoveryMaxSeconds: recovery.maxSeconds };
   }
 
   private torSocksEndpoint(): string {
@@ -322,6 +382,7 @@ export class SettingsStore {
     if (retention !== undefined) checkTrashRetention(retention);
     checkBackupPatch(patch);
     checkAgentDisplay(patch.agentDisplay);
+    checkLeaseRecoveryPatch(patch, this.leaseRecovery());
     this.checkMcpOverride(patch.mcpEnabled);
     this.checkTorPatch(patch.torSocksEndpoint);
     if (patch.warmupConcurrency !== undefined && !isWarmupConcurrency(patch.warmupConcurrency)) {
@@ -365,6 +426,9 @@ export class SettingsStore {
     if (patch.agentDisplay !== undefined) this.write(AGENT_DISPLAY_KEY, patch.agentDisplay);
     if (patch.windowMode !== undefined) this.write(WINDOW_MODE_KEY, patch.windowMode);
     if (patch.profileBarDock !== undefined) this.write(PROFILE_BAR_DOCK_KEY, patch.profileBarDock);
+    if (patch.leaseRecovery !== undefined) this.write(LEASE_RECOVERY_KEY, patch.leaseRecovery ? "true" : "false");
+    if (patch.leaseRecoverySeconds !== undefined) this.write(LEASE_RECOVERY_SECONDS_KEY, String(patch.leaseRecoverySeconds));
+    if (patch.leaseRecoveryMaxSeconds !== undefined) this.write(LEASE_RECOVERY_MAX_KEY, String(patch.leaseRecoveryMaxSeconds));
     return this.get();
   }
 }

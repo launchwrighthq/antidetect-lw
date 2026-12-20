@@ -1,6 +1,8 @@
 // Provider accounts (proxy screen accounts spec D2, 2.3). An added account is a row
 // of proxy_accounts. The Default account of each provider has no row and reads the
 // names of before accounts existed. A value stays in the keychain, never in the row.
+// The lease settings of every account, the Default account included, are rows of
+// proxy_account_settings keyed by provider and slug.
 
 import { randomUUID } from "node:crypto";
 import type { Db } from "@antidetect/profiles";
@@ -15,7 +17,16 @@ import {
 import { conflict, notFound, unprocessable } from "./errors.ts";
 import type { ProxySecretStore } from "./proxySecrets.ts";
 
-export interface ProxyAccountDto {
+export type AccountAssignment = "random" | "unique";
+export type AccountOnFault = "same" | "next";
+
+export interface AccountLeaseSettings {
+  assignment: AccountAssignment;
+  maxProfilesPerAddress: number;
+  onFault: AccountOnFault;
+}
+
+export interface ProxyAccountDto extends AccountLeaseSettings {
   id: string;
   provider: AccountProvider;
   slug: string;
@@ -37,6 +48,17 @@ export interface ProxyAccountRow {
 export const ACCOUNT_PROVIDERS: readonly AccountProvider[] = ["webshare", "iproyal"];
 export const ACCOUNT_LABEL_MAX = 64;
 const SELECT_ROWS = "SELECT id, provider, slug, label, created_at FROM proxy_accounts";
+export const MAX_PROFILES_PER_ADDRESS = 100;
+const PATCH_SHAPE = "one or more of { label, assignment, maxProfilesPerAddress, onFault }";
+
+// A null onFault reads "same" under unique assignment and "next" under random.
+interface StoredLeaseSettings {
+  assignment: AccountAssignment;
+  maxPerAddress: number;
+  onFault: AccountOnFault | null;
+}
+
+const NO_SETTINGS_ROW: StoredLeaseSettings = { assignment: "random", maxPerAddress: 1, onFault: null };
 
 // The live profiles whose provider proxy, or a proxy rule of theirs, names each account. An
 // absent account is Default.
@@ -78,6 +100,58 @@ function bodyOf(body: unknown, shape: string): Record<string, unknown> {
     throw unprocessable(`the account body is not an object; send ${shape}`);
   }
   return body as Record<string, unknown>;
+}
+
+function invalidAccountSetting(setting: string, message: string): never {
+  throw unprocessable(message, { code: "invalid_setting", fields: { setting } });
+}
+
+function readAssignment(provider: AccountProvider, value: unknown): AccountAssignment {
+  if (value !== "random" && value !== "unique") {
+    invalidAccountSetting("assignment", `assignment ${JSON.stringify(value)} is not valid; send "random" or "unique"`);
+  }
+  if (value === "unique" && provider !== "webshare") {
+    invalidAccountSetting(
+      "assignment",
+      `assignment "unique" applies to a Webshare account only; ${provider} builds each session on a gateway, so the core has no address list to divide. Send "random"`,
+    );
+  }
+  return value;
+}
+
+function readMaxPerAddress(value: unknown): number {
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 1 || value > MAX_PROFILES_PER_ADDRESS) {
+    invalidAccountSetting(
+      "maxProfilesPerAddress",
+      `maxProfilesPerAddress ${JSON.stringify(value)} is not valid; send a whole number from 1 to ${MAX_PROFILES_PER_ADDRESS}`,
+    );
+  }
+  return value;
+}
+
+function readOnFault(value: unknown): AccountOnFault | null {
+  if (value !== null && value !== "same" && value !== "next") {
+    invalidAccountSetting("onFault", `onFault ${JSON.stringify(value)} is not valid; send "same", "next", or null for the default of the assignment`);
+  }
+  return value;
+}
+
+// The settings after a PATCH body, or null when the body names none of them.
+function patchedSettings(provider: AccountProvider, input: Record<string, unknown>, stored: StoredLeaseSettings): StoredLeaseSettings | null {
+  if (input.assignment === undefined && input.maxProfilesPerAddress === undefined && input.onFault === undefined) return null;
+  return {
+    assignment: input.assignment === undefined ? stored.assignment : readAssignment(provider, input.assignment),
+    maxPerAddress: input.maxProfilesPerAddress === undefined ? stored.maxPerAddress : readMaxPerAddress(input.maxProfilesPerAddress),
+    onFault: input.onFault === undefined ? stored.onFault : readOnFault(input.onFault),
+  };
+}
+
+function effectiveSettings(stored: StoredLeaseSettings): AccountLeaseSettings {
+  return {
+    assignment: stored.assignment,
+    maxProfilesPerAddress: stored.maxPerAddress,
+    onFault: stored.onFault ?? (stored.assignment === "unique" ? "same" : "next"),
+  };
 }
 
 function isUniqueViolation(error: unknown): boolean {
@@ -137,11 +211,54 @@ export class ProxyAccountStore {
     return this.dto(row.provider, row, this.profileCounts());
   }
 
-  async rename(id: string, body: unknown): Promise<ProxyAccountDto> {
-    const row = this.requireRow(id);
-    const label = checkLabel(bodyOf(body, "{ label }").label);
-    this.db.prepare("UPDATE proxy_accounts SET label = ? WHERE id = ?").run(label, id);
-    return this.dto(row.provider, { ...row, label }, this.profileCounts());
+  // The Default account takes the lease settings and refuses a label.
+  async update(id: string, body: unknown): Promise<ProxyAccountDto> {
+    const input = bodyOf(body, PATCH_SHAPE);
+    const builtin = this.builtinProvider(id);
+    if (builtin && input.label !== undefined) builtinRefusal(id);
+    const row = builtin ? null : this.findRow(id);
+    const provider = builtin ?? row!.provider;
+    const slug = row?.slug ?? DEFAULT_ACCOUNT_SLUG;
+    const label = input.label === undefined ? undefined : checkLabel(input.label);
+    const settings = patchedSettings(provider, input, this.storedSettings(provider, slug));
+    if (label === undefined && settings === null) {
+      throw unprocessable(`the account body names no field to change; send ${PATCH_SHAPE}`);
+    }
+    this.db.transaction(() => {
+      if (label !== undefined) this.db.prepare("UPDATE proxy_accounts SET label = ? WHERE id = ?").run(label, id);
+      if (settings !== null) this.saveSettings(provider, slug, settings);
+    })();
+    return this.dto(provider, row && label !== undefined ? { ...row, label } : row, this.profileCounts());
+  }
+
+  // No row reads random, 1 and the onFault of the assignment. An absent slug is Default.
+  leaseSettings(provider: AccountProvider, slug: string | undefined): AccountLeaseSettings {
+    return effectiveSettings(this.storedSettings(provider, slug ?? DEFAULT_ACCOUNT_SLUG));
+  }
+
+  // The provider and account of an account id, Default included.
+  byId(id: string): { provider: AccountProvider; account: ProviderAccount } {
+    const builtin = this.builtinProvider(id);
+    if (builtin) return { provider: builtin, account: DEFAULT_PROVIDER_ACCOUNT };
+    const row = this.findRow(id);
+    return { provider: row.provider, account: { slug: row.slug, label: row.label } };
+  }
+
+  private storedSettings(provider: AccountProvider, slug: string): StoredLeaseSettings {
+    const row = this.db
+      .prepare("SELECT assignment, max_per_address, on_fault FROM proxy_account_settings WHERE provider = ? AND slug = ?")
+      .get(provider, slug) as { assignment: AccountAssignment; max_per_address: number; on_fault: AccountOnFault | null } | undefined;
+    return row ? { assignment: row.assignment, maxPerAddress: row.max_per_address, onFault: row.on_fault } : NO_SETTINGS_ROW;
+  }
+
+  private saveSettings(provider: AccountProvider, slug: string, settings: StoredLeaseSettings): void {
+    this.db
+      .prepare(
+        `INSERT INTO proxy_account_settings (provider, slug, assignment, max_per_address, on_fault) VALUES (?, ?, ?, ?, ?)
+         ON CONFLICT (provider, slug) DO UPDATE SET assignment = excluded.assignment,
+           max_per_address = excluded.max_per_address, on_fault = excluded.on_fault`,
+      )
+      .run(provider, slug, settings.assignment, settings.maxPerAddress, settings.onFault);
   }
 
   // Refused while a profile names the account. The in-use check and the row delete run in
@@ -157,6 +274,7 @@ export class ProxyAccountStore {
         });
       }
       this.db.prepare("DELETE FROM proxy_accounts WHERE id = ?").run(id);
+      this.db.prepare("DELETE FROM proxy_account_settings WHERE provider = ? AND slug = ?").run(found.provider, found.slug);
       return found;
     })();
     await this.removeValues(row);
@@ -195,8 +313,15 @@ export class ProxyAccountStore {
   }
 
   private requireRow(id: string): ProxyAccountRow {
-    const builtin = ACCOUNT_PROVIDERS.find((provider) => defaultAccountId(provider) === id);
-    if (builtin) builtinRefusal(id);
+    if (this.builtinProvider(id)) builtinRefusal(id);
+    return this.findRow(id);
+  }
+
+  private builtinProvider(id: string): AccountProvider | undefined {
+    return ACCOUNT_PROVIDERS.find((provider) => defaultAccountId(provider) === id);
+  }
+
+  private findRow(id: string): ProxyAccountRow {
     const row = this.db.prepare(`${SELECT_ROWS} WHERE id = ?`).get(id) as ProxyAccountRow | undefined;
     if (!row) throw notFound(`proxy account ${id} does not exist`);
     return row;
@@ -219,6 +344,7 @@ export class ProxyAccountStore {
       builtin: row === null,
       profileCount: counts.get(`${provider}/${slug}`) ?? 0,
       secrets,
+      ...this.leaseSettings(provider, slug),
     };
   }
 }

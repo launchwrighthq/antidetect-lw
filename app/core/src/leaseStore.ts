@@ -5,7 +5,9 @@
 
 import type { Db } from "@antidetect/profiles";
 import type { ProxyType } from "@antidetect/contracts";
-import type { GateReport, KeychainStore, Lease, LeaseEvent, LeaseFault } from "@antidetect/proxy";
+import type { GateReport, KeychainStore, Lease, LeaseEvent, LeaseFault, LeaseRecoveryState } from "@antidetect/proxy";
+import { AddressHolds } from "./addressHolds.ts";
+import type { ProxyState } from "./proxyStore.ts";
 
 export interface LeaseDto {
   source: "provider" | "script";
@@ -20,7 +22,20 @@ export interface LeaseDto {
   lastFault: string | null;
   // The last exit gate report of the installed lease (exit gate 2.2).
   gate: GateReport | null;
+  // While recovering, the lease above is the base that each round starts from.
+  recovering: boolean;
+  recoveringSince: string | null;
+  nextAttemptAt: string | null;
+  // The policy resolves onFault to "same".
+  pinned: boolean;
+  // The assignment of the provider account. null for a script source.
+  assignment: "random" | "unique" | null;
 }
+
+// What the lease row alone says. ProxyLeaseService adds the policy fields.
+export type StoredLeaseDto = Omit<LeaseDto, "pinned" | "assignment">;
+
+export type LeaseState = Exclude<ProxyState, "none">;
 
 export interface LeaseEventDto {
   at: string;
@@ -28,6 +43,8 @@ export interface LeaseEventDto {
   fromExit: string | null;
   toExit: string | null;
   message: string | null;
+  // Why an exit_changed event moved the lease: reused or unique.
+  reason: string | null;
 }
 
 interface LeaseRow {
@@ -44,6 +61,8 @@ interface LeaseRow {
   renewals: number;
   last_fault: string | null;
   gate_json: string | null;
+  recovering_since: string | null;
+  next_attempt_at: string | null;
 }
 
 interface EventRow {
@@ -52,6 +71,7 @@ interface EventRow {
   from_exit: string | null;
   to_exit: string | null;
   message: string | null;
+  reason: string | null;
 }
 
 // Faults that mean the upstream misbehaved. A renewal for one of them leaves the
@@ -78,10 +98,14 @@ function isoOrNull(epochMs: number | undefined): string | null {
 }
 
 export class LeaseStore {
+  private readonly holds: AddressHolds;
+
   constructor(
     private readonly db: Db,
     private readonly keychain: KeychainStore,
-  ) {}
+  ) {
+    this.holds = new AddressHolds(db);
+  }
 
   private row(profileId: string, ruleId: string): LeaseRow | null {
     const row = this.db.prepare("SELECT * FROM proxy_leases WHERE profile_id = ? AND rule_id = ?").get(profileId, ruleId) as
@@ -154,23 +178,33 @@ export class LeaseStore {
   recordEvent(profileId: string, event: LeaseEvent, ruleId = PROFILE_LEASE): void {
     this.db
       .prepare(
-        "INSERT INTO proxy_lease_events (profile_id, at, fault, from_exit, to_exit, message, rule_id) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO proxy_lease_events (profile_id, at, fault, from_exit, to_exit, message, rule_id, reason) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
       )
-      .run(profileId, new Date(event.at).toISOString(), event.fault, event.fromExit, event.toExit, event.message ?? null, ruleId);
+      .run(
+        profileId,
+        new Date(event.at).toISOString(),
+        event.fault,
+        event.fromExit,
+        event.toExit,
+        event.message ?? null,
+        ruleId,
+        event.reason ?? null,
+      );
     // exit_changed comes before the reuse decides, so it leaves last_fault to the event after it.
     if (event.fault === "reused" || event.fault === "exit_changed") return;
     const lastFault = WARN_FAULTS.has(event.fault) ? event.fault : null;
     this.db.prepare("UPDATE proxy_leases SET last_fault = ? WHERE profile_id = ? AND rule_id = ?").run(lastFault, profileId, ruleId);
   }
 
-  // Drop the lease row and its password. The events stay unless asked.
+  // Drop the lease row, its address hold and its password. The events stay unless asked.
   async clear(profileId: string, withEvents = false, ruleId = PROFILE_LEASE): Promise<void> {
     this.db.prepare("DELETE FROM proxy_leases WHERE profile_id = ? AND rule_id = ?").run(profileId, ruleId);
+    this.holds.release(profileId, ruleId);
     if (withEvents) this.db.prepare("DELETE FROM proxy_lease_events WHERE profile_id = ? AND rule_id = ?").run(profileId, ruleId);
     await this.keychain.remove(leasePasswordKey(profileId, ruleId));
   }
 
-  // Gives the lease, the events and the password of one rule to another, which loses its own.
+  // Gives the lease, the events, the hold and the password of one rule to another, which loses its own.
   async move(profileId: string, fromRule: string, toRule: string): Promise<void> {
     const password = await this.keychain.get(leasePasswordKey(profileId, fromRule));
     await this.clear(profileId, true, toRule);
@@ -178,12 +212,13 @@ export class LeaseStore {
       for (const table of ["proxy_leases", "proxy_lease_events"]) {
         this.db.prepare(`UPDATE ${table} SET rule_id = ? WHERE profile_id = ? AND rule_id = ?`).run(toRule, profileId, fromRule);
       }
+      this.holds.move(profileId, fromRule, toRule);
     })();
     if (password !== null && password.length > 0) await this.keychain.set(leasePasswordKey(profileId, toRule), password);
     await this.keychain.remove(leasePasswordKey(profileId, fromRule));
   }
 
-  dto(profileId: string, ruleId = PROFILE_LEASE): LeaseDto | null {
+  dto(profileId: string, ruleId = PROFILE_LEASE): StoredLeaseDto | null {
     const row = this.row(profileId, ruleId);
     if (!row) return null;
     return {
@@ -198,13 +233,41 @@ export class LeaseStore {
       renewals: row.renewals,
       lastFault: row.last_fault,
       gate: row.gate_json === null ? null : (JSON.parse(row.gate_json) as GateReport),
+      recovering: row.recovering_since !== null,
+      recoveringSince: row.recovering_since,
+      nextAttemptAt: row.next_attempt_at,
     };
+  }
+
+  // null ends the recovery of the slot.
+  setRecovery(profileId: string, ruleId: string, state: LeaseRecoveryState | null): void {
+    this.db
+      .prepare("UPDATE proxy_leases SET recovering_since = ?, next_attempt_at = ? WHERE profile_id = ? AND rule_id = ?")
+      .run(isoOrNull(state?.since), isoOrNull(state?.nextAttemptAt), profileId, ruleId);
+  }
+
+  // At core start no manager runs, so no row recovers.
+  clearAllRecovery(): void {
+    this.db
+      .prepare(
+        "UPDATE proxy_leases SET recovering_since = NULL, next_attempt_at = NULL WHERE recovering_since IS NOT NULL OR next_attempt_at IS NOT NULL",
+      )
+      .run();
+  }
+
+  // The proxy row that the slot leases from: the profile proxy, or the proxy of the rule.
+  proxyIdOf(profileId: string, ruleId = PROFILE_LEASE): string | null {
+    const row =
+      ruleId === PROFILE_LEASE
+        ? this.db.prepare("SELECT proxy_id FROM profiles WHERE id = ?").get(profileId)
+        : this.db.prepare("SELECT proxy_id FROM proxy_rules WHERE profile_id = ? AND id = ?").get(profileId, ruleId);
+    return (row as { proxy_id: string | null } | undefined)?.proxy_id ?? null;
   }
 
   events(profileId: string, limit = EVENT_LIMIT, ruleId = PROFILE_LEASE): LeaseEventDto[] {
     const rows = this.db
       .prepare(
-        "SELECT at, fault, from_exit, to_exit, message FROM proxy_lease_events WHERE profile_id = ? AND rule_id = ? ORDER BY id DESC LIMIT ?",
+        "SELECT at, fault, from_exit, to_exit, message, reason FROM proxy_lease_events WHERE profile_id = ? AND rule_id = ? ORDER BY id DESC LIMIT ?",
       )
       .all(profileId, ruleId, limit) as EventRow[];
     return rows.map((row) => ({
@@ -213,6 +276,7 @@ export class LeaseStore {
       fromExit: row.from_exit,
       toExit: row.to_exit,
       message: row.message,
+      reason: row.reason,
     }));
   }
 
@@ -231,10 +295,11 @@ export class LeaseStore {
     return [...new Set([...rows.map((row) => row.to_exit), ...held.map((row) => row.exit_ip)])];
   }
 
-  // ok with a clean lease, warn with a lease after a fault, fail when the last
-  // event is a renewal that left no lease, else unchecked.
-  state(profileId: string, ruleId = PROFILE_LEASE): "ok" | "warn" | "fail" | "unchecked" {
+  // recovering while a recovery runs on the row, ok with a clean lease, warn with a lease
+  // after a fault, fail when the last event is a renewal that left no lease, else unchecked.
+  state(profileId: string, ruleId = PROFILE_LEASE): LeaseState {
     const row = this.row(profileId, ruleId);
+    if (row?.recovering_since) return "recovering";
     if (row) return row.last_fault === null ? "ok" : "warn";
     const last = this.db
       .prepare("SELECT fault FROM proxy_lease_events WHERE profile_id = ? AND rule_id = ? ORDER BY id DESC LIMIT 1")

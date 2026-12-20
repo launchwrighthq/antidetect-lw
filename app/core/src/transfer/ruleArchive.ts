@@ -8,8 +8,8 @@ import type { KeychainStore } from "@antidetect/proxy";
 import { LeaseStore } from "../leaseStore.ts";
 import { ProxyRuleStore, type ProxyRuleRecord } from "../proxyRules/ruleStore.ts";
 import { ProxyStore } from "../proxyStore.ts";
-import type { ArchivedProxyRule, ArchiveManifest, ArchiveSecrets } from "./archiveManifest.ts";
-import { buildProxyArchive, type ProxyArchive } from "./proxyArchive.ts";
+import type { ArchivedProxy, ArchivedProxyRule, ArchiveManifest, ArchiveSecrets } from "./archiveManifest.ts";
+import { archivedHold, buildProxyArchive, type ProxyArchive } from "./proxyArchive.ts";
 import { insertRestoredProxy, passwordKey } from "./proxyRestore.ts";
 
 export interface RuleArchiveOptions {
@@ -17,21 +17,29 @@ export interface RuleArchiveOptions {
   tabPasswords: boolean;
 }
 
+// The archived proxy with the hold of its lease slot. The hold travels with the account row,
+// under Include proxy secrets.
+function withHold(db: Db, proxy: ArchivedProxy, profileId: string, ruleId: string, includeSecrets: boolean): ArchivedProxy {
+  const hold = includeSecrets ? archivedHold(db, profileId, ruleId) : null;
+  return hold ? { ...proxy, hold } : proxy;
+}
+
 // The profile proxy archive with the secrets of the rules added, and the rules.
 export async function withRuleArchive(
   db: Db,
   keychain: KeychainStore,
   profileId: string,
-  proxy: ProxyArchive,
+  profileProxy: ProxyArchive,
   options: RuleArchiveOptions,
 ): Promise<{ proxy: ProxyArchive; rules: ArchivedProxyRule[] }> {
+  const proxy = profileProxy.proxy ? { ...profileProxy, proxy: withHold(db, profileProxy.proxy, profileId, "", options.includeSecrets) } : profileProxy;
   const rules: ArchivedProxyRule[] = [];
   const named: Record<string, string> = { ...proxy.secrets?.named };
   const rulePasswords: Record<string, string> = {};
   for (const rule of new ProxyRuleStore(db).list(profileId)) {
     const part = await buildProxyArchive(db, keychain, rule.proxyId, options.includeSecrets);
     if (!part.proxy) throw new Error(`proxy rule ${rule.id} of profile ${profileId} names proxy ${rule.proxyId}, which has no row`);
-    rules.push({ id: rule.id, kind: rule.kind, domains: rule.domains, proxy: part.proxy });
+    rules.push({ id: rule.id, kind: rule.kind, domains: rule.domains, proxy: withHold(db, part.proxy, profileId, rule.id, options.includeSecrets) });
     Object.assign(named, part.secrets?.named);
     if (part.proxy.hasPassword && (options.includeSecrets || (options.tabPasswords && rule.kind === "tab"))) {
       rulePasswords[rule.id] = (await keychain.get(passwordKey(rule.proxyId)))!;

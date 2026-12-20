@@ -12,7 +12,7 @@ import { ProfileOptionsStore } from "../profileOptionsStore.ts";
 import type { ArchivedDevice, ArchiveManifest, ArchiveSecrets } from "./archiveManifest.ts";
 import { writeExtensionRows, type AddedExtension } from "./extensionRestore.ts";
 import { leasePasswordKey } from "../leaseStore.ts";
-import { insertRestoredProxy } from "./proxyRestore.ts";
+import { deleteRestoredAccount, insertRestoredHolds, insertRestoredProxy } from "./proxyRestore.ts";
 import { insertRestoredRules, type RestoredRules } from "./ruleArchive.ts";
 import type { TransferredDeviceStore } from "./transferredDeviceStore.ts";
 
@@ -182,6 +182,7 @@ export function writeRestoreRows(db: Db, devices: TransferredDeviceStore, plan: 
     const proxy = plan.manifest.proxy ? insertRestoredProxy(db, plan.manifest.proxy, plan.secrets, restoredScripts) : null;
     insertProfileRow(db, restoredProfile(plan, group.id, proxy?.proxyId ?? null));
     const rules = insertRestoredRules(db, plan.restoredId, plan.manifest.proxyRules ?? [], plan.secrets, restoredScripts);
+    insertRestoredHolds(db, plan.restoredId, plan.manifest);
     new ProfileOptionsStore(db).set(plan.restoredId, restoredOptions(plan.manifest.options));
     insertSelfTests(db, plan);
     writeExtensionRows(db, { extensions: plan.manifest.extensions, added: plan.addedExtensions, profileId: plan.restoredId, groupId: group.id });
@@ -197,7 +198,7 @@ export function writeRestoreRows(db: Db, devices: TransferredDeviceStore, plan: 
       const accounts = [...(proxy?.createdAccountId ? [proxy.createdAccountId] : []), ...rules.createdAccountIds];
       for (const id of proxies) db.prepare("DELETE FROM proxies WHERE id = ?").run(id);
       for (const id of scripts) db.prepare("DELETE FROM proxy_scripts WHERE id = ?").run(id);
-      for (const id of accounts) db.prepare("DELETE FROM proxy_accounts WHERE id = ?").run(id);
+      for (const id of accounts) deleteRestoredAccount(db, id);
       for (const device of insertedDevices) db.prepare("DELETE FROM transferred_devices WHERE id = ?").run(device.id);
       for (const undoFill of undoFills) undoFill();
       for (const { entry } of plan.addedExtensions) db.prepare("DELETE FROM extensions WHERE id = ?").run(entry.id);

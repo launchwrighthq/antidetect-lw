@@ -51,8 +51,11 @@ describe("a database from before the proxy rules", () => {
     const before = await writeOldDatabase();
     for (let open = 0; open < 2; open += 1) {
       const db = openDatabase(path);
-      expect(db.prepare("SELECT * FROM proxy_leases").all()).toEqual(withRule(before.leases));
-      expect(db.prepare("SELECT * FROM proxy_lease_events").all()).toEqual(withRule(before.events));
+      // Columns added after the proxy rules read NULL on a migrated row.
+      const leases = withRule(before.leases).map((row) => ({ ...(row as object), recovering_since: null, next_attempt_at: null }));
+      expect(db.prepare("SELECT * FROM proxy_leases").all()).toEqual(leases);
+      const events = withRule(before.events).map((row) => ({ ...(row as object), reason: null }));
+      expect(db.prepare("SELECT * FROM proxy_lease_events").all()).toEqual(events);
       expect(db.prepare("SELECT name FROM sqlite_master WHERE name LIKE 'proxy_leases%'").pluck().all()).toEqual(["proxy_leases"]);
       expect(db.pragma("foreign_key_check")).toEqual([]);
       db.close();

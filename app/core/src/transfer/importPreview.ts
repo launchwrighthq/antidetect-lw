@@ -13,9 +13,9 @@ import { NO_SHORTFALLS } from "../deviceFit.ts";
 import { unprocessable } from "../errors.ts";
 import { presetConfig } from "../hardwarePresets.ts";
 import { missingHostSignals } from "../storageVolume.ts";
-import { ACCOUNT_LABEL_MAX, isAccountProvider } from "../proxyAccounts.ts";
+import { ACCOUNT_LABEL_MAX, isAccountProvider, MAX_PROFILES_PER_ADDRESS } from "../proxyAccounts.ts";
 import type { DeviceFitter } from "../hostCompatibility.ts";
-import type { ArchivedDevice, ArchivedProxyAccount, ArchivedProxyRule, ArchiveManifest } from "./archiveManifest.ts";
+import type { ArchivedAddressHold, ArchivedDevice, ArchivedProxy, ArchivedProxyAccount, ArchivedProxyRule, ArchiveManifest } from "./archiveManifest.ts";
 import { checkEngine } from "./engineVersionCheck.ts";
 import { checkArchivedExtensions } from "./extensionRestore.ts";
 import { proxySummary } from "./proxyRestore.ts";
@@ -45,6 +45,27 @@ function checkArchivedAccount(account: ArchivedProxyAccount | undefined): void {
   if (!isAccountProvider(account.provider) || !slugValid || label.length === 0 || label.length > ACCOUNT_LABEL_MAX) {
     throw damagedManifest("names a proxy account with no valid provider, slug or label");
   }
+  const settings = account.settings;
+  if (settings === undefined) return;
+  const valid =
+    (settings.assignment === "random" || (settings.assignment === "unique" && account.provider === "webshare")) &&
+    Number.isInteger(settings.maxProfilesPerAddress) &&
+    settings.maxProfilesPerAddress >= 1 &&
+    settings.maxProfilesPerAddress <= MAX_PROFILES_PER_ADDRESS &&
+    (settings.onFault === null || settings.onFault === "same" || settings.onFault === "next");
+  if (!valid) throw damagedManifest("names proxy account settings with no valid assignment, maxProfilesPerAddress or onFault");
+}
+
+// The restore inserts the hold, so its fields must fit proxy_address_holds.
+function checkArchivedHold(hold: ArchivedAddressHold | undefined): void {
+  if (hold === undefined) return;
+  const valid = typeof hold.host === "string" && hold.host.length > 0 && Number.isInteger(hold.port) && typeof hold.claimedAt === "string";
+  if (!valid) throw damagedManifest("names an address hold with no valid host, port or claim time");
+}
+
+function checkArchivedProxy(proxy: ArchivedProxy | null | undefined): void {
+  checkArchivedAccount(proxy?.account);
+  checkArchivedHold(proxy?.hold);
 }
 
 // The restore inserts each rule, so its fields must fit the rule tables.
@@ -71,7 +92,7 @@ function checkArchivedRules(rules: ArchivedProxyRule[] | undefined): void {
       if (!normal?.ok || normal.domain !== domain || seen.has(domain)) throw damagedManifest("names a proxy rule with a domain that is not valid or not unique");
       seen.add(domain);
     }
-    checkArchivedAccount(rule.proxy.account);
+    checkArchivedProxy(rule.proxy);
   }
 }
 
@@ -92,7 +113,7 @@ export function parseManifest(value: unknown): ArchiveManifest {
   }
   const extensions = manifest.extensions ?? null;
   checkArchivedExtensions(extensions);
-  checkArchivedAccount(manifest.proxy?.account);
+  checkArchivedProxy(manifest.proxy);
   checkArchivedRules(manifest.proxyRules);
   return { ...manifest, extensions } as ArchiveManifest;
 }

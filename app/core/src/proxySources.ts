@@ -11,8 +11,11 @@ import {
   type ProviderAccount,
   type ProxySource,
   type SecretReader,
+  type WebshareSourceOptions,
 } from "@antidetect/proxy";
+import type { AddressHolds } from "./addressHolds.ts";
 import { unprocessable } from "./errors.ts";
+import type { AccountLeaseSettings } from "./proxyAccounts.ts";
 import type { AcceptHook } from "./proxyGate.ts";
 import type { LeaseProvider, SourceConfig } from "./proxySourceConfig.ts";
 import type { ProxyScriptStore } from "./scriptStore.ts";
@@ -25,6 +28,14 @@ export interface ProxySourceDeps {
   recentExits: (profileId: string) => Promise<string[]>;
   // The provider account a source names (proxy screen accounts D3). A missing slug throws.
   account: (provider: LeaseProvider, slug: string | undefined) => ProviderAccount;
+  // The assignment, cap and onFault of a provider account. No settings row reads the defaults.
+  accountSettings: (provider: LeaseProvider, slug: string | undefined) => AccountLeaseSettings;
+  holds: AddressHolds;
+}
+
+// The rule that a lease belongs to. A move to another rule changes it while the lease runs.
+export interface LeaseSlot {
+  ruleId: string;
 }
 
 export interface BuiltSource {
@@ -45,11 +56,33 @@ function leaseRequest(profileId: string, config: SourceConfig, params: Record<st
   return request;
 }
 
+// The unique pick of a Webshare source: a candidate below the cap, held in one transaction.
+function uniqueClaim(
+  deps: ProxySourceDeps,
+  profileId: string,
+  slot: LeaseSlot,
+  account: ProviderAccount,
+  country: string | undefined,
+  cap: number,
+): NonNullable<WebshareSourceOptions["claim"]> {
+  const where = country ?? "any country";
+  return (candidates) =>
+    deps.holds.claim(
+      profileId,
+      slot.ruleId,
+      candidates,
+      cap,
+      (counts) =>
+        `webshare ${account.label}: no free address in ${where}; ${counts.leases} leases hold ${counts.addresses} addresses at ${counts.cap} per address`,
+    );
+}
+
 export async function buildProxySource(
   kind: "provider" | "script",
   config: SourceConfig,
   profileId: string,
   deps: ProxySourceDeps,
+  slot: LeaseSlot,
 ): Promise<BuiltSource> {
   if (kind === "script") {
     const scriptId = config.scriptId;
@@ -73,7 +106,12 @@ export async function buildProxySource(
   }
   if (config.provider === "webshare") {
     const account = deps.account("webshare", config.account);
-    const source = createWebshareSource({ secrets: deps.secrets, http: deps.http, recentHosts: deps.recentExits, account });
+    const settings = deps.accountSettings("webshare", config.account);
+    const options: WebshareSourceOptions = { secrets: deps.secrets, http: deps.http, recentHosts: deps.recentExits, account };
+    if (settings.assignment === "unique") {
+      options.claim = uniqueClaim(deps, profileId, slot, account, config.country, settings.maxProfilesPerAddress);
+    }
+    const source = createWebshareSource(options);
     return { source, request: leaseRequest(profileId, config, {}), dispose: () => {}, ...NO_SCRIPT_GATE };
   }
   throw unprocessable(`the proxy of profile ${profileId} names provider ${String(config.provider)}; use iproyal or webshare`);

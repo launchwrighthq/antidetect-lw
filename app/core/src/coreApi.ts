@@ -57,6 +57,8 @@ import type { ProxyLeaseService } from "./proxyLeases.ts";
 import type { ProxyScriptDto, ProxyScriptStore, SaveScriptInput } from "./scriptStore.ts";
 import type { ProxyCountriesDto, ProxyCountriesQuery, ProxyCountryService } from "./proxyCountries.ts";
 import { BUILT_IN_SECRET_NAMES, type ProxySecretDto, type ProxySecretStore } from "./proxySecrets.ts";
+import type { AccountPool, AccountPoolDto } from "./accountPool.ts";
+import type { AddressHolds } from "./addressHolds.ts";
 import type { ProxyAccountDto, ProxyAccountStore } from "./proxyAccounts.ts";
 import type { ProviderKeyDto, ProviderKeyStore } from "./providerKeys.ts";
 import { storedProxyInput } from "./proxyInputCheck.ts";
@@ -172,6 +174,10 @@ export interface CoreContext {
   // Provider accounts and the import keys (proxy screen accounts spec D2, D6).
   proxyAccounts: ProxyAccountStore;
   providerKeys: ProviderKeyStore;
+  // The address each lease slot holds, for unique assignment and the pool counts.
+  addressHolds: AddressHolds;
+  // The pool use of a Webshare account.
+  accountPool: AccountPool;
   proxyCountries: ProxyCountryService;
   proxyGateRun: GateRunDeps;
   // The proxy per tab and per domain (tab-and-domain-proxy spec 2.9).
@@ -836,8 +842,12 @@ export class CoreApi {
     return this.ctx.proxyAccounts.create(body);
   }
 
-  renameProxyAccount(id: string, body: unknown): Promise<ProxyAccountDto> {
-    return this.ctx.proxyAccounts.rename(id, body);
+  updateProxyAccount(id: string, body: unknown): Promise<ProxyAccountDto> {
+    return this.ctx.proxyAccounts.update(id, body);
+  }
+
+  proxyAccountPool(id: string): Promise<AccountPoolDto> {
+    return this.ctx.accountPool.pool(id, () => this.ctx.addressHolds.holderCounts());
   }
 
   deleteProxyAccount(id: string): Promise<void> {
@@ -1346,6 +1356,7 @@ export class CoreApi {
       display: this.ctx.sessions.get(profile.id)?.display ?? null,
       cdp: cdpEndpointOf(this.ctx.sessions.get(profile.id)),
       proxyState: leased ? this.ctx.proxyLeases.state(profile.id) : this.ctx.proxyStore.state(profile.proxyId),
+      proxyNextAttemptAt: leased ? this.ctx.proxyLeases.nextAttemptAt(profile.id) : null,
       exitCountry: record?.lastExitCountry ?? null,
       proxyLatencyMs: record?.lastLatencyMs ?? null,
       team: this.teamView(profile.id),

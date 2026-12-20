@@ -72,6 +72,8 @@ export interface ProfileSummary {
   device: DeviceLabel;
   engine: ProfileEngine;
   proxyState: ProxyState;
+  // When a recovering lease tries next, else null.
+  proxyNextAttemptAt: string | null;
   exitCountry: string | null;
   proxyLatencyMs: number | null;
   // The locale a launch uses (spec D41): the profile locale, else the device
@@ -152,6 +154,8 @@ export interface SummaryInputs {
   display: LaunchDisplay | null;
   cdp: CdpEndpoint | null;
   proxyState: ProxyState;
+  // When a recovering lease tries next, else null.
+  proxyNextAttemptAt: string | null;
   exitCountry: string | null;
   proxyLatencyMs: number | null;
   locale: string | null;
@@ -192,6 +196,7 @@ export function profileSummary(inputs: SummaryInputs): ProfileSummary {
       : unknownLabel(profile.deviceProfileId),
     engine: inputs.engine,
     proxyState: inputs.proxyState,
+    proxyNextAttemptAt: inputs.proxyNextAttemptAt,
     exitCountry: inputs.exitCountry,
     proxyLatencyMs: inputs.proxyLatencyMs,
     locale: inputs.locale,

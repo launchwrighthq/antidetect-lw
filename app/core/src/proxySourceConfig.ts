@@ -20,7 +20,23 @@ export interface PolicyInput {
   onLaunch?: "reuse" | "fresh";
   leadSeconds?: number;
   maxAttempts?: number;
+  onFault?: "same" | "next";
+  recovery?: boolean;
+  recoverySeconds?: number;
+  recoveryMaxSeconds?: number;
 }
+
+// An absent new field reads the account or the core setting at launch, so readPolicy
+// stores one only when the input sets it.
+export type StoredPolicy = Pick<LeasePolicy, "onLaunch" | "leadSeconds" | "maxAttempts"> & {
+  onFault?: "same" | "next";
+  recovery?: boolean;
+  recoverySeconds?: number;
+  recoveryMaxSeconds?: number;
+};
+
+// The recovery gaps in seconds, of the core settings and of a profile policy.
+export const LEASE_RECOVERY_SECONDS = { min: 5, max: 3600, default: 30, maxDefault: 300 } as const;
 
 export interface ProviderProxyInput {
   source: "provider";
@@ -52,7 +68,7 @@ export interface SourceConfig {
   country?: string;
   lifetimeMinutes?: number;
   params?: Record<string, unknown>;
-  policy: LeasePolicy;
+  policy: StoredPolicy;
   // The exit gate of the profile (exit gate D8). Absent means none: a script source then uses meta.gate.
   gate?: GateConfig;
 }
@@ -76,10 +92,48 @@ function readCountry(value: unknown, required: boolean): string | undefined {
   return value.toUpperCase();
 }
 
-export function readPolicy(value: unknown): LeasePolicy {
-  if (value === undefined) return { ...DEFAULT_LEASE_POLICY };
+function defaultPolicy(): StoredPolicy {
+  const { onLaunch, leadSeconds, maxAttempts } = DEFAULT_LEASE_POLICY;
+  return { onLaunch, leadSeconds, maxAttempts };
+}
+
+function isWholeSeconds(value: unknown, min: number): value is number {
+  return typeof value === "number" && Number.isInteger(value) && value >= min && value <= LEASE_RECOVERY_SECONDS.max;
+}
+
+function readRecoveryFields(value: Record<string, unknown>, policy: StoredPolicy): void {
+  const { min, max } = LEASE_RECOVERY_SECONDS;
+  if (value.onFault !== undefined) {
+    if (value.onFault !== "same" && value.onFault !== "next") {
+      throw badRequest(`proxy.policy.onFault is ${JSON.stringify(value.onFault)}; use "same" or "next"`);
+    }
+    policy.onFault = value.onFault;
+  }
+  if (value.recovery !== undefined) {
+    if (typeof value.recovery !== "boolean") throw badRequest(`proxy.policy.recovery is ${JSON.stringify(value.recovery)}; use true or false`);
+    policy.recovery = value.recovery;
+  }
+  if (value.recoverySeconds !== undefined) {
+    if (!isWholeSeconds(value.recoverySeconds, min)) {
+      throw badRequest(`proxy.policy.recoverySeconds is ${JSON.stringify(value.recoverySeconds)}; use a whole number of seconds from ${min} to ${max}`);
+    }
+    policy.recoverySeconds = value.recoverySeconds;
+  }
+  if (value.recoveryMaxSeconds !== undefined) {
+    const first = policy.recoverySeconds ?? LEASE_RECOVERY_SECONDS.default;
+    if (!isWholeSeconds(value.recoveryMaxSeconds, first)) {
+      throw badRequest(
+        `proxy.policy.recoveryMaxSeconds is ${JSON.stringify(value.recoveryMaxSeconds)}; use a whole number of seconds from ${first} to ${max}`,
+      );
+    }
+    policy.recoveryMaxSeconds = value.recoveryMaxSeconds;
+  }
+}
+
+export function readPolicy(value: unknown): StoredPolicy {
+  if (value === undefined) return defaultPolicy();
   if (!isPlainObject(value)) throw badRequest("proxy.policy is not an object; send { onLaunch, leadSeconds, maxAttempts }");
-  const policy: LeasePolicy = { ...DEFAULT_LEASE_POLICY };
+  const policy = defaultPolicy();
   if (value.onLaunch !== undefined) {
     if (value.onLaunch !== "reuse" && value.onLaunch !== "fresh") {
       throw badRequest(`proxy.policy.onLaunch is ${JSON.stringify(value.onLaunch)}; use "reuse" or "fresh"`);
@@ -99,6 +153,7 @@ export function readPolicy(value: unknown): LeasePolicy {
     }
     policy.maxAttempts = attempts;
   }
+  readRecoveryFields(value, policy);
   return policy;
 }
 

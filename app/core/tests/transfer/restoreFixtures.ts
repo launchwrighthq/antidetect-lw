@@ -20,7 +20,7 @@ import {
   type BrowserProfile,
   type Db,
 } from "@antidetect/profiles";
-import { BUILTIN_SCRIPTS, DEFAULT_LEASE_POLICY, type KeychainStore } from "@antidetect/proxy";
+import { BUILTIN_SCRIPTS, type KeychainStore } from "@antidetect/proxy";
 import { resolveConfig, settingsDefaults } from "../../src/config.ts";
 import { withCatalog } from "../../src/deviceCatalog.ts";
 import type { DeviceDb } from "../../src/deviceDb.ts";
@@ -28,6 +28,7 @@ import { deviceCatalog } from "../../src/hardwarePresets.ts";
 import { fakeEngineList, staticEngineStore } from "../../src/engineStore.ts";
 import { ProfileOptionsStore } from "../../src/profileOptionsStore.ts";
 import { ProxyScriptStore } from "../../src/scriptStore.ts";
+import { readPolicy } from "../../src/proxySourceConfig.ts";
 import { ProxyStore, type StoredProxyInput } from "../../src/proxyStore.ts";
 import { createSessionManager, type SessionManager } from "../../src/sessionManager.ts";
 import { SettingsStore } from "../../src/settingsStore.ts";
@@ -319,7 +320,7 @@ export async function seedRules(dir: DataDir, profileId: string): Promise<{ doma
   const ids = { domain: `domain-${profileId}`, tab: `tab-${profileId}`, leased: `leased-${profileId}` };
   store.save({ id: ids.domain, profileId, kind: "domain", proxyId: await manual("domain.example"), domains: ["shop.example.com", "cdn.example.net"] });
   store.save({ id: ids.tab, profileId, kind: "tab", proxyId: await manual("tab.example"), domains: [] });
-  const provider = { source: "provider" as const, config: { provider: "webshare" as const, country: "DE", policy: DEFAULT_LEASE_POLICY } };
+  const provider = { source: "provider" as const, config: { provider: "webshare" as const, country: "DE", policy: readPolicy(undefined) } };
   store.save({ id: ids.leased, profileId, kind: "domain", proxyId: await dir.proxies.create(provider), domains: ["leased.example.com"] });
   const lease = { type: "HTTP" as const, host: "lease.example", port: 1, username: "u", password: "lease-password", acquiredAt: 1_000 };
   await new LeaseStore(dir.db, dir.keychain).save(profileId, "provider", lease, "203.0.113.9", null, ids.leased);

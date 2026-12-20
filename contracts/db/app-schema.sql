@@ -231,6 +231,9 @@ CREATE TABLE IF NOT EXISTS proxy_leases (
   renewals    INTEGER NOT NULL DEFAULT 0,
   last_fault  TEXT,
   gate_json   TEXT,
+  -- Set while a failed lease of a running profile retries. The row is then the recovery base.
+  recovering_since TEXT,
+  next_attempt_at  TEXT,
   PRIMARY KEY (profile_id, rule_id)
 );
 
@@ -245,7 +248,9 @@ CREATE TABLE IF NOT EXISTS proxy_lease_events (
   to_exit    TEXT,
   message    TEXT,
   -- '' for the profile proxy, as in proxy_leases.
-  rule_id    TEXT NOT NULL DEFAULT ''
+  rule_id    TEXT NOT NULL DEFAULT '',
+  -- Why an exit_changed event moved the lease: reused or unique. NULL for other events.
+  reason     TEXT
 );
 
 CREATE INDEX IF NOT EXISTS idx_proxy_lease_events_profile ON proxy_lease_events(profile_id);
@@ -261,6 +266,32 @@ CREATE TABLE IF NOT EXISTS proxy_accounts (
   created_at TEXT NOT NULL,
   UNIQUE (provider, slug)
 );
+
+-- The lease settings of a provider account, the Default account included. An account
+-- with no row reads assignment 'random', max_per_address 1 and on_fault NULL.
+-- A NULL on_fault reads 'same' under assignment 'unique' and 'next' under 'random'.
+CREATE TABLE IF NOT EXISTS proxy_account_settings (
+  provider        TEXT NOT NULL,
+  slug            TEXT NOT NULL,
+  assignment      TEXT NOT NULL DEFAULT 'random',
+  max_per_address INTEGER NOT NULL DEFAULT 1,
+  on_fault        TEXT,
+  PRIMARY KEY (provider, slug)
+);
+
+-- The address that each lease slot holds. The holder count of an address is its rows
+-- across every account, because sites link accounts by IP. A unique pick counts the
+-- holders and writes its row in one transaction.
+CREATE TABLE IF NOT EXISTS proxy_address_holds (
+  profile_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+  rule_id    TEXT NOT NULL DEFAULT '',
+  host       TEXT NOT NULL,
+  port       INTEGER NOT NULL,
+  claimed_at TEXT NOT NULL,
+  PRIMARY KEY (profile_id, rule_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_proxy_address_holds_address ON proxy_address_holds(host, port);
 -- The IP intel cache (D42): one merged IpIntel per exit IP, shared by every
 -- replica, so the free sources see one lookup per IP per 24 hours. intel_json
 -- is NULL while a lookup holds the claim; fetched_at is the claim time.

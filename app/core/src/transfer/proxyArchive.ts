@@ -7,7 +7,14 @@
 import type { Db } from "@antidetect/profiles";
 import { accountSecretNames, DEFAULT_ACCOUNT_SLUG, type KeychainStore, type ParsedScript } from "@antidetect/proxy";
 import { isAccountProvider } from "../proxyAccounts.ts";
-import type { ArchivedProxy, ArchivedProxyAccount, ArchivedProxyScript, ArchiveSecrets } from "./archiveManifest.ts";
+import type {
+  ArchivedAccountSettings,
+  ArchivedAddressHold,
+  ArchivedProxy,
+  ArchivedProxyAccount,
+  ArchivedProxyScript,
+  ArchiveSecrets,
+} from "./archiveManifest.ts";
 
 interface ProxyColumns {
   type: string;
@@ -58,7 +65,21 @@ function archivedAccount(db: Db, config: SourceFields): ArchivedProxyAccount | n
   const row = db.prepare("SELECT slug, label FROM proxy_accounts WHERE provider = ? AND slug = ?").get(config.provider, config.account) as
     | { slug: string; label: string }
     | undefined;
-  return row ? { provider: config.provider, slug: row.slug, label: row.label } : null;
+  if (!row) return null;
+  const settings = db
+    .prepare("SELECT assignment, max_per_address, on_fault FROM proxy_account_settings WHERE provider = ? AND slug = ?")
+    .get(config.provider, row.slug) as { assignment: ArchivedAccountSettings["assignment"]; max_per_address: number; on_fault: ArchivedAccountSettings["onFault"] } | undefined;
+  const account: ArchivedProxyAccount = { provider: config.provider, slug: row.slug, label: row.label };
+  if (settings) account.settings = { assignment: settings.assignment, maxProfilesPerAddress: settings.max_per_address, onFault: settings.on_fault };
+  return account;
+}
+
+// The address hold of one lease slot. ruleId is "" for the profile proxy.
+export function archivedHold(db: Db, profileId: string, ruleId: string): ArchivedAddressHold | null {
+  const row = db
+    .prepare("SELECT host, port, claimed_at FROM proxy_address_holds WHERE profile_id = ? AND rule_id = ?")
+    .get(profileId, ruleId) as { host: string; port: number; claimed_at: string } | undefined;
+  return row ? { host: row.host, port: row.port, claimedAt: row.claimed_at } : null;
 }
 
 function scriptSecretNames(row: ScriptColumns): string[] {

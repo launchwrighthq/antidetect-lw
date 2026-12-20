@@ -42,12 +42,30 @@ export interface ArchivedProxy {
   // The added provider account the source names (proxy screen accounts 2.4). Absent
   // in an older archive, for the Default account and with Include proxy secrets off.
   account?: ArchivedProxyAccount;
+  // The address the lease slot of this proxy holds. Absent with no hold, in an older
+  // archive and with Include proxy secrets off.
+  hold?: ArchivedAddressHold;
 }
 
 export interface ArchivedProxyAccount {
   provider: "iproyal" | "webshare";
   slug: string;
   label: string;
+  // The lease settings row of the account. Absent with no row and in an older archive.
+  settings?: ArchivedAccountSettings;
+}
+
+// onFault null reads the default of the assignment, as in proxy_account_settings.
+export interface ArchivedAccountSettings {
+  assignment: "random" | "unique";
+  maxProfilesPerAddress: number;
+  onFault: "same" | "next" | null;
+}
+
+export interface ArchivedAddressHold {
+  host: string;
+  port: number;
+  claimedAt: string;
 }
 
 // named maps a secret name to its value. It never holds a lease password.

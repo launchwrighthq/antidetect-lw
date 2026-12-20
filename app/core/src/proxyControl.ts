@@ -9,8 +9,11 @@ import {
   type JsonHttpClient,
   type KeychainStore,
   type LeaseClock,
+  type LeaseRecoveryPolicy,
   type ProxyChecker,
 } from "@antidetect/proxy";
+import { AccountPool } from "./accountPool.ts";
+import { AddressHolds } from "./addressHolds.ts";
 import type { ProbeIdentity } from "./launchDevice.ts";
 import { LeaseStore } from "./leaseStore.ts";
 import { ProxyAccountStore } from "./proxyAccounts.ts";
@@ -30,6 +33,8 @@ import { ProxyScriptStore } from "./scriptStore.ts";
 
 // The Webshare source skips the exits of the last 5 events (spec 2.6).
 const RECENT_EXIT_COUNT = 5;
+// A core without core settings, such as a test core, runs no recovery.
+const NO_RECOVERY: LeaseRecoveryPolicy = { enabled: false, firstSeconds: 30, maxSeconds: 300 };
 
 export interface ProxyControlDeps {
   db: Db;
@@ -37,6 +42,8 @@ export interface ProxyControlDeps {
   proxyStore: ProxyStore;
   checker: ProxyChecker;
   identityFor: (profileId: string) => Promise<ProbeIdentity>;
+  // The lease recovery of the core settings. Absent, no lease recovers.
+  recoverySettings?: () => LeaseRecoveryPolicy;
   // Fake probe transport for tests. Absent, the gate probes go through the lease.
   gateRun?: GateRunDeps;
   // The client of the Webshare list and the country lists. Absent, a real undici client runs.
@@ -56,6 +63,9 @@ export interface ProxyControl {
   proxyScripts: ProxyScriptStore;
   proxySecrets: ProxySecretStore;
   proxyAccounts: ProxyAccountStore;
+  // The address that each Webshare lease slot holds, for unique assignment and the pool counts.
+  addressHolds: AddressHolds;
+  accountPool: AccountPool;
   providerKeys: ProviderKeyStore;
   proxyCountries: ProxyCountryService;
   // How the gate probes reach the exit, for the script test.
@@ -72,6 +82,9 @@ export function createProxyControl(deps: ProxyControlDeps): ProxyControl {
   const proxyAccounts = new ProxyAccountStore(deps.db, proxySecrets);
   const account = proxyAccounts.resolve.bind(proxyAccounts);
   const leases = new LeaseStore(deps.db, deps.keychain);
+  const addressHolds = new AddressHolds(deps.db);
+  addressHolds.seedFromLeases();
+  leases.clearAllRecovery();
   const proxyGateRun = deps.gateRun ?? realGateRunDeps;
   const http = deps.http ?? createJsonHttpClient();
   const proxyLeases = new ProxyLeaseService({
@@ -79,12 +92,15 @@ export function createProxyControl(deps: ProxyControlDeps): ProxyControl {
     leases,
     checker: deps.checker,
     identityFor: deps.identityFor,
+    recoverySettings: deps.recoverySettings ?? (() => NO_RECOVERY),
     sources: {
       secrets: proxySecrets.reader(),
       http,
       scripts: proxyScripts,
       recentExits: (profileId) => Promise.resolve(leases.recentExits(profileId, RECENT_EXIT_COUNT)),
       account,
+      accountSettings: proxyAccounts.leaseSettings.bind(proxyAccounts),
+      holds: addressHolds,
     },
     gateRun: proxyGateRun,
     ...(deps.clock ? { clock: deps.clock } : {}),
@@ -109,6 +125,8 @@ export function createProxyControl(deps: ProxyControlDeps): ProxyControl {
     proxyScripts,
     proxySecrets,
     proxyAccounts,
+    addressHolds,
+    accountPool: new AccountPool({ accounts: proxyAccounts, secrets: proxySecrets.reader(), http }),
     providerKeys,
     proxyCountries,
     proxyGateRun,

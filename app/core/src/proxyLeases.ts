@@ -20,17 +20,19 @@ import {
   type LeaseClock,
   type LeaseManager,
   type LeasePolicy,
+  type LeaseRecoveryPolicy,
   type ProxyChecker,
   type ProxyCheckResult,
 } from "@antidetect/proxy";
 import type { ProxyConfig } from "@antidetect/contracts";
 import { HttpError, notFound, unprocessable } from "./errors.ts";
 import type { ProbeIdentity } from "./launchDevice.ts";
-import { PROFILE_LEASE, type LeaseDto, type LeaseEventDto, type LeaseStore } from "./leaseStore.ts";
+import { PROFILE_LEASE, type LeaseDto, type LeaseEventDto, type LeaseState, type LeaseStore } from "./leaseStore.ts";
 import type { ExitRegion } from "./localeConfig.ts";
+import type { AccountLeaseSettings } from "./proxyAccounts.ts";
 import type { SourceConfig } from "./proxySourceConfig.ts";
 import { runGateCheck } from "./proxyGate.ts";
-import { buildProxySource, type ProxySourceDeps } from "./proxySources.ts";
+import { buildProxySource, type LeaseSlot, type ProxySourceDeps } from "./proxySources.ts";
 import type { ProxyRecord, ProxyStore } from "./proxyStore.ts";
 
 export interface ProxyLeaseServiceDeps {
@@ -38,6 +40,8 @@ export interface ProxyLeaseServiceDeps {
   leases: LeaseStore;
   sources: ProxySourceDeps;
   checker: ProxyChecker;
+  // The recovery of the core settings, read at each launch.
+  recoverySettings: () => LeaseRecoveryPolicy;
   // The User-Agent and Accept-Language the gate probes send for a profile.
   identityFor: (profileId: string) => Promise<ProbeIdentity>;
   // How the gate probes reach the exit: through the lease, or a fake in tests.
@@ -53,11 +57,6 @@ export interface LeaseLaunch {
   exit: ExitRegion | null;
   // The check of the installed lease. null for a plain PAC script, which holds no lease.
   checked: ProxyCheckResult | null;
-}
-
-// The rule that a running lease belongs to. adopt changes it while the manager runs.
-interface LeaseSlot {
-  ruleId: string;
 }
 
 interface SourceSetting {
@@ -83,12 +82,40 @@ function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-// readPolicy stores the default maxAttempts when a profile sets none, so a gated
-// lease reads that default as unset and gets GATED_MAX_ATTEMPTS (exit gate D7).
-function leasePolicy(config: SourceConfig, gate: GateConfig | null): LeasePolicy {
-  const policy = { ...DEFAULT_LEASE_POLICY, ...config.policy };
+// A check that did not reach the exit. code carries the socket code, so the manager can
+// tell a fault of the host network from a proxy fault.
+function unreachable(result: ProxyCheckResult): Error {
+  const error = new Error(result.error ?? "the proxy check did not reach the exit");
+  return result.errorCode === undefined ? error : Object.assign(error, { code: result.errorCode });
+}
+
+// The narrowest level that sets a field wins: the core recovery, then the provider account,
+// then the profile. readPolicy stores the default maxAttempts when a profile sets none, so a
+// gated lease reads that default as unset and gets GATED_MAX_ATTEMPTS.
+function leasePolicy(
+  config: SourceConfig,
+  gate: GateConfig | null,
+  core: LeaseRecoveryPolicy,
+  account: AccountLeaseSettings | null,
+): LeasePolicy {
+  const stored = config.policy;
+  const policy: LeasePolicy = {
+    onLaunch: stored.onLaunch ?? DEFAULT_LEASE_POLICY.onLaunch,
+    leadSeconds: stored.leadSeconds ?? DEFAULT_LEASE_POLICY.leadSeconds,
+    maxAttempts: stored.maxAttempts ?? DEFAULT_LEASE_POLICY.maxAttempts,
+  };
+  const onFault = stored.onFault ?? account?.onFault;
+  if (onFault !== undefined) policy.onFault = onFault;
+  const firstSeconds = stored.recoverySeconds ?? core.firstSeconds;
+  // A profile first gap over the core longest gap raises the longest gap to it.
+  const maxSeconds = Math.max(firstSeconds, stored.recoveryMaxSeconds ?? core.maxSeconds);
+  policy.recovery = { enabled: stored.recovery ?? core.enabled, firstSeconds, maxSeconds };
   if (gate !== null && policy.maxAttempts === DEFAULT_LEASE_POLICY.maxAttempts) policy.maxAttempts = GATED_MAX_ATTEMPTS;
   return policy;
+}
+
+function isWebshare(setting: SourceSetting): boolean {
+  return setting.kind === "provider" && setting.config.provider === "webshare";
 }
 
 export class ProxyLeaseService {
@@ -116,8 +143,11 @@ export class ProxyLeaseService {
   ): Promise<LeaseLaunch | null> {
     const setting = this.setting(proxyId);
     if (!setting) return null;
-    const stored = await this.deps.leases.load(profileId, ruleId);
-    const run = await this.build(profileId, proxyId, setting, timezoneOverride, stored, ruleId, signal);
+    const { leases } = this.deps;
+    const stored = await leases.load(profileId, ruleId);
+    const displaced = stored !== null && this.sharedOverCap(profileId, ruleId, setting, stored);
+    const fromExit = displaced ? (leases.dto(profileId, ruleId)?.exitIp ?? null) : null;
+    const run = await this.build(profileId, proxyId, setting, timezoneOverride, displaced ? null : stored, ruleId, signal);
     signal?.addEventListener("abort", () => run.manager.stop(), { once: true });
     try {
       signal?.throwIfAborted();
@@ -125,10 +155,23 @@ export class ProxyLeaseService {
       signal?.throwIfAborted();
     } catch (error) {
       run.manager.stop();
+      if (isWebshare(setting)) this.restoreHold(profileId, ruleId);
       throw new HttpError(502, `profile ${profileId} got no working proxy lease: ${messageOf(error)}`);
     }
     this.running.set(slotKey(profileId, ruleId), run);
+    if (displaced) {
+      const toExit = leases.dto(profileId, ruleId)?.exitIp ?? null;
+      leases.recordEvent(profileId, { at: this.now(), fault: "exit_changed", fromExit, toExit, reason: "unique" }, ruleId);
+    }
     return { manager: run.manager, exit: regionOf(run.checked()), checked: run.checked() };
+  }
+
+  // A failed launch leaves the hold on the last candidate it claimed. The hold goes back to
+  // the stored lease with its first claim time, or away when the slot has none.
+  private restoreHold(profileId: string, ruleId: string): void {
+    const stored = this.deps.leases.dto(profileId, ruleId);
+    if (stored) this.deps.sources.holds.set(profileId, ruleId, stored, stored.acquiredAt ?? undefined);
+    else this.deps.sources.holds.release(profileId, ruleId);
   }
 
   // Gives the lease of one rule to another, which loses its own. A running manager keeps running.
@@ -172,15 +215,24 @@ export class ProxyLeaseService {
   lease(profileId: string, ruleId = PROFILE_LEASE): LeaseDto {
     const lease = this.deps.leases.dto(profileId, ruleId);
     if (!lease) throw notFound(`profile ${profileId} has no stored proxy lease`);
-    return lease;
+    const setting = this.setting(this.deps.leases.proxyIdOf(profileId, ruleId) ?? undefined);
+    if (!setting) return { ...lease, pinned: false, assignment: null };
+    const account = this.accountSettings(setting);
+    const policy = leasePolicy(setting.config, null, this.deps.recoverySettings(), account);
+    return { ...lease, pinned: policy.onFault === "same", assignment: account?.assignment ?? null };
   }
 
   events(profileId: string): LeaseEventDto[] {
     return this.deps.leases.events(profileId);
   }
 
-  state(profileId: string, ruleId = PROFILE_LEASE): "ok" | "warn" | "fail" | "unchecked" {
+  state(profileId: string, ruleId = PROFILE_LEASE): LeaseState {
     return this.deps.leases.state(profileId, ruleId);
+  }
+
+  // When a recovering lease of the profile proxy tries next, else null.
+  nextAttemptAt(profileId: string): string | null {
+    return this.deps.leases.dto(profileId)?.nextAttemptAt ?? null;
   }
 
   // The message of the last lease event, which says why a renewal failed.
@@ -206,6 +258,29 @@ export class ProxyLeaseService {
     return this.deps.leases.clear(profileId, withEvents, ruleId);
   }
 
+  private now(): number {
+    return this.deps.clock?.now() ?? Date.now();
+  }
+
+  // The settings of the provider account of a provider source. null for a script.
+  private accountSettings(setting: SourceSetting): AccountLeaseSettings | null {
+    const provider = setting.config.provider;
+    if (setting.kind !== "provider" || provider === undefined) return null;
+    return this.deps.sources.accountSettings(provider, setting.config.account);
+  }
+
+  // A unique launch does not reuse a stored address that maxProfilesPerAddress older
+  // holders already hold. The oldest holders keep it, and this slot moves.
+  private sharedOverCap(profileId: string, ruleId: string, setting: SourceSetting, stored: Lease): boolean {
+    const account = isWebshare(setting) ? this.accountSettings(setting) : null;
+    if (account?.assignment !== "unique") return false;
+    const holders = this.deps.sources.holds.holdersOf(stored);
+    const own = holders.findIndex((holder) => holder.profileId === profileId && holder.ruleId === ruleId);
+    // holdersOf sorts the oldest claim first. A slot with no hold is the newest.
+    const older = own === -1 ? holders.length : own;
+    return older >= account.maxProfilesPerAddress;
+  }
+
   private plainPacRenew(profileId: string): HttpError {
     return unprocessable(`profile ${profileId} routes through a plain PAC script, which holds no lease to renew; add acquire to the script`);
   }
@@ -225,8 +300,10 @@ export class ProxyLeaseService {
     signal?: AbortSignal,
   ): Promise<LeaseRun> {
     const { leases, proxyStore, checker } = this.deps;
+    const { holds } = this.deps.sources;
     const slot: LeaseSlot = { ruleId };
-    const built = await buildProxySource(setting.kind, setting.config, profileId, this.deps.sources);
+    const built = await buildProxySource(setting.kind, setting.config, profileId, this.deps.sources, slot);
+    const holdsAddress = isWebshare(setting);
     const gate = resolveGate(setting.config.gate, built.scriptGate);
     const identity = gate === null ? null : await this.deps.identityFor(profileId);
     // The gate report of each checked candidate, until onLease stores the installed one.
@@ -235,7 +312,7 @@ export class ProxyLeaseService {
     const check = async (lease: Lease, renewal?: AbortSignal): Promise<LeaseCheckResult> => {
       const ends = AbortSignal.any([signal, renewal].filter((end) => end !== undefined));
       const result = await checker.check(leaseToProxyConfig(lease), timezoneOverride ?? undefined, ends);
-      if (!result.reachable) throw new Error(result.error ?? "the proxy check did not reach the exit");
+      if (!result.reachable) throw unreachable(result);
       checked = result;
       const at = new Date().toISOString();
       const exitIp = result.exitIp ?? null;
@@ -251,7 +328,7 @@ export class ProxyLeaseService {
     const manager: LeaseManager = createLeaseManager({
       source: built.source,
       request: built.request,
-      policy: leasePolicy(setting.config, gate),
+      policy: leasePolicy(setting.config, gate, this.deps.recoverySettings(), this.accountSettings(setting)),
       storedLease,
       storedExitIp: storedLease ? (leases.dto(profileId, ruleId)?.exitIp ?? null) : null,
       check,
@@ -259,10 +336,17 @@ export class ProxyLeaseService {
         const report = reports.get(lease) ?? null;
         reports.clear();
         await leases.save(profileId, setting.kind, lease, exitIp, report, slot.ruleId);
+        if (holdsAddress) holds.set(profileId, slot.ruleId, lease);
       },
+      // A recovering manager keeps the row: it is the base of each round.
       onEvent: async (event) => {
         leases.recordEvent(profileId, event, slot.ruleId);
         if (manager.state() === "fail") await leases.clear(profileId, false, slot.ruleId);
+      },
+      // A failed round may have picked another address, so the hold goes back to the base.
+      onRecovery: (state) => {
+        leases.setRecovery(profileId, slot.ruleId, state);
+        if (state !== null && holdsAddress) holds.set(profileId, slot.ruleId, state.base);
       },
       ...(this.deps.clock ? { clock: this.deps.clock } : {}),
       ...(this.deps.sleep ? { sleep: this.deps.sleep } : {}),
@@ -273,7 +357,10 @@ export class ProxyLeaseService {
         manager.stop();
         built.dispose();
         const key = slotKey(profileId, slot.ruleId);
-        if (this.running.get(key)?.manager === tracked) this.running.delete(key);
+        const owner = this.running.get(key)?.manager;
+        if (owner === tracked) this.running.delete(key);
+        // Another manager of the slot may recover it now, so only the owner ends the recovery.
+        if (owner === undefined || owner === tracked) leases.setRecovery(profileId, slot.ruleId, null);
       },
     };
     return { manager: tracked, slot, checked: () => checked };

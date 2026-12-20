@@ -8,12 +8,13 @@ import { join } from "node:path";
 import { defaultProfileOptions, type DeviceConfig, type WarmupSiteList } from "@antidetect/contracts";
 import { sampleDesktopConfig } from "@antidetect/fake-engine";
 import { openDatabase, SqliteProfileStore, type Db } from "@antidetect/profiles";
-import { createInMemoryKeychain, DEFAULT_LEASE_POLICY } from "@antidetect/proxy";
+import { createInMemoryKeychain } from "@antidetect/proxy";
 import type { DeviceDb, DeviceRow } from "../../../src/deviceDb.ts";
 import type { ProxyCheckResult } from "../../../src/dto.ts";
 import { notFound } from "../../../src/errors.ts";
 import type { LeaseDto } from "../../../src/leaseStore.ts";
 import { ProfileOptionsStore } from "../../../src/profileOptionsStore.ts";
+import { readPolicy } from "../../../src/proxySourceConfig.ts";
 import { ProxyStore } from "../../../src/proxyStore.ts";
 import { SelfTestStore } from "../../../src/selfTestStore.ts";
 import type { GateDeps } from "../../../src/warmup/gates.ts";
@@ -126,7 +127,7 @@ export class WarmupWorld {
         ? undefined
         : proxy === "static"
           ? await this.proxyStore.create({ type: "HTTP", host: "203.0.113.9", port: 8080 })
-          : await this.proxyStore.create({ source: "provider", config: { provider: "iproyal", country: "DE", policy: DEFAULT_LEASE_POLICY } });
+          : await this.proxyStore.create({ source: "provider", config: { provider: "iproyal", country: "DE", policy: readPolicy(undefined) } });
     const profile = await this.profiles.create({ name: setup.name ?? "P", deviceProfileId: DEVICE_ID, proxyId });
     if (setup.status) await this.profiles.update(profile.id, { status: setup.status });
     const locale = setup.locale === undefined ? "de-DE" : setup.locale;
@@ -165,6 +166,11 @@ export class WarmupWorld {
             renewals: 0,
             lastFault: null,
             gate: null,
+            recovering: false,
+            recoveringSince: null,
+            nextAttemptAt: null,
+            pinned: false,
+            assignment: "random",
           };
         },
       },

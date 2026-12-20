@@ -18,7 +18,7 @@ import {
 } from "./proxySourceConfig.ts";
 
 export type ProxyProvider = "iproyal" | "webshare" | "dataimpulse";
-export type ProxyState = "ok" | "warn" | "fail" | "unchecked" | "none";
+export type ProxyState = "ok" | "warn" | "fail" | "recovering" | "unchecked" | "none";
 
 // Today's shape. An absent source means static.
 export interface StaticProxyInput {

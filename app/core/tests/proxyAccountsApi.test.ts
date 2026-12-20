@@ -57,6 +57,9 @@ interface Reply {
   headers: Record<string, unknown>;
 }
 
+// The lease settings of an account with no settings row.
+const NO_ROW_SETTINGS = { assignment: "random", maxProfilesPerAddress: 1, onFault: "next" };
+
 let dir: string;
 let keychain: KeychainStore;
 let http: ReturnType<typeof fakeWebshare>;
@@ -116,6 +119,7 @@ describe("provider accounts API", () => {
         builtin: true,
         profileCount: 0,
         secrets: [{ name: "webshare.apiKey", set: true }],
+        ...NO_ROW_SETTINGS,
       },
       {
         id: "default-iproyal",
@@ -129,6 +133,7 @@ describe("provider accounts API", () => {
           { name: "iproyal.password", set: false },
           { name: "iproyal.apiToken", set: false },
         ],
+        ...NO_ROW_SETTINGS,
       },
     ]);
   });
@@ -146,6 +151,7 @@ describe("provider accounts API", () => {
       builtin: false,
       profileCount: 0,
       secrets: [{ name: "webshare.team-b.apiKey", set: false }],
+      ...NO_ROW_SETTINGS,
     });
     await addAccount("iproyal", "Mobile", "mobile");
     await putSecret("webshare.team-b.apiKey", TEAM_B_KEY);
