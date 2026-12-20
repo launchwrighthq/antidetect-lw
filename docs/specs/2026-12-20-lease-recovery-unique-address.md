@@ -1,7 +1,7 @@
 # Proxy leases: unique, pinned addresses that recover after an outage
 
 Date: 2026-12-20
-Status: in-progress - D9, D10 and R6 open, branch launch-recovery
+Status: implemented - 16 rows done, audited at main 3d5cd6acd; recovery at launch landed as `feat(core): launch a pinned profile in recovery during an outage`.
 
 Two problems hit an operator who runs many account profiles on one provider pool:
 
@@ -420,6 +420,9 @@ The lease manager takes a fake `clock` and `sleep`, so each case runs in millise
   no connection from the profile to a public host, and the profile carries traffic again on the
   same exit within 5 minutes after the block ends.
 - **L2. Unique pool.** Launch every profile of a Webshare account at cap 1. No two exits match.
+- **L3. Launch in an outage (D9, D10).** Stop a profile on a unique Webshare account. Block the
+  lease host. Launch the profile. It opens and reports `recovering`, a capture shows no connection
+  to a public host, and it carries traffic on its stored exit within 5 minutes after the block.
 
 Results on 2026-12-20, on a test core with the Chrome 159 engine and a Webshare account that the
 user named (A2). A firewall rule on the test core made the outage.
@@ -429,6 +432,8 @@ user named (A2). A firewall rule on the test core made the outage.
 | L2 | One country of the account held 3 addresses. Three profiles launched on 3 different exits. The fourth launch failed with 502 and the no-free-address message. The pool route then read 3 held and 0 free in that country. |
 | L1 | The rule blocked all traffic of the core for 10 minutes. During the block the relay answered 502 and the lease route read `recovering: true`. The profile carried traffic again on the same exit 224 s after the block ended, inside the 5-minute bound. The log holds one `timeout` start event and one `recovered` event. |
 | L1 capture | During the block the core and its engines reached the leased proxy addresses, the provider's servers and two hosting addresses that DNS could not name. No address of the probed target site appears. |
+| L3 | A passed launch saved the exit region, and the profile stopped. The rule then blocked all traffic of the core for 5 minutes. A launch during the block answered 200 with `proxy.state` `recovering`, after its fast round of checks. The start event carried `recovering: true`, and the relay refused every request. The profile carried traffic again on its stored exit 191 s after the block ended, with one `recovered` event. |
+| L3 capture | During the block the core and its engines reached the stored lease address and the provider's own servers only. No address of a website appears. |
 
 ### 3.5 Risks
 
@@ -476,6 +481,6 @@ user named (A2). A firewall rule on the test core made the outage.
 | R3 | An existing database migrates with every lease row intact and one hold per provider lease. | A migration test on a database with leases. | merged |
 | R4 | The account settings and the holds survive a backup and a restore. | A transfer test. | merged |
 | R5 | The client docs show an integration how to get a unique, pinned address with only an account name. | `docs/clients.md` holds the example, and its account field matches the client input types. | merged |
-| D9 | A launch whose stored lease is pinned, or meets a network fault, and fails only on `timeout`, `connect_failed`, `unavailable` or `network`, opens fail-closed and installs the same lease when the fault ends. Every other case of 2.9 fails at once with 502. | The launch cases of 3.3. | merged |
+| D9 | A launch whose stored lease is pinned, or meets a network fault, and fails only on `timeout`, `connect_failed`, `unavailable` or `network`, opens fail-closed and installs the same lease when the fault ends. Every other case of 2.9 fails at once with 502. | The launch cases of 3.3, and L3. | merged |
 | D10 | A launch in recovery carries the exit region of the last passed check of the stored lease, the launch answer reports `proxy.state` `recovering`, and the start event carries `recovering: true`. | The launch route and exit region cases of 3.3. | merged |
 | R6 | Recovery at launch is a setting of the core, the proxy account and the profile, the narrowest level wins, and Settings, the account card and the profile editor edit it. | A test for each level, the settings and account API tests, and UI tests. | merged |
