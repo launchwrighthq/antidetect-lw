@@ -155,6 +155,22 @@ describe("unique assignment", () => {
     expect(holdCounts()).toEqual([1]);
   });
 
+  it("keeps a stopped pinned profile's address when a full pool refuses its manual renew", async () => {
+    setAccountSettings(harness.db, { assignment: "unique" });
+    const [a, b, c] = [await createProfile("A"), await createProfile("B"), await createProfile("C")];
+    for (const id of [a, b, c]) expect((await launch(id)).status).toBe(200);
+    const held = await hostOf(a);
+    await harness.request("POST", `/api/profiles/${a}/stop`);
+    const refused = await harness.request("POST", `/api/profiles/${a}/proxy/renew`);
+    expect(refused.status).toBe(502);
+    expect(JSON.stringify(refused.body)).toContain("no free address in US other than the one it holds");
+    expect(await hostOf(a)).toBe(held);
+    expect(harness.control.addressHolds.holdOf(a, "")).toMatchObject({ host: held });
+    expect((await launch(await createProfile("D"))).status).toBe(502);
+    expect((await launch(a)).status).toBe(200);
+    expect(await hostOf(a)).toBe(held);
+  });
+
   it("keeps the stored address and its hold when a relaunch fails in an outage", async () => {
     setAccountSettings(harness.db, { assignment: "unique" });
     const id = await createProfile("Outage");

@@ -207,6 +207,9 @@ export class ProxyLeaseService {
     try {
       if (run.manager.source.plainPac) throw this.plainPacRenew(profileId);
       if (!(await run.manager.renewNow(limit))) throw this.renewFailed(profileId, ruleId);
+    } catch (error) {
+      if (isWebshare(setting)) this.restoreHold(profileId, ruleId);
+      throw error;
     } finally {
       run.manager.stop();
     }
@@ -326,10 +329,11 @@ export class ProxyLeaseService {
       reports.set(lease, report);
       return { ...passed, gate: report, rejected: report.rejected };
     };
+    const policy = leasePolicy(setting.config, gate, this.deps.recoverySettings(), this.accountSettings(setting));
     const manager: LeaseManager = createLeaseManager({
       source: built.source,
       request: built.request,
-      policy: leasePolicy(setting.config, gate, this.deps.recoverySettings(), this.accountSettings(setting)),
+      policy,
       storedLease,
       storedExitIp: storedLease ? (leases.dto(profileId, ruleId)?.exitIp ?? null) : null,
       check,
@@ -340,10 +344,12 @@ export class ProxyLeaseService {
         if (holdsAddress) holds.set(profileId, slot.ruleId, lease);
       },
       // A recovering manager keeps the row: it is the base of each round. A failed launch that
-      // kept the stored lease keeps it as the base of the next launch.
+      // kept the stored lease keeps it as the base of the next launch, and a refused renew of a
+      // stopped pinned profile keeps the address it had.
       onEvent: async (event) => {
         leases.recordEvent(profileId, event, slot.ruleId);
-        if (manager.state() === "fail" && !event.storedKept) await leases.clear(profileId, false, slot.ruleId);
+        const kept = event.storedKept === true || (slot.leaving === true && policy.onFault === "same");
+        if (manager.state() === "fail" && !kept) await leases.clear(profileId, false, slot.ruleId);
       },
       // A failed round may have picked another address, so the hold goes back to the base.
       onRecovery: (state) => {

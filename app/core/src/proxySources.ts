@@ -77,7 +77,7 @@ function uniqueClaim(
       others,
       cap,
       (counts) =>
-        `webshare ${account.label}: no free address in ${where}; ${counts.leases} leases hold ${counts.addresses} addresses at ${counts.cap} per address`,
+        `webshare ${account.label}: no free address in ${where}${held === null ? "" : " other than the one it holds"}; ${counts.leases} leases hold ${counts.addresses} addresses at ${counts.cap} per address`,
     );
   };
 }
