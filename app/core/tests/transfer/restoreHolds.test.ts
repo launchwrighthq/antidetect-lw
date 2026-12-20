@@ -20,11 +20,11 @@ function addAccount(db: Db, settings: boolean): void {
     new Date().toISOString(),
   );
   if (!settings) return;
-  db.prepare("INSERT INTO proxy_account_settings (provider, slug, assignment, max_per_address, on_fault) VALUES ('webshare', 'team-b', 'unique', 2, NULL)").run();
+  db.prepare("INSERT INTO proxy_account_settings (provider, slug, assignment, max_per_address, on_fault, launch_recovery) VALUES ('webshare', 'team-b', 'unique', 2, NULL, 0)").run();
 }
 
 function settingsRows(db: Db): unknown[] {
-  return db.prepare("SELECT provider, slug, assignment, max_per_address, on_fault FROM proxy_account_settings ORDER BY slug").all();
+  return db.prepare("SELECT provider, slug, assignment, max_per_address, on_fault, launch_recovery FROM proxy_account_settings ORDER BY slug").all();
 }
 
 function holds(db: Db, profileId: string): unknown[] {
@@ -57,7 +57,7 @@ describe("account settings and address holds across a backup and a restore", () 
 
     await target.restoreService().restore(createReadStream(await writeArchive(source, id)), { passphrase: PASSPHRASE }, undefined, "file");
 
-    expect(settingsRows(target.db)).toEqual([{ provider: "webshare", slug: "team-b", assignment: "unique", max_per_address: 2, on_fault: null }]);
+    expect(settingsRows(target.db)).toEqual([{ provider: "webshare", slug: "team-b", assignment: "unique", max_per_address: 2, on_fault: null, launch_recovery: 0 }]);
     expect(holds(target.db, id)).toEqual(expectedHolds(leased));
     expect(target.db.prepare("SELECT 1 FROM proxy_leases WHERE profile_id = ?").all(id)).toEqual([]);
   });
@@ -71,13 +71,13 @@ describe("account settings and address holds across a backup and a restore", () 
 
     const fresh = await openDataDir();
     await fresh.restoreService().restore(createReadStream(path), { passphrase: PASSPHRASE }, undefined, "file");
-    expect(settingsRows(fresh.db)).toEqual([{ provider: "webshare", slug: "default", assignment: "unique", max_per_address: 1, on_fault: null }]);
+    expect(settingsRows(fresh.db)).toEqual([{ provider: "webshare", slug: "default", assignment: "unique", max_per_address: 1, on_fault: null, launch_recovery: null }]);
     expect(fresh.db.prepare("SELECT 1 FROM proxy_accounts").all()).toEqual([]);
 
     const own = await openDataDir();
     own.db.prepare("INSERT INTO proxy_account_settings (provider, slug, assignment, max_per_address, on_fault) VALUES ('webshare', 'default', 'random', 3, 'next')").run();
     await own.restoreService().restore(createReadStream(path), { passphrase: PASSPHRASE }, undefined, "file");
-    expect(settingsRows(own.db)).toEqual([{ provider: "webshare", slug: "default", assignment: "random", max_per_address: 3, on_fault: "next" }]);
+    expect(settingsRows(own.db)).toEqual([{ provider: "webshare", slug: "default", assignment: "random", max_per_address: 3, on_fault: "next", launch_recovery: null }]);
   });
 
   it("puts the holds back on a Replace, keeps the target's settings, and gives a copy no hold", async () => {

@@ -60,6 +60,8 @@ export interface ArchivedAccountSettings {
   assignment: "random" | "unique";
   maxProfilesPerAddress: number;
   onFault: "same" | "next" | null;
+  // null inherits the core setting. Absent in an older archive, which reads null.
+  launchRecovery?: boolean | null;
 }
 
 export interface ArchivedAddressHold {

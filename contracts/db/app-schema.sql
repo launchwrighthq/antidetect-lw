@@ -234,6 +234,9 @@ CREATE TABLE IF NOT EXISTS proxy_leases (
   -- Set while a failed lease of a running profile retries. The row is then the recovery base.
   recovering_since TEXT,
   next_attempt_at  TEXT,
+  -- JSON { timezone, geo } of the last passed check of this lease, for a launch that opens
+  -- while the lease recovers.
+  exit_region      TEXT,
   PRIMARY KEY (profile_id, rule_id)
 );
 
@@ -250,7 +253,9 @@ CREATE TABLE IF NOT EXISTS proxy_lease_events (
   -- '' for the profile proxy, as in proxy_leases.
   rule_id    TEXT NOT NULL DEFAULT '',
   -- Why an exit_changed event moved the lease: reused or unique. NULL for other events.
-  reason     TEXT
+  reason     TEXT,
+  -- 1 on the start event of a launch that opened while its lease recovers. NULL otherwise.
+  recovering INTEGER
 );
 
 CREATE INDEX IF NOT EXISTS idx_proxy_lease_events_profile ON proxy_lease_events(profile_id);
@@ -276,6 +281,8 @@ CREATE TABLE IF NOT EXISTS proxy_account_settings (
   assignment      TEXT NOT NULL DEFAULT 'random',
   max_per_address INTEGER NOT NULL DEFAULT 1,
   on_fault        TEXT,
+  -- 1 or 0. NULL inherits the core setting leaseLaunchRecovery.
+  launch_recovery INTEGER,
   PRIMARY KEY (provider, slug)
 );
 

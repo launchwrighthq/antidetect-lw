@@ -72,11 +72,20 @@ function archivedAccount(db: Db, config: SourceFields): ArchivedProxyAccount | n
           | undefined);
   if (!row) return null;
   const settings = db
-    .prepare("SELECT assignment, max_per_address, on_fault FROM proxy_account_settings WHERE provider = ? AND slug = ?")
-    .get(config.provider, row.slug) as { assignment: ArchivedAccountSettings["assignment"]; max_per_address: number; on_fault: ArchivedAccountSettings["onFault"] } | undefined;
+    .prepare("SELECT assignment, max_per_address, on_fault, launch_recovery FROM proxy_account_settings WHERE provider = ? AND slug = ?")
+    .get(config.provider, row.slug) as
+    | { assignment: ArchivedAccountSettings["assignment"]; max_per_address: number; on_fault: ArchivedAccountSettings["onFault"]; launch_recovery: number | null }
+    | undefined;
   if (!settings && slug === DEFAULT_ACCOUNT_SLUG) return null;
   const account: ArchivedProxyAccount = { provider: config.provider, slug: row.slug, label: row.label };
-  if (settings) account.settings = { assignment: settings.assignment, maxProfilesPerAddress: settings.max_per_address, onFault: settings.on_fault };
+  if (settings) {
+    account.settings = {
+      assignment: settings.assignment,
+      maxProfilesPerAddress: settings.max_per_address,
+      onFault: settings.on_fault,
+      launchRecovery: settings.launch_recovery === null ? null : settings.launch_recovery === 1,
+    };
+  }
   return account;
 }
 

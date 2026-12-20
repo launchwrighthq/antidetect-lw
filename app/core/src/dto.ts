@@ -90,6 +90,15 @@ export interface LaunchAck {
   restore?: { revision: number; passwordsLeftBehind: number; cookiesQueued: number };
   // The full version of the engine the session runs (engine-version-updates 2.13).
   engineVersion: string;
+  // Set when the profile opened while its proxy lease recovers: the relay refuses every request
+  // until a round installs the lease.
+  proxy?: LaunchProxyRecovery;
+}
+
+export interface LaunchProxyRecovery {
+  state: "recovering";
+  recoveringSince: string | null;
+  nextAttemptAt: string | null;
 }
 
 // The reply of POST /api/profiles/:id/engine-snapshot/restore (spec 2.9). The

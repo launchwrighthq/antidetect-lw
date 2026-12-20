@@ -7,6 +7,7 @@ import type { Db } from "@antidetect/profiles";
 import type { ProxyType } from "@antidetect/contracts";
 import type { GateReport, KeychainStore, Lease, LeaseEvent, LeaseRecoveryState } from "@antidetect/proxy";
 import { AddressHolds } from "./addressHolds.ts";
+import type { ExitRegion } from "./localeConfig.ts";
 import type { ProxyState } from "./proxyStore.ts";
 
 export interface LeaseDto {
@@ -45,6 +46,8 @@ export interface LeaseEventDto {
   message: string | null;
   // Why an exit_changed event moved the lease: reused or unique.
   reason: string | null;
+  // Set on the start event of a launch that opened while its lease recovers.
+  recovering?: true;
 }
 
 interface LeaseRow {
@@ -63,6 +66,7 @@ interface LeaseRow {
   gate_json: string | null;
   recovering_since: string | null;
   next_attempt_at: string | null;
+  exit_region: string | null;
 }
 
 interface EventRow {
@@ -72,6 +76,7 @@ interface EventRow {
   to_exit: string | null;
   message: string | null;
   reason: string | null;
+  recovering: number | null;
 }
 
 // Faults that mean the upstream misbehaved. A renewal for one of them leaves the
@@ -181,7 +186,7 @@ export class LeaseStore {
   recordEvent(profileId: string, event: LeaseEvent, ruleId = PROFILE_LEASE): void {
     this.db
       .prepare(
-        "INSERT INTO proxy_lease_events (profile_id, at, fault, from_exit, to_exit, message, rule_id, reason) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO proxy_lease_events (profile_id, at, fault, from_exit, to_exit, message, rule_id, reason, recovering) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
       )
       .run(
         profileId,
@@ -192,6 +197,7 @@ export class LeaseStore {
         event.message ?? null,
         ruleId,
         event.reason ?? null,
+        event.recovering ? 1 : null,
       );
     // exit_changed comes before the reuse decides, so it leaves last_fault to the event after it.
     if (event.fault === "reused" || event.fault === "exit_changed") return;
@@ -242,6 +248,18 @@ export class LeaseStore {
     };
   }
 
+  // The exit region of the last passed check of the stored lease, or null.
+  exitRegion(profileId: string, ruleId = PROFILE_LEASE): ExitRegion | null {
+    const stored = this.row(profileId, ruleId)?.exit_region ?? null;
+    return stored === null ? null : (JSON.parse(stored) as ExitRegion);
+  }
+
+  setExitRegion(profileId: string, ruleId: string, region: ExitRegion | null): void {
+    this.db
+      .prepare("UPDATE proxy_leases SET exit_region = ? WHERE profile_id = ? AND rule_id = ?")
+      .run(region === null ? null : JSON.stringify(region), profileId, ruleId);
+  }
+
   // null ends the recovery of the slot.
   setRecovery(profileId: string, ruleId: string, state: LeaseRecoveryState | null): void {
     this.db
@@ -270,17 +288,21 @@ export class LeaseStore {
   events(profileId: string, limit = EVENT_LIMIT, ruleId = PROFILE_LEASE): LeaseEventDto[] {
     const rows = this.db
       .prepare(
-        "SELECT at, fault, from_exit, to_exit, message, reason FROM proxy_lease_events WHERE profile_id = ? AND rule_id = ? ORDER BY id DESC LIMIT ?",
+        "SELECT at, fault, from_exit, to_exit, message, reason, recovering FROM proxy_lease_events WHERE profile_id = ? AND rule_id = ? ORDER BY id DESC LIMIT ?",
       )
       .all(profileId, ruleId, limit) as EventRow[];
-    return rows.map((row) => ({
-      at: row.at,
-      fault: row.fault,
-      fromExit: row.from_exit,
-      toExit: row.to_exit,
-      message: row.message,
-      reason: row.reason,
-    }));
+    return rows.map((row) => {
+      const event: LeaseEventDto = {
+        at: row.at,
+        fault: row.fault,
+        fromExit: row.from_exit,
+        toExit: row.to_exit,
+        message: row.message,
+        reason: row.reason,
+      };
+      if (row.recovering === 1) event.recovering = true;
+      return event;
+    });
   }
 
   // The last distinct exits of a profile, newest first, then the exit of each current lease.

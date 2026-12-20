@@ -494,7 +494,9 @@ export class CoreApi {
     const opened = startPages
       ? await openStartPages(session.automation, this.ctx.profileOptions.get(id).startPages)
       : NO_START_PAGES;
-    const ack = { ...launchAck(session), startPages: opened };
+    const ack: LaunchAck = { ...launchAck(session), startPages: opened };
+    const recovery = this.ctx.proxyLeases.launchRecovery(id);
+    if (recovery) ack.proxy = recovery;
     const restore = this.ctx.team?.launchReport(id) ?? null;
     return restore ? { ...ack, restore } : ack;
   }

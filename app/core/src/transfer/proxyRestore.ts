@@ -9,7 +9,8 @@ import { randomUUID } from "node:crypto";
 import type { Db } from "@antidetect/profiles";
 import { DEFAULT_ACCOUNT_SLUG, type KeychainStore } from "@antidetect/proxy";
 import { newProxyId, newProxyScriptId } from "../ids.ts";
-import type { ArchivedProxy, ArchiveManifest, ArchiveSecrets } from "./archiveManifest.ts";
+import type { ArchivedProxy, ArchivedProxyAccount, ArchiveManifest, ArchiveSecrets } from "./archiveManifest.ts";
+import { booleanColumn } from "../proxyAccounts.ts";
 
 export interface RestoredProxyRow {
   proxyId: string;
@@ -58,16 +59,7 @@ function restoreAccount(db: Db, proxy: ArchivedProxy): string | null {
   const account = proxy.account;
   if (proxy.source !== "provider" || !account) return null;
   if (account.slug === DEFAULT_ACCOUNT_SLUG) {
-    const settings = account.settings;
-    if (settings) {
-      db.prepare("INSERT OR IGNORE INTO proxy_account_settings (provider, slug, assignment, max_per_address, on_fault) VALUES (?, ?, ?, ?, ?)").run(
-        account.provider,
-        account.slug,
-        settings.assignment,
-        settings.maxProfilesPerAddress,
-        settings.onFault,
-      );
-    }
+    writeAccountSettings(db, "INSERT OR IGNORE", account);
     return null;
   }
   const found = db.prepare("SELECT 1 FROM proxy_accounts WHERE provider = ? AND slug = ?").get(account.provider, account.slug);
@@ -80,17 +72,23 @@ function restoreAccount(db: Db, proxy: ArchivedProxy): string | null {
     account.label,
     new Date().toISOString(),
   );
-  const settings = account.settings;
-  if (settings) {
-    db.prepare("INSERT OR REPLACE INTO proxy_account_settings (provider, slug, assignment, max_per_address, on_fault) VALUES (?, ?, ?, ?, ?)").run(
-      account.provider,
-      account.slug,
-      settings.assignment,
-      settings.maxProfilesPerAddress,
-      settings.onFault,
-    );
-  }
+  writeAccountSettings(db, "INSERT OR REPLACE", account);
   return id;
+}
+
+function writeAccountSettings(db: Db, verb: "INSERT OR IGNORE" | "INSERT OR REPLACE", account: ArchivedProxyAccount): void {
+  const settings = account.settings;
+  if (!settings) return;
+  db.prepare(
+    `${verb} INTO proxy_account_settings (provider, slug, assignment, max_per_address, on_fault, launch_recovery) VALUES (?, ?, ?, ?, ?, ?)`,
+  ).run(
+    account.provider,
+    account.slug,
+    settings.assignment,
+    settings.maxProfilesPerAddress,
+    settings.onFault,
+    booleanColumn(settings.launchRecovery ?? null),
+  );
 }
 
 // The holds of the profile proxy and of each rule, only for a restore that keeps the archived

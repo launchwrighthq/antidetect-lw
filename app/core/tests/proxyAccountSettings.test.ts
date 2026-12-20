@@ -77,7 +77,7 @@ describe("account lease settings", () => {
 
     const reset = await harness.request("PATCH", `/api/proxy-accounts/${id}`, { onFault: null });
     expect(reset.body).toMatchObject({ onFault: "same" });
-    expect(harness.control.proxyAccounts.leaseSettings("webshare", "team-b")).toEqual({ assignment: "unique", maxProfilesPerAddress: 2, onFault: "same" });
+    expect(harness.control.proxyAccounts.leaseSettings("webshare", "team-b")).toEqual({ assignment: "unique", maxProfilesPerAddress: 2, onFault: "same", launchRecovery: null });
 
     const list = (await harness.request("GET", "/api/proxy-accounts")).body as { id: string; assignment: string }[];
     expect(list.find((account) => account.id === id)).toMatchObject({ assignment: "unique", maxProfilesPerAddress: 2, onFault: "same" });
@@ -85,7 +85,7 @@ describe("account lease settings", () => {
 
   it("takes the settings on the Default account and still refuses its label", async () => {
     harness = startHarness({ dir, keychain });
-    expect(harness.control.proxyAccounts.leaseSettings("webshare", undefined)).toEqual({ assignment: "random", maxProfilesPerAddress: 1, onFault: "next" });
+    expect(harness.control.proxyAccounts.leaseSettings("webshare", undefined)).toEqual({ assignment: "random", maxProfilesPerAddress: 1, onFault: "next", launchRecovery: null });
 
     const res = await harness.request("PATCH", "/api/proxy-accounts/default-webshare", { assignment: "unique" });
     expect(res).toMatchObject({ status: 200, body: { id: "default-webshare", builtin: true, assignment: "unique", onFault: "same" } });
@@ -112,8 +112,9 @@ describe("account lease settings", () => {
       [team, { maxProfilesPerAddress: 101 }, /maxProfilesPerAddress 101/],
       [team, { maxProfilesPerAddress: 1.5 }, /maxProfilesPerAddress 1.5/],
       [team, { onFault: "retry" }, /onFault "retry" is not valid; send "same", "next", or null/],
+      [team, { launchRecovery: "yes" }, /launchRecovery "yes" is not valid; send true, false, or null to inherit the core setting/],
       [team, { assignment: "unique", label: "" }, /account label "" is not valid/],
-      [team, {}, /names no field to change; send one or more of \{ label, assignment, maxProfilesPerAddress, onFault \}/],
+      [team, {}, /names no field to change; send one or more of \{ label, assignment, maxProfilesPerAddress, onFault, launchRecovery \}/],
     ];
     for (const [id, body, message] of cases) {
       const res = await harness.request("PATCH", `/api/proxy-accounts/${id}`, body);
@@ -123,6 +124,23 @@ describe("account lease settings", () => {
     expect(harness.db.prepare("SELECT COUNT(*) AS n FROM proxy_account_settings").get()).toEqual({ n: 0 });
   });
 
+  it("stores launchRecovery on an account, the Default included, and null inherits again", async () => {
+    harness = startHarness({ dir, keychain });
+    const id = await addAccount("iproyal", "Mobile", "mobile");
+    const off = await harness.request("PATCH", `/api/proxy-accounts/${id}`, { launchRecovery: false });
+    expect(off).toMatchObject({ status: 200, body: { launchRecovery: false, assignment: "random" } });
+    const launchColumn = (slug: string): unknown =>
+      harness.db.prepare("SELECT launch_recovery FROM proxy_account_settings WHERE slug = ?").pluck().get(slug);
+    expect(launchColumn("mobile")).toBe(0);
+    expect((await harness.request("PATCH", "/api/proxy-accounts/default-webshare", { launchRecovery: true })).body).toMatchObject({
+      launchRecovery: true,
+    });
+    expect(launchColumn("default")).toBe(1);
+    const inherit = await harness.request("PATCH", `/api/proxy-accounts/${id}`, { launchRecovery: null });
+    expect(inherit.body).toMatchObject({ launchRecovery: null });
+    expect(launchColumn("mobile")).toBeNull();
+  });
+
   it("deletes the settings row with its added account", async () => {
     harness = startHarness({ dir, keychain });
     const id = await addAccount("webshare", "Team B", "team-b");
@@ -130,7 +148,7 @@ describe("account lease settings", () => {
     expect((await harness.request("DELETE", `/api/proxy-accounts/${id}`)).status).toBe(204);
     expect(settingsRow("webshare", "team-b")).toBeUndefined();
     await addAccount("webshare", "Team B again", "team-b");
-    expect(harness.control.proxyAccounts.leaseSettings("webshare", "team-b")).toEqual({ assignment: "random", maxProfilesPerAddress: 1, onFault: "next" });
+    expect(harness.control.proxyAccounts.leaseSettings("webshare", "team-b")).toEqual({ assignment: "random", maxProfilesPerAddress: 1, onFault: "next", launchRecovery: null });
   });
 });
 

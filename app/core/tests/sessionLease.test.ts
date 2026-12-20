@@ -70,7 +70,7 @@ function setup(options: { leased: boolean; failLaunch?: boolean; profileOptions?
     recordProxyCheck: () => {},
     startLease: async (...args): Promise<LeaseLaunch | null> => {
       startLeaseCalls.push(args);
-      return options.leased ? { manager, exit: { timezone: "America/Chicago", geo: CHICAGO }, checked: null } : null;
+      return options.leased ? { manager, exit: { timezone: "America/Chicago", geo: CHICAGO }, checked: null, recovery: null } : null;
     },
   });
   return { launches, stops: () => stops, manager, startLeaseCalls, sessions };

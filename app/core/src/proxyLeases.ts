@@ -21,10 +21,12 @@ import {
   type LeaseManager,
   type LeasePolicy,
   type LeaseRecoveryPolicy,
+  type LeaseRecoveryState,
   type ProxyChecker,
   type ProxyCheckResult,
 } from "@antidetect/proxy";
 import type { ProxyConfig } from "@antidetect/contracts";
+import type { LaunchProxyRecovery } from "./dto.ts";
 import { HttpError, notFound, unprocessable } from "./errors.ts";
 import type { ProbeIdentity } from "./launchDevice.ts";
 import { PROFILE_LEASE, type LeaseDto, type LeaseEventDto, type LeaseState, type LeaseStore } from "./leaseStore.ts";
@@ -55,8 +57,12 @@ export interface LeaseLaunch {
   manager: LeaseManager;
   // The exit time zone and location the check of the installed lease read, or null.
   exit: ExitRegion | null;
-  // The check of the installed lease. null for a plain PAC script, which holds no lease.
+  // The check of the installed lease. null for a plain PAC script, which holds no lease, and
+  // for a launch that opened while its stored lease recovers.
   checked: ProxyCheckResult | null;
+  // Set when the launch opened while its stored lease recovers. exit is then the region of the
+  // last passed check of that lease.
+  recovery: LeaseRecoveryState | null;
 }
 
 interface SourceSetting {
@@ -82,21 +88,26 @@ function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-// A check that did not reach the exit. code carries the socket code, so the manager can
-// tell a fault of the host network from a proxy fault.
+// A check that did not reach the exit. code and status carry the socket code and the proxy's
+// HTTP status, so the manager can tell a fault of the host network or a deadline from a
+// rejected login.
 function unreachable(result: ProxyCheckResult): Error {
-  const error = new Error(result.error ?? "the proxy check did not reach the exit");
-  return result.errorCode === undefined ? error : Object.assign(error, { code: result.errorCode });
+  const error: Error & { code?: string; status?: number } = new Error(result.error ?? "the proxy check did not reach the exit");
+  if (result.errorCode !== undefined) error.code = result.errorCode;
+  if (result.errorStatus !== undefined) error.status = result.errorStatus;
+  return error;
 }
 
 // The narrowest level that sets a field wins: the core recovery, then the provider account,
 // then the profile. readPolicy stores the default maxAttempts when a profile sets none, so a
-// gated lease reads that default as unset and gets GATED_MAX_ATTEMPTS.
+// gated lease reads that default as unset and gets GATED_MAX_ATTEMPTS. launchAllowed is false
+// when the launch has no stored lease and exit region to open on.
 function leasePolicy(
   config: SourceConfig,
   gate: GateConfig | null,
   core: LeaseRecoveryPolicy,
   account: AccountLeaseSettings | null,
+  launchAllowed: boolean,
 ): LeasePolicy {
   const stored = config.policy;
   const policy: LeasePolicy = {
@@ -109,7 +120,8 @@ function leasePolicy(
   const firstSeconds = stored.recoverySeconds ?? core.firstSeconds;
   // A profile first gap over the core longest gap raises the longest gap to it.
   const maxSeconds = Math.max(firstSeconds, stored.recoveryMaxSeconds ?? core.maxSeconds);
-  policy.recovery = { enabled: stored.recovery ?? core.enabled, firstSeconds, maxSeconds };
+  const atLaunch = launchAllowed && (stored.launchRecovery ?? account?.launchRecovery ?? core.atLaunch ?? false);
+  policy.recovery = { enabled: stored.recovery ?? core.enabled, firstSeconds, maxSeconds, atLaunch };
   if (gate !== null && policy.maxAttempts === DEFAULT_LEASE_POLICY.maxAttempts) policy.maxAttempts = GATED_MAX_ATTEMPTS;
   return policy;
 }
@@ -163,7 +175,9 @@ export class ProxyLeaseService {
       const toExit = leases.dto(profileId, ruleId)?.exitIp ?? null;
       leases.recordEvent(profileId, { at: this.now(), fault: "exit_changed", fromExit, toExit, reason: "unique" }, ruleId);
     }
-    return { manager: run.manager, exit: regionOf(run.checked()), checked: run.checked() };
+    const recovery = run.manager.recovery();
+    if (recovery !== null) return { manager: run.manager, exit: leases.exitRegion(profileId, ruleId), checked: null, recovery };
+    return { manager: run.manager, exit: regionOf(run.checked()), checked: run.checked(), recovery: null };
   }
 
   // A failed launch leaves the hold on the last candidate it claimed. The hold goes back to
@@ -222,7 +236,7 @@ export class ProxyLeaseService {
     const setting = this.setting(this.deps.leases.proxyIdOf(profileId, ruleId) ?? undefined);
     if (!setting) return { ...lease, pinned: false, assignment: null };
     const account = this.accountSettings(setting);
-    const policy = leasePolicy(setting.config, null, this.deps.recoverySettings(), account);
+    const policy = leasePolicy(setting.config, null, this.deps.recoverySettings(), account, false);
     return { ...lease, pinned: policy.onFault === "same", assignment: account?.assignment ?? null };
   }
 
@@ -232,6 +246,13 @@ export class ProxyLeaseService {
 
   state(profileId: string, ruleId = PROFILE_LEASE): LeaseState {
     return this.deps.leases.state(profileId, ruleId);
+  }
+
+  // The proxy part of a launch answer: set while the lease of the profile proxy recovers.
+  launchRecovery(profileId: string): LaunchProxyRecovery | null {
+    const lease = this.deps.leases.dto(profileId);
+    if (!lease?.recovering) return null;
+    return { state: "recovering", recoveringSince: lease.recoveringSince, nextAttemptAt: lease.nextAttemptAt };
   }
 
   // When a recovering lease of the profile proxy tries next, else null.
@@ -329,7 +350,10 @@ export class ProxyLeaseService {
       reports.set(lease, report);
       return { ...passed, gate: report, rejected: report.rejected };
     };
-    const policy = leasePolicy(setting.config, gate, this.deps.recoverySettings(), this.accountSettings(setting));
+    // Only the profile proxy opens in recovery, and only on a stored lease whose last passed
+    // check saved the exit time zone that the fingerprint needs.
+    const launchAllowed = storedLease !== null && ruleId === PROFILE_LEASE && leases.exitRegion(profileId, ruleId)?.timezone != null;
+    const policy = leasePolicy(setting.config, gate, this.deps.recoverySettings(), this.accountSettings(setting), launchAllowed);
     const manager: LeaseManager = createLeaseManager({
       source: built.source,
       request: built.request,
@@ -341,6 +365,7 @@ export class ProxyLeaseService {
         const report = reports.get(lease) ?? null;
         reports.clear();
         await leases.save(profileId, setting.kind, lease, exitIp, report, slot.ruleId);
+        leases.setExitRegion(profileId, slot.ruleId, regionOf(checked));
         if (holdsAddress) holds.set(profileId, slot.ruleId, lease);
       },
       // A recovering manager keeps the row: it is the base of each round. A failed launch that

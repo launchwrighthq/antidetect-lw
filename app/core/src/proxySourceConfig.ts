@@ -24,6 +24,7 @@ export interface PolicyInput {
   recovery?: boolean;
   recoverySeconds?: number;
   recoveryMaxSeconds?: number;
+  launchRecovery?: boolean;
 }
 
 // An absent new field reads the account or the core setting at launch, so readPolicy
@@ -33,6 +34,7 @@ export type StoredPolicy = Pick<LeasePolicy, "onLaunch" | "leadSeconds" | "maxAt
   recovery?: boolean;
   recoverySeconds?: number;
   recoveryMaxSeconds?: number;
+  launchRecovery?: boolean;
 };
 
 // The recovery gaps in seconds, of the core settings and of a profile policy.
@@ -112,6 +114,12 @@ function readRecoveryFields(value: Record<string, unknown>, policy: StoredPolicy
   if (value.recovery !== undefined) {
     if (typeof value.recovery !== "boolean") throw badRequest(`proxy.policy.recovery is ${JSON.stringify(value.recovery)}; use true or false`);
     policy.recovery = value.recovery;
+  }
+  if (value.launchRecovery !== undefined) {
+    if (typeof value.launchRecovery !== "boolean") {
+      throw badRequest(`proxy.policy.launchRecovery is ${JSON.stringify(value.launchRecovery)}; use true or false`);
+    }
+    policy.launchRecovery = value.launchRecovery;
   }
   if (value.recoverySeconds !== undefined) {
     if (!isWholeSeconds(value.recoverySeconds, min)) {

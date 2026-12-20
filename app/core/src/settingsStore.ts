@@ -73,6 +73,9 @@ export interface AppSettings extends BackupSettings {
   leaseRecovery: boolean;
   leaseRecoverySeconds: number;
   leaseRecoveryMaxSeconds: number;
+  // A launch whose stored lease fails only on timeouts or network faults opens fail-closed and
+  // recovers. An account or a profile setting overrides it.
+  leaseLaunchRecovery: boolean;
   dataDir: string;
   deviceDbPath: string;
 }
@@ -134,11 +137,13 @@ const PROFILE_BAR_DOCK_KEY = "profileBarDock";
 const LEASE_RECOVERY_KEY = "leaseRecovery";
 const LEASE_RECOVERY_SECONDS_KEY = "leaseRecoverySeconds";
 const LEASE_RECOVERY_MAX_KEY = "leaseRecoveryMaxSeconds";
+const LEASE_LAUNCH_RECOVERY_KEY = "leaseLaunchRecovery";
 
 export interface LeaseRecoverySettings {
   enabled: boolean;
   firstSeconds: number;
   maxSeconds: number;
+  atLaunch: boolean;
 }
 
 function isWholeSeconds(value: unknown, min: number): value is number {
@@ -154,6 +159,9 @@ function checkLeaseRecoveryPatch(patch: Partial<StoredSettings>, current: LeaseR
   };
   if (patch.leaseRecovery !== undefined && typeof patch.leaseRecovery !== "boolean") {
     refuse("leaseRecovery", `leaseRecovery ${JSON.stringify(patch.leaseRecovery)} is not a boolean; send true or false`);
+  }
+  if (patch.leaseLaunchRecovery !== undefined && typeof patch.leaseLaunchRecovery !== "boolean") {
+    refuse("leaseLaunchRecovery", `leaseLaunchRecovery ${JSON.stringify(patch.leaseLaunchRecovery)} is not a boolean; send true or false`);
   }
   const first = patch.leaseRecoverySeconds ?? current.firstSeconds;
   if (patch.leaseRecoverySeconds !== undefined && !isWholeSeconds(first, min)) {
@@ -307,7 +315,12 @@ export class SettingsStore {
     const firstSeconds = isWholeSeconds(stored, min) ? stored : firstDefault;
     const storedMax = Number(this.read(LEASE_RECOVERY_MAX_KEY) ?? Number.NaN);
     const maxSeconds = isWholeSeconds(storedMax, firstSeconds) ? storedMax : Math.max(maxDefault, firstSeconds);
-    return { enabled: this.read(LEASE_RECOVERY_KEY) !== "false", firstSeconds, maxSeconds };
+    return {
+      enabled: this.read(LEASE_RECOVERY_KEY) !== "false",
+      firstSeconds,
+      maxSeconds,
+      atLaunch: this.read(LEASE_LAUNCH_RECOVERY_KEY) !== "false",
+    };
   }
 
   get(): StoredSettings {
@@ -333,9 +346,17 @@ export class SettingsStore {
     };
   }
 
-  private leaseRecoveryFields(): Pick<StoredSettings, "leaseRecovery" | "leaseRecoverySeconds" | "leaseRecoveryMaxSeconds"> {
+  private leaseRecoveryFields(): Pick<
+    StoredSettings,
+    "leaseRecovery" | "leaseRecoverySeconds" | "leaseRecoveryMaxSeconds" | "leaseLaunchRecovery"
+  > {
     const recovery = this.leaseRecovery();
-    return { leaseRecovery: recovery.enabled, leaseRecoverySeconds: recovery.firstSeconds, leaseRecoveryMaxSeconds: recovery.maxSeconds };
+    return {
+      leaseRecovery: recovery.enabled,
+      leaseRecoverySeconds: recovery.firstSeconds,
+      leaseRecoveryMaxSeconds: recovery.maxSeconds,
+      leaseLaunchRecovery: recovery.atLaunch,
+    };
   }
 
   private torSocksEndpoint(): string {
@@ -429,6 +450,7 @@ export class SettingsStore {
     if (patch.leaseRecovery !== undefined) this.write(LEASE_RECOVERY_KEY, patch.leaseRecovery ? "true" : "false");
     if (patch.leaseRecoverySeconds !== undefined) this.write(LEASE_RECOVERY_SECONDS_KEY, String(patch.leaseRecoverySeconds));
     if (patch.leaseRecoveryMaxSeconds !== undefined) this.write(LEASE_RECOVERY_MAX_KEY, String(patch.leaseRecoveryMaxSeconds));
+    if (patch.leaseLaunchRecovery !== undefined) this.write(LEASE_LAUNCH_RECOVERY_KEY, patch.leaseLaunchRecovery ? "true" : "false");
     return this.get();
   }
 }

@@ -58,7 +58,7 @@ interface Reply {
 }
 
 // The lease settings of an account with no settings row.
-const NO_ROW_SETTINGS = { assignment: "random", maxProfilesPerAddress: 1, onFault: "next" };
+const NO_ROW_SETTINGS = { assignment: "random", maxProfilesPerAddress: 1, onFault: "next", launchRecovery: null };
 
 let dir: string;
 let keychain: KeychainStore;

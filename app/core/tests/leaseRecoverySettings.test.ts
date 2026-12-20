@@ -30,21 +30,25 @@ function store(): SettingsStore {
 describe("lease recovery settings", () => {
   it("reads on, 30 and 300 seconds with no row", async () => {
     const res = await harness.request("GET", "/api/settings");
-    expect(res.body).toMatchObject({ leaseRecovery: true, leaseRecoverySeconds: 30, leaseRecoveryMaxSeconds: 300 });
-    expect(store().leaseRecovery()).toEqual({ enabled: true, firstSeconds: 30, maxSeconds: 300 });
+    expect(res.body).toMatchObject({ leaseRecovery: true, leaseRecoverySeconds: 30, leaseRecoveryMaxSeconds: 300, leaseLaunchRecovery: true });
+    expect(store().leaseRecovery()).toEqual({ enabled: true, firstSeconds: 30, maxSeconds: 300, atLaunch: true });
   });
 
   it("stores a change, and leaseRecovery() reads it", async () => {
     const res = await harness.request("PATCH", "/api/settings", { leaseRecovery: false, leaseRecoverySeconds: 5, leaseRecoveryMaxSeconds: 3600 });
     expect(res).toMatchObject({ status: 200, body: { leaseRecovery: false, leaseRecoverySeconds: 5, leaseRecoveryMaxSeconds: 3600 } });
-    expect(store().leaseRecovery()).toEqual({ enabled: false, firstSeconds: 5, maxSeconds: 3600 });
+    expect(store().leaseRecovery()).toEqual({ enabled: false, firstSeconds: 5, maxSeconds: 3600, atLaunch: true });
     const equal = await harness.request("PATCH", "/api/settings", { leaseRecoverySeconds: 600, leaseRecoveryMaxSeconds: 600 });
     expect(equal.body).toMatchObject({ leaseRecoverySeconds: 600, leaseRecoveryMaxSeconds: 600 });
+    const launch = await harness.request("PATCH", "/api/settings", { leaseLaunchRecovery: false });
+    expect(launch).toMatchObject({ status: 200, body: { leaseLaunchRecovery: false } });
+    expect(store().leaseRecovery()).toMatchObject({ atLaunch: false });
   });
 
   it("refuses a bad value with 422 that names the field and the fix, and stores nothing", async () => {
     const cases: Array<[Record<string, unknown>, string, RegExp]> = [
       [{ leaseRecovery: "yes" }, "leaseRecovery", /leaseRecovery "yes" is not a boolean; send true or false/],
+      [{ leaseLaunchRecovery: 1 }, "leaseLaunchRecovery", /leaseLaunchRecovery 1 is not a boolean; send true or false/],
       [{ leaseRecoverySeconds: 4 }, "leaseRecoverySeconds", /leaseRecoverySeconds 4 is not valid; send a whole number of seconds from 5 to 3600/],
       [{ leaseRecoverySeconds: 3601 }, "leaseRecoverySeconds", /from 5 to 3600/],
       [{ leaseRecoverySeconds: 12.5 }, "leaseRecoverySeconds", /leaseRecoverySeconds 12.5/],
@@ -59,11 +63,11 @@ describe("lease recovery settings", () => {
       expect(res.body).toMatchObject({ code: "invalid_setting", setting });
       expect((res.body as { message: string }).message).toMatch(message);
     }
-    expect(store().leaseRecovery()).toEqual({ enabled: true, firstSeconds: 30, maxSeconds: 300 });
+    expect(store().leaseRecovery()).toEqual({ enabled: true, firstSeconds: 30, maxSeconds: 300, atLaunch: true });
   });
 
   it("reads a damaged row as its default", () => {
     harness.db.prepare("INSERT INTO settings (key, value) VALUES ('leaseRecoverySeconds', 'abc'), ('leaseRecoveryMaxSeconds', '2')").run();
-    expect(store().leaseRecovery()).toEqual({ enabled: true, firstSeconds: 30, maxSeconds: 300 });
+    expect(store().leaseRecovery()).toEqual({ enabled: true, firstSeconds: 30, maxSeconds: 300, atLaunch: true });
   });
 });

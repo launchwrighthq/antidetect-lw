@@ -24,6 +24,8 @@ export interface AccountLeaseSettings {
   assignment: AccountAssignment;
   maxProfilesPerAddress: number;
   onFault: AccountOnFault;
+  // null inherits leaseLaunchRecovery of the core settings.
+  launchRecovery: boolean | null;
 }
 
 export interface ProxyAccountDto extends AccountLeaseSettings {
@@ -49,16 +51,28 @@ export const ACCOUNT_PROVIDERS: readonly AccountProvider[] = ["webshare", "iproy
 export const ACCOUNT_LABEL_MAX = 64;
 const SELECT_ROWS = "SELECT id, provider, slug, label, created_at FROM proxy_accounts";
 export const MAX_PROFILES_PER_ADDRESS = 100;
-const PATCH_SHAPE = "one or more of { label, assignment, maxProfilesPerAddress, onFault }";
+const PATCH_SHAPE = "one or more of { label, assignment, maxProfilesPerAddress, onFault, launchRecovery }";
 
 // A null onFault reads "same" under unique assignment and "next" under random.
 interface StoredLeaseSettings {
   assignment: AccountAssignment;
   maxPerAddress: number;
   onFault: AccountOnFault | null;
+  launchRecovery: boolean | null;
 }
 
-const NO_SETTINGS_ROW: StoredLeaseSettings = { assignment: "random", maxPerAddress: 1, onFault: null };
+interface SettingsRow {
+  assignment: AccountAssignment;
+  max_per_address: number;
+  on_fault: AccountOnFault | null;
+  launch_recovery: number | null;
+}
+
+export function booleanColumn(value: boolean | null): number | null {
+  return value === null ? null : value ? 1 : 0;
+}
+
+const NO_SETTINGS_ROW: StoredLeaseSettings = { assignment: "random", maxPerAddress: 1, onFault: null, launchRecovery: null };
 
 // The live profiles whose provider proxy, or a proxy rule of theirs, names each account. An
 // absent account is Default.
@@ -136,13 +150,25 @@ function readOnFault(value: unknown): AccountOnFault | null {
   return value;
 }
 
+function readLaunchRecovery(value: unknown): boolean | null {
+  if (value !== null && typeof value !== "boolean") {
+    invalidAccountSetting(
+      "launchRecovery",
+      `launchRecovery ${JSON.stringify(value)} is not valid; send true, false, or null to inherit the core setting`,
+    );
+  }
+  return value;
+}
+
 // The settings after a PATCH body, or null when the body names none of them.
 function patchedSettings(provider: AccountProvider, input: Record<string, unknown>, stored: StoredLeaseSettings): StoredLeaseSettings | null {
-  if (input.assignment === undefined && input.maxProfilesPerAddress === undefined && input.onFault === undefined) return null;
+  const named = [input.assignment, input.maxProfilesPerAddress, input.onFault, input.launchRecovery];
+  if (named.every((value) => value === undefined)) return null;
   return {
     assignment: input.assignment === undefined ? stored.assignment : readAssignment(provider, input.assignment),
     maxPerAddress: input.maxProfilesPerAddress === undefined ? stored.maxPerAddress : readMaxPerAddress(input.maxProfilesPerAddress),
     onFault: input.onFault === undefined ? stored.onFault : readOnFault(input.onFault),
+    launchRecovery: input.launchRecovery === undefined ? stored.launchRecovery : readLaunchRecovery(input.launchRecovery),
   };
 }
 
@@ -151,6 +177,7 @@ function effectiveSettings(stored: StoredLeaseSettings): AccountLeaseSettings {
     assignment: stored.assignment,
     maxProfilesPerAddress: stored.maxPerAddress,
     onFault: stored.onFault ?? (stored.assignment === "unique" ? "same" : "next"),
+    launchRecovery: stored.launchRecovery,
   };
 }
 
@@ -246,19 +273,21 @@ export class ProxyAccountStore {
 
   private storedSettings(provider: AccountProvider, slug: string): StoredLeaseSettings {
     const row = this.db
-      .prepare("SELECT assignment, max_per_address, on_fault FROM proxy_account_settings WHERE provider = ? AND slug = ?")
-      .get(provider, slug) as { assignment: AccountAssignment; max_per_address: number; on_fault: AccountOnFault | null } | undefined;
-    return row ? { assignment: row.assignment, maxPerAddress: row.max_per_address, onFault: row.on_fault } : NO_SETTINGS_ROW;
+      .prepare("SELECT assignment, max_per_address, on_fault, launch_recovery FROM proxy_account_settings WHERE provider = ? AND slug = ?")
+      .get(provider, slug) as SettingsRow | undefined;
+    if (!row) return NO_SETTINGS_ROW;
+    const launchRecovery = row.launch_recovery === null ? null : row.launch_recovery === 1;
+    return { assignment: row.assignment, maxPerAddress: row.max_per_address, onFault: row.on_fault, launchRecovery };
   }
 
   private saveSettings(provider: AccountProvider, slug: string, settings: StoredLeaseSettings): void {
     this.db
       .prepare(
-        `INSERT INTO proxy_account_settings (provider, slug, assignment, max_per_address, on_fault) VALUES (?, ?, ?, ?, ?)
+        `INSERT INTO proxy_account_settings (provider, slug, assignment, max_per_address, on_fault, launch_recovery) VALUES (?, ?, ?, ?, ?, ?)
          ON CONFLICT (provider, slug) DO UPDATE SET assignment = excluded.assignment,
-           max_per_address = excluded.max_per_address, on_fault = excluded.on_fault`,
+           max_per_address = excluded.max_per_address, on_fault = excluded.on_fault, launch_recovery = excluded.launch_recovery`,
       )
-      .run(provider, slug, settings.assignment, settings.maxPerAddress, settings.onFault);
+      .run(provider, slug, settings.assignment, settings.maxPerAddress, settings.onFault, booleanColumn(settings.launchRecovery));
   }
 
   // Refused while a profile names the account. The in-use check and the row delete run in

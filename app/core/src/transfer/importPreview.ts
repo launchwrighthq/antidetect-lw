@@ -53,8 +53,9 @@ function checkArchivedAccount(account: ArchivedProxyAccount | undefined): void {
     Number.isInteger(settings.maxProfilesPerAddress) &&
     settings.maxProfilesPerAddress >= 1 &&
     settings.maxProfilesPerAddress <= MAX_PROFILES_PER_ADDRESS &&
-    (settings.onFault === null || settings.onFault === "same" || settings.onFault === "next");
-  if (!valid) throw damagedManifest("names proxy account settings with no valid assignment, maxProfilesPerAddress or onFault");
+    (settings.onFault === null || settings.onFault === "same" || settings.onFault === "next") &&
+    (settings.launchRecovery === undefined || settings.launchRecovery === null || typeof settings.launchRecovery === "boolean");
+  if (!valid) throw damagedManifest("names proxy account settings with no valid assignment, maxProfilesPerAddress, onFault or launchRecovery");
 }
 
 // The restore inserts the hold, so its fields must fit proxy_address_holds.
