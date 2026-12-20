@@ -63,6 +63,10 @@ export interface LeaseRecoveryPolicy {
   // The first gap between two recovery rounds. Each failed round doubles it up to maxSeconds.
   firstSeconds: number;
   maxSeconds: number;
+  // A start whose pinned stored lease, or whose stored lease on a network fault, fails only on
+  // faults that say nothing about the address recovers on that lease instead of failing.
+  // Absent means off. It acts only with enabled.
+  atLaunch?: boolean;
 }
 
 export interface LeasePolicy {
@@ -90,10 +94,12 @@ export interface LeaseEvent {
   reason?: "reused" | "unique";
   // Set on acquire_failed when the stored lease stays the base of the next launch.
   storedKept?: true;
+  // Set on the start event of a launch that opened while its lease recovers.
+  recovering?: true;
 }
 
-// The recovery of a lease whose renewal failed while its profile runs. The relay refuses
-// every request meanwhile.
+// The recovery of a lease whose renewal failed while its profile runs, or whose start failed
+// with recovery at launch on. The relay refuses every request meanwhile.
 export interface LeaseRecoveryState {
   // Epoch milliseconds.
   since: number;
@@ -140,7 +146,7 @@ export interface LeaseManagerDeps {
 
 export interface LeaseManager {
   readonly source: ProxySource;
-  // null for a plain PAC source, which holds no lease.
+  // null for a plain PAC source, which holds no lease, and for a start that entered recovery.
   start(): Promise<Lease | null>;
   current(): Lease | null;
   // Renews with backoff. null means every attempt failed and the relay fails closed.

@@ -72,7 +72,7 @@ export {
   type SecretReader,
 } from "./lease/types.ts";
 export { createLeaseManager } from "./lease/leaseManager.ts";
-export { isNetworkCode, isNetworkError } from "./lease/networkFault.ts";
+export { failureFaultOf, isNetworkCode, isNetworkError } from "./lease/networkFault.ts";
 export { untilAborted } from "./untilAborted.ts";
 export { parsePacResult, type PacTarget } from "./lease/pac.ts";
 export { createIproyalSource, type IproyalSourceOptions } from "./lease/iproyalSource.ts";

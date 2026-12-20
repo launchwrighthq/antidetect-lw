@@ -4,7 +4,7 @@
 
 import { BlockList, connect as netConnect, isIP, type Socket } from "node:net";
 import type { ProxyConfig } from "@antidetect/contracts";
-import { isNetworkCode } from "./lease/networkFault.ts";
+import { failureFaultOf } from "./lease/networkFault.ts";
 import { parsePacResult } from "./lease/pac.ts";
 import { leaseToProxyConfig, type LeaseFault, type LeaseManager } from "./lease/types.ts";
 import { authorityOf, UpstreamProxyError, type TunnelTarget } from "./upstreamTunnel.ts";
@@ -33,12 +33,10 @@ export function isLeaseManager(upstream: ProxyConfig | LeaseManager): upstream i
 // is a failure of the host's own network, not of the address.
 export function leaseFaultOf(error: unknown): LeaseFault | null {
   if (!(error instanceof UpstreamProxyError)) return null;
-  if (error.status === 407 || error.code === "SOCKS_AUTH_REJECTED") return "auth_rejected";
-  if (error.status === 503 || error.code === "SOCKS_REPLY_1" || error.code === "SOCKS_REPLY_2") return "unavailable";
-  if (error.status !== undefined || error.code?.startsWith("SOCKS_REPLY_")) return null;
-  if (isNetworkCode(error.code)) return "network";
-  if (error.code === "ETIMEDOUT") return "timeout";
-  return "connect_failed";
+  const fault = failureFaultOf(error);
+  // An upstream error with no code and no status is a failed connect.
+  if (fault === null && error.status === undefined && !error.code?.startsWith("SOCKS_REPLY_")) return "connect_failed";
+  return fault;
 }
 
 export function directAllowed(host: string): boolean {

@@ -31,6 +31,8 @@ export interface ProxyCheckResult {
   error?: string;
   // The socket code of the failure, such as EAI_AGAIN, when the error carries one.
   errorCode?: string;
+  // The HTTP status of the upstream proxy's CONNECT reply, such as 407, when it refused.
+  errorStatus?: number;
   // The IP intel of the exit (spec D42), added by the core. Null when the check
   // read no exit IP or a peer replica holds the lookup.
   intel?: IpIntel | null;

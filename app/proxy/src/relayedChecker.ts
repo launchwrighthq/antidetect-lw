@@ -38,9 +38,14 @@ export function createRelayedProxyChecker(inner: ProxyChecker, startRelay = star
   };
 }
 
-// The code of the inner check belongs to the hop to the local relay, so the upstream code replaces it.
+// The code of the inner check belongs to the hop to the local relay, so the upstream code and
+// status replace it.
 function withUpstreamError(result: ProxyCheckResult, upstream: Error): ProxyCheckResult {
-  const { errorCode: _localCode, ...rest } = result;
-  const code = upstream instanceof UpstreamProxyError ? upstream.code : undefined;
-  return code === undefined ? { ...rest, error: upstream.message } : { ...rest, error: upstream.message, errorCode: code };
+  const { errorCode: _localCode, errorStatus: _localStatus, ...rest } = result;
+  const merged: ProxyCheckResult = { ...rest, error: upstream.message };
+  if (upstream instanceof UpstreamProxyError) {
+    if (upstream.code !== undefined) merged.errorCode = upstream.code;
+    if (upstream.status !== undefined) merged.errorStatus = upstream.status;
+  }
+  return merged;
 }
