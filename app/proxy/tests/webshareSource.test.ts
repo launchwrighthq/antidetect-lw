@@ -1,7 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { HttpRequestOptions, HttpResponse, JsonHttpClient } from "../src/httpClient.ts";
-import { createWebshareSource, listWebshareCountries } from "../src/lease/webshareSource.ts";
+import {
+  createWebshareSource,
+  listWebshareAddresses,
+  listWebshareCountries,
+  type AddressKey,
+} from "../src/lease/webshareSource.ts";
 import type { Lease, LeaseRequest, SecretReader } from "../src/lease/types.ts";
 
 const KEY = "ws-secret-key-123";
@@ -192,5 +197,101 @@ describe("Webshare source", () => {
     const http = fakeHttp({ [url]: { status: 200, body: fixture("webshare-list-page2.json") } });
     const source = createWebshareSource({ secrets, http, baseUrl: "http://127.0.0.1:9", pick: () => 0 });
     expect((await source.acquire({ profileId: "p1", country: "GB", params: {} })).host).toBe("198.51.100.5");
+  });
+});
+
+describe("Webshare source with a claim", () => {
+  it("passes the country candidates to claim and leases the claimed address with its credentials", async () => {
+    const offered: AddressKey[][] = [];
+    const source = createWebshareSource({
+      secrets,
+      http: fakeHttp(listPages()),
+      recentHosts: async () => {
+        throw new Error("claim replaces recentHosts");
+      },
+      pick: () => {
+        throw new Error("claim replaces pick");
+      },
+      claim: (candidates) => (offered.push([...candidates]), candidates[1]!),
+      now: () => 7,
+    });
+    const lease = await source.acquire(us);
+    expect(offered).toEqual([
+      [
+        { host: "198.51.100.1", port: 6001 },
+        { host: "198.51.100.4", port: 6004 },
+      ],
+    ]);
+    expect(lease).toEqual({
+      type: "HTTP",
+      host: "198.51.100.4",
+      port: 6004,
+      username: "wsuser",
+      password: "wspass4",
+      country: "US",
+      acquiredAt: 7,
+    });
+  });
+
+  it("leaves the current host out of the candidates on renew", async () => {
+    const offered: AddressKey[][] = [];
+    const source = createWebshareSource({
+      secrets,
+      http: fakeHttp(listPages()),
+      claim: (candidates) => (offered.push([...candidates]), candidates[0]!),
+    });
+    const current: Lease = { type: "HTTP", host: "198.51.100.1", port: 6001, country: "US", acquiredAt: 0 };
+    const renewed = await source.renew(current, "connect_failed", us);
+    expect(offered).toEqual([[{ host: "198.51.100.4", port: 6004 }]]);
+    expect(renewed).toMatchObject({ host: "198.51.100.4", port: 6004, password: "wspass4" });
+  });
+
+  it("passes the error of a refusing claim on unchanged", async () => {
+    const refusal = new Error("webshare Default: no free address in US; 2 leases hold 2 addresses at 1 per address");
+    const source = createWebshareSource({
+      secrets,
+      http: fakeHttp(listPages()),
+      claim: () => {
+        throw refusal;
+      },
+    });
+    expect(await errorOf(source.acquire(us))).toBe(refusal);
+  });
+
+  it("refuses a claim that returns no candidate", async () => {
+    const source = createWebshareSource({
+      secrets,
+      http: fakeHttp(listPages()),
+      claim: () => ({ host: "198.51.100.3", port: 6003 }),
+    });
+    expect((await errorOf(source.acquire(us))).message).toMatch(/claim returned 198\.51\.100\.3:6003, which is no candidate/);
+  });
+});
+
+describe("Webshare stillValid", () => {
+  const lease = (host: string, port: number): Lease => ({ type: "HTTP", host, port, country: "US", acquiredAt: 0 });
+
+  it("reads the live list on each call and answers whether host and port are listed as valid", async () => {
+    const http = fakeHttp(listPages());
+    const source = createWebshareSource({ secrets, http });
+    expect(await source.stillValid!(lease("198.51.100.1", 6001), us)).toBe(true);
+    expect(await source.stillValid!(lease("198.51.100.4", 6004), us)).toBe(true);
+    expect(await source.stillValid!(lease("198.51.100.2", 6002), us)).toBe(false);
+    expect(await source.stillValid!(lease("198.51.100.9", 6001), us)).toBe(false);
+    expect(await source.stillValid!(lease("198.51.100.1", 7001), us)).toBe(false);
+    expect(http.calls.filter((call) => call.url === FIRST_URL)).toHaveLength(5);
+  });
+});
+
+describe("listWebshareAddresses", () => {
+  it("lists the valid addresses with host, port and country only", async () => {
+    const addresses = await listWebshareAddresses({ secrets, http: fakeHttp(listPages()) });
+    expect(addresses).toEqual([
+      { host: "198.51.100.1", port: 6001, country: "US" },
+      { host: "198.51.100.3", port: 6003, country: "DE" },
+      { host: "198.51.100.4", port: 6004, country: "US" },
+      { host: "198.51.100.5", port: 6005, country: "GB" },
+    ]);
+    expect(JSON.stringify(addresses)).not.toContain("wspass");
   });
 });

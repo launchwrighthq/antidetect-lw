@@ -4,18 +4,19 @@
 // upstream reason the relay saw, such as rejected credentials, replaces the
 // generic client error.
 
-import type { ProxyChecker } from "./check.ts";
+import type { ProxyChecker, ProxyCheckResult } from "./check.ts";
 import { relayRequired, startProxyRelay } from "./relay.ts";
 import { webrtcExitOnlyEnforced } from "./launchArgs.ts";
+import { UpstreamProxyError } from "./upstreamTunnel.ts";
 
 export function createRelayedProxyChecker(inner: ProxyChecker, startRelay = startProxyRelay): ProxyChecker {
   return {
     async check(proxy, profileTimezone, signal) {
       if (!relayRequired(proxy)) return inner.check(proxy, profileTimezone, signal);
-      const upstreamErrors: string[] = [];
+      const upstreamErrors: Error[] = [];
       let relay;
       try {
-        relay = await startRelay(proxy, { onUpstreamError: (error) => upstreamErrors.push(error.message) });
+        relay = await startRelay(proxy, { onUpstreamError: (error) => upstreamErrors.push(error) });
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         return {
@@ -29,10 +30,17 @@ export function createRelayedProxyChecker(inner: ProxyChecker, startRelay = star
       try {
         const result = await inner.check(relay.proxy, profileTimezone, signal);
         const upstreamError = upstreamErrors[0];
-        return result.error !== undefined && upstreamError !== undefined ? { ...result, error: upstreamError } : result;
+        return result.error !== undefined && upstreamError !== undefined ? withUpstreamError(result, upstreamError) : result;
       } finally {
         await relay.close();
       }
     },
   };
+}
+
+// The code of the inner check belongs to the hop to the local relay, so the upstream code replaces it.
+function withUpstreamError(result: ProxyCheckResult, upstream: Error): ProxyCheckResult {
+  const { errorCode: _localCode, ...rest } = result;
+  const code = upstream instanceof UpstreamProxyError ? upstream.code : undefined;
+  return code === undefined ? { ...rest, error: upstream.message } : { ...rest, error: upstream.message, errorCode: code };
 }

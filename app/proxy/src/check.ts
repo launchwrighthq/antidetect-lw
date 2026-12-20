@@ -29,6 +29,8 @@ export interface ProxyCheckResult {
   // The launch enforces WebRTC exit-only via WEBRTC_FLAG (R31, R51), a policy not a probe.
   webrtcExitOnly: boolean;
   error?: string;
+  // The socket code of the failure, such as EAI_AGAIN, when the error carries one.
+  errorCode?: string;
   // The IP intel of the exit (spec D42), added by the core. Null when the check
   // read no exit IP or a peer replica holds the lookup.
   intel?: IpIntel | null;
@@ -56,7 +58,7 @@ export function createProxyChecker(deps: ProxyCheckDeps): ProxyChecker {
       try {
         dispatcher = deps.dispatcherFor(proxy);
       } catch (error) {
-        return { reachable: false, timezoneMismatch: false, dnsThroughProxy: false, webrtcExitOnly, error: messageOf(error) };
+        return { reachable: false, timezoneMismatch: false, dnsThroughProxy: false, webrtcExitOnly, ...failureOf(error) };
       }
 
       const end = (): void => void dispatcher?.destroy();
@@ -82,7 +84,7 @@ async function readExit(
   try {
     exitIp = await deps.exitIp.read(dispatcher);
   } catch (error) {
-    return { reachable: false, timezoneMismatch: false, dnsThroughProxy: false, webrtcExitOnly, error: messageOf(error) };
+    return { reachable: false, timezoneMismatch: false, dnsThroughProxy: false, webrtcExitOnly, ...failureOf(error) };
   }
   const latencyMs = Date.now() - startedAt;
 
@@ -144,4 +146,14 @@ export function createHttpProxyChecker(options: HttpProxyCheckerOptions): ProxyC
 
 function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
+}
+
+function failureOf(error: unknown): Pick<ProxyCheckResult, "error" | "errorCode"> {
+  const code = codeOf(error) ?? codeOf((error as { cause?: unknown } | null)?.cause);
+  return code === undefined ? { error: messageOf(error) } : { error: messageOf(error), errorCode: code };
+}
+
+function codeOf(error: unknown): string | undefined {
+  const code = typeof error === "object" && error !== null ? (error as { code?: unknown }).code : undefined;
+  return typeof code === "string" ? code : undefined;
 }

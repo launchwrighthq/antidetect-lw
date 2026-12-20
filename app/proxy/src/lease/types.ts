@@ -14,7 +14,9 @@ export type LeaseFault =
   | "country_mismatch"
   | "manual"
   // The lease failed the exit gate (spec 2026-11-20-proxy-exit-gate D2).
-  | "reputation";
+  | "reputation"
+  // The host's own network failed, such as EAI_AGAIN for the lease host. The address is not at fault.
+  | "network";
 
 export interface LeaseRequest {
   profileId: string;
@@ -52,23 +54,52 @@ export interface ProxySource {
   renew(lease: Lease, fault: LeaseFault, request: LeaseRequest): Promise<Lease | null>;
   // A PAC result string such as "PROXY UPSTREAM" or "DIRECT".
   route?(url: string, host: string): Promise<string>;
+  // Whether the provider still lists the address of lease. Absent, every address is valid.
+  stillValid?(lease: Lease, request: LeaseRequest): Promise<boolean>;
+}
+
+export interface LeaseRecoveryPolicy {
+  enabled: boolean;
+  // The first gap between two recovery rounds. Each failed round doubles it up to maxSeconds.
+  firstSeconds: number;
+  maxSeconds: number;
 }
 
 export interface LeasePolicy {
   onLaunch: "reuse" | "fresh";
   leadSeconds: number;
   maxAttempts: number;
+  // "same" checks the current address again on a fault that says nothing about the address.
+  // Absent means "next".
+  onFault?: "same" | "next";
+  // Absent means off: a failed renewal fails closed for good.
+  recovery?: LeaseRecoveryPolicy;
 }
 
 export const DEFAULT_LEASE_POLICY: LeasePolicy = { onLaunch: "reuse", leadSeconds: 60, maxAttempts: 3 };
 
 export interface LeaseEvent {
   at: number;
-  // exit_changed: a reused lease came back on another exit IP (exit gate D6).
-  fault: LeaseFault | "acquired" | "reused" | "acquire_failed" | "exit_changed";
+  // exit_changed: the lease moved to another exit IP on a reuse or for unique
+  // assignment. recovered: a recovery round installed a lease again.
+  fault: LeaseFault | "acquired" | "reused" | "acquire_failed" | "exit_changed" | "recovered";
   fromExit: string | null;
   toExit: string | null;
   message?: string;
+  // Set on exit_changed only.
+  reason?: "reused" | "unique";
+}
+
+// The recovery of a lease whose renewal failed while its profile runs. The relay refuses
+// every request meanwhile.
+export interface LeaseRecoveryState {
+  // Epoch milliseconds.
+  since: number;
+  nextAttemptAt: number;
+  // The lease that each round starts from. Its address stays held.
+  base: Lease;
+  // The fault that started the recovery. Each round renews with it.
+  fault: LeaseFault;
 }
 
 export interface LeaseCheckResult {
@@ -98,6 +129,9 @@ export interface LeaseManagerDeps {
   check?: (lease: Lease, signal?: AbortSignal) => Promise<LeaseCheckResult>;
   onLease?: (lease: Lease, exitIp: string | null) => void | Promise<void>;
   onEvent?: (event: LeaseEvent) => void | Promise<void>;
+  // Called when recovery starts and after each failed round with the new state, and with
+  // null when a round succeeds. A stopped manager calls it no more.
+  onRecovery?: (state: LeaseRecoveryState | null) => void | Promise<void>;
   clock?: LeaseClock;
   sleep?: (ms: number) => Promise<void>;
 }
@@ -112,7 +146,11 @@ export interface LeaseManager {
   // An abort of signal ends the renewal with its reason, and the lease of before stays in force.
   renewNow(signal?: AbortSignal): Promise<Lease | null>;
   route(url: string, host: string): Promise<string>;
-  state(): "ok" | "fail";
+  state(): "ok" | "fail" | "recovering";
+  // null unless the state is recovering.
+  recovery(): LeaseRecoveryState | null;
+  // A relay request while recovering: starts a round early, at most once per gap.
+  wake(): void;
   // For good. A start or a renewal in flight makes no new attempt and calls neither onLease
   // nor onEvent, so it cannot write over the lease of a later manager.
   stop(): void;

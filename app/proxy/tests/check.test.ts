@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
+import { createServer } from "node:net";
+import { once } from "node:events";
 import type { ProxyConfig } from "@antidetect/contracts";
 import {
   createDnsProbe,
@@ -6,6 +8,13 @@ import {
   createIpGeoLookup,
   createJsonHttpClient,
   createProxyChecker,
+  createRelayedProxyChecker,
+  proxyDispatcher,
+  UpstreamProxyError,
+  type ProxyChecker,
+  type ProxyCheckResult,
+  type ProxyRelay,
+  type ProxyRelayOptions,
 } from "../src/index.ts";
 import { startMockHttpServer, type MockHttpServer, type RecordedRequest } from "./support/mockHttpServer.ts";
 
@@ -133,5 +142,97 @@ describe("proxy check", () => {
     expect(result.country).toBeUndefined();
     expect(result.timezoneMismatch).toBe(false);
     expect(result.error).toMatch(/status 502/);
+  });
+});
+
+async function closedPort(): Promise<number> {
+  const server = createServer();
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const port = (server.address() as { port: number }).port;
+  await new Promise<void>((resolve) => server.close(() => resolve()));
+  return port;
+}
+
+const FAILED: ProxyCheckResult = {
+  reachable: false,
+  timezoneMismatch: false,
+  dnsThroughProxy: false,
+  webrtcExitOnly: true,
+  error: "the client hop to the relay failed",
+  errorCode: "UND_ERR_SOCKET",
+};
+
+describe("proxy check error codes", () => {
+  it("sets errorCode from the code of the thrown error", async () => {
+    const http = createJsonHttpClient();
+    const port = await closedPort();
+    const checker = createProxyChecker({
+      exitIp: createExitIpReader({ echoUrl: `http://127.0.0.1:${port}/ip`, http }),
+      geo: createIpGeoLookup({ baseUrl: `http://127.0.0.1:${port}/geo`, http }),
+      dispatcherFor: () => undefined,
+    });
+    const result = await checker.check(PROXY);
+    expect(result.reachable).toBe(false);
+    expect(result.errorCode).toBe("ECONNREFUSED");
+  });
+
+  it("sets errorCode from the code of the cause, and leaves it out with no code", async () => {
+    const withCause = Object.assign(new Error("fetch failed"), { cause: Object.assign(new Error("dns"), { code: "EAI_AGAIN" }) });
+    const errors = [withCause, new Error("plain")];
+    const checker = createProxyChecker({
+      exitIp: {
+        read: async () => {
+          throw errors.shift();
+        },
+      },
+      geo: { lookup: async () => ({ country: "US", timezone: "UTC" }) },
+      dispatcherFor: () => undefined,
+    });
+    expect(await checker.check(PROXY)).toMatchObject({ reachable: false, error: "fetch failed", errorCode: "EAI_AGAIN" });
+    const plain = await checker.check(PROXY);
+    expect(plain.error).toBe("plain");
+    expect(plain).not.toHaveProperty("errorCode");
+  });
+});
+
+describe("relayed proxy check", () => {
+  const CREDENTIALED: ProxyConfig = { type: "HTTP", host: "proxy.example", port: 8080, username: "u", password: "p" };
+  const inner: ProxyChecker = { check: async () => FAILED };
+
+  function fakeRelay(upstreamError: Error) {
+    return async (_upstream: unknown, options: ProxyRelayOptions = {}): Promise<ProxyRelay> => {
+      options.onUpstreamError?.(upstreamError);
+      return {
+        endpoint: { host: "127.0.0.1", port: 1 },
+        proxy: { type: "HTTP", host: "127.0.0.1", port: 1 },
+        close: async () => undefined,
+      };
+    };
+  }
+
+  it("passes the code of the upstream error with its message", async () => {
+    const upstream = new UpstreamProxyError("getaddrinfo EAI_AGAIN proxy.example", { code: "EAI_AGAIN" });
+    const result = await createRelayedProxyChecker(inner, fakeRelay(upstream)).check(CREDENTIALED);
+    expect(result).toMatchObject({ reachable: false, error: "getaddrinfo EAI_AGAIN proxy.example", errorCode: "EAI_AGAIN" });
+  });
+
+  it("drops the code of the client hop when the upstream error has none", async () => {
+    const result = await createRelayedProxyChecker(inner, fakeRelay(new Error("the relay failed"))).check(CREDENTIALED);
+    expect(result.error).toBe("the relay failed");
+    expect(result).not.toHaveProperty("errorCode");
+  });
+
+  it("reports the socket code that the real relay saw at the upstream", async () => {
+    const http = createJsonHttpClient();
+    const direct = createProxyChecker({
+      exitIp: createExitIpReader({ echoUrl: "http://203.0.113.7/ip", http }),
+      geo: createIpGeoLookup({ baseUrl: "http://203.0.113.7/geo", http }),
+      dispatcherFor: (proxy) => proxyDispatcher(proxy),
+    });
+    const upstream: ProxyConfig = { ...CREDENTIALED, host: "127.0.0.1", port: await closedPort() };
+    const result = await createRelayedProxyChecker(direct).check(upstream);
+    expect(result.reachable).toBe(false);
+    expect(result.errorCode).toBe("ECONNREFUSED");
   });
 });

@@ -65,15 +65,24 @@ export {
   type LeaseManager,
   type LeaseManagerDeps,
   type LeasePolicy,
+  type LeaseRecoveryPolicy,
+  type LeaseRecoveryState,
   type LeaseRequest,
   type ProxySource,
   type SecretReader,
 } from "./lease/types.ts";
 export { createLeaseManager } from "./lease/leaseManager.ts";
+export { isNetworkCode, isNetworkError } from "./lease/networkFault.ts";
 export { untilAborted } from "./untilAborted.ts";
 export { parsePacResult, type PacTarget } from "./lease/pac.ts";
 export { createIproyalSource, type IproyalSourceOptions } from "./lease/iproyalSource.ts";
-export { createWebshareSource, listWebshareCountries, type WebshareSourceOptions } from "./lease/webshareSource.ts";
+export {
+  createWebshareSource,
+  listWebshareAddresses,
+  listWebshareCountries,
+  type AddressKey,
+  type WebshareSourceOptions,
+} from "./lease/webshareSource.ts";
 export { listIproyalCountries } from "./lease/iproyalCountries.ts";
 export {
   ACCOUNT_SLUG_PATTERN,

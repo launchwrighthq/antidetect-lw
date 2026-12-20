@@ -4,6 +4,7 @@
 
 import { BlockList, connect as netConnect, isIP, type Socket } from "node:net";
 import type { ProxyConfig } from "@antidetect/contracts";
+import { isNetworkCode } from "./lease/networkFault.ts";
 import { parsePacResult } from "./lease/pac.ts";
 import { leaseToProxyConfig, type LeaseFault, type LeaseManager } from "./lease/types.ts";
 import { authorityOf, UpstreamProxyError, type TunnelTarget } from "./upstreamTunnel.ts";
@@ -28,12 +29,14 @@ export function isLeaseManager(upstream: ProxyConfig | LeaseManager): upstream i
 // The fault of spec 2.2 for an error of the lease upstream, or null for an
 // error that is not the upstream's. Only 503 and SOCKS replies 1 and 2 mean the
 // proxy failed. A 502 or an unreachable-host reply is about the site, and
-// renewing on it would rotate a sticky exit for a dead website.
+// renewing on it would rotate a sticky exit for a dead website. A network code
+// is a failure of the host's own network, not of the address.
 export function leaseFaultOf(error: unknown): LeaseFault | null {
   if (!(error instanceof UpstreamProxyError)) return null;
   if (error.status === 407 || error.code === "SOCKS_AUTH_REJECTED") return "auth_rejected";
   if (error.status === 503 || error.code === "SOCKS_REPLY_1" || error.code === "SOCKS_REPLY_2") return "unavailable";
   if (error.status !== undefined || error.code?.startsWith("SOCKS_REPLY_")) return null;
+  if (isNetworkCode(error.code)) return "network";
   if (error.code === "ETIMEDOUT") return "timeout";
   return "connect_failed";
 }
@@ -82,9 +85,16 @@ function pacProxyAllowed(source: LeaseManager["source"], host: string): boolean 
 }
 
 // One attempt on the current lease. An upstream failure renews the lease, or
-// takes the lease that another request renewed to, and retries once.
+// takes the lease that another request renewed to, and retries once. A request
+// while recovering asks the manager for an early round and still fails closed.
 async function throughLease<T>(manager: LeaseManager, attempt: (proxy: ProxyConfig) => Promise<T>): Promise<T> {
   const lease = manager.current();
+  if (!lease && manager.state() === "recovering") {
+    manager.wake();
+    throw new UpstreamProxyError(
+      `the ${manager.source.name} lease is recovering, so the relay fails closed until it recovers`,
+    );
+  }
   if (!lease) throw new UpstreamProxyError(`${manager.source.name} has no working lease, so the relay fails closed`);
   try {
     return await attempt(leaseToProxyConfig(lease));

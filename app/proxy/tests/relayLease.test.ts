@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { createServer } from "node:net";
 import { once } from "node:events";
 import { createLeaseManager } from "../src/lease/leaseManager.ts";
-import { DEFAULT_LEASE_POLICY, type LeaseEvent, type LeaseManager } from "../src/lease/types.ts";
+import { DEFAULT_LEASE_POLICY, type LeaseEvent, type LeaseManager, type ProxySource } from "../src/lease/types.ts";
 import { directAllowed, leaseFaultOf, startProxyRelay, type ProxyRelay } from "../src/relay.ts";
 import { UpstreamProxyError, type TunnelTarget } from "../src/upstreamTunnel.ts";
 import { ORIGIN_HOST, startFakeHttpProxy, type FakeUpstream } from "./support/fakeUpstreams.ts";
@@ -220,6 +220,54 @@ describe("relay with a lease manager: renewal", () => {
   });
 });
 
+describe("relay with a lease manager: recovery", () => {
+  // A manager in recovery: no current lease, and wake counts the early rounds asked for.
+  function recoveringManager(source: ProxySource): LeaseManager & { wakes: number } {
+    const manager = {
+      source,
+      wakes: 0,
+      start: async () => null,
+      current: () => null,
+      fault: async () => null,
+      renewNow: async () => null,
+      route: async () => "PROXY UPSTREAM",
+      state: () => "recovering" as const,
+      recovery: () => null,
+      wake: () => {
+        manager.wakes += 1;
+      },
+      stop: () => undefined,
+    };
+    return manager;
+  }
+
+  it("fails a request closed, asks for one early round and opens no socket", async () => {
+    const port = await echoPort();
+    const proxy = await fakeProxy();
+    const manager = recoveringManager(createFakeSource([fakeLease(proxy.port)]));
+    const errors: string[] = [];
+    const directCalls: TunnelTarget[] = [];
+    const relay = await startProxyRelay(manager, {
+      onUpstreamError: (error) => errors.push(error.message),
+      directConnect: async (target) => {
+        directCalls.push(target);
+        throw new Error(`the test forbids a direct connection to ${target.host}`);
+      },
+    });
+    cleanups.push(() => relay.close());
+
+    const tunnel = await openTunnel(relay.endpoint.port, `${ORIGIN_HOST}:${port}`);
+    expect(tunnel.status).toBe(502);
+    expect(manager.wakes).toBe(1);
+    expect(errors.at(-1)).toContain("the fake lease is recovering, so the relay fails closed until it recovers");
+    const plain = await plainGet(relay.endpoint.port, `http://${ORIGIN_HOST}:${port}/`);
+    expect(plain.status).toBe(502);
+    expect(manager.wakes).toBe(2);
+    expect(proxy.events).toEqual([]);
+    expect(directCalls).toEqual([]);
+  });
+});
+
 describe("relay with a lease manager: routes", () => {
   it("refuses DIRECT to a public host with no direct connection attempt", async () => {
     const t = await leaseRelay([fakeLease(1)], { route: () => "DIRECT" });
@@ -303,6 +351,8 @@ describe("leaseFaultOf", () => {
     expect(fault(undefined, "ETIMEDOUT")).toBe("timeout");
     expect(fault(undefined, "ECONNREFUSED")).toBe("connect_failed");
     expect(fault()).toBe("connect_failed");
+    for (const code of ["EAI_AGAIN", "ENETUNREACH", "ENETDOWN", "EHOSTUNREACH"]) expect(fault(undefined, code), code).toBe("network");
+    expect(fault(undefined, "ENOTFOUND")).toBe("connect_failed");
     expect(leaseFaultOf(new Error("not upstream"))).toBeNull();
   });
 });

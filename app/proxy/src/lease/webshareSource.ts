@@ -1,11 +1,17 @@
 // The built-in Webshare source (spec 2.6, D6). Webshare sells fixed addresses, so a
 // lease has no expiresAt. Acquire picks a valid address in the country that the
 // profile did not use recently. Renew picks an address other than the current one.
+// With the claim option, claim picks among the same candidates instead.
 
 import { randomInt } from "node:crypto";
 import type { JsonHttpClient } from "../httpClient.ts";
 import { DEFAULT_PROVIDER_ACCOUNT, readAccountSecret, type ProviderAccount } from "./providerAccount.ts";
 import type { Lease, LeaseRequest, ProxySource, SecretReader } from "./types.ts";
+
+export interface AddressKey {
+  host: string;
+  port: number;
+}
 
 export interface WebshareSourceOptions {
   secrets: SecretReader;
@@ -15,8 +21,13 @@ export interface WebshareSourceOptions {
   baseUrl?: string;
   recentHosts?: (profileId: string) => Promise<string[]>;
   pick?: (count: number) => number;
+  // Set under unique assignment. Picks one candidate and records its hold in the same
+  // synchronous step, or throws when no candidate is free. recentHosts and pick are unused.
+  claim?: (candidates: readonly AddressKey[]) => AddressKey;
   now?: () => number;
 }
+
+type ListOptions = Pick<WebshareSourceOptions, "secrets" | "http" | "baseUrl" | "account">;
 
 interface WebshareAddress {
   host: string;
@@ -29,17 +40,10 @@ interface WebshareAddress {
 const MAX_PAGES = 100;
 
 export function createWebshareSource(options: WebshareSourceOptions): ProxySource {
-  const baseUrl = options.baseUrl ?? "https://proxy.webshare.io";
   const pick = options.pick ?? randomInt;
   const now = options.now ?? Date.now;
 
-  async function lease(request: LeaseRequest, excludedHost: string | null): Promise<Lease | null> {
-    const addresses = await listAddresses(options.http, baseUrl, await readApiKey(options));
-    const country = request.country?.toUpperCase();
-    const candidates = addresses.filter(
-      (address) => (country === undefined || address.country === country) && address.host !== excludedHost,
-    );
-    if (candidates.length === 0) return null;
+  async function pickRandom(request: LeaseRequest, candidates: WebshareAddress[]): Promise<WebshareAddress> {
     const recent = new Set(options.recentHosts ? await options.recentHosts(request.profileId) : []);
     const fresh = candidates.filter((address) => !recent.has(address.host));
     // Every address was used recently: a reused address is better than none.
@@ -49,6 +53,17 @@ export function createWebshareSource(options: WebshareSourceOptions): ProxySourc
     if (chosen === undefined) {
       throw new Error(`webshare source: pick returned ${index} for ${pool.length} addresses; fix the pick option`);
     }
+    return chosen;
+  }
+
+  async function lease(request: LeaseRequest, excludedHost: string | null): Promise<Lease | null> {
+    const addresses = await readAddresses(options);
+    const country = request.country?.toUpperCase();
+    const candidates = addresses.filter(
+      (address) => (country === undefined || address.country === country) && address.host !== excludedHost,
+    );
+    if (candidates.length === 0) return null;
+    const chosen = options.claim ? claimOne(options.claim, candidates) : await pickRandom(request, candidates);
     return {
       type: "HTTP",
       host: chosen.host,
@@ -72,16 +87,40 @@ export function createWebshareSource(options: WebshareSourceOptions): ProxySourc
       return result;
     },
     renew: (current, _fault, request) => lease(request, current.host),
+    async stillValid(current) {
+      const addresses = await readAddresses(options);
+      return addresses.some((address) => address.host === current.host && address.port === current.port);
+    },
   };
 }
 
+function claimOne(claim: NonNullable<WebshareSourceOptions["claim"]>, candidates: WebshareAddress[]): WebshareAddress {
+  const key = claim(candidates.map(({ host, port }) => ({ host, port })));
+  const chosen = candidates.find((address) => address.host === key.host && address.port === key.port);
+  if (chosen === undefined) {
+    throw new Error(`webshare source: claim returned ${key.host}:${key.port}, which is no candidate; fix the claim option`);
+  }
+  return chosen;
+}
+
 // The countries of the valid addresses the account holds (programmable proxy spec A2).
-export async function listWebshareCountries(
-  options: Pick<WebshareSourceOptions, "secrets" | "http" | "baseUrl" | "account">,
-): Promise<string[]> {
-  const baseUrl = options.baseUrl ?? "https://proxy.webshare.io";
-  const addresses = await listAddresses(options.http, baseUrl, await readApiKey(options));
+export async function listWebshareCountries(options: ListOptions): Promise<string[]> {
+  const addresses = await readAddresses(options);
   return [...new Set(addresses.map((address) => address.country))].sort();
+}
+
+// The valid addresses the account holds, without their credentials.
+export async function listWebshareAddresses(
+  options: ListOptions,
+): Promise<{ host: string; port: number; country: string }[]> {
+  const addresses = await readAddresses(options);
+  return addresses.map(({ host, port, country }) => ({ host, port, country }));
+}
+
+// Reads the live list on each call: an address that Webshare adds or replaces counts at once.
+async function readAddresses(options: ListOptions): Promise<WebshareAddress[]> {
+  const baseUrl = options.baseUrl ?? "https://proxy.webshare.io";
+  return listAddresses(options.http, baseUrl, await readApiKey(options));
 }
 
 function readApiKey(options: Pick<WebshareSourceOptions, "secrets" | "account">): Promise<string> {

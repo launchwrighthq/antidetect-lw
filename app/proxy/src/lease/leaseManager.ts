@@ -1,6 +1,6 @@
-// The lease manager applies the renewal policy of spec 2.4 (D3) to one source.
-// It holds the current lease, renews it on expiry, on a fault and on request,
-// and fails closed after policy.maxAttempts failed attempts in a row.
+// The lease manager applies the renewal policy to one source. It holds the current lease,
+// renews it on expiry, on a fault and on request, and fails closed after policy.maxAttempts
+// failed attempts in a row. With policy.recovery on, a failed renewal keeps retrying its base.
 
 import type {
   Lease,
@@ -10,13 +10,17 @@ import type {
   LeaseFault,
   LeaseManager,
   LeaseManagerDeps,
+  LeaseRecoveryState,
 } from "./types.ts";
+import { isNetworkError } from "./networkFault.ts";
 import { untilAborted } from "../untilAborted.ts";
 import { ScriptMemoryError, ScriptTimeoutError } from "../script/errors.ts";
 
 const FIRST_BACKOFF_MS = 1000;
 // setTimeout fires at once for a delay over 2^31 - 1 ms, so a far expiry re-arms.
 const MAX_TIMER_MS = 2 ** 31 - 1;
+// Faults that say nothing about the address, so a pinned lease checks it again.
+const PINNED_FAULTS: ReadonlySet<LeaseFault> = new Set(["timeout", "connect_failed", "unavailable", "expired", "network"]);
 
 interface Obtained {
   lease: Lease;
@@ -48,16 +52,34 @@ export function createLeaseManager(deps: LeaseManagerDeps): LeaseManager {
   if (!(policy.leadSeconds >= 0)) {
     throw new Error(`policy.leadSeconds must be 0 or more, got ${policy.leadSeconds}`);
   }
+  const recoveryPolicy = policy.recovery;
+  if (recoveryPolicy && !(recoveryPolicy.firstSeconds >= 0)) {
+    throw new Error(`policy.recovery.firstSeconds must be 0 or more, got ${recoveryPolicy.firstSeconds}`);
+  }
+  if (recoveryPolicy && !(recoveryPolicy.maxSeconds >= recoveryPolicy.firstSeconds)) {
+    throw new Error(
+      `policy.recovery.maxSeconds must be policy.recovery.firstSeconds (${recoveryPolicy.firstSeconds}) or more, got ${recoveryPolicy.maxSeconds}`,
+    );
+  }
+  const recoveryOn = recoveryPolicy?.enabled === true;
+  const firstGapMs = (recoveryPolicy?.firstSeconds ?? 0) * 1000;
+  const maxGapMs = (recoveryPolicy?.maxSeconds ?? 0) * 1000;
   const clock = deps.clock ?? realClock;
   const sleep = deps.sleep ?? realSleep;
   const leadMs = policy.leadSeconds * 1000;
 
   let lease: Lease | null = null;
   let exitIp: string | null = null;
-  let status: "ok" | "fail" = "ok";
+  let status: "ok" | "fail" | "recovering" = "ok";
   let timer: unknown = null;
   let renewing: Promise<Lease | null> | null = null;
   let stopped = false;
+  let recovering: LeaseRecoveryState | null = null;
+  // The exit of the recovery base, for the recovered event.
+  let recoveryExit: string | null = null;
+  let gapMs = firstGapMs;
+  let recoveryTimer: unknown = null;
+  let lastWakeAt: number | null = null;
 
   const stoppedError = (): Error => new Error(`the lease of the ${source.name} source stopped`);
 
@@ -65,6 +87,7 @@ export function createLeaseManager(deps: LeaseManagerDeps): LeaseManager {
     if (stopped) return;
     const event: LeaseEvent = { at: clock.now(), fault, fromExit, toExit };
     if (message !== undefined) event.message = message;
+    if (fault === "exit_changed") event.reason = "reused";
     await deps.onEvent?.(event);
   };
 
@@ -128,22 +151,43 @@ export function createLeaseManager(deps: LeaseManagerDeps): LeaseManager {
     status = "fail";
   };
 
+  // An expired lease cannot be checked again: its renewal would fire at once.
+  const reusable = (base: Lease): boolean => base.expiresAt === undefined || base.expiresAt > clock.now() + leadMs;
+
   // Up to maxAttempts tries, FIRST_BACKOFF_MS * 2^n apart. A try after a country
   // mismatch or a gate rejection renews that lease with country_mismatch or reputation.
-  const obtain = async (base: Lease | null, cause: LeaseFault | null, signal?: AbortSignal): Promise<Obtained | Error> => {
+  // A pinned renewal checks base again while the source still lists it. With recovery on,
+  // a network error ends a renewal at once, so the caller retries the same base later.
+  const obtain = async (
+    base: Lease | null,
+    cause: LeaseFault | null,
+    signal?: AbortSignal,
+    renewal = false,
+    baseExit: string | null = null,
+  ): Promise<Obtained | Error> => {
     let basis = base;
     let fault = cause;
     let lastError = "no attempt ran";
+    const pinned =
+      base !== null && cause !== null && policy.onFault === "same" && PINNED_FAULTS.has(cause) && reusable(base);
+    // null until stillValid answers.
+    let stillListed: boolean | null = pinned ? (source.stillValid ? null : true) : false;
+    const networkEnds = recoveryOn && renewal && base !== null;
     for (let attempt = 0; attempt < policy.maxAttempts; attempt += 1) {
       if (attempt > 0) await sleep(FIRST_BACKOFF_MS * 2 ** (attempt - 1));
       if (stopped || signal?.aborted) return stoppedError();
       try {
-        const candidate = basis && fault ? await source.renew(basis, fault, request) : await source.acquire(request);
+        if (stillListed === null && base && source.stillValid) stillListed = await source.stillValid(base, request);
+        const same = stillListed === true && basis === base && fault === cause;
+        let candidate: Lease | null;
+        if (same) candidate = base;
+        else if (basis && fault) candidate = await source.renew(basis, fault, request);
+        else candidate = await source.acquire(request);
         if (!candidate) {
           lastError = `the ${source.name} source gave no lease`;
           continue;
         }
-        if (!deps.check) return { lease: candidate, exitIp: null };
+        if (!deps.check) return { lease: candidate, exitIp: same ? baseExit : null };
         const check = await deps.check(candidate, signal);
         if (signal?.aborted) return stoppedError();
         const rejected = rejection(check);
@@ -157,11 +201,102 @@ export function createLeaseManager(deps: LeaseManagerDeps): LeaseManager {
         }
         return { lease: candidate, exitIp: check.exitIp };
       } catch (error) {
+        if (networkEnds && isNetworkError(error)) {
+          return new Error(`the ${source.name} source met a network fault of this host: ${errorMessage(error)}`);
+        }
         lastError = errorMessage(error);
+        // A failed list read says nothing about the address, so the round keeps it.
+        if (stillListed === null) stillListed = true;
         if (basis && fault && overLimit(error)) fault = "timeout";
       }
     }
     return new Error(`the ${source.name} source gave no working lease after ${policy.maxAttempts} attempts: ${lastError}`);
+  };
+
+  // An abort of signal gives null.
+  const obtainUntilAborted = (
+    base: Lease | null,
+    cause: LeaseFault | null,
+    baseExit: string | null,
+    signal?: AbortSignal,
+  ): Promise<Obtained | Error | null> =>
+    untilAborted(obtain(base, cause, signal, true, baseExit), signal).catch((error: unknown) => {
+      if (signal?.aborted) return null;
+      throw error;
+    });
+
+  const notifyRecovery = async (state: LeaseRecoveryState | null): Promise<void> => {
+    if (stopped) return;
+    await deps.onRecovery?.(state);
+  };
+
+  const clearRecoveryTimer = (): void => {
+    if (recoveryTimer !== null) clock.clearTimeout(recoveryTimer);
+    recoveryTimer = null;
+  };
+
+  // A timer or wake round has no caller to take an error.
+  const warnRound = (error: unknown): void => {
+    process.emitWarning(`lease recovery for profile ${request.profileId} failed: ${errorMessage(error)}`);
+  };
+
+  // Sets nextAttemptAt one gap from now and arms the timer of the next round.
+  const scheduleRecovery = (): void => {
+    clearRecoveryTimer();
+    if (stopped || !recovering) return;
+    recovering = { ...recovering, nextAttemptAt: clock.now() + gapMs };
+    recoveryTimer = clock.setTimeout(() => {
+      recoveryTimer = null;
+      void timerRound().catch(warnRound);
+    }, Math.min(gapMs, MAX_TIMER_MS));
+  };
+
+  // A round in flight ends first. When it re-armed the timer or ended recovery, this round is void.
+  const timerRound = async (): Promise<void> => {
+    while (renewing) await renewing.catch(() => null);
+    if (stopped || !recovering || recoveryTimer !== null) return;
+    await once(() => recoverRound("timer"));
+  };
+
+  const enterRecovery = async (base: Lease, baseExit: string | null, fault: LeaseFault, message: string): Promise<void> => {
+    clearTimer();
+    lease = null;
+    exitIp = null;
+    status = "recovering";
+    gapMs = firstGapMs;
+    lastWakeAt = null;
+    recoveryExit = baseExit;
+    recovering = { since: clock.now(), nextAttemptAt: clock.now() + gapMs, base, fault };
+    await emit(fault, baseExit, null, message);
+    scheduleRecovery();
+    await notifyRecovery(recovering);
+  };
+
+  // A failed timer round doubles the gap. A manual round renews to another address and resets
+  // the gap. A failed wake round leaves the pending timer as it is.
+  const recoverRound = async (kind: "timer" | "wake" | "manual", signal?: AbortSignal): Promise<Lease | null> => {
+    const state = recovering;
+    if (!state) return null;
+    if (kind === "manual") clearRecoveryTimer();
+    const outcome = await obtainUntilAborted(state.base, kind === "manual" ? "manual" : state.fault, recoveryExit, signal);
+    if (stopped || recovering !== state) return null;
+    if (outcome === null || outcome instanceof Error) {
+      if (kind === "wake" && recoveryTimer !== null) return null;
+      if (outcome !== null) gapMs = kind === "manual" ? firstGapMs : Math.min(gapMs * 2, maxGapMs);
+      scheduleRecovery();
+      await notifyRecovery(recovering);
+      return null;
+    }
+    const outageSeconds = Math.round((clock.now() - state.since) / 1000);
+    const fromExit = recoveryExit;
+    clearRecoveryTimer();
+    recovering = null;
+    recoveryExit = null;
+    await install(outcome);
+    if (kind === "manual") await emit("manual", fromExit, outcome.exitIp);
+    else await emit("recovered", fromExit, outcome.exitIp, `the lease recovered after ${outageSeconds} s of outage`);
+    await notifyRecovery(null);
+    return outcome.lease;
   };
 
   // null for a renewal that failed, stopped or was aborted.
@@ -169,18 +304,20 @@ export function createLeaseManager(deps: LeaseManagerDeps): LeaseManager {
     const from = lease;
     const fromExit = exitIp;
     clearTimer();
-    const outcome = await untilAborted(obtain(from, from ? fault : null, signal), signal).catch((error: unknown) => {
-      if (signal?.aborted) return null;
-      throw error;
-    });
+    const outcome = await obtainUntilAborted(from, from ? fault : null, fromExit, signal);
     if (stopped) return null;
     if (outcome === null) {
       if (from) armTimer(from);
       return null;
     }
     if (outcome instanceof Error) {
+      const text = message ? `${message}; ${outcome.message}` : outcome.message;
+      if (recoveryOn && from) {
+        await enterRecovery(from, fromExit, fault, text);
+        return null;
+      }
       fail();
-      await emit(fault, fromExit, null, message ? `${message}; ${outcome.message}` : outcome.message);
+      await emit(fault, fromExit, null, text);
       return null;
     }
     await install(outcome);
@@ -210,15 +347,19 @@ export function createLeaseManager(deps: LeaseManagerDeps): LeaseManager {
     return { lease: stored, exitIp: check.exitIp };
   };
 
-  // One renewal runs at a time, and a second call gets its result.
+  // One renewal or recovery round runs at a time, and a second call gets its result.
+  const once = (run: () => Promise<Lease | null>): Promise<Lease | null> => {
+    renewing ??= run().finally(() => {
+      renewing = null;
+    });
+    return renewing;
+  };
+
   const renewOnce = (fault: LeaseFault, message?: string, signal?: AbortSignal): Promise<Lease | null> => {
     if (source.plainPac) {
       return Promise.reject(new Error(`the ${source.name} source is plain PAC and holds no lease to renew`));
     }
-    renewing ??= renew(fault, message, signal).finally(() => {
-      renewing = null;
-    });
-    return renewing;
+    return once(() => renew(fault, message, signal));
   };
 
   const manager: LeaseManager = {
@@ -245,20 +386,30 @@ export function createLeaseManager(deps: LeaseManagerDeps): LeaseManager {
       return outcome.lease;
     },
     current: () => lease,
-    fault: (fault, message) => renewOnce(fault, message),
+    // A recovering manager already retries its base, so a fault starts nothing.
+    fault: (fault, message) => (recovering ? Promise.resolve(null) : renewOnce(fault, message)),
     async renewNow(signal) {
       // The abort ends only a renewal of this call. One that a fault started runs on.
       const joined = renewing !== null;
-      const renewal = renewOnce("manual", undefined, signal);
+      const renewal = recovering ? once(() => recoverRound("manual", signal)) : renewOnce("manual", undefined, signal);
       const next = await (joined ? untilAborted(renewal, signal) : renewal);
       if (next === null) signal?.throwIfAborted();
       return next;
     },
     route: (url, host) => (source.route ? source.route(url, host) : Promise.resolve("PROXY UPSTREAM")),
     state: () => status,
+    recovery: () => recovering,
+    wake() {
+      if (stopped || !recovering || renewing) return;
+      const now = clock.now();
+      if (lastWakeAt !== null && now - lastWakeAt < gapMs) return;
+      lastWakeAt = now;
+      void once(() => recoverRound("wake")).catch(warnRound);
+    },
     stop() {
       stopped = true;
       clearTimer();
+      clearRecoveryTimer();
     },
   };
   return manager;
