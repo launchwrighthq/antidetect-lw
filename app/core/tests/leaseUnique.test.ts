@@ -138,6 +138,23 @@ describe("unique assignment", () => {
     expect(harness.relayManagers.at(-1)!.current()!.host).toBe(first);
   });
 
+  it("moves a stopped pinned profile to another free address on each manual renew", async () => {
+    setAccountSettings(harness.db, { assignment: "unique" });
+    const id = await createProfile("Renewed");
+    await launch(id);
+    await harness.request("POST", `/api/profiles/${id}/stop`);
+    const seen = [await hostOf(id)];
+    for (let renewal = 0; renewal < 2; renewal += 1) {
+      const res = await harness.request("POST", `/api/profiles/${id}/proxy/renew`);
+      expect(res.status).toBe(200);
+      const host = await hostOf(id);
+      expect(host).not.toBe(seen.at(-1));
+      expect(harness.control.addressHolds.holdOf(id, "")).toMatchObject({ host });
+      seen.push(host);
+    }
+    expect(holdCounts()).toEqual([1]);
+  });
+
   it("keeps the stored address and its hold when a relaunch fails in an outage", async () => {
     setAccountSettings(harness.db, { assignment: "unique" });
     const id = await createProfile("Outage");

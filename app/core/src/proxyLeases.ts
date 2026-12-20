@@ -203,6 +203,7 @@ export class ProxyLeaseService {
       return this.lease(profileId, ruleId);
     }
     const run = await this.build(profileId, proxyId, setting, timezoneOverride, null, ruleId);
+    run.slot.leaving = true;
     try {
       if (run.manager.source.plainPac) throw this.plainPacRenew(profileId);
       if (!(await run.manager.renewNow(limit))) throw this.renewFailed(profileId, ruleId);

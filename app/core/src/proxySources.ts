@@ -36,6 +36,8 @@ export interface ProxySourceDeps {
 // The rule that a lease belongs to. A move to another rule changes it while the lease runs.
 export interface LeaseSlot {
   ruleId: string;
+  // A renewal that a person asked for on a stopped profile gives up the address the slot holds.
+  leaving?: boolean;
 }
 
 export interface BuiltSource {
@@ -66,15 +68,18 @@ function uniqueClaim(
   cap: number,
 ): NonNullable<WebshareSourceOptions["claim"]> {
   const where = country ?? "any country";
-  return (candidates) =>
-    deps.holds.claim(
+  return (candidates) => {
+    const held = slot.leaving ? deps.holds.holdOf(profileId, slot.ruleId) : null;
+    const others = held === null ? candidates : candidates.filter((key) => key.host !== held.host || key.port !== held.port);
+    return deps.holds.claim(
       profileId,
       slot.ruleId,
-      candidates,
+      others,
       cap,
       (counts) =>
         `webshare ${account.label}: no free address in ${where}; ${counts.leases} leases hold ${counts.addresses} addresses at ${counts.cap} per address`,
     );
+  };
 }
 
 export async function buildProxySource(
