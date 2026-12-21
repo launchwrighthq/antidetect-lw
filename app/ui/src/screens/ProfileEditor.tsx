@@ -341,6 +341,7 @@ function EditorForm({ profileId, groupId, data, onSaved, onCancel, onShowProfile
               presets={data.presets}
               devices={data.devices}
               isEdit={isEdit}
+              newProfileDevice={data.settings.newProfileDevice}
               engineRow={
                 engine === null
                   ? undefined

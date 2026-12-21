@@ -250,6 +250,52 @@ describe("Settings window mode (one-window D1, A2)", () => {
   });
 });
 
+describe("Settings new profile device", () => {
+  it("shows Random as the default and saves each value at once", async () => {
+    const client = makeFakeClient();
+    renderWithClient(<Settings />, client);
+
+    const group = await screen.findByRole("radiogroup", { name: "New profile device" });
+    expect(group.closest("section")?.querySelector("h2")).toHaveTextContent("Profiles");
+    expect(within(group).getByText("The device a new profile gets when no device is picked.")).toBeInTheDocument();
+    const random = within(group).getByRole("radio", { name: /^Random\s*Any complete/ });
+    const desktop = within(group).getByRole("radio", { name: /^Random desktop/ });
+    const mobile = within(group).getByRole("radio", { name: /^Random mobile/ });
+    expect(random).toBeChecked();
+    expect(within(group).getByText("Any complete device, desktop or mobile, as before.")).toBeInTheDocument();
+    expect(within(group).getByText("A device with a desktop browser.")).toBeInTheDocument();
+    expect(within(group).getByText("A device with a mobile browser.")).toBeInTheDocument();
+
+    fireEvent.click(mobile);
+    expect(client.updateSettings).toHaveBeenCalledWith({ newProfileDevice: "random-mobile" });
+    expect(await findToast("New profile device saved")).toHaveAttribute("data-tone", "ok");
+    await waitFor(() => expect(mobile).toBeChecked());
+
+    fireEvent.click(desktop);
+    expect(client.updateSettings).toHaveBeenLastCalledWith({ newProfileDevice: "random-desktop" });
+    await waitFor(() => expect(desktop).toBeChecked());
+
+    fireEvent.click(random);
+    expect(client.updateSettings).toHaveBeenLastCalledWith({ newProfileDevice: "random" });
+    await waitFor(() => expect(random).toBeChecked());
+  });
+
+  it("keeps the old value and shows the error when the core refuses the change", async () => {
+    const client = makeFakeClient({
+      updateSettings: vi.fn(async () => {
+        throw new CoreApiError(422, "newProfileDevice must be random, random-desktop or random-mobile");
+      }),
+    });
+    renderWithClient(<Settings />, client);
+    const group = await screen.findByRole("radiogroup", { name: "New profile device" });
+    const mobile = within(group).getByRole("radio", { name: /^Random mobile/ });
+    fireEvent.click(mobile);
+    expect(await within(group).findByRole("alert")).toHaveTextContent("newProfileDevice must be random");
+    expect(mobile).not.toBeChecked();
+    expect(within(group).getByRole("radio", { name: /^Random\s*Any complete/ })).toBeChecked();
+  });
+});
+
 // The row of one engine: the setting row that holds its version label.
 function engineRow(version: string): HTMLElement {
   return screen.getByText(`Chrome ${version}`).closest(".setting-row") as HTMLElement;

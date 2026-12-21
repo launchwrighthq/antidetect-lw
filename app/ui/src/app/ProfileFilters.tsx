@@ -5,7 +5,7 @@
 // opens a menu with Rename group and Delete group, which asks first (organisation spec A2,
 // group-rename spec 2.3).
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { GroupRecord } from "../api/types.ts";
 import { Button } from "../ui/Button.tsx";
 import { ConfirmDialog } from "../ui/ConfirmDialog.tsx";
@@ -13,6 +13,7 @@ import { ContextMenu, type MenuPoint } from "../ui/ContextMenu.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { Count, Dot } from "../ui/layout.tsx";
 import { GroupNameField } from "./GroupNameField.tsx";
+import { tagListView, useTagsExpanded } from "./sidebarTags.ts";
 import { toggleValue, type HomeQuery } from "../screens/profileFilter.ts";
 import type { HomeView, ProfileLookups } from "./useProfilesNav.ts";
 
@@ -49,6 +50,17 @@ export function ProfileFilters(props: ProfileFiltersProps) {
   const [adding, setAdding] = useState(false);
   const [renaming, setRenaming] = useState<string | null>(null);
 
+  const [tagsExpanded, setTagsExpanded] = useTagsExpanded();
+  const tagList = tagListView(tags, query.tags, tagsExpanded);
+  const tagToggle = useRef<HTMLButtonElement | null>(null);
+  // Show fewer moves the button up: the page scrolls to keep it in view.
+  const keepToggleInView = useRef(false);
+  useEffect(() => {
+    if (!keepToggleInView.current) return;
+    keepToggleInView.current = false;
+    tagToggle.current?.scrollIntoView?.({ block: "nearest" });
+  }, [tagsExpanded]);
+
   // On another section a tag click adds the tag; it never removes one the user cannot see.
   function tagQuery(id: string): HomeQuery {
     const tagged = query.tags.includes(id);
@@ -56,6 +68,19 @@ export function ProfileFilters(props: ProfileFiltersProps) {
       ...query,
       tags: tagged && !onList ? query.tags : toggleValue(query.tags, id),
     };
+  }
+
+  function tagItem(tag: (typeof tags)[number]) {
+    return (
+      <SideItem
+        key={tag.id}
+        label={tag.name}
+        dot={tag.color}
+        count={tagCount.get(tag.id) ?? tag.count}
+        active={onList && query.tags.includes(tag.id)}
+        onClick={() => onFilter(tagQuery(tag.id))}
+      />
+    );
   }
 
   return (
@@ -219,16 +244,29 @@ export function ProfileFilters(props: ProfileFiltersProps) {
             </h2>
           </div>
           <div className="side-filters">
-            {tags.map((tag) => (
-              <SideItem
-                key={tag.id}
-                label={tag.name}
-                dot={tag.color}
-                count={tagCount.get(tag.id) ?? tag.count}
-                active={onList && query.tags.includes(tag.id)}
-                onClick={() => onFilter(tagQuery(tag.id))}
-              />
-            ))}
+            {tagList.shown.map(tagItem)}
+            {tagList.pinned.length > 0 ? (
+              <>
+                <hr className="side-divider" />
+                {tagList.pinned.map(tagItem)}
+              </>
+            ) : null}
+            {tagList.toggle ? (
+              <Button
+                size="sm"
+                variant="quiet"
+                className="side-more"
+                aria-expanded={tagsExpanded}
+                onClick={(event) => {
+                  tagToggle.current = event.currentTarget;
+                  keepToggleInView.current = tagsExpanded;
+                  setTagsExpanded(!tagsExpanded);
+                }}
+              >
+                <Icon name="chevron" />
+                {tagsExpanded ? "Show fewer" : `Show ${tagList.hidden} more`}
+              </Button>
+            ) : null}
           </div>
         </div>
       ) : null}

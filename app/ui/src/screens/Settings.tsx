@@ -3,9 +3,9 @@
 // Profiles (window mode, launches at once, statuses, tags, trash retention; one-window D1, organisation spec 2.12,
 // bulk-actions D4), Warm-up (warm-up spec 2.11), Backups (profile-backup-transfer spec 2.14,
 // 2.15), Team (team-sharing spec 2.15, above Engines) and Engines (engine-version-updates D17).
-// Save settings saves the draft fields of every card at once. Window mode, launches at once,
-// the status and tag lists, the site lists and the engines save on their own. Long lists fold
-// under a summary row. Lease recovery sits between Profiles and Warm-up.
+// Save settings saves the draft fields of every card at once. Window mode, the new profile
+// device, launches at once, the status and tag lists, the site lists and the engines save on
+// their own. Long lists fold under a summary row. Lease recovery sits between Profiles and Warm-up.
 
 import { useState } from "react";
 import { CoreApiError } from "../api/client.ts";
@@ -18,6 +18,7 @@ import { useToasts } from "../ui/ToastProvider.tsx";
 import { EngineList } from "./EngineList.tsx";
 import { BulkLaunchRow } from "./settings/BulkLaunchRow.tsx";
 import { WindowModeRow } from "./settings/WindowModeRow.tsx";
+import { NewProfileDeviceRow } from "./settings/NewProfileDeviceRow.tsx";
 import { GeneralSection, type GeneralFields } from "./settings/GeneralSection.tsx";
 import { LeaseRecoverySection, leaseRecoveryErrors, type LeaseRecoveryFields } from "./settings/LeaseRecoverySection.tsx";
 import { MAX_RETENTION_DAYS, OrganisationRows } from "./settings/OrganisationSection.tsx";
@@ -120,6 +121,7 @@ function SettingsForm({ initial }: { initial: AppSettings }) {
       <Section title="Profiles" note="How profiles show and launch, and the statuses, tags and trash that sort profiles.">
         <SettingList>
           <WindowModeRow initial={initial.windowMode} />
+          <NewProfileDeviceRow initial={initial.newProfileDevice} />
           <BulkLaunchRow initial={initial.bulkLaunchConcurrency} />
           <OrganisationRows
             retentionDays={draft.trashRetentionDays}

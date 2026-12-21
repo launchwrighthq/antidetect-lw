@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import type { CoreClient } from "../src/api/client.ts";
 import { CreateSeveralDialog } from "../src/screens/CreateSeveralDialog.tsx";
-import { makeFakeClient, sampleDevices, sampleProfiles } from "./fakeClient.ts";
+import { makeFakeClient, sampleDevices, sampleProfiles, sampleSettings } from "./fakeClient.ts";
 import { countryTrigger } from "./pickCountry.ts";
 import { renderWithClient } from "./renderWithClient.tsx";
 
@@ -131,5 +131,22 @@ describe("CreateSeveralDialog", () => {
     change("Proxy list", "203.0.113.8:8000\nhost:abc");
 
     expect(screen.getByText("Line 2 is not a proxy line.")).toBeInTheDocument();
+  });
+
+  it.each([
+    ["random", "Random"],
+    ["random-desktop", "Random (desktop)"],
+    ["random-mobile", "Random (mobile)"],
+  ] as const)("labels the random rule by the new profile device setting %s", async (newProfileDevice, label) => {
+    const client = makeFakeClient({
+      getSettings: vi.fn(async () => ({ ...sampleSettings(), newProfileDevice })),
+    });
+    const { onStarted } = setup(client);
+    const rule = await screen.findByRole("radiogroup", { name: "Device rule" });
+    expect(within(rule).getByRole("radio", { name: label })).toHaveAttribute("aria-checked", "true");
+
+    fireEvent.click(screen.getByRole("button", { name: "Create 10 profiles" }));
+    await waitFor(() => expect(onStarted).toHaveBeenCalled());
+    expect(vi.mocked(client.startBatch).mock.calls[0]![0].params).toMatchObject({ device: "" });
   });
 });

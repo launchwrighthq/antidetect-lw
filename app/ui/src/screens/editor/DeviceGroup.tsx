@@ -7,6 +7,7 @@
 // adds the Chrome version row (engine-version-updates D12, D13).
 
 import { useMemo, useState } from "react";
+import type { NewProfileDevice } from "@antidetect/contracts";
 import type {
   AdvancedOverrides,
   DeviceClass,
@@ -24,6 +25,8 @@ export interface DeviceGroupProps extends GroupProps {
   presets: HardwarePreset[];
   devices: DeviceSummary[];
   isEdit: boolean;
+  // The random device kind that Save assigns when no device is picked.
+  newProfileDevice: NewProfileDevice;
   // Set in edit mode only: a new profile starts on Latest.
   engineRow?: EngineRowProps;
 }
@@ -40,7 +43,20 @@ const PLATFORMS: Record<DeviceClass, { value: string; label: string; disabled?: 
   ],
 };
 
-export function DeviceGroup({ draft, patch, presets, devices, isEdit, engineRow }: DeviceGroupProps) {
+const RANDOM_TEXT: Record<NewProfileDevice, { hint: string; button: string }> = {
+  random: { hint: "No device picked. Save assigns a random real device.", button: "Use a random device" },
+  "random-desktop": {
+    hint: "No device picked. Save assigns a random desktop device.",
+    button: "Use a random desktop device",
+  },
+  "random-mobile": {
+    hint: "No device picked. Save assigns a random mobile device.",
+    button: "Use a random mobile device",
+  },
+};
+
+export function DeviceGroup({ draft, patch, presets, devices, isEdit, newProfileDevice, engineRow }: DeviceGroupProps) {
+  const random = RANDOM_TEXT[newProfileDevice];
   const selected = useMemo(
     () => presets.find((preset) => preset.id === draft.options.hardwarePresetId) ?? null,
     [presets, draft.options.hardwarePresetId],
@@ -82,12 +98,12 @@ export function DeviceGroup({ draft, patch, presets, devices, isEdit, engineRow 
           <Icon name="info" />
           <span>
             {draft.device === null
-              ? "No device picked. Save assigns a random real device."
+              ? random.hint
               : `Device: ${draft.device.os}, Chrome ${draft.device.chromeVersion}`}
           </span>
           {draft.options.hardwarePresetId !== null ? (
             <Button size="sm" variant="quiet" onClick={clearPick}>
-              Use a random device
+              {random.button}
             </Button>
           ) : null}
         </div>

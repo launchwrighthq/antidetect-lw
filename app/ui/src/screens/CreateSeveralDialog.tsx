@@ -12,6 +12,7 @@ import {
   nextFreeNumber,
   parseProxy,
   patternName,
+  type NewProfileDevice,
 } from "@antidetect/contracts";
 import type { BatchDto, DeviceSummary, GroupRecord, LeaseProvider } from "../api/types.ts";
 import { leaseProviders } from "../api/types.ts";
@@ -55,19 +56,33 @@ interface Sources {
   names: string[];
   groups: GroupRecord[];
   devices: DeviceSummary[];
+  newProfileDevice: NewProfileDevice;
 }
+
+// The rule Random deals from the pool of the New profile device setting.
+const RANDOM_LABEL: Record<NewProfileDevice, string> = {
+  random: "Random",
+  "random-desktop": "Random (desktop)",
+  "random-mobile": "Random (mobile)",
+};
 
 const DEFAULT_PATTERN = "Profile {n}";
 
 export function CreateSeveralDialog({ groupId = null, onStarted, onCancel }: CreateSeveralDialogProps) {
   const client = useCoreClient();
   const { state } = useAsync<Sources>(async () => {
-    const [profiles, groups, devices] = await Promise.all([
+    const [profiles, groups, devices, settings] = await Promise.all([
       client.listProfiles(),
       client.listGroups(),
       client.listDevices(),
+      client.getSettings(),
     ]);
-    return { names: profiles.map((profile) => profile.name), groups, devices };
+    return {
+      names: profiles.map((profile) => profile.name),
+      groups,
+      devices,
+      newProfileDevice: settings.newProfileDevice,
+    };
   }, [client]);
 
   if (state.status === "loading") return <div className="screen-status">Loading profiles</div>;
@@ -153,7 +168,13 @@ function CreateSeveralForm({ sources, initialGroup, onStarted, onCancel }: FormP
         </Field>
       </div>
       {range ? <p className="bulk-range" aria-label="Names">{range}</p> : null}
-      <DeviceRuleField devices={sources.devices} rule={device} onChange={setDevice} error={deviceError} />
+      <DeviceRuleField
+        devices={sources.devices}
+        randomLabel={RANDOM_LABEL[sources.newProfileDevice]}
+        rule={device}
+        onChange={setDevice}
+        error={deviceError}
+      />
       <div className="bulk-switch-row">
         <Switch label="Spread devices" checked={spread} onChange={setSpread} disabled={device.mode === "device"} />
         <span>
@@ -181,12 +202,13 @@ function CreateSeveralForm({ sources, initialGroup, onStarted, onCancel }: FormP
 
 interface DeviceRuleFieldProps {
   devices: DeviceSummary[];
+  randomLabel: string;
   rule: DeviceRule;
   error: string | null;
   onChange(rule: DeviceRule): void;
 }
 
-function DeviceRuleField({ devices, rule, error, onChange }: DeviceRuleFieldProps) {
+function DeviceRuleField({ devices, randomLabel, rule, error, onChange }: DeviceRuleFieldProps) {
   const complete = useMemo(() => devices.filter((device) => device.complete !== false), [devices]);
   const facets = deviceFacets(complete);
   const matches = filterDevices(complete, {
@@ -203,7 +225,7 @@ function DeviceRuleField({ devices, rule, error, onChange }: DeviceRuleFieldProp
         value={rule.mode}
         onChange={(mode) => onChange({ ...rule, mode: mode as DeviceMode })}
         options={[
-          { value: "random", label: "Random" },
+          { value: "random", label: randomLabel },
           { value: "filter", label: "Filter" },
           { value: "device", label: "One device" },
         ]}

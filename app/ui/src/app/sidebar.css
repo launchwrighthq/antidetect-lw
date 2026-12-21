@@ -68,3 +68,24 @@
   background: var(--canvas);
   box-shadow: var(--shadow-pop);
 }
+
+/* The line above the active filter tags that the collapsed tag list does not reach. */
+.side-divider {
+  margin: 4px 8px;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.side-more {
+  align-self: flex-start;
+  padding: 0 8px;
+}
+
+.side-more > svg {
+  color: var(--ink-3);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.side-more[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}

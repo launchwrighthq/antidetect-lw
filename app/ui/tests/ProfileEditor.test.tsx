@@ -4,7 +4,7 @@ import { profileColor } from "@antidetect/contracts";
 import { ProfileEditor } from "../src/screens/ProfileEditor.tsx";
 import { CoreApiError } from "../src/api/client.ts";
 import type { ProfileDetail, ProfileEngine } from "../src/api/types.ts";
-import { latestEngine, makeFakeClient, sampleCdp, sampleHealth } from "./fakeClient.ts";
+import { latestEngine, makeFakeClient, sampleCdp, sampleHealth, sampleSettings } from "./fakeClient.ts";
 import { renderWithClient } from "./renderWithClient.tsx";
 
 describe("ProfileEditor create mode", () => {
@@ -58,6 +58,24 @@ describe("ProfileEditor create mode", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Use a random device" }));
     expect(screen.getByText(/No device picked/)).toBeInTheDocument();
+  });
+
+  it.each([
+    ["random-mobile", "mobile"],
+    ["random-desktop", "desktop"],
+  ] as const)("names the kind of the new profile device setting %s", async (newProfileDevice, kind) => {
+    const client = makeFakeClient({
+      getSettings: vi.fn(async () => ({ ...sampleSettings(), newProfileDevice })),
+    });
+    renderWithClient(<ProfileEditor profileId={null} onSaved={vi.fn()} onCancel={vi.fn()} />, client);
+
+    await screen.findByRole("heading", { name: "New profile" });
+    fireEvent.click(screen.getByRole("button", { name: "Device & platform" }));
+
+    expect(screen.getByText(`No device picked. Save assigns a random ${kind} device.`)).toBeInTheDocument();
+    fireEvent.click(await screen.findByRole("button", { name: "Dell XPS 15" }));
+    fireEvent.click(screen.getByRole("button", { name: `Use a random ${kind} device` }));
+    expect(screen.getByText(`No device picked. Save assigns a random ${kind} device.`)).toBeInTheDocument();
   });
 
   it("picks a hardware preset and creates the profile with its options", async () => {
