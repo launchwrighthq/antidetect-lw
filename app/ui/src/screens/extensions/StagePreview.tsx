@@ -1,6 +1,7 @@
 // The verified package of the add dialog and the install dialog (extensions spec 2.6, 2.8, 2.12;
 // marketplace spec 2.6): a refusal first, then the package icon, the name, the manifest version,
 // what sites can see, the permissions and the warnings. A warning never blocks the commit (R8).
+// A risk blocks it until the person ticks its checkbox.
 
 import type { ReactNode } from "react";
 import type { StagedExtension } from "../../api/types.ts";
@@ -8,15 +9,17 @@ import { useCoreClient } from "../../app/CoreClientContext.tsx";
 import { Icon, type IconName } from "../../ui/icons.tsx";
 import { Banner, Chip } from "../../ui/layout.tsx";
 import { ExtensionIcon } from "./ExtensionIcon.tsx";
+import type { RiskAcceptance } from "./useRiskAcceptance.ts";
 
 export interface StagePreviewProps {
   staged: StagedExtension;
   engineVersion: string | null;
+  acceptance: RiskAcceptance;
   // Actions that belong to the refusal, such as Replace.
   children?: ReactNode;
 }
 
-export function StagePreview({ staged, engineVersion, children }: StagePreviewProps) {
+export function StagePreview({ staged, engineVersion, acceptance, children }: StagePreviewProps) {
   const client = useCoreClient();
   return (
     <>
@@ -24,6 +27,21 @@ export function StagePreview({ staged, engineVersion, children }: StagePreviewPr
         <Banner tone="danger">
           <p>{staged.refusal.message}</p>
           {children}
+        </Banner>
+      ) : null}
+      {staged.refusal === null && staged.risks.length > 0 ? (
+        <Banner tone="danger">
+          {staged.risks.map((risk) => (
+            <p key={risk.code}>{risk.message}</p>
+          ))}
+          <label className="ext-check-row">
+            <input
+              type="checkbox"
+              checked={acceptance.accepted}
+              onChange={(event) => acceptance.setAccepted(event.target.checked)}
+            />
+            <span className="ext-check-label">I accept this risk</span>
+          </label>
         </Banner>
       ) : null}
       {staged.name !== null && staged.id !== null ? (

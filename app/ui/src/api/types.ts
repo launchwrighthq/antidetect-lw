@@ -932,8 +932,17 @@ export interface StagedExtension {
   hostPermissions: string[];
   reach: ExtensionReach | null;
   warnings: ExtensionNotice[];
+  // Each risk blocks the commit until the person accepts it (proxy_permission).
+  risks: ExtensionNotice[];
   refusal: ExtensionNotice | null;
   replacesId: string | null;
+}
+
+// groupIds also turns the extension on in those groups. acceptRisks names
+// each risk of the stage that the person accepted.
+export interface CommitStageOptions {
+  groupIds?: string[];
+  acceptRisks?: string[];
 }
 
 export type ProfileExtensionState = "inherit" | "on" | "off";

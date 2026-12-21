@@ -13,6 +13,7 @@ import { Dialog } from "../../ui/Dialog.tsx";
 import { Banner } from "../../ui/layout.tsx";
 import { Tabs, type TabItem } from "../../ui/Tabs.tsx";
 import { StagePreview } from "./StagePreview.tsx";
+import { useRiskAcceptance } from "./useRiskAcceptance.ts";
 
 type SourceTab = "crx" | "folder";
 
@@ -41,6 +42,7 @@ export function AddExtensionDialog(props: AddExtensionDialogProps) {
   const [staged, setStaged] = useState<StagedExtension | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const acceptance = useRiskAcceptance(staged);
 
   const ready = tab === "crx" ? file !== null : folderPath.trim().length > 0;
   const existing = duplicateOf(staged, props.library);
@@ -88,7 +90,11 @@ export function AddExtensionDialog(props: AddExtensionDialogProps) {
     setBusy(true);
     setError(null);
     try {
-      const summary = await client.commitStagedExtension(staged.stageId);
+      const { acceptRisks } = acceptance;
+      const summary =
+        acceptRisks.length > 0
+          ? await client.commitStagedExtension(staged.stageId, { acceptRisks })
+          : await client.commitStagedExtension(staged.stageId);
       props.onAdded(summary);
     } catch (caught) {
       setError(message(caught));
@@ -106,7 +112,7 @@ export function AddExtensionDialog(props: AddExtensionDialogProps) {
     props.onCheckUpdate(entry);
   }
 
-  const canCommit = staged !== null && staged.refusal === null && !busy;
+  const canCommit = staged !== null && staged.refusal === null && acceptance.cleared && !busy;
   const title = replace ? `Replace ${replace.name}` : "Add from file";
 
   return (
@@ -157,7 +163,7 @@ export function AddExtensionDialog(props: AddExtensionDialogProps) {
 
       {error ? <Banner tone="danger">{error}</Banner> : null}
       {staged ? (
-        <StagePreview staged={staged} engineVersion={props.engineVersion}>
+        <StagePreview staged={staged} engineVersion={props.engineVersion} acceptance={acceptance}>
           {existing ? (
             <DuplicateActions
               existing={existing}

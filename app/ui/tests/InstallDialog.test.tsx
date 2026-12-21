@@ -85,7 +85,9 @@ describe("InstallDialog (marketplace spec 2.6)", () => {
     fireEvent.click(await within(groups).findByRole("checkbox", { name: /Shopping/ }));
     fireEvent.click(within(dialog).getByRole("button", { name: "Install" }));
 
-    await waitFor(() => expect(client.commitStagedExtension).toHaveBeenCalledWith("stage-1", ["g-default", "g-shop"]));
+    await waitFor(() =>
+      expect(client.commitStagedExtension).toHaveBeenCalledWith("stage-1", { groupIds: ["g-default", "g-shop"] }),
+    );
     expect(onInstalled).toHaveBeenCalledWith(expect.objectContaining({ name: "uBlock Origin Lite" }));
     expect(client.setExtensionGroups).not.toHaveBeenCalled();
     expect(client.cancelStagedExtension).not.toHaveBeenCalled();
@@ -99,7 +101,7 @@ describe("InstallDialog (marketplace spec 2.6)", () => {
     expect(within(groups).getByText(/^Library only\./)).toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole("button", { name: "Install" }));
 
-    await waitFor(() => expect(client.commitStagedExtension).toHaveBeenCalledWith("stage-1", []));
+    await waitFor(() => expect(client.commitStagedExtension).toHaveBeenCalledWith("stage-1", { groupIds: [] }));
   });
 
   it("blocks Install on a refusal and shows no group list", async () => {
@@ -110,6 +112,28 @@ describe("InstallDialog (marketplace spec 2.6)", () => {
     expect(await within(dialog).findByText(refusal.message)).toBeInTheDocument();
     expect(within(dialog).getByRole("button", { name: "Install" })).toBeDisabled();
     expect(within(dialog).queryByRole("group", { name: "Install in" })).toBeNull();
+  });
+
+  it("keeps Install off until the proxy risk is accepted, then sends the acceptance", async () => {
+    const risk = { code: "proxy_permission", message: "It can change the proxy, so the profile proxy would stop applying." };
+    const client = groupClient({ stageExtensionFromStore: vi.fn(async () => sampleStaged({ risks: [risk] })) });
+    const { dialog } = openDialog(client);
+
+    expect(await within(dialog).findByText(risk.message)).toBeInTheDocument();
+    await within(dialog).findByRole("group", { name: "Install in" });
+    const install = within(dialog).getByRole("button", { name: "Install" });
+    await waitFor(() => expect(within(dialog).getAllByRole("checkbox").length).toBeGreaterThan(1));
+    expect(install).toBeDisabled();
+
+    fireEvent.click(within(dialog).getByRole("checkbox", { name: "I accept this risk" }));
+    expect(install).toBeEnabled();
+    fireEvent.click(install);
+    await waitFor(() =>
+      expect(client.commitStagedExtension).toHaveBeenCalledWith("stage-1", {
+        groupIds: ["g-default"],
+        acceptRisks: ["proxy_permission"],
+      }),
+    );
   });
 
   it("cancels the staged package on Cancel", async () => {

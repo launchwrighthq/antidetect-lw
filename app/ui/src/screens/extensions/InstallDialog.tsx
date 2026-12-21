@@ -12,6 +12,7 @@ import { Banner } from "../../ui/layout.tsx";
 import { ExtensionIcon } from "./ExtensionIcon.tsx";
 import { GroupCheckList, toggled } from "./GroupCheckList.tsx";
 import { StagePreview } from "./StagePreview.tsx";
+import { useRiskAcceptance } from "./useRiskAcceptance.ts";
 
 // name is null for a pasted link or id, which carries no listing.
 export interface InstallTarget {
@@ -77,6 +78,7 @@ export function InstallDialog({ target, engineVersion, onClose, onInstalled, onE
   }, [client, target.id, attempt]);
 
   const staged = stage.status === "staged" ? stage.staged : null;
+  const acceptance = useRiskAcceptance(staged);
   const checked = picked ?? defaultGroupIds(groupState);
 
   async function close() {
@@ -95,14 +97,17 @@ export function InstallDialog({ target, engineVersion, onClose, onInstalled, onE
     setBusy(true);
     setError(null);
     try {
-      onInstalled(await client.commitStagedExtension(staged.stageId, [...checked].sort()));
+      const { acceptRisks } = acceptance;
+      const groupIds = [...checked].sort();
+      onInstalled(await client.commitStagedExtension(staged.stageId, acceptRisks.length > 0 ? { groupIds, acceptRisks } : { groupIds }));
     } catch (caught) {
       setError(message(caught));
       setBusy(false);
     }
   }
 
-  const canInstall = staged !== null && staged.refusal === null && groupState.status === "ready" && !busy;
+  const canInstall =
+    staged !== null && staged.refusal === null && acceptance.cleared && groupState.status === "ready" && !busy;
 
   return (
     <Dialog
@@ -133,7 +138,7 @@ export function InstallDialog({ target, engineVersion, onClose, onInstalled, onE
         </div>
       ) : null}
       {stage.status === "failed" ? <Banner tone="danger">{stage.message}</Banner> : null}
-      {staged ? <StagePreview staged={staged} engineVersion={engineVersion} /> : null}
+      {staged ? <StagePreview staged={staged} engineVersion={engineVersion} acceptance={acceptance} /> : null}
       {staged && staged.refusal === null ? (
         <InstallGroups
           state={groupState}

@@ -7,6 +7,7 @@
 import type {
   ActivityPage,
   ActivityQuery,
+  CommitStageOptions,
   AgentTokenRecord,
   AppSettings,
   CookieExportFile,
@@ -299,8 +300,7 @@ export interface CoreClient {
   stageExtensionFromStore(ref: string): Promise<StagedExtension>;
   stageExtensionFromCrx(file: File): Promise<StagedExtension>;
   stageExtensionFromFolder(path: string): Promise<StagedExtension>;
-  // groupIds also turns the extension on in those groups (marketplace spec 2.6).
-  commitStagedExtension(stageId: string, groupIds?: string[]): Promise<ExtensionSummary>;
+  commitStagedExtension(stageId: string, options?: CommitStageOptions): Promise<ExtensionSummary>;
   cancelStagedExtension(stageId: string): Promise<void>;
   stagedExtensionIconUrl(stageId: string): string;
   // The store catalog (marketplace spec 2.3 to 2.5).
@@ -1351,8 +1351,8 @@ export class HttpCoreClient implements CoreClient {
     return this.request("POST", "/extensions/stage", { source: "folder", path });
   }
 
-  commitStagedExtension(stageId: string, groupIds?: string[]): Promise<ExtensionSummary> {
-    const body = groupIds === undefined ? undefined : { groupIds };
+  commitStagedExtension(stageId: string, options: CommitStageOptions = {}): Promise<ExtensionSummary> {
+    const body = Object.keys(options).length === 0 ? undefined : options;
     return this.request("POST", `/extensions/stage/${encodeURIComponent(stageId)}/commit`, body);
   }
 

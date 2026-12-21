@@ -6,6 +6,7 @@ import { renderWithClient } from "./renderWithClient.tsx";
 
 const METAMASK = "nkbihfbeogaeaoehlefnkodbefgpgknn";
 const MV2_TEXT = "This extension uses Manifest V2. Chrome 141 runs Manifest V3 extensions only.";
+const PROXY_RISK = { code: "proxy_permission", message: "It can change the proxy, so the profile proxy would stop applying." };
 
 function openDialog(client = makeFakeClient(), props: Partial<AddExtensionDialogProps> = {}) {
   const handlers = { onClose: vi.fn(), onAdded: vi.fn(), onCheckUpdate: vi.fn() };
@@ -106,6 +107,50 @@ describe("AddExtensionDialog refusals and warnings", () => {
     expect(await within(dialog).findByText(MV2_TEXT)).toBeInTheDocument();
     expect(within(dialog).getByRole("button", { name: "Add to library" })).toBeDisabled();
     expect(within(dialog).getByText("Manifest V2")).toBeInTheDocument();
+  });
+
+  it("keeps Add to library off until the proxy risk is accepted, then sends the acceptance", async () => {
+    const client = makeFakeClient({
+      stageExtensionFromCrx: vi.fn(async () => sampleStaged({ source: "crx", permissions: ["proxy"], risks: [PROXY_RISK] })),
+    });
+    const { dialog } = openDialog(client);
+
+    pickCrx(dialog, "vpn-1.3.17.crx");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Preview" }));
+
+    expect(await within(dialog).findByText(PROXY_RISK.message)).toBeInTheDocument();
+    const add = within(dialog).getByRole("button", { name: "Add to library" });
+    const accept = within(dialog).getByRole("checkbox", { name: "I accept this risk" });
+    expect(add).toBeDisabled();
+    fireEvent.click(accept);
+    expect(add).toBeEnabled();
+    fireEvent.click(accept);
+    expect(add).toBeDisabled();
+    fireEvent.click(accept);
+    fireEvent.click(add);
+    await waitFor(() =>
+      expect(client.commitStagedExtension).toHaveBeenCalledWith("stage-1", { acceptRisks: ["proxy_permission"] }),
+    );
+  });
+
+  it("starts a new stage unaccepted after a new file", async () => {
+    const stages = [
+      sampleStaged({ stageId: "stage-1", source: "crx", risks: [PROXY_RISK] }),
+      sampleStaged({ stageId: "stage-2", source: "crx", risks: [PROXY_RISK] }),
+    ];
+    const client = makeFakeClient({ stageExtensionFromCrx: vi.fn(async () => stages.shift() ?? sampleStaged()) });
+    const { dialog } = openDialog(client);
+
+    pickCrx(dialog);
+    fireEvent.click(within(dialog).getByRole("button", { name: "Preview" }));
+    fireEvent.click(await within(dialog).findByRole("checkbox", { name: "I accept this risk" }));
+    pickCrx(dialog, "other.crx");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Preview" }));
+
+    await waitFor(() => expect(client.stageExtensionFromCrx).toHaveBeenCalledTimes(2));
+    const accept = await within(dialog).findByRole("checkbox", { name: "I accept this risk" });
+    expect(accept).not.toBeChecked();
+    expect(within(dialog).getByRole("button", { name: "Add to library" })).toBeDisabled();
   });
 
   it("shows the privacy, debugger and native messaging warnings and still commits", async () => {

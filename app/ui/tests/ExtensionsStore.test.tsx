@@ -319,7 +319,7 @@ describe("Install from a card and the live load notice (2.6, 2.7)", () => {
 
     await installUblock();
     expect(client.stageExtensionFromStore).toHaveBeenCalledWith(UBLOCK);
-    expect(client.commitStagedExtension).toHaveBeenCalledWith("stage-1", ["g-default"]);
+    expect(client.commitStagedExtension).toHaveBeenCalledWith("stage-1", { groupIds: ["g-default"] });
     expect(await screen.findByText("uBlock Origin Lite installed.")).toBeInTheDocument();
     expect(client.listExtensions).toHaveBeenCalledTimes(2);
   });

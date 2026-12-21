@@ -57,11 +57,11 @@ describe("HttpCoreClient store routes", () => {
   it("commits a stage with the group ids", async () => {
     const { client, fetchImpl } = clientWith(() => jsonResponse({ id: UBLOCK, liveLoad: [] }));
 
-    await client.commitStagedExtension("stage-1", ["g-default", "g-shop"]);
+    await client.commitStagedExtension("stage-1", { groupIds: ["g-default", "g-shop"], acceptRisks: ["proxy_permission"] });
     const [url, init] = fetchImpl.mock.calls[0] as FetchArgs;
     expect(url).toBe("/api/extensions/stage/stage-1/commit");
     expect(init?.method).toBe("POST");
-    expect(JSON.parse(init?.body as string)).toEqual({ groupIds: ["g-default", "g-shop"] });
+    expect(JSON.parse(init?.body as string)).toEqual({ groupIds: ["g-default", "g-shop"], acceptRisks: ["proxy_permission"] });
   });
 
   it("commits a stage with no body when no groups are given", async () => {

@@ -1205,6 +1205,7 @@ export function sampleStaged(overrides: Partial<StagedExtension> = {}): StagedEx
     hostPermissions: [],
     reach: { allSites: true, contentScriptMatches: ["<all_urls>"], hostPermissions: [], webAccessibleResources: false },
     warnings: [],
+    risks: [],
     refusal: null,
     replacesId: null,
     ...overrides,
