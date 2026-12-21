@@ -1,9 +1,15 @@
 // The install dialog of a store extension (marketplace spec 2.6, D5). It opens with the download
-// in progress, then shows the package preview and one checkbox per group. Install commits the
-// package with the checked groups in one call. No checked group means library only.
+// in progress, then shows the package preview, an All profiles box and one checkbox per group.
+// Install commits the package with that reach in one call. No checked box means library only.
 
 import { useEffect, useState } from "react";
-import type { ExtensionSummary, GroupRecord, ProfileSummary, StagedExtension } from "../../api/types.ts";
+import type {
+  CommitStageOptions,
+  ExtensionSummary,
+  GroupRecord,
+  ProfileSummary,
+  StagedExtension,
+} from "../../api/types.ts";
 import { useCoreClient } from "../../app/CoreClientContext.tsx";
 import { useAsync, type AsyncState } from "../../app/useAsync.ts";
 import { Button } from "../../ui/Button.tsx";
@@ -45,6 +51,7 @@ export function InstallDialog({ target, engineVersion, onClose, onInstalled, onE
   const [attempt, setAttempt] = useState(0);
   // null until the user changes a box: the default group is checked (Q1).
   const [picked, setPicked] = useState<Set<string> | null>(null);
+  const [allProfiles, setAllProfiles] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { state: groupState } = useAsync<GroupData>(async () => {
@@ -98,8 +105,10 @@ export function InstallDialog({ target, engineVersion, onClose, onInstalled, onE
     setError(null);
     try {
       const { acceptRisks } = acceptance;
-      const groupIds = [...checked].sort();
-      onInstalled(await client.commitStagedExtension(staged.stageId, acceptRisks.length > 0 ? { groupIds, acceptRisks } : { groupIds }));
+      const options: CommitStageOptions = { groupIds: [...checked].sort() };
+      if (allProfiles) options.allProfiles = true;
+      if (acceptRisks.length > 0) options.acceptRisks = acceptRisks;
+      onInstalled(await client.commitStagedExtension(staged.stageId, options));
     } catch (caught) {
       setError(message(caught));
       setBusy(false);
@@ -144,6 +153,8 @@ export function InstallDialog({ target, engineVersion, onClose, onInstalled, onE
           state={groupState}
           checked={checked}
           onToggle={(groupId) => setPicked(toggled(checked, groupId))}
+          allProfiles={allProfiles}
+          onToggleAll={() => setAllProfiles((current) => !current)}
         />
       ) : null}
       {error ? <Banner tone="danger">{error}</Banner> : null}
@@ -151,31 +162,37 @@ export function InstallDialog({ target, engineVersion, onClose, onInstalled, onE
   );
 }
 
-function InstallGroups({ state, checked, onToggle }: {
+function InstallGroups({ state, checked, onToggle, allProfiles, onToggleAll }: {
   state: AsyncState<GroupData>;
   checked: ReadonlySet<string>;
   onToggle(groupId: string): void;
+  allProfiles: boolean;
+  onToggleAll(): void;
 }) {
   return (
     <div className="ext-install-groups" role="group" aria-label="Install in">
       <h3 className="ext-install-head">Install in</h3>
       {state.status === "loading" ? <p className="ext-dialog-lead">Loading groups</p> : null}
       {state.status === "error" ? <Banner tone="danger">{state.error.message}</Banner> : null}
-      {state.status === "ready" && state.data.groups.length > 0 ? (
+      {state.status === "ready" ? (
         <GroupCheckList
           groups={state.data.groups}
           checked={checked}
           onToggle={onToggle}
-          note={(group) => runningText(state.data.profiles, group.id)}
+          note={(group) => runningText(state.data.profiles.filter((profile) => profile.groupId === group.id))}
+          allProfiles={{ checked: allProfiles, onToggle: onToggleAll, note: runningText(state.data.profiles) }}
         />
       ) : null}
-      {state.status === "ready" ? <p className="ext-footnote">{groupFootnote(state.data.groups, checked)}</p> : null}
+      {state.status === "ready" ? (
+        <p className="ext-footnote">{groupFootnote(state.data.groups, checked, allProfiles)}</p>
+      ) : null}
     </div>
   );
 }
 
-function groupFootnote(groups: GroupRecord[], checked: ReadonlySet<string>): string {
-  if (groups.length === 0) return "No group exists yet. The extension goes to the library only.";
+function groupFootnote(groups: GroupRecord[], checked: ReadonlySet<string>, allProfiles: boolean): string {
+  if (allProfiles) return "Every profile gets it. Running profiles load it at once.";
+  if (groups.length === 0) return "Check All profiles, or the extension goes to the library only.";
   if (checked.size === 0) return "Library only. No profile gets it until a group or a profile turns it on.";
   return "Running profiles of a checked group load it at once.";
 }
@@ -186,8 +203,8 @@ function defaultGroupIds(state: AsyncState<GroupData>): Set<string> {
 }
 
 // A profile with a session has a display (ProfileSummary.display).
-function runningText(profiles: ProfileSummary[], groupId: string): string {
-  const count = profiles.filter((profile) => profile.groupId === groupId && profile.display !== null).length;
+function runningText(profiles: ProfileSummary[]): string {
+  const count = profiles.filter((profile) => profile.display !== null).length;
   if (count === 0) return "No running profile";
   return `${count} running ${count === 1 ? "profile" : "profiles"}`;
 }

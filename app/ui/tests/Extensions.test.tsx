@@ -36,6 +36,18 @@ describe("Extensions library", () => {
     expect(within(ops).getByText("Not used")).toBeInTheDocument();
   });
 
+  it("names All profiles first in the usage of an entry", async () => {
+    const library = sampleLibrary();
+    const extensions = library.extensions.map((entry) => ({ ...entry, usage: { ...entry.usage, allProfiles: true } }));
+    const answer = vi.fn(async () => ({ ...library, extensions }));
+    await openLibrary(makeFakeClient({ listExtensions: answer, checkExtensionUpdates: answer }));
+
+    const metamask = screen.getByRole("row", { name: "MetaMask" });
+    expect(within(metamask).getByText("All profiles, 1 profile, group Shopping")).toBeInTheDocument();
+    const ops = screen.getByRole("row", { name: "Ops order helper" });
+    expect(within(ops).getByText("All profiles")).toBeInTheDocument();
+  });
+
   it("checks the stale Web Store entries when the library opens", async () => {
     const { client } = await openLibrary();
     await waitFor(() => expect(client.checkExtensionUpdates).toHaveBeenCalledWith(true));

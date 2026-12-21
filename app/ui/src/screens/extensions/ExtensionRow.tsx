@@ -16,8 +16,8 @@ export const SOURCE_LABELS: Record<ExtensionSource, string> = {
 };
 
 export function usageText(entry: ExtensionSummary): string {
-  const { groups, profiles } = entry.usage;
-  const parts: string[] = [];
+  const { allProfiles, groups, profiles } = entry.usage;
+  const parts: string[] = allProfiles ? ["All profiles"] : [];
   if (profiles.length > 0) parts.push(`${profiles.length} ${profiles.length === 1 ? "profile" : "profiles"}`);
   if (groups.length > 0) {
     const names = groups.map((group) => group.name).join(", ");

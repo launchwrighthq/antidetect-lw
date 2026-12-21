@@ -69,7 +69,9 @@ describe("InstallDialog (marketplace spec 2.6)", () => {
 
     const groups = await within(dialog).findByRole("group", { name: "Install in" });
     const rows = await within(groups).findAllByRole("checkbox");
-    expect(rows).toHaveLength(3);
+    expect(rows).toHaveLength(4);
+    expect(rows[0]).toHaveAccessibleName(/^All profiles/);
+    expect(rows[0]).not.toBeChecked();
     expect(within(groups).getByRole("checkbox", { name: /Default group/ })).toBeChecked();
     expect(within(groups).getByRole("checkbox", { name: /Shopping/ })).not.toBeChecked();
     expect(within(groups).getByRole("checkbox", { name: /Default group\s*2 running profiles/ })).toBeInTheDocument();
@@ -102,6 +104,43 @@ describe("InstallDialog (marketplace spec 2.6)", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: "Install" }));
 
     await waitFor(() => expect(client.commitStagedExtension).toHaveBeenCalledWith("stage-1", { groupIds: [] }));
+  });
+
+  it("commits with All profiles when checked and disables the group boxes", async () => {
+    const { client, dialog } = openDialog();
+
+    const groups = await within(dialog).findByRole("group", { name: "Install in" });
+    fireEvent.click(await within(groups).findByRole("checkbox", { name: /All profiles/ }));
+    const fallback = within(groups).getByRole("checkbox", { name: /Default group/ });
+    expect(fallback).toBeDisabled();
+    expect(fallback).toBeChecked();
+    expect(within(groups).getByText("Every profile gets it. Running profiles load it at once.")).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Install" }));
+
+    await waitFor(() =>
+      expect(client.commitStagedExtension).toHaveBeenCalledWith("stage-1", {
+        groupIds: ["g-default"],
+        allProfiles: true,
+      }),
+    );
+  });
+
+  it("shows All profiles with no group and names it in the footnote", async () => {
+    const { client, dialog } = openDialog(groupClient({ listGroups: vi.fn(async () => []) }));
+
+    const groups = await within(dialog).findByRole("group", { name: "Install in" });
+    const all = await within(groups).findByRole("checkbox", { name: /All profiles/ });
+    expect(within(groups).getAllByRole("checkbox")).toHaveLength(1);
+    expect(
+      within(groups).getByText("Check All profiles, or the extension goes to the library only."),
+    ).toBeInTheDocument();
+
+    fireEvent.click(all);
+    fireEvent.click(within(dialog).getByRole("button", { name: "Install" }));
+
+    await waitFor(() =>
+      expect(client.commitStagedExtension).toHaveBeenCalledWith("stage-1", { groupIds: [], allProfiles: true }),
+    );
   });
 
   it("blocks Install on a refusal and shows no group list", async () => {

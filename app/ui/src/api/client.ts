@@ -313,7 +313,8 @@ export interface CoreClient {
   applyExtensionUpdate(id: string, acceptPermissions: boolean): Promise<ExtensionSummary>;
   rollbackExtension(id: string): Promise<ExtensionSummary>;
   replaceExtension(id: string, input: ExtensionReplaceInput): Promise<StagedExtension>;
-  setExtensionGroups(id: string, groupIds: string[]): Promise<ExtensionSummary>;
+  // allProfiles undefined keeps the stored value.
+  setExtensionGroups(id: string, groupIds: string[], allProfiles?: boolean): Promise<ExtensionSummary>;
   removeExtension(id: string, removeData: boolean): Promise<void>;
   // The managed storage values of an extension (extension-settings spec 2.8). null resets them.
   getExtensionManagedSettings(id: string): Promise<ExtensionManagedSettings>;
@@ -1400,8 +1401,9 @@ export class HttpCoreClient implements CoreClient {
     return this.request("POST", path, { source: "folder", path: input.path });
   }
 
-  setExtensionGroups(id: string, groupIds: string[]): Promise<ExtensionSummary> {
-    return this.request("PUT", `${extensionPath(id)}/groups`, { groupIds });
+  setExtensionGroups(id: string, groupIds: string[], allProfiles?: boolean): Promise<ExtensionSummary> {
+    const body = allProfiles === undefined ? { groupIds } : { groupIds, allProfiles };
+    return this.request("PUT", `${extensionPath(id)}/groups`, body);
   }
 
   removeExtension(id: string, removeData: boolean): Promise<void> {

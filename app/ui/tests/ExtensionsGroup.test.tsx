@@ -137,6 +137,23 @@ describe("ExtensionsGroup states", () => {
     await waitFor(() => expect(client.setProfileExtensionState).toHaveBeenCalledWith("p-shop", METAMASK, "inherit"));
   });
 
+  it("shows From All profiles for an inherited extension with no group", async () => {
+    const base = sampleProfileExtensions();
+    const answer = sampleProfileExtensions({
+      groupId: null,
+      entries: base.entries.map((entry) =>
+        entry.id === OPS ? { ...entry, fromAllProfiles: true, effective: true } : { ...entry, fromGroup: false, effective: false },
+      ),
+    });
+    openGroup(makeFakeClient({ getProfileExtensions: vi.fn(async () => answer) }), { groupName: null });
+
+    const ops = await screen.findByLabelText("State of Ops order helper");
+    expect(within(ops).getByRole("option", { name: "From All profiles: on" })).toBeInTheDocument();
+    expect(screen.getByText("1.3.0. From All profiles")).toBeInTheDocument();
+    const metamask = screen.getByLabelText("State of MetaMask");
+    expect(within(metamask).getByRole("option", { name: "No group: off" })).toBeInTheDocument();
+  });
+
   it("says that Off keeps the data and marks Remove data after a confirmation", async () => {
     const base = sampleProfileExtensions();
     const off = { ...base, entries: base.entries.map((entry) => (entry.id === OPS ? { ...entry, state: "off" as const } : entry)) };
@@ -230,6 +247,22 @@ describe("ExtensionsGroup on a phone profile", () => {
 
     fireEvent.click(within(confirm).getByRole("button", { name: "Turn on" }));
     await waitFor(() => expect(client.setProfileExtensionState).toHaveBeenCalledWith("p-pixel", OPS, "on"));
+  });
+
+  it("confirms before a phone profile follows an All profiles extension", async () => {
+    const base = sampleProfileExtensions({ profileId: "p-pixel", mobile: true, groupId: null });
+    const answer = {
+      ...base,
+      entries: base.entries.map((entry) =>
+        entry.id === OPS ? { ...entry, state: "off" as const, fromAllProfiles: true, effective: false } : entry,
+      ),
+    };
+    const client = makeFakeClient({ getProfileExtensions: vi.fn(async () => answer) });
+    openGroup(client, { profileId: "p-pixel", groupName: null });
+
+    fireEvent.change(await screen.findByLabelText("State of Ops order helper"), { target: { value: "inherit" } });
+    expect(screen.getByRole("alertdialog", { name: "Turn on Ops order helper" })).toBeInTheDocument();
+    expect(client.setProfileExtensionState).not.toHaveBeenCalled();
   });
 
   it("writes nothing when the confirmation is cancelled, and Off needs none", async () => {

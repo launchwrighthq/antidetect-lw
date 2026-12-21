@@ -236,6 +236,8 @@ describe("HttpCoreClient extension routes", () => {
       url: "/api/extensions/stage/s%201/commit",
       method: "POST",
     });
+    const commit = await call((c) => c.commitStagedExtension("s1", { groupIds: [], allProfiles: true }));
+    expect(json(commit.body)).toEqual({ groupIds: [], allProfiles: true });
     expect(await call((c) => c.cancelStagedExtension("s1"), 204)).toMatchObject({
       url: "/api/extensions/stage/s1",
       method: "DELETE",
@@ -261,6 +263,8 @@ describe("HttpCoreClient extension routes", () => {
     const groups = await call((c) => c.setExtensionGroups(ID, ["g1", "g2"]));
     expect(groups).toMatchObject({ url: `/api/extensions/${ID}/groups`, method: "PUT" });
     expect(json(groups.body)).toEqual({ groupIds: ["g1", "g2"] });
+    const everyProfile = await call((c) => c.setExtensionGroups(ID, [], true));
+    expect(json(everyProfile.body)).toEqual({ groupIds: [], allProfiles: true });
 
     expect(await call((c) => c.removeExtension(ID, true), 204)).toMatchObject({
       url: `/api/extensions/${ID}?removeData=true`,

@@ -12,7 +12,7 @@ describe("AssignDialog", () => {
     renderWithClient(<AssignDialog entry={entry} onClose={vi.fn()} onSaved={onSaved} />, client);
 
     const dialog = screen.getByRole("dialog", { name: "Assign MetaMask" });
-    expect(within(dialog).getByText("Every profile of a checked group gets it at its next launch.")).toBeInTheDocument();
+    expect(within(dialog).getByText("Every profile that a checked row covers gets it at its next launch.")).toBeInTheDocument();
     const shopping = await within(dialog).findByRole("checkbox", { name: /Shopping/ });
     const social = within(dialog).getByRole("checkbox", { name: /Social/ });
     expect(shopping).toBeChecked();
@@ -23,8 +23,49 @@ describe("AssignDialog", () => {
     fireEvent.click(shopping);
     fireEvent.click(within(dialog).getByRole("button", { name: "Save" }));
 
-    await waitFor(() => expect(client.setExtensionGroups).toHaveBeenCalledWith(entry.id, ["g-social"]));
+    await waitFor(() => expect(client.setExtensionGroups).toHaveBeenCalledWith(entry.id, ["g-social"], false));
     expect(onSaved).toHaveBeenCalled();
+  });
+
+  it("shows All profiles first, disables the group boxes while checked and saves both", async () => {
+    const client = makeFakeClient();
+    const entry = sampleExtensions()[0]!;
+    renderWithClient(<AssignDialog entry={entry} onClose={vi.fn()} onSaved={vi.fn()} />, client);
+
+    const dialog = screen.getByRole("dialog", { name: "Assign MetaMask" });
+    const all = await within(dialog).findByRole("checkbox", { name: /All profiles/ });
+    expect(within(dialog).getAllByRole("checkbox")[0]).toBe(all);
+    expect(all).not.toBeChecked();
+    expect(within(dialog).getByText("3 profiles, with or without a group")).toBeInTheDocument();
+
+    fireEvent.click(all);
+    const shopping = within(dialog).getByRole("checkbox", { name: /Shopping/ });
+    const social = within(dialog).getByRole("checkbox", { name: /Social/ });
+    expect(shopping).toBeDisabled();
+    expect(shopping).toBeChecked();
+    expect(social).toBeDisabled();
+    expect(
+      within(dialog).getByText("All profiles covers every group. The group choice comes back when it is off."),
+    ).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Save" }));
+
+    await waitFor(() => expect(client.setExtensionGroups).toHaveBeenCalledWith(entry.id, ["g-shop"], true));
+  });
+
+  it("shows All profiles with no group and starts from the stored value", async () => {
+    const client = makeFakeClient({ listGroups: vi.fn(async () => []) });
+    const base = sampleExtensions()[1]!;
+    const entry = { ...base, usage: { ...base.usage, allProfiles: true } };
+    renderWithClient(<AssignDialog entry={entry} onClose={vi.fn()} onSaved={vi.fn()} />, client);
+
+    const all = await screen.findByRole("checkbox", { name: /All profiles/ });
+    expect(all).toBeChecked();
+    expect(screen.getByText("No group exists yet. Create one in the Profiles rail.")).toBeInTheDocument();
+
+    fireEvent.click(all);
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+
+    await waitFor(() => expect(client.setExtensionGroups).toHaveBeenCalledWith(entry.id, [], false));
   });
 
   it("shows the core error and stays open", async () => {

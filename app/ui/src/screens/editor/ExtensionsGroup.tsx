@@ -89,7 +89,7 @@ function ProfileExtensionsSection(props: ExtensionsGroupProps & { profileId: str
   }
 
   function choose(entry: ProfileExtensionEntry, state: ProfileExtensionState) {
-    const turnsOn = state === "on" || (state === "inherit" && entry.fromGroup);
+    const turnsOn = state === "on" || (state === "inherit" && inherited(entry));
     if (data?.mobile && turnsOn && !entry.effective) {
       setPending({ entry, state });
       return;
@@ -256,7 +256,11 @@ function EntryRow(props: {
 }) {
   const { entry, data } = props;
   const client = useCoreClient();
-  const inheritLabel = data.groupId === null ? "No group: off" : `From group: ${entry.fromGroup ? "on" : "off"}`;
+  const inheritLabel = entry.fromAllProfiles
+    ? "From All profiles: on"
+    : data.groupId === null
+      ? "No group: off"
+      : `From group: ${entry.fromGroup ? "on" : "off"}`;
   return (
     <div className="ext-editor-row" aria-label={entry.name}>
       <ExtensionIcon name={entry.name} src={client.extensionIconUrl(entry.id)} />
@@ -284,8 +288,13 @@ function entrySubline(entry: ProfileExtensionEntry, mobile: boolean, groupName: 
   if (mobile && !entry.effective) return "Off. Turning it on asks for a confirmation.";
   if (entry.state === "on") return `${entry.version}. Set in this profile.`;
   if (entry.state === "off") return `${entry.version}. Off. Its data stays in this profile.`;
+  if (entry.fromAllProfiles) return `${entry.version}. From All profiles`;
   if (entry.fromGroup) return `${entry.version}. From group ${groupName ?? ""}`.trimEnd();
   return `${entry.version}. Off.`;
+}
+
+function inherited(entry: ProfileExtensionEntry): boolean {
+  return entry.fromGroup || entry.fromAllProfiles;
 }
 
 function EntryMenu({ entry, onRemoveData }: { entry: ProfileExtensionEntry; onRemoveData(): void }) {

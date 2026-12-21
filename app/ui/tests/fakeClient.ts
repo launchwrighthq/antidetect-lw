@@ -1101,7 +1101,7 @@ export function sampleExtensions(): ExtensionSummary[] {
       minimumChromeVersion: "120",
       permissions: ["storage", "tabs"],
       contentScriptMatches: ["<all_urls>"],
-      usage: { groups: [{ id: "g-shop", name: "Shopping" }], profiles: [{ id: "p-shop", name: "Shopper-US-01" }] },
+      usage: { allProfiles: false, groups: [{ id: "g-shop", name: "Shopping" }], profiles: [{ id: "p-shop", name: "Shopper-US-01" }] },
       runningProfiles: 1,
     },
     {
@@ -1116,7 +1116,7 @@ export function sampleExtensions(): ExtensionSummary[] {
       permissions: ["storage"],
       contentScriptMatches: ["https://orders.example.com/*"],
       hasWebAccessibleResources: false,
-      usage: { groups: [], profiles: [] },
+      usage: { allProfiles: false, groups: [], profiles: [] },
     },
   ];
 }
@@ -1231,6 +1231,7 @@ export function sampleProfileExtensions(overrides: Partial<ProfileExtensions> = 
         source: "store",
         state: "inherit",
         fromGroup: true,
+        fromAllProfiles: false,
         effective: true,
         purgePending: false,
         dataRemovedAt: null,
@@ -1243,6 +1244,7 @@ export function sampleProfileExtensions(overrides: Partial<ProfileExtensions> = 
         source: "folder",
         state: "inherit",
         fromGroup: false,
+        fromAllProfiles: false,
         effective: false,
         purgePending: false,
         dataRemovedAt: null,
