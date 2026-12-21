@@ -22,15 +22,24 @@
 #include "chrome/browser/ui/views/frame/browser_widget.h"
 #include "content/public/browser/antidetect_mobile_emulation.h"
 #include "content/public/browser/web_contents.h"
+#include "ui/gfx/geometry/rect.h"
+#include "ui/gfx/geometry/size.h"
 #include "ui/views/bubble/bubble_border.h"
 
 namespace antidetect {
 
 namespace {
 
-// The bubble opens away from the dock side, into the page. On a bottom or top
-// bar, a pop of the right half opens leftward, so it stays over the window.
-views::BubbleBorder::Arrow ArrowFor(BarDock dock, bool right_half) {
+// The one placement of every pop of the bar. The bubble opens away from the
+// dock side, into the page, and along the bar toward its larger part: a pop
+// of the right half of a bottom or top bar opens leftward, and a pop of the
+// lower half of a left or right bar opens upward. So the bubble stays over the
+// window, also for the bar menu at the far end of a side bar.
+views::BubbleBorder::Arrow ArrowFor(BarDock dock,
+                                    const gfx::Rect& anchor,
+                                    const gfx::Size& bar) {
+  const bool right_half = anchor.CenterPoint().x() * 2 > bar.width();
+  const bool lower_half = anchor.CenterPoint().y() * 2 > bar.height();
   switch (dock) {
     case BarDock::kBottom:
       return right_half ? views::BubbleBorder::BOTTOM_RIGHT
@@ -39,9 +48,11 @@ views::BubbleBorder::Arrow ArrowFor(BarDock dock, bool right_half) {
       return right_half ? views::BubbleBorder::TOP_RIGHT
                         : views::BubbleBorder::TOP_LEFT;
     case BarDock::kLeft:
-      return views::BubbleBorder::LEFT_TOP;
+      return lower_half ? views::BubbleBorder::LEFT_BOTTOM
+                        : views::BubbleBorder::LEFT_TOP;
     case BarDock::kRight:
-      return views::BubbleBorder::RIGHT_TOP;
+      return lower_half ? views::BubbleBorder::RIGHT_BOTTOM
+                        : views::BubbleBorder::RIGHT_TOP;
   }
 }
 
@@ -184,11 +195,10 @@ void OneWindowController::OpenPop(const PopRequest& pop) {
   if (!dock || !bar_) {
     return;
   }
-  const bool right_half = pop.anchor.CenterPoint().x() * 2 > bar_->width();
   ProfileBarPop::Params params{
       .bar = bar_.get(),
       .anchor = pop.anchor,
-      .arrow = ArrowFor(*dock, right_half),
+      .arrow = ArrowFor(*dock, pop.anchor, bar_->size()),
       .page = PopPageUrl(bar_url_, pop),
       .bar_profile = ProfileBarProfileFor(browser_view_->GetProfile()),
       .requests = this,

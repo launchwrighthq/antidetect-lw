@@ -582,7 +582,7 @@ own origin. The engine opens no window for these paths and acts:
 
 | Path | Action |
 |---|---|
-| `/__antidetect-engine/pop?kind=&host=&x=&y=&w=&h=[&tab=]` (`ENGINE_POP_PATH`) | Opens the bubble of the window, anchored to the rectangle `x`, `y`, `w`, `h` in CSS px of the bar view. `kind` is `launch`, `menu` or `card`. The bubble loads `/profile-bar/pop?kind=&host=[&tab=]` (`PROFILE_BAR_POP_PAGE`) on the bar origin, and takes the size of the page content up to 480 by 640 DIP. It closes on Escape, on a click outside it, and on `pop-close`. A card opens with no focus change. |
+| `/__antidetect-engine/pop?kind=&host=&x=&y=&w=&h=[&tab=]` (`ENGINE_POP_PATH`) | Opens the bubble of the window, anchored to the rectangle `x`, `y`, `w`, `h` in CSS px of the bar view. `kind` is `launch`, `menu` or `card`. The bubble loads `/profile-bar/pop?kind=&host=[&tab=]` (`PROFILE_BAR_POP_PAGE`) on the bar origin, and takes the size of the page content up to 480 by 640 DIP. It opens away from the dock side, toward the larger part of the bar: a pop in the right half of a bottom or top bar opens leftward, and a pop in the lower half of a left or right bar opens upward. It closes on Escape, on a click outside it, and on `pop-close`. A card opens with no focus change. |
 | `/__antidetect-engine/pop-close` (`ENGINE_POP_CLOSE_PATH`) | Closes the bubble of the window. |
 | `/__antidetect-engine/show-main` (`ENGINE_SHOW_MAIN_PATH`) | Adds a `showMain` event with an activation token to the ring of [Profile bar keys](#profile-bar-keys). |
 
