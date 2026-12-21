@@ -4,16 +4,17 @@
 // draws that tab as active. A menu or the hover card opens in an engine bubble (2.8, D8).
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DEFAULT_PROFILE_BAR_DOCK, ENGINE_POP_CLOSE_PATH, ENGINE_SHOW_MAIN_PATH } from "@antidetect/contracts";
+import { DEFAULT_PROFILE_BAR_DOCK, ENGINE_SHOW_MAIN_PATH } from "@antidetect/contracts";
 import { useCoreClient } from "../app/CoreClientContext.tsx";
 import appIcon from "../brand/app-icon.png";
-import { anchorOf, isVerticalDock } from "./barGeometry.ts";
+import { isVerticalDock } from "./barGeometry.ts";
 import { BarEnd } from "./BarEnd.tsx";
 import { BarNotices } from "./BarNotices.tsx";
-import { openEnginePath, popPath, type OpenEnginePath } from "./enginePop.ts";
+import { openEnginePath, type OpenEnginePath } from "./enginePop.ts";
 import { TabStrip } from "./TabStrip.tsx";
 import { useBarActions } from "./useBarActions.ts";
 import { useBarKeys } from "./useBarKeys.ts";
+import { useBarPop } from "./useBarPop.ts";
 import { useHoverCard } from "./useHoverCard.ts";
 import { useProfileBarData } from "./useProfileBarData.ts";
 import "./profileBar.css";
@@ -39,16 +40,17 @@ export function ProfileBar({ host = null, openEngine = openEnginePath }: Profile
   const launchButton = useRef<HTMLButtonElement>(null);
   const opener = useRef(openEngine);
   opener.current = openEngine;
+  const pop = useBarPop(openEngine);
   // True from the open of a menu bubble to the next press or focus in the bar view, which comes
   // after the bubble closes. A hover card in that time would take the place of the menu.
   const menuOpen = useRef(false);
   const hover = useHoverCard(
     (id, element) => {
       if (menuOpen.current) return false;
-      opener.current(popPath("card", activeId ?? id, anchorOf(element), id));
+      pop.open("card", element, activeId ?? id, id);
       return true;
     },
-    () => opener.current(ENGINE_POP_CLOSE_PATH),
+    pop.close,
   );
   useBarKeys(actions.key);
   useEffect(() => {
@@ -67,7 +69,7 @@ export function ProfileBar({ host = null, openEngine = openEnginePath }: Profile
     if (element === null) return;
     hover.end();
     menuOpen.current = true;
-    opener.current(popPath(kind, activeId ?? "", anchorOf(element)));
+    pop.open(kind, element, activeId ?? "");
   };
 
   return (
