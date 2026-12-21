@@ -26,12 +26,12 @@ export function extensionVersionDir(libraryDir: string, id: string, version: str
 }
 
 // The list of GET /api/profiles/:id/extensions: the launch set with its origin.
+// An inherited entry, from All profiles or the group, is origin "group".
 function archivedExtensions(store: ExtensionStore, profile: Pick<BrowserProfile, "id" | "groupId">): ArchivedExtensions {
   const rows = store.profileRows(profile.id);
-  const groupIds = profile.groupId ? store.groupExtensionIds(profile.groupId) : [];
   const own = new Map(rows.map((row) => [row.extensionId, row.state]));
   return {
-    launchSet: launchSet(groupIds, rows).map((id) => {
+    launchSet: launchSet(store.inheritedIds(profile.groupId), rows).map((id) => {
       const entry = store.get(id);
       if (!entry) throw new Error(`extension ${id} of profile ${profile.id} has no library row`);
       return { id, name: entry.name, version: entry.version, source: entry.source, origin: own.get(id) === "on" ? "profile" : "group" };

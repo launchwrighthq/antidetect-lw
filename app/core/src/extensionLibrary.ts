@@ -35,11 +35,12 @@ export type StageRequest =
   | { source: "folder"; path: string }
   | { source: "crx"; bytes: Buffer; fileName: string | null };
 
-// groupIds turns a new entry on for those groups in the same write
-// (extensions-marketplace spec 2.6). Absent, the entry lands in the library only.
+// groupIds turns a new entry on for those groups in the same write, and
+// allProfiles for every profile. Absent, the entry lands in the library only.
 // acceptRisks names each risk of the stage that a person accepted.
 export interface CommitOptions {
   groupIds?: string[];
+  allProfiles?: boolean;
   acceptRisks?: string[];
 }
 
@@ -77,7 +78,8 @@ export interface ExtensionLibraryService {
   applyUpdate(id: string, options: { acceptPermissions: boolean }): Promise<ExtensionSummary>;
   rollback(id: string): Promise<ExtensionSummary>;
   replace(id: string, request: StageRequest): Promise<StagedExtension>;
-  setGroups(id: string, groupIds: string[]): Promise<ExtensionSummary>;
+  // An absent allProfiles keeps the stored value.
+  setGroups(id: string, groupIds: string[], allProfiles?: boolean): Promise<ExtensionSummary>;
   remove(id: string, options: { removeData: boolean }): Promise<void>;
   icon(id: string): Promise<ExtensionIcon>;
   profileExtensions(profileId: string): Promise<ProfileExtensions>;
@@ -159,8 +161,7 @@ export function createExtensionLibrary(deps: ExtensionLibraryDeps): ExtensionLib
   }
 
   function profileSet(profile: BrowserProfile): string[] {
-    const groupRows = profile.groupId ? store.groupExtensionIds(profile.groupId) : [];
-    return launchSet(groupRows, store.profileRows(profile.id));
+    return launchSet(store.inheritedIds(profile.groupId), store.profileRows(profile.id));
   }
 
   async function profileContexts(): Promise<ProfileContext[]> {
@@ -207,6 +208,7 @@ export function createExtensionLibrary(deps: ExtensionLibraryDeps): ExtensionLib
       updatedAt: row.updatedAt,
       lastCheckedAt: row.lastCheckedAt,
       usage: {
+        allProfiles: store.allProfiles(row.id),
         groups: store.groupIdsOf(row.id).map((id) => ({ id, name: groupNames.get(id) ?? id })),
         profiles: contexts
           .filter((context) => context.set.includes(row.id))
@@ -370,13 +372,25 @@ export function createExtensionLibrary(deps: ExtensionLibraryDeps): ExtensionLib
       }
       await requireGroups(options.groupIds);
     }
+    if (options.allProfiles !== undefined && replacesId !== null) {
+      throw unprocessable(`a replacement of ${replacesId} keeps the All profiles choice of its entry; send no allProfiles`, {
+        code: "all_profiles_on_replace",
+      });
+    }
     if (replacesId === null) {
       const duplicate = (): Error => conflict(refusals.alreadyInLibrary(id).message, { code: "already_in_library" });
       if (isLive(id)) throw duplicate();
       await install(id, facts.version, staged.packageDir);
-      if (!store.insert(id, staged.source, facts.version, extensionFacts(facts), now(), options.groupIds ?? [])) {
-        throw duplicate();
-      }
+      const inserted = store.insert(
+        id,
+        staged.source,
+        facts.version,
+        extensionFacts(facts),
+        now(),
+        options.groupIds ?? [],
+        options.allProfiles ?? false,
+      );
+      if (!inserted) throw duplicate();
     } else {
       const row = liveEntry(replacesId);
       if (facts.version === row.version || facts.version === row.previousVersion) {
@@ -401,10 +415,10 @@ export function createExtensionLibrary(deps: ExtensionLibraryDeps): ExtensionLib
     return summary(id);
   }
 
-  async function setGroups(id: string, groupIds: string[]): Promise<ExtensionSummary> {
+  async function setGroups(id: string, groupIds: string[], allProfiles?: boolean): Promise<ExtensionSummary> {
     liveEntry(id);
     await requireGroups(groupIds);
-    store.setGroups(id, groupIds);
+    store.setGroups(id, groupIds, allProfiles);
     return summaryAfterLiveLoad(id);
   }
 
@@ -441,8 +455,9 @@ export function createExtensionLibrary(deps: ExtensionLibraryDeps): ExtensionLib
     const profile = await requireProfile(profileId);
     const options = deps.optionsFor(profileId);
     const groupRows = profile.groupId ? store.groupExtensionIds(profile.groupId) : [];
+    const allRows = store.allProfileExtensionIds();
     const rows = new Map(store.profileRows(profileId).map((row) => [row.extensionId, row]));
-    const set = launchSet(groupRows, [...rows.values()]);
+    const set = launchSet(store.inheritedIds(profile.groupId), [...rows.values()]);
     const entries = store.list();
     const byId = new Map(entries.map((entry) => [entry.id, entry]));
     const contexts = await profileContexts();
@@ -456,7 +471,8 @@ export function createExtensionLibrary(deps: ExtensionLibraryDeps): ExtensionLib
       launchSet: set.flatMap((id) => {
         const entry = byId.get(id);
         if (!entry) return [];
-        const origin = rows.get(id)?.state === "on" ? ("profile" as const) : ("group" as const);
+        const origin: ProfileExtensions["launchSet"][number]["origin"] =
+          rows.get(id)?.state === "on" ? "profile" : allRows.includes(id) ? "all" : "group";
         return [{ id, name: entry.name, version: entry.version, source: entry.source, origin }];
       }),
       entries: entries.map((entry) => {
@@ -468,6 +484,7 @@ export function createExtensionLibrary(deps: ExtensionLibraryDeps): ExtensionLib
           source: entry.source,
           state: row?.state ?? "inherit",
           fromGroup: groupRows.includes(entry.id),
+          fromAllProfiles: allRows.includes(entry.id),
           effective: set.includes(entry.id),
           purgePending: row?.purgePending ?? false,
           dataRemovedAt: row?.dataRemovedAt ?? null,

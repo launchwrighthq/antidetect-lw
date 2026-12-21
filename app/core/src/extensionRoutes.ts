@@ -70,15 +70,28 @@ function managedSettingsBody(body: unknown): Record<string, unknown> | null {
   return settings as Record<string, unknown>;
 }
 
-function groupIds(body: unknown): string[] {
-  return groupIdList(objectBody(body, '{"groupIds":[...]}').groupIds);
+function allProfilesFlag(value: unknown, hint: string): boolean | undefined {
+  if (value === undefined || typeof value === "boolean") return value;
+  throw unprocessable(`allProfiles is not true or false; send ${hint}`, { code: "invalid_input" });
 }
+
+const GROUPS_HINT = '{"groupIds":[...],"allProfiles":true}';
+
+// An absent allProfiles keeps the stored value.
+function groupAssignment(body: unknown): { groupIds: string[]; allProfiles: boolean | undefined } {
+  const fields = objectBody(body, GROUPS_HINT);
+  return { groupIds: groupIdList(fields.groupIds), allProfiles: allProfilesFlag(fields.allProfiles, GROUPS_HINT) };
+}
+
+const COMMIT_HINT = '{"groupIds":[...],"allProfiles":true,"acceptRisks":[...]} or no body';
 
 // No body or {} commits into the library only (extensions-marketplace spec 2.6).
 function commitOptions(body: unknown): CommitOptions {
-  const fields = objectBody(body, '{"groupIds":[...],"acceptRisks":[...]} or no body');
+  const fields = objectBody(body, COMMIT_HINT);
   const options: CommitOptions = {};
   if (fields.groupIds !== undefined) options.groupIds = groupIdList(fields.groupIds);
+  const allProfiles = allProfilesFlag(fields.allProfiles, COMMIT_HINT);
+  if (allProfiles !== undefined) options.allProfiles = allProfiles;
   if (fields.acceptRisks !== undefined) options.acceptRisks = riskCodeList(fields.acceptRisks);
   return options;
 }
@@ -150,7 +163,10 @@ export function registerExtensionRoutes(
     scope.put("/api/extensions/:id/managed-settings", (request) =>
       library().setManagedSettings(param(request, "id"), managedSettingsBody(request.body)),
     );
-    scope.put("/api/extensions/:id/groups", (request) => library().setGroups(param(request, "id"), groupIds(request.body)));
+    scope.put("/api/extensions/:id/groups", (request) => {
+      const { groupIds, allProfiles } = groupAssignment(request.body);
+      return library().setGroups(param(request, "id"), groupIds, allProfiles);
+    });
     scope.delete("/api/extensions/:id", async (request, reply) => {
       const removeData = (request.query as { removeData?: string }).removeData === "true";
       await library().remove(param(request, "id"), { removeData });

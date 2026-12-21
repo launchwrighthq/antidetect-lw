@@ -560,6 +560,11 @@ CREATE TABLE IF NOT EXISTS group_extensions (
   PRIMARY KEY (group_id, extension_id)
 );
 
+-- One row per extension that every profile inherits, with or without a group.
+CREATE TABLE IF NOT EXISTS all_profile_extensions (
+  extension_id TEXT PRIMARY KEY REFERENCES extensions(id) ON DELETE CASCADE
+);
+
 -- state is the profile's own choice; no row follows the group. A NULL state is a
 -- row that only carries purge_pending for a profile that follows its group.
 -- purge_pending 1 asks the next launch to clear the extension data (spec 2.10).

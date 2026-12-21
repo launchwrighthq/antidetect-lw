@@ -2,8 +2,8 @@
 // profile-extensions spec 2.4 and 2.11). An entry the library lacks comes from
 // its archived version folder. An entry the library holds stays as it is, at its
 // own version, because the library keeps one entry per id. The profile's own rows
-// come back, and a group extension that the target group lacks becomes an on
-// row, so the launch set equals the source's.
+// come back, and an inherited extension that the target does not give through
+// All profiles or the group becomes an on row, so the launch set equals the source's.
 
 import { mkdir, readdir, rename, rm } from "node:fs/promises";
 import { join } from "node:path";
@@ -73,9 +73,9 @@ export function writeExtensionRows(
     store.setProfileState(input.profileId, row.extensionId, row.state);
     own.add(row.extensionId);
   }
-  const groupSet = new Set(input.groupId ? store.groupExtensionIds(input.groupId) : []);
+  const inherited = new Set(store.inheritedIds(input.groupId));
   for (const entry of input.extensions.launchSet) {
-    if (entry.origin === "group" && !groupSet.has(entry.id) && !own.has(entry.id) && live(entry.id)) {
+    if (entry.origin === "group" && !inherited.has(entry.id) && !own.has(entry.id) && live(entry.id)) {
       store.setProfileState(input.profileId, entry.id, "on");
     }
   }

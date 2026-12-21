@@ -341,6 +341,28 @@ describe("the changes that load into a running profile (R13)", () => {
   }, 60_000);
 });
 
+describe("All profiles in a running profile", () => {
+  it("loads on All profiles on and unloads on All profiles off in a profile with no group", async () => {
+    await startCore();
+    const profileId = (await profiles.create({ name: "Loose", deviceProfileId: "dev-desktop" })).id;
+    const options = new ProfileOptionsStore(db);
+    const saved = options.get(profileId);
+    options.set(profileId, { ...saved, automation: { ...saved.automation, extensions: true } });
+    const id = await addToLibrary("Everywhere");
+    await sessions.launch(profileId);
+    expect(launches[0]?.extensions).toEqual([]);
+    const entry = (status: string) => [{ profileId, profileName: "Loose", extensionId: id, status, message: null }];
+
+    const on = await send<ExtensionSummary>("PUT", `/api/extensions/${id}/groups`, { groupIds: [], allProfiles: true });
+    expect(on.body.liveLoad).toEqual(entry("loaded"));
+    expect(await engineIds(profileId)).toEqual([id]);
+
+    const off = await send<ExtensionSummary>("PUT", `/api/extensions/${id}/groups`, { groupIds: [], allProfiles: false });
+    expect(off.body.liveLoad).toEqual(entry("unloaded"));
+    expect(await engineIds(profileId)).toEqual([]);
+  }, 60_000);
+});
+
 describe("the changes that unload from a running profile (extension-automation D15)", () => {
   function switchOn(profileId: string): void {
     const options = new ProfileOptionsStore(db);

@@ -248,7 +248,11 @@ describe("updates, groups, profiles and removal (D8, R9, R13, R15)", () => {
     const group = await profiles.createGroup({ name: "g" });
     const profile = await profiles.create({ name: "p", deviceProfileId: "d", groupId: group.id });
     const assigned = await json<ExtensionSummary>("PUT", `/api/extensions/${storeId}/groups`, { groupIds: [group.id] });
-    expect(assigned.body.usage).toEqual({ groups: [{ id: group.id, name: "g" }], profiles: [{ id: profile.id, name: "p" }] });
+    expect(assigned.body.usage).toEqual({
+      allProfiles: false,
+      groups: [{ id: group.id, name: "g" }],
+      profiles: [{ id: profile.id, name: "p" }],
+    });
 
     const view = await json<ProfileExtensions>("GET", `/api/profiles/${profile.id}/extensions`);
     expect(view.body).toMatchObject({
@@ -269,6 +273,42 @@ describe("updates, groups, profiles and removal (D8, R9, R13, R15)", () => {
 
     const purge = await json<ProfileExtensions>("POST", `/api/profiles/${profile.id}/extensions/${storeId}/remove-data`);
     expect(purge.body.entries[0]).toMatchObject({ id: storeId, state: "off", purgePending: true });
+  });
+
+  it("saves allProfiles on the groups route, keeps it when absent and refuses a non-boolean", async () => {
+    await addStore();
+    const loose = await profiles.create({ name: "loose", deviceProfileId: "d" });
+    const url = `/api/extensions/${storeId}/groups`;
+    const saved = await json<ExtensionSummary>("PUT", url, { groupIds: [], allProfiles: true });
+    expect(saved).toMatchObject({ status: 200, body: { usage: { allProfiles: true, groups: [], profiles: [{ id: loose.id }] } } });
+
+    const kept = await json<ExtensionSummary>("PUT", url, { groupIds: [] });
+    expect(kept.body.usage.allProfiles).toBe(true);
+    const view = await json<ProfileExtensions>("GET", `/api/profiles/${loose.id}/extensions`);
+    expect(view.body.launchSet).toMatchObject([{ id: storeId, origin: "all" }]);
+    expect(view.body.entries[0]).toMatchObject({ state: "inherit", fromGroup: false, fromAllProfiles: true, effective: true });
+
+    const refused = await json<{ code: string; message: string }>("PUT", url, { groupIds: [], allProfiles: "yes" });
+    expect(refused).toMatchObject({ status: 422, body: { code: "invalid_input" } });
+    expect(refused.body.message).toContain("allProfiles");
+    expect(refused.body.message).toContain('{"groupIds":[...],"allProfiles":true}');
+    const cleared = await json<ExtensionSummary>("PUT", url, { groupIds: [], allProfiles: false });
+    expect(cleared.body.usage).toEqual({ allProfiles: false, groups: [], profiles: [] });
+  });
+
+  it("commits a new entry on All profiles and refuses allProfiles on a replacement or as a non-boolean", async () => {
+    const upload = (bytes: Buffer, url: string) => app.inject({ method: "POST", url, ...multipart(bytes) });
+    const bad = (await upload(crx(mv3Manifest(), crxKey), "/api/extensions/stage")).json() as StagedExtension;
+    const notBoolean = await json<{ code: string }>("POST", `/api/extensions/stage/${bad.stageId}/commit`, { allProfiles: 1 });
+    expect(notBoolean).toMatchObject({ status: 422, body: { code: "invalid_input" } });
+
+    const committed = await json<ExtensionSummary>("POST", `/api/extensions/stage/${bad.stageId}/commit`, { allProfiles: true });
+    expect(committed).toMatchObject({ status: 200, body: { id: crxId, usage: { allProfiles: true } } });
+
+    const replace = (await upload(crx(mv3Manifest({ version: "2.0.0" }), crxKey), `/api/extensions/${crxId}/replace`)).json() as StagedExtension;
+    const refused = await json<{ code: string }>("POST", `/api/extensions/stage/${replace.stageId}/commit`, { allProfiles: false });
+    expect(refused).toMatchObject({ status: 422, body: { code: "all_profiles_on_replace" } });
+    expect(await commitStaged(replace)).toMatchObject({ version: "2.0.0", usage: { allProfiles: true } });
   });
 
   it("removes from the library with the data box and answers 404 for the entry afterwards", async () => {

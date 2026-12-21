@@ -167,7 +167,7 @@ export class ExtensionStore {
   // stay, so each marked profile still clears the old data at its next launch,
   // before the engine loads any extension (spec 2.10). False when a live entry
   // holds the id; the statement decides it, so two core processes cannot both add.
-  // The group rows go in with the entry or not at all (extensions-marketplace spec 2.6).
+  // The group rows and the All profiles row go in with the entry or not at all.
   insert(
     id: string,
     source: ExtensionSource,
@@ -175,6 +175,7 @@ export class ExtensionStore {
     facts: ExtensionFacts,
     now: string,
     groupIds: readonly string[] = [],
+    allProfiles = false,
   ): boolean {
     const write = this.db.transaction(() => {
       const added =
@@ -195,7 +196,10 @@ export class ExtensionStore {
              WHERE extensions.removed_at IS NOT NULL`,
           )
           .run({ id, source, version, now, ...factColumns(facts) }).changes === 1;
-      if (added) this.insertGroupRows(id, groupIds);
+      if (added) {
+        this.insertGroupRows(id, groupIds);
+        if (allProfiles) this.setAllProfiles(id, true);
+      }
       return added;
     });
     return write();
@@ -263,10 +267,12 @@ export class ExtensionStore {
     return rows.map((row) => row.group_id);
   }
 
-  setGroups(extensionId: string, groupIds: string[]): void {
+  // An absent allProfiles keeps the stored value.
+  setGroups(extensionId: string, groupIds: string[], allProfiles?: boolean): void {
     const write = this.db.transaction(() => {
       this.db.prepare("DELETE FROM group_extensions WHERE extension_id = ?").run(extensionId);
       this.insertGroupRows(extensionId, groupIds);
+      if (allProfiles !== undefined) this.setAllProfiles(extensionId, allProfiles);
     });
     write();
   }
@@ -280,6 +286,35 @@ export class ExtensionStore {
       )
       .all(groupId) as { extension_id: string }[];
     return rows.map((row) => row.extension_id);
+  }
+
+  allProfiles(extensionId: string): boolean {
+    return this.db.prepare("SELECT 1 FROM all_profile_extensions WHERE extension_id = ?").get(extensionId) !== undefined;
+  }
+
+  setAllProfiles(extensionId: string, on: boolean): void {
+    const statement = on
+      ? "INSERT OR IGNORE INTO all_profile_extensions (extension_id) VALUES (?)"
+      : "DELETE FROM all_profile_extensions WHERE extension_id = ?";
+    this.db.prepare(statement).run(extensionId);
+  }
+
+  // The live extension ids that every profile inherits.
+  allProfileExtensionIds(): string[] {
+    const rows = this.db
+      .prepare(
+        `SELECT a.extension_id FROM all_profile_extensions a JOIN extensions e ON e.id = a.extension_id
+         WHERE e.${LIVE} ORDER BY a.extension_id`,
+      )
+      .all() as { extension_id: string }[];
+    return rows.map((row) => row.extension_id);
+  }
+
+  // The live ids a profile of this group inherits: All profiles and the group.
+  inheritedIds(groupId: string | null | undefined): string[] {
+    const ids = new Set(this.allProfileExtensionIds());
+    if (groupId) for (const id of this.groupExtensionIds(groupId)) ids.add(id);
+    return [...ids].sort();
   }
 
   // Every live group row, for the shared-set check over all profiles.
@@ -373,6 +408,7 @@ export class ExtensionStore {
   remove(extensionId: string, purgeProfileIds: readonly string[], now: string): void {
     const write = this.db.transaction(() => {
       this.db.prepare("DELETE FROM group_extensions WHERE extension_id = ?").run(extensionId);
+      this.setAllProfiles(extensionId, false);
       for (const profileId of purgeProfileIds) this.markPurge(profileId, extensionId);
       this.db.prepare("UPDATE profile_extensions SET state = NULL WHERE extension_id = ?").run(extensionId);
       this.dropEmptyRows();

@@ -52,6 +52,7 @@ const TABLES = [
   "team_profiles",
   "extensions",
   "group_extensions",
+  "all_profile_extensions",
   "profile_extensions",
   "solver_events",
   "running_profiles",

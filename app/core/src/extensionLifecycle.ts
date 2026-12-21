@@ -66,7 +66,10 @@ export function extensionLifecycle(deps: ExtensionLifecycleDeps): ExtensionLifec
   async function entries(profileId: string, alsoIds: readonly string[] = []): Promise<ExtensionEntry[]> {
     const state = await library.profileExtensions(profileId);
     const loaded = new Map((await engineExtensions(profileId))?.map((info) => [info.id, info]) ?? []);
-    const origins = new Map(state.launchSet.map((entry) => [entry.id, entry.origin]));
+    // The agent contract names an inherited extension "group", All profiles included.
+    const origins = new Map(
+      state.launchSet.map((entry) => [entry.id, entry.origin === "profile" ? ("profile" as const) : ("group" as const)]),
+    );
     const versions = new Map(state.entries.map((entry) => [entry.id, entry.version]));
     const ids = [...new Set([...origins.keys(), ...loaded.keys(), ...alsoIds])];
     return Promise.all(

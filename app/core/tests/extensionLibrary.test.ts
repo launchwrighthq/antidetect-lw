@@ -323,6 +323,80 @@ describe("per-profile state (D4, R15)", () => {
   });
 });
 
+describe("All profiles", () => {
+  it("puts the extension in the launch set of a profile with no group, of a group member and of a new profile", async () => {
+    const id = await addCrx(mv3Manifest({ name: "Wallet", version: "1.0" }));
+    const group = await profiles.createGroup({ name: "Retail" });
+    const loose = await profiles.create({ name: "loose", deviceProfileId: "d" });
+    const member = await profiles.create({ name: "member", deviceProfileId: "d", groupId: group.id });
+    const summary = await library.setGroups(id, [], true);
+    expect(summary.usage).toMatchObject({ allProfiles: true, groups: [] });
+    expect(summary.usage.profiles.map((profile) => profile.name).sort()).toEqual(["loose", "member"]);
+    const fresh = await profiles.create({ name: "fresh", deviceProfileId: "d" });
+    const folder = join(dir, "extensions", id, "1.0");
+    for (const profile of [loose, member, fresh]) {
+      expect((await library.launchExtensions(profile.id, ENGINE)).folders).toEqual([folder]);
+    }
+    const view = await library.profileExtensions(loose.id);
+    expect(view.launchSet).toEqual([{ id, name: "Wallet", version: "1.0", source: "crx", origin: "all" }]);
+    expect(view.entries[0]).toMatchObject({ state: "inherit", fromGroup: false, fromAllProfiles: true, effective: true });
+  });
+
+  it("lets a profile's own Off win, and an own On reads as origin profile", async () => {
+    const id = await addCrx(mv3Manifest());
+    const offProfile = await profiles.create({ name: "off", deviceProfileId: "d" });
+    const onProfile = await profiles.create({ name: "on", deviceProfileId: "d" });
+    await library.setGroups(id, [], true);
+    const off = await library.setProfileState(offProfile.id, id, "off");
+    expect(off.launchSet).toEqual([]);
+    expect(off.entries[0]).toMatchObject({ state: "off", fromAllProfiles: true, effective: false });
+    expect((await library.launchExtensions(offProfile.id, ENGINE)).folders).toEqual([]);
+    expect((await library.setProfileState(onProfile.id, id, "on")).launchSet[0]?.origin).toBe("profile");
+  });
+
+  it("keeps the group's profiles when All profiles turns off, and an absent value keeps the choice", async () => {
+    const id = await addCrx(mv3Manifest());
+    const group = await profiles.createGroup({ name: "Retail" });
+    const loose = await profiles.create({ name: "loose", deviceProfileId: "d" });
+    const member = await profiles.create({ name: "member", deviceProfileId: "d", groupId: group.id });
+    await library.setGroups(id, [group.id], true);
+    expect((await library.profileExtensions(member.id)).launchSet[0]?.origin).toBe("all");
+    expect((await library.setGroups(id, [group.id])).usage.allProfiles).toBe(true);
+
+    const summary = await library.setGroups(id, [group.id], false);
+    expect(summary.usage).toMatchObject({ allProfiles: false, profiles: [{ id: member.id }] });
+    expect((await library.profileExtensions(member.id)).launchSet[0]?.origin).toBe("group");
+    expect((await library.launchExtensions(loose.id, ENGINE)).folders).toEqual([]);
+  });
+
+  it("commits a new entry on All profiles, and a replacement refuses allProfiles", async () => {
+    const loose = await profiles.create({ name: "loose", deviceProfileId: "d" });
+    const staged = await library.stage({ source: "crx", bytes: crx(mv3Manifest({ version: "1.0.0" })), fileName: null });
+    const summary = await library.commit(staged.stageId, { allProfiles: true });
+    expect(summary.usage).toMatchObject({ allProfiles: true, profiles: [{ id: loose.id }] });
+
+    const replacement = await library.replace(summary.id, { source: "crx", bytes: crx(mv3Manifest({ version: "2.0.0" })), fileName: null });
+    await expect(library.commit(replacement.stageId, { allProfiles: true })).rejects.toMatchObject({
+      statusCode: 422,
+      code: "all_profiles_on_replace",
+      message: expect.stringContaining("send no allProfiles"),
+    });
+    expect(await library.commit(replacement.stageId)).toMatchObject({ version: "2.0.0", usage: { allProfiles: true } });
+  });
+
+  it("clears the All profiles row on Remove from library", async () => {
+    const id = await addCrx(mv3Manifest());
+    const profile = await profiles.create({ name: "p", deviceProfileId: "d" });
+    await library.setGroups(id, [], true);
+    await library.remove(id, { removeData: true });
+    expect(new ExtensionStore(db).allProfiles(id)).toBe(false);
+    expect((await library.launchExtensions(profile.id, ENGINE)).folders).toEqual([]);
+
+    await addCrx(mv3Manifest());
+    expect((await library.library()).extensions[0]?.usage).toMatchObject({ allProfiles: false, profiles: [] });
+  });
+});
+
 describe("shared-set warning (R16)", () => {
   it("warns in the library and in each editor when 5 profiles share 2 visible extensions", async () => {
     const all = { content_scripts: [{ matches: ["<all_urls>"], js: ["content.js"] }] };

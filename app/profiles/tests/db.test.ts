@@ -226,7 +226,9 @@ describe("openDatabase", () => {
     dir = await mkdtemp(join(tmpdir(), "antidetect-db-"));
     const path = join(dir, "app.db");
     const first = openDatabase(path);
-    first.exec("DROP TABLE profile_extensions; DROP TABLE group_extensions; DROP TABLE extensions;");
+    first.exec(
+      "DROP TABLE profile_extensions; DROP TABLE group_extensions; DROP TABLE all_profile_extensions; DROP TABLE extensions;",
+    );
     first
       .prepare(
         "INSERT INTO profiles (id, name, device_profile_id, user_data_dir, seed_canvas, seed_audio, seed_webgl, seed_rects, created_at) VALUES ('p1', 'kept', 'd', '/x', 'a', 'b', 'c', 'd', '2026-11-22')",
@@ -240,7 +242,7 @@ describe("openDatabase", () => {
         name: string;
       }[]
     ).map((row) => row.name);
-    expect(tables).toEqual(["extensions", "group_extensions", "profile_extensions"]);
+    expect(tables).toEqual(["all_profile_extensions", "extensions", "group_extensions", "profile_extensions"]);
     expect(db.prepare("SELECT name FROM profiles WHERE id = 'p1'").get()).toEqual({ name: "kept" });
     db.close();
   });

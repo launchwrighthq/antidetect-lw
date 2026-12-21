@@ -122,4 +122,33 @@ describe("ExtensionStore", () => {
     expect(store.groupIdsOf(A)).toEqual([]);
     expect(store.profileRowsOf(A)).toEqual([]);
   });
+
+  it("keeps the All profiles row beside the group rows, and an absent value keeps it", async () => {
+    const group = await profiles.createGroup({ name: "g" });
+    store.insert(A, "crx", "1.0", facts, "2026-11-22T10:00:00.000Z", [], true);
+    store.insert(B, "crx", "1.0", facts, "2026-11-22T10:00:00.000Z", [group.id]);
+    expect(store.allProfiles(A)).toBe(true);
+    expect(store.allProfileExtensionIds()).toEqual([A]);
+    expect(store.inheritedIds(null)).toEqual([A]);
+    expect(store.inheritedIds(group.id)).toEqual([A, B].sort());
+
+    store.setGroups(B, [group.id], true);
+    store.setGroups(B, []);
+    expect(store.allProfiles(B)).toBe(true);
+    store.setGroups(B, [], false);
+    expect(store.allProfiles(B)).toBe(false);
+    expect(store.inheritedIds(group.id)).toEqual([A]);
+  });
+
+  it("drops the All profiles row on Remove from library, a soft remove with purges included", async () => {
+    const profile = await profiles.create({ name: "p", deviceProfileId: "d" });
+    store.insert(A, "crx", "1.0", facts, "2026-11-22T10:00:00.000Z", [], true);
+    store.insert(B, "crx", "1.0", facts, "2026-11-22T10:00:00.000Z", [], true);
+    store.remove(A, [profile.id], "2026-11-22T12:00:00.000Z");
+    store.remove(B, [], "2026-11-22T12:00:00.000Z");
+    expect(store.get(A)?.removedAt).toBe("2026-11-22T12:00:00.000Z");
+    expect(store.allProfiles(A)).toBe(false);
+    expect(store.allProfiles(B)).toBe(false);
+    expect(store.allProfileExtensionIds()).toEqual([]);
+  });
 });

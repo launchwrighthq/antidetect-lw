@@ -8,6 +8,7 @@ import { readdir } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import type { EngineLaunchOptions } from "@antidetect/engine-host";
+import { ExtensionStore } from "../../src/extensionStore.ts";
 import type { ClashChoice } from "../../src/transfer/restoreTypes.ts";
 import {
   addLibraryExtension,
@@ -115,5 +116,34 @@ describe("the launch options of a restored profile", () => {
     const [original, copy] = dir.launches;
     expect(copy!.deviceConfig).toEqual(original!.deviceConfig);
     expect(copy!.proxy).toEqual(original!.proxy);
+  });
+});
+
+describe("an extension on All profiles in a restore", () => {
+  it("adds no profile row when the target gives it through All profiles", async () => {
+    const dir = await openDataDir();
+    const profile = await seedProfile(dir);
+    const id = await addLibraryExtension(dir);
+    new ExtensionStore(dir.db).setAllProfiles(id, true);
+    const path = await writeArchive(dir, profile.id);
+    const report = await dir.restoreService().restore(createReadStream(path), { passphrase: PASSPHRASE }, "copy", "file");
+    expect(dir.db.prepare("SELECT * FROM profile_extensions WHERE profile_id = ?").all(report.restoredId)).toEqual([]);
+    await dir.sessions.launch(profile.id);
+    await dir.sessions.launch(report.restoredId);
+    const [original, copy] = dir.launches;
+    expect(original!.extensions).toHaveLength(1);
+    expect(copy!.extensions).toEqual(original!.extensions);
+  });
+
+  it("becomes an on row on a target that does not give it", async () => {
+    const source = await openDataDir();
+    const target = await openDataDir();
+    const profile = await seedProfile(source);
+    const id = await addLibraryExtension(source);
+    new ExtensionStore(source.db).setAllProfiles(id, true);
+    await target.restoreService().restore(createReadStream(await writeArchive(source, profile.id)), { passphrase: PASSPHRASE }, undefined, "file");
+    const rows = target.db.prepare("SELECT extension_id, state FROM profile_extensions WHERE profile_id = ?").all(profile.id);
+    expect(rows).toEqual([{ extension_id: id, state: "on" }]);
+    expect(new ExtensionStore(target.db).allProfiles(id)).toBe(false);
   });
 });

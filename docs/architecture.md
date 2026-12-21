@@ -247,6 +247,7 @@ The service is `app/core/src/extensionLibrary.ts`. Each route of
 | `<dataDir>/extensions/.store-icons/<id>` | The cached store icon of one Chrome id. The core rebuilds a missing file |
 | `extensions` | One row per Chrome id: the source, the current, previous and available versions, the manifest facts, `last_checked_at`, and `removed_at` |
 | `group_extensions` | The extensions a group turns on |
+| `all_profile_extensions` | The extensions that every profile turns on, with or without a group (All profiles) |
 | `profile_extensions` | A profile's own `on` or `off` row, its `purge_pending` flag and `data_removed_at` |
 | `store_listings` | One row per Chrome id that a store search or a detail page gave: the name, the description, the icon URL, the user count and the rating |
 
@@ -272,8 +273,10 @@ content-script match, `review_permissions` lists them and the update waits for
 ### The launch path
 
 1. The session manager asks the library for the profile's launch set:
-   the group's extensions, plus the profile's `on` rows, minus its `off` rows,
-   sorted by id (`app/core/src/launchSet.ts`).
+   the inherited set, plus the profile's `on` rows, minus its `off` rows,
+   sorted by id (`app/core/src/launchSet.ts`). The inherited set joins the
+   All profiles extensions and the extensions of the profile's group
+   (`ExtensionStore.inheritedIds`).
 2. An extension whose `minimum_chrome_version` is above the profile's engine stays
    out, and the launch answer carries a warning that names it.
 3. The engine host passes the version folders as one `--load-extension` switch
@@ -345,7 +348,7 @@ leaves the set leaves at the next launch.
 | Change | Route | Sessions and extensions of the sync |
 |---|---|---|
 | Install with groups | `POST /api/extensions/stage/:stageId/commit` | Every running profile, the committed extension |
-| Group assignment | `PUT /api/extensions/:id/groups` | Every running profile, that extension |
+| Group or All profiles assignment | `PUT /api/extensions/:id/groups` | Every running profile, that extension |
 | Profile state `on` or `inherit` | `PUT /api/profiles/:id/extensions/:extensionId` | That profile, that extension |
 | Profile moved to another group | `PATCH /api/profiles/:id` | That profile, every extension |
 
