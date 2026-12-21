@@ -38,7 +38,7 @@ import { toolResultJson, type ToolDispatcher } from "@antidetect/mcp";
 import { BACKUP_TOOL_NAMES, PROFILE_LIFECYCLE_TOOL_NAMES, PROXY_PROFILE_TOOL_NAMES } from "@antidetect/contracts";
 import { listPresets, presetConfig, type HardwarePreset } from "./hardwarePresets.ts";
 import { assertValidRegionOptions, effectiveLocaleId } from "./localeConfig.ts";
-import { randomDeviceId } from "./deviceCatalog.ts";
+import { noDeviceForSettingMessage, randomDeviceId } from "./deviceCatalog.ts";
 import { presetProbeIdentity } from "./launchDevice.ts";
 import { checkAutomationExtensions, checkFormFill, checkSolverMode, type ProfileOptionsStore } from "./profileOptionsStore.ts";
 import {
@@ -312,7 +312,7 @@ export class CoreApi {
       throw badRequest("a profile needs a name; only an ephemeral profile gets one by default");
     }
     const name = req.name || `ephemeral-${randomUUID().slice(0, 8)}`;
-    // A profile created by name only gets a random complete device (D9, D12).
+    // A profile created with no device gets a random complete device of the setting newProfileDevice.
     const deviceProfileId = req.deviceProfileId ?? this.randomCompleteDeviceId();
     if (!this.ctx.deviceDb.getRow(deviceProfileId)) {
       throw badRequest(`device ${deviceProfileId} is not in the device database`);
@@ -1176,7 +1176,11 @@ export class CoreApi {
     if (this.ctx.deviceDb.listRows().length === 0) {
       throw badRequest("the device list is empty, so no device can be assigned");
     }
-    const id = randomDeviceId(this.ctx.deviceDb);
+    const kind = this.ctx.settings.newProfileDevice();
+    const id = randomDeviceId(this.ctx.deviceDb, kind);
+    if (id === null && kind !== "random") {
+      throw unprocessable(noDeviceForSettingMessage(kind), { code: "no_device_for_setting", fields: { setting: "newProfileDevice" } });
+    }
     if (id === null) {
       throw unprocessable(
         "no device in the list has measured GPU and OS data; the Device data machine check names what is missing. Pick a device instead",

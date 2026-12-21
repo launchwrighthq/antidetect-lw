@@ -12,7 +12,14 @@ import {
 } from "@antidetect/contracts";
 import { proxyFromLine } from "./createItem.ts";
 import type { CsvRow, CsvTable } from "./csvParse.ts";
-import { matchDevices, parseDeviceRule, ruleText, type DeviceDealDeps, type DeviceRule } from "./deviceDeal.ts";
+import {
+  matchDevices,
+  parseDeviceRule,
+  ruleText,
+  settingPoolMessage,
+  type DeviceDealDeps,
+  type DeviceRule,
+} from "./deviceDeal.ts";
 import type { StaticProxyInput } from "./proxyStore.ts";
 
 export interface RowIssue {
@@ -157,7 +164,11 @@ function checkDevice(
     return { rule, preview: { id: row.id, label, filter: null, matches: null, shortfalls: found.shortfalls } };
   }
   if (all.length === 0) {
-    errors.push({ column: "device", code: "no_device_matches", message: `no complete device matches "${ruleText(rule)}"` });
+    errors.push({
+      column: "device",
+      code: "no_device_matches",
+      message: settingPoolMessage(deps, rule) ?? `no complete device matches "${ruleText(rule)}"`,
+    });
     return { rule: null, preview: null };
   }
   const shortfalls = match.fitting.length === 0 ? match.shortfall[0]!.shortfalls : [];

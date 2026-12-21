@@ -13,7 +13,16 @@ import {
 } from "@antidetect/contracts";
 import type { BatchDeps, BatchPlan, PlannedItem } from "./batchPlan.ts";
 import { CreateExecutor, proxyFromLine } from "./createItem.ts";
-import { dealDepsFor, DeviceDealer, matchDevices, parseDeviceRule, ruleText, shortfallWarning, type DeviceRule } from "./deviceDeal.ts";
+import {
+  dealDepsFor,
+  DeviceDealer,
+  matchDevices,
+  parseDeviceRule,
+  ruleText,
+  settingPoolMessage,
+  shortfallWarning,
+  type DeviceRule,
+} from "./deviceDeal.ts";
 import type { ProxyInput } from "./dto.ts";
 import { HttpError, unprocessable } from "./errors.ts";
 import { sourceConfigFromInput, type ProviderProxyInput } from "./proxySourceConfig.ts";
@@ -153,7 +162,7 @@ export async function planCreateMany(deps: BatchDeps, params: unknown): Promise<
   const devices = await dealDepsFor(deps.ctx);
   const match = matchDevices(devices, rule);
   if (match.fitting.length + match.shortfall.length === 0) {
-    throw invalid(rule.kind === "id" ? `no device has the id ${rule.id}` : `no complete device matches "${ruleText(rule)}"`);
+    throw invalid(rule.kind === "id" ? `no device has the id ${rule.id}` : (settingPoolMessage(devices, rule) ?? `no complete device matches "${ruleText(rule)}"`));
   }
   const dealer = new DeviceDealer(devices, spread);
   const executor = new CreateExecutor(deps);

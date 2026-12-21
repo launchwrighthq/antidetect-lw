@@ -6,7 +6,7 @@
 // stays loadable by id, so a bound profile still launches, but leaves the lists.
 
 import { randomInt } from "node:crypto";
-import type { DeviceConfig } from "@antidetect/contracts";
+import type { DeviceConfig, NewProfileDevice } from "@antidetect/contracts";
 import {
   availableMajors,
   DEFAULT_DATA_DIR,
@@ -20,6 +20,7 @@ import {
   type DeviceClass,
 } from "@antidetect/device-catalog";
 import type { DeviceDb, DeviceQuery, DeviceRow } from "./deviceDb.ts";
+import { formFactorOf } from "./deviceReadModel.ts";
 
 export type { DeviceClass };
 
@@ -108,10 +109,21 @@ export function withCatalog(base: DeviceDb, catalog: readonly CatalogDevice[]): 
   };
 }
 
-// A uniformly random device id from the list, for a profile created by name
-// only. The pool holds every complete device (hardware-leaks spec D12) on every
-// host (D9, A4), and no retired one.
-export function randomDeviceId(devices: DeviceDb): string | null {
-  const rows = devices.listRows().filter((row) => row.complete);
+// The pool of a profile created with no device: every complete device on every
+// host, narrowed to one form factor by the setting newProfileDevice. A retired
+// device never reaches the list.
+export function inNewProfilePool(row: DeviceRow, kind: NewProfileDevice): boolean {
+  if (!row.complete) return false;
+  return kind === "random" || formFactorOf(row.config) === (kind === "random-mobile" ? "mobile" : "desktop");
+}
+
+export function noDeviceForSettingMessage(kind: Exclude<NewProfileDevice, "random">): string {
+  const formFactor = kind === "random-mobile" ? "mobile" : "desktop";
+  return `no complete ${formFactor} device in the device list; set New profile device in Settings to another value, or pick a device`;
+}
+
+// A uniformly random device id from the pool of the kind, null for an empty pool.
+export function randomDeviceId(devices: DeviceDb, kind: NewProfileDevice = "random"): string | null {
+  const rows = devices.listRows().filter((row) => inNewProfilePool(row, kind));
   return rows.length > 0 ? rows[randomInt(rows.length)]!.id : null;
 }

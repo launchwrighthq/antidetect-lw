@@ -5,8 +5,9 @@ import { describe, expect, it } from "vitest";
 import type { DeviceConfig } from "@antidetect/contracts";
 import { checkCsvRows } from "../src/csvRows.ts";
 import type { DeviceDb } from "../src/deviceDb.ts";
-import { DeviceDealer, matchDevices, parseDeviceRule, type DeviceDealDeps } from "../src/deviceDeal.ts";
+import { DeviceDealer, matchDevices, NoDeviceMatchError, parseDeviceRule, type DeviceDealDeps } from "../src/deviceDeal.ts";
 import { withCatalog } from "../src/deviceCatalog.ts";
+import { formFactorOf } from "../src/deviceReadModel.ts";
 import { deviceCatalog } from "../src/hardwarePresets.ts";
 
 const empty: DeviceDb = { getConfig: () => null, getRow: () => null, listRows: () => [], close: () => {} };
@@ -71,6 +72,35 @@ describe("Device spread", () => {
     const random = Array.from({ length: 8 }, () => dealer.deal(rule("Random")).deviceProfileId);
     expect(random.every((id) => fittingIds.has(id))).toBe(true);
     expect(dealer.deal(rule(windows[9]!.id)).deviceProfileId).toBe(windows[9]!.id);
+  });
+});
+
+describe("the rule Random with the setting newProfileDevice", () => {
+  const formFactor = (id: string) => formFactorOf(devices.getRow(id)!.config);
+
+  it("deals only desktop devices with random-desktop and only mobile devices with random-mobile", () => {
+    const desktop = new DeviceDealer({ ...deps(), newProfileDevice: "random-desktop" }, true);
+    expect(new Set(Array.from({ length: 30 }, () => formFactor(desktop.deal(rule("Random")).deviceProfileId)))).toEqual(new Set(["desktop"]));
+    const mobile = new DeviceDealer({ ...deps(), newProfileDevice: "random-mobile" }, true);
+    expect(new Set(Array.from({ length: 30 }, () => formFactor(mobile.deal(rule("Random")).deviceProfileId)))).toEqual(new Set(["mobile"]));
+  });
+
+  it("keeps a filter and an id of another form factor", () => {
+    const dealer = new DeviceDealer({ ...deps(), newProfileDevice: "random-mobile" }, true);
+    expect(fittingIds.has(dealer.deal(rule("os=Windows")).deviceProfileId)).toBe(true);
+    expect(dealer.deal(rule(windows[9]!.id)).deviceProfileId).toBe(windows[9]!.id);
+  });
+
+  it("deals fitting desktop devices first", () => {
+    const dealer = new DeviceDealer({ ...deps(), newProfileDevice: "random-desktop" }, true);
+    expect(Array.from({ length: 8 }, () => dealer.deal(rule("Random")).deviceProfileId).every((id) => fittingIds.has(id))).toBe(true);
+  });
+
+  it("refuses an empty pool with the message that names the setting", () => {
+    const desktopOnly = withCatalog(empty, deviceCatalog.filter((device) => !device.deviceConfig.navigator.userAgentData.mobile));
+    const dealer = new DeviceDealer({ ...deps(), deviceDb: desktopOnly, newProfileDevice: "random-mobile" }, true);
+    expect(() => dealer.deal(rule("Random"))).toThrow(NoDeviceMatchError);
+    expect(() => dealer.deal(rule("Random"))).toThrow(/^no complete mobile device in the device list; set New profile device in Settings/);
   });
 });
 

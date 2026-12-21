@@ -115,6 +115,14 @@ page. A first launch, a rejected login, a wrong country, a full pool or an addre
 provider no longer lists still fails at once with 502. The core setting `leaseLaunchRecovery`,
 the account field `launchRecovery` and the profile policy field `launchRecovery` turn it off.
 
+## The device of a new profile
+
+`POST /api/profiles` with no `deviceProfileId` gives the profile a random complete device. The
+core setting `newProfileDevice` picks the pool: `random` takes any device, `random-desktop` a
+desktop device and `random-mobile` a mobile device. The device rule `random` of a CSV row and of
+Create several takes the same pool. With no complete device of that form factor, the create
+answers 422 `no_device_for_setting`. A device id or a device filter does not follow the setting.
+
 ## Backup members
 
 Each client has three backup members of `docs/specs/2026-12-15-live-backup-and-agent-backup.md`

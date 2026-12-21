@@ -5,7 +5,9 @@
 // shortfall device is dealt only when no fitting device matches.
 
 import { randomInt } from "node:crypto";
+import type { NewProfileDevice } from "@antidetect/contracts";
 import type { CoreContext } from "./coreApi.ts";
+import { inNewProfilePool, noDeviceForSettingMessage } from "./deviceCatalog.ts";
 import type { DeviceDb, DeviceRow } from "./deviceDb.ts";
 import { NO_SHORTFALLS } from "./deviceFit.ts";
 import { deviceSummary } from "./deviceReadModel.ts";
@@ -56,6 +58,8 @@ export interface DeviceDealDeps {
   deviceDb: DeviceDb;
   fitter: DeviceFitter;
   freshnessWindowDays: number;
+  // The pool of the rule random. Absent reads as random.
+  newProfileDevice?: NewProfileDevice;
   now?: Date;
   // Uniform integer in [0, max). Tests pass a seeded one.
   randomBelow?: (max: number) => number;
@@ -82,10 +86,13 @@ function matchesFilter(row: DeviceRow, filter: DeviceFilter, deps: DeviceDealDep
 // The complete devices that a rule matches, split by host fit. An id names one
 // device, complete or not; an unknown id matches nothing.
 export function matchDevices(deps: DeviceDealDeps, rule: DeviceRule): DeviceMatch {
+  const kind = deps.newProfileDevice ?? "random";
   const rows =
     rule.kind === "id"
       ? [deps.deviceDb.getRow(rule.id)].filter((row): row is DeviceRow => row !== null)
-      : deps.deviceDb.listRows().filter((row) => row.complete && (rule.kind === "random" || matchesFilter(row, rule.filter, deps)));
+      : deps.deviceDb
+          .listRows()
+          .filter((row) => (rule.kind === "random" ? inNewProfilePool(row, kind) : row.complete && matchesFilter(row, rule.filter, deps)));
   const match: DeviceMatch = { fitting: [], shortfall: [] };
   for (const row of rows) {
     const candidate = { row, shortfalls: deps.fitter(row.config).shortfalls };
@@ -97,6 +104,12 @@ export function matchDevices(deps: DeviceDealDeps, rule: DeviceRule): DeviceMatc
 export interface DealtDevice {
   deviceProfileId: string;
   shortfalls: string[];
+}
+
+// The refusal of a rule random that matches no device because the setting narrows its pool, or null.
+export function settingPoolMessage(deps: DeviceDealDeps, rule: DeviceRule): string | null {
+  const kind = deps.newProfileDevice ?? "random";
+  return rule.kind === "random" && kind !== "random" ? noDeviceForSettingMessage(kind) : null;
 }
 
 export class NoDeviceMatchError extends Error {}
@@ -115,7 +128,9 @@ export class DeviceDealer {
 
   deal(rule: DeviceRule): DealtDevice {
     const pool = this.poolFor(rule);
-    if (pool.candidates.length === 0) throw new NoDeviceMatchError(`no complete device matches the rule "${ruleText(rule)}"`);
+    if (pool.candidates.length === 0) {
+      throw new NoDeviceMatchError(settingPoolMessage(this.deps, rule) ?? `no complete device matches the rule "${ruleText(rule)}"`);
+    }
     if (!this.spread) return dealt(pool.candidates[this.randomBelow(pool.candidates.length)]!);
     if (pool.queue.length === 0) pool.queue = this.shuffled(pool.candidates);
     return dealt(pool.queue.shift()!);
@@ -154,5 +169,10 @@ export function shortfallWarning(deviceId: string, shortfalls: string[]): string
 // engine, no device has a shortfall.
 export async function dealDepsFor(ctx: CoreContext): Promise<DeviceDealDeps> {
   const fitter = ctx.hostCompatibility ? await ctx.hostCompatibility.fitter() : () => NO_SHORTFALLS;
-  return { deviceDb: ctx.deviceDb, fitter, freshnessWindowDays: ctx.settings.freshnessWindowDays() };
+  return {
+    deviceDb: ctx.deviceDb,
+    fitter,
+    freshnessWindowDays: ctx.settings.freshnessWindowDays(),
+    newProfileDevice: ctx.settings.newProfileDevice(),
+  };
 }

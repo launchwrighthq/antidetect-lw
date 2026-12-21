@@ -13,13 +13,17 @@ import { isAbsolute } from "node:path";
 import {
   BULK_LAUNCH_CONCURRENCY,
   DEFAULT_AGENT_DISPLAY,
+  DEFAULT_NEW_PROFILE_DEVICE,
   DEFAULT_PROFILE_BAR_DOCK,
   DEFAULT_WINDOW_MODE,
   isAgentDisplay,
+  isNewProfileDevice,
   isProfileBarDock,
   isWindowMode,
+  NEW_PROFILE_DEVICES,
   PROFILE_BAR_DOCKS,
   type AgentDisplay,
+  type NewProfileDevice,
   type ProfileBarDock,
   type WindowMode,
 } from "@antidetect/contracts";
@@ -68,6 +72,8 @@ export interface AppSettings extends BackupSettings {
   windowMode: WindowMode;
   // The side of the window group that the strip takes (one-window spec 2.12, D14).
   profileBarDock: ProfileBarDock;
+  // The random device kind of a profile created with no device picked.
+  newProfileDevice: NewProfileDevice;
   // A failed lease of a running profile retries, fail-closed, from the first gap in seconds,
   // doubling up to the longest gap. A profile policy field overrides each one.
   leaseRecovery: boolean;
@@ -133,6 +139,7 @@ function validBulkLaunch(value: unknown): value is number {
 
 const WINDOW_MODE_KEY = "windowMode";
 const PROFILE_BAR_DOCK_KEY = "profileBarDock";
+const NEW_PROFILE_DEVICE_KEY = "newProfileDevice";
 
 const LEASE_RECOVERY_KEY = "leaseRecovery";
 const LEASE_RECOVERY_SECONDS_KEY = "leaseRecoverySeconds";
@@ -308,6 +315,11 @@ export class SettingsStore {
     return isProfileBarDock(stored) ? stored : DEFAULT_PROFILE_BAR_DOCK;
   }
 
+  newProfileDevice(): NewProfileDevice {
+    const stored = this.read(NEW_PROFILE_DEVICE_KEY);
+    return isNewProfileDevice(stored) ? stored : DEFAULT_NEW_PROFILE_DEVICE;
+  }
+
   // A missing or bad row reads as its default. The longest gap never reads below the first.
   leaseRecovery(): LeaseRecoverySettings {
     const { min, default: firstDefault, maxDefault } = LEASE_RECOVERY_SECONDS;
@@ -339,6 +351,7 @@ export class SettingsStore {
       agentDisplay: this.agentDisplay(),
       windowMode: this.windowMode(),
       profileBarDock: this.profileBarDock(),
+      newProfileDevice: this.newProfileDevice(),
       ...this.leaseRecoveryFields(),
       dataDir: this.config.dataRoot,
       deviceDbPath: this.config.deviceDbPath,
@@ -431,6 +444,12 @@ export class SettingsStore {
         fields: { setting: "profileBarDock" },
       });
     }
+    if (patch.newProfileDevice !== undefined && !isNewProfileDevice(patch.newProfileDevice)) {
+      throw unprocessable(`newProfileDevice ${JSON.stringify(patch.newProfileDevice)} is not one of ${NEW_PROFILE_DEVICES.join(", ")}`, {
+        code: "invalid_input",
+        fields: { setting: "newProfileDevice" },
+      });
+    }
     if (patch.freshnessWindowDays !== undefined) this.write(FRESHNESS_KEY, String(patch.freshnessWindowDays));
     if (patch.mcpEnabled !== undefined) this.write(MCP_ENABLED_KEY, patch.mcpEnabled ? "true" : "false");
     if (patch.mcpListenAddress !== undefined) this.write(MCP_ADDRESS_KEY, patch.mcpListenAddress);
@@ -447,6 +466,7 @@ export class SettingsStore {
     if (patch.agentDisplay !== undefined) this.write(AGENT_DISPLAY_KEY, patch.agentDisplay);
     if (patch.windowMode !== undefined) this.write(WINDOW_MODE_KEY, patch.windowMode);
     if (patch.profileBarDock !== undefined) this.write(PROFILE_BAR_DOCK_KEY, patch.profileBarDock);
+    if (patch.newProfileDevice !== undefined) this.write(NEW_PROFILE_DEVICE_KEY, patch.newProfileDevice);
     if (patch.leaseRecovery !== undefined) this.write(LEASE_RECOVERY_KEY, patch.leaseRecovery ? "true" : "false");
     if (patch.leaseRecoverySeconds !== undefined) this.write(LEASE_RECOVERY_SECONDS_KEY, String(patch.leaseRecoverySeconds));
     if (patch.leaseRecoveryMaxSeconds !== undefined) this.write(LEASE_RECOVERY_MAX_KEY, String(patch.leaseRecoveryMaxSeconds));
