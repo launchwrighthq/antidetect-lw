@@ -9,6 +9,9 @@ method `loadExtensions`. An extension that leaves the set still leaves at the ne
 
 Status note, 2026-12-14: [Agent automation of extensions](2026-12-14-extension-automation.md) changes Q3 and D13 for a profile with its extension switch on.
 
+Status note, 2026-12-21: amendment A2 changes D7 and Q5. The `proxy` permission is a risk that a
+person accepts, and no longer a refusal.
+
 A user cannot add a Chrome extension to a profile through the app today. A wallet such as MetaMask,
 a password manager or an ad blocker must be installed by hand inside each browser window, with no
 control per group and no app-side update. This spec adds a shared extension library and turns each
@@ -114,7 +117,7 @@ Sibling specs of 2026-11-22 that this spec depends on, each the owner of its par
 | D4 | The launch set is the group's extensions plus the profile's `on` rows, minus its `off` rows. A change applies at the next launch (2.5). | The user asked for per-profile control, and groups save work. A running Chromium cannot change its switch list. | Profile-only lists. Hot loading into a running browser through an engine method. |
 | D5 | Three sources: a Web Store link or id, a `.crx` file, an unpacked folder. Each add is two steps: stage and verify, then commit after the user reads the preview (2.6). | The user sees the permissions and what sites can see before anything is stored. | A one-step add with no preview. |
 | D6 | The core downloads Web Store packages from Google's update service, with `prodversion` set to the engine's Chrome version, over the machine's direct connection (2.7). | A library entry is shared, so no profile proxy applies. The download shows Google one extension id and the machine IP, the same as one stock Chrome install. | The profile proxy. Downloading inside the browser. |
-| D7 | The library accepts Manifest V3 only, and refuses the `proxy` permission, a minimum Chrome above the engine, a CRX2 file and a bad signature (2.8). | Stock Chrome 141 runs no MV2 extension, so one would show a Chrome that cannot exist. An extension proxy outranks `--proxy-server` (2.8). | `AllowLegacyMV2Extensions`. Accepting the proxy permission with a warning. |
+| D7 | The library accepts Manifest V3 only, and refuses a minimum Chrome above the engine, a CRX2 file and a bad signature. The `proxy` permission needs an accepted risk (2.8, A2). | Stock Chrome 141 runs no MV2 extension, so one would show a Chrome that cannot exist. An extension proxy outranks `--proxy-server`, so a person must accept that (2.8). | `AllowLegacyMV2Extensions`. A hard refusal of the proxy permission, which blocked VPN extensions. |
 | D8 | The core checks Web Store entries for updates on request and at most once per 24 hours. An update that adds permissions waits for the user. The previous version stays for one rollback (2.9). | The engine runs with background networking off, so Chromium does not update these extensions. The app owns the update. | Chrome's own extension updater. |
 | D9 | Off keeps the data. "Remove data" clears it at the next launch through an engine switch. Removing a library entry asks whether to clear the data in every profile (2.10). | A wallet vault must survive an accidental off. Chromium spreads extension data over shared stores, so only the engine can clear it fully. | Deleting folders from the core, which misses the shared stores. |
 | D10 | Extension data lives in the profile's user-data-dir under the stable id. A clone copies the extension rows and not the data (2.11). | The data then survives restarts and updates. A copied wallet vault in two profiles links them. | Copying extension data on clone. |
@@ -248,17 +251,26 @@ HTTP status and the id. The browser itself still makes no call to Google, as D24
 | Case | Refusal text |
 |---|---|
 | `manifest_version` is not 3 | "This extension uses Manifest V2. Chrome 141 runs Manifest V3 extensions only." |
-| `permissions` holds `proxy` | "It can change the proxy, so the profile proxy would stop applying." |
 | `minimum_chrome_version` above the engine | "It needs Chrome <v> or later. This engine is Chrome <engine>." |
 | CRX2, or no valid developer proof | "The file is not a signed CRX3 package." |
 | Store package with no Google publisher proof | "The download is not signed by the Chrome Web Store." |
 | `app` or `theme` key | "Apps and themes are not supported." |
 | `version` is not one to four dot-separated integers from 0 to 65535, without a leading zero | "The manifest version "<v>" is not valid. Chrome takes one to four numbers from 0 to 65535, split by dots." |
 
-The proxy refusal comes from the pref store order. `EXTENSION_STORE` ranks above
+The proxy risk comes from the pref store order. `EXTENSION_STORE` ranks above
 `COMMAND_LINE_STORE` (`components/prefs/pref_value_store.h`), and `--proxy-server` reaches the
-proxy pref as a command-line pref. An extension with `proxy` would replace the profile proxy, the
+proxy pref as a command-line pref. An extension with `proxy` can replace the profile proxy, the
 DNS guard and the exit check of the proxy-exit-gate spec (Q5).
+
+A `proxy` permission is a risk that a person accepts (A2). The stage lists it in `risks` as
+`{"code":"proxy_permission","message":"It can change the proxy, so the profile proxy would stop applying."}`.
+
+| Step | Behavior |
+|---|---|
+| Add and Install dialogs | The risk shows as a red banner with the checkbox "I accept this risk". The commit button stays off until the box is ticked. |
+| `POST /api/extensions/stage/:stageId/commit` | Takes `acceptRisks: ["proxy_permission"]`. Without each listed code it answers 422 with that code and changes nothing. |
+| Agent `install_extension` | Refuses with code `proxy_permission`. Only a person accepts the risk, in the app. |
+| Store update that adds `proxy` | Shows as an added permission under review, as every added permission does (2.9). |
 
 These permissions add a warning and no refusal:
 
@@ -457,7 +469,7 @@ No new env key and no new core config key.
 | Publisher proof | A store package without the Google publisher proof is refused. A `.crx` source without it is accepted. |
 | Unpack safety | An archive with `../x`, an absolute path or a symlink is refused, and nothing is written outside `.staging/`. |
 | Id stability | A folder without `key` gets one. Two version folders of one entry give the same id. A second add with a known id is refused. |
-| Refusals | MV2, `proxy`, a high `minimum_chrome_version`, `app` and `theme` each return their refusal text, and commit fails. |
+| Refusals | MV2, a high `minimum_chrome_version`, `app` and `theme` each return their refusal text, and commit fails. `proxy` returns its risk, and commit needs `acceptRisks`. |
 | Store link parsing | Both link forms and a bare id give the id. Any other text is refused. |
 | Download URL | A fake update server records `prodversion=141.0.7390.54` and `acceptformat=crx3`. |
 | Launch set | Group plus profile `on` minus profile `off`, sorted by id, in a unit test of the service. |
@@ -512,7 +524,7 @@ The gate is `ah config get harness.gateCommand`. This document renders with
 | Q2 | Should the shared-set warning rate rarity by the store's user counts, and should its thresholds be settings? | No user counts. Fixed at 5 profiles and 2 extensions. |
 | Q3 | Should an agent be allowed to drive extension pages, such as a wallet confirmation popup? | No. The automation tab list leaves out `chrome-extension://` tabs. |
 | Q4 | Should the app block or list extensions that the user installs inside the browser window? | Neither. They stay under the browser's control. Whether in-browser store installs work in this engine is not checked. |
-| Q5 | Should an extension with the `proxy` permission be allowed with a warning? | Refused. |
+| Q5 | Should an extension with the `proxy` permission be allowed with a warning? | Answered by A2: allowed after a person accepts the risk. |
 | Q6 | Should a phone profile refuse extensions instead of asking? | It warns and asks for a confirmation. |
 | Q7 | Should a clone copy the extension data? | No. Only the rows. |
 
@@ -539,6 +551,7 @@ Engine: a component build of Chromium 141.0.7390.54 from main plus the engine-la
 | ID | Amendment |
 |---|---|
 | A1 | The owner decided: every open question of section 3 takes its default as the answer, and the build starts. |
+| A2 | 2026-12-21, the owner on the refused Proton VPN package: "why I can't install protonVPN ? fix it, instead of blocking: "I accept" checkbox". The `proxy` permission becomes an accepted risk (2.8), and D7 and Q5 change to match. |
 
 ## 5. Done means
 
@@ -557,7 +570,8 @@ Engine: a component build of Chromium 141.0.7390.54 from main plus the engine-la
 | R6 | A staged add that is not committed or cancelled is gone after 1 hour. | Unit test with a fake clock. | merged |
 | D6 | A store add downloads from `clients2.google.com/service/update2/crx` with `prodversion` equal to the engine's Chrome version over the direct connection, and the dialog says so. | Fake update server test. L1 records a real download. | merged |
 | R7 | A store package without the Google publisher proof is refused. | CRX3 reader test. | merged |
-| D7 | The library refuses Manifest V2, the `proxy` permission, a minimum Chrome above the engine, CRX2 or unsigned files, apps and themes, each with its own text. | Service tests per case. A UI test of the refused dialog. | merged |
+| D7 | The library refuses Manifest V2, a minimum Chrome above the engine, CRX2 or unsigned files, apps and themes, each with its own text. | Service tests per case. A UI test of the refused dialog. | merged |
+| A2 | A package with the `proxy` permission stages with the risk `proxy_permission`. Commit without `acceptRisks` naming it answers 422 and adds nothing; with it the package enters the library. The Add and Install dialogs keep the commit button off until "I accept this risk" is ticked. `install_extension` refuses the package. | Service tests of stage, commit with and without the acceptance, and the agent refusal. UI tests of both dialogs. | merged |
 | R8 | The `privacy`, `debugger` and `nativeMessaging` permissions show their warnings in the preview and do not block the add. | Service and UI tests. | merged |
 | D8 | "Check for updates" and the 24-hour check find a newer store version, and each stale entry is checked by only one caller. | Fake update server test with two concurrent calls. L3 records a real answer. | merged |
 | R9 | An update that adds a permission, a host permission or a content-script match waits for the user, and the old version stays in use until the user accepts. | Service and UI tests. | merged |
