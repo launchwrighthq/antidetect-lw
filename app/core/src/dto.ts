@@ -229,7 +229,8 @@ export interface ExtensionSummary {
   addedAt: string;
   updatedAt: string;
   lastCheckedAt: string | null;
-  usage: { groups: { id: string; name: string }[]; profiles: { id: string; name: string }[] };
+  // allProfiles: every profile inherits it, with or without a group.
+  usage: { allProfiles: boolean; groups: { id: string; name: string }[]; profiles: { id: string; name: string }[] };
   runningProfiles: number;
   // In the answer of a commit and of a group assignment (extensions-marketplace spec 2.7).
   liveLoad?: LiveLoadEntry[];
@@ -271,7 +272,7 @@ export interface ProfileExtensions {
   mobile: boolean;
   running: boolean;
   hideExtensions: boolean;
-  launchSet: { id: string; name: string; version: string; source: ExtensionSource; origin: "group" | "profile" }[];
+  launchSet: { id: string; name: string; version: string; source: ExtensionSource; origin: "all" | "group" | "profile" }[];
   entries: {
     id: string;
     name: string;
@@ -279,6 +280,7 @@ export interface ProfileExtensions {
     source: ExtensionSource;
     state: "inherit" | "on" | "off";
     fromGroup: boolean;
+    fromAllProfiles: boolean;
     effective: boolean;
     purgePending: boolean;
     dataRemovedAt: string | null;

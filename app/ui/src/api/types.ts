@@ -28,6 +28,7 @@ import type {
   TeamGroup,
   TeamMachine,
   TeamStatus,
+  NewProfileDevice,
   WindowMode,
 } from "@antidetect/contracts";
 
@@ -859,7 +860,8 @@ export interface ExtensionSummary {
   addedAt: string;
   updatedAt: string;
   lastCheckedAt: string | null;
-  usage: { groups: ExtensionUsageRef[]; profiles: ExtensionUsageRef[] };
+  // allProfiles: every profile inherits it, with or without a group.
+  usage: { allProfiles: boolean; groups: ExtensionUsageRef[]; profiles: ExtensionUsageRef[] };
   runningProfiles: number;
   // Present in the answer of a commit with groups and of a group assignment (marketplace spec 2.7).
   liveLoad?: LiveLoadEntry[];
@@ -942,6 +944,7 @@ export interface StagedExtension {
 // each risk of the stage that the person accepted.
 export interface CommitStageOptions {
   groupIds?: string[];
+  allProfiles?: boolean;
   acceptRisks?: string[];
 }
 
@@ -952,7 +955,7 @@ export interface ProfileLaunchSetEntry {
   name: string;
   version: string;
   source: ExtensionSource;
-  origin: "group" | "profile";
+  origin: "all" | "group" | "profile";
 }
 
 export interface ProfileExtensionEntry {
@@ -962,6 +965,7 @@ export interface ProfileExtensionEntry {
   source: ExtensionSource;
   state: ProfileExtensionState;
   fromGroup: boolean;
+  fromAllProfiles: boolean;
   effective: boolean;
   purgePending: boolean;
   dataRemovedAt: string | null;
@@ -1030,6 +1034,8 @@ export interface AppSettings {
   exportFolder: string;
   // Separate windows or the profile bar (one-window spec D1). Saves on its own.
   windowMode: WindowMode;
+  // The random device kind of a profile created with no device picked. Saves on its own.
+  newProfileDevice: NewProfileDevice;
   // The side of the window group that the profile bar takes (one-window spec D14).
   profileBarDock: ProfileBarDock;
   // Retry a failed lease of a running profile. The gap starts at leaseRecoverySeconds (5 to 3600)

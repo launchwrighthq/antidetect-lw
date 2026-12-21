@@ -343,6 +343,7 @@ export function sampleSettings(): AppSettings {
     warmupConcurrency: 2,
     bulkLaunchConcurrency: 2,
     windowMode: "separate",
+    newProfileDevice: "random",
     profileBarDock: "bottom",
     leaseRecovery: true,
     leaseRecoverySeconds: 30,

@@ -30,6 +30,7 @@ export * from "./proxyRules.ts";
 export * from "./batches.ts";
 export * from "./restoreSet.ts";
 export * from "./profileBar.ts";
+export * from "./newProfileDevice.ts";
 export * from "./namePattern.ts";
 export * from "./localHost.ts";
 export * from "./teamApi.ts";
