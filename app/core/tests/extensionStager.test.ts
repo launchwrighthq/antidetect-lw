@@ -209,7 +209,6 @@ describe("stageFolder", () => {
 
   const refusalCases: [string, Record<string, unknown>, string, string][] = [
     ["Manifest V2", { manifest_version: 2 }, "manifest_v2", "This extension uses Manifest V2. Chrome 141 runs Manifest V3 extensions only."],
-    ["proxy", { permissions: ["proxy"] }, "proxy_permission", "It can change the proxy, so the profile proxy would stop applying."],
     [
       "a high minimum Chrome",
       { minimum_chrome_version: "150" },
@@ -228,6 +227,15 @@ describe("stageFolder", () => {
       expect((await stager().readStaged(staged.stageId))?.refusal).toEqual({ code, message });
     });
   }
+
+  it("records the proxy permission as a risk and no refusal", async () => {
+    const source = await writeFolder(join(parent, "vpn"), mv3Manifest({ permissions: ["proxy"] }));
+    const staged = await stager().stageFolder(source);
+    const risk = { code: "proxy_permission", message: "It can change the proxy, so the profile proxy would stop applying." };
+    expect(staged.refusal).toBeNull();
+    expect(staged.risks).toEqual([risk]);
+    expect((await stager().readStaged(staged.stageId))?.risks).toEqual([risk]);
+  });
 
   it("shows the privacy, debugger and nativeMessaging warnings and no refusal (R8)", async () => {
     const source = await writeFolder(

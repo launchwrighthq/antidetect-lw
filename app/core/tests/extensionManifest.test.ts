@@ -93,12 +93,6 @@ describe("checkManifest refusals (D7)", () => {
       "This extension uses Manifest V2. Chrome 141 runs Manifest V3 extensions only.",
     ],
     [
-      "the proxy permission",
-      { permissions: ["storage", "proxy"] },
-      "proxy_permission",
-      "It can change the proxy, so the profile proxy would stop applying.",
-    ],
-    [
       "a minimum Chrome above the engine",
       { minimumChromeVersion: "142.0.1" },
       "minimum_chrome",
@@ -115,6 +109,13 @@ describe("checkManifest refusals (D7)", () => {
 
   it("accepts a minimum Chrome equal to the engine", () => {
     expect(checkManifest(facts({ minimumChromeVersion: ENGINE }), ENGINE).refusal).toBeNull();
+  });
+
+  it("lists the proxy permission as a risk to accept, not a refusal", () => {
+    const result = checkManifest(facts({ permissions: ["storage", "proxy"] }), ENGINE);
+    expect(result.refusal).toBeNull();
+    expect(result.risks).toEqual([{ code: "proxy_permission", message: "It can change the proxy, so the profile proxy would stop applying." }]);
+    expect(checkManifest(facts({ permissions: ["storage"] }), ENGINE).risks).toEqual([]);
   });
 });
 

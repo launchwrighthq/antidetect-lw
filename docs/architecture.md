@@ -331,6 +331,11 @@ The core checks each group id first. An unknown id answers 422 `unknown_group`,
 and the commit writes nothing. The `extensions` row and the `group_extensions`
 rows then go in with one transaction (`ExtensionStore.insert`).
 
+A stage lists `risks`, such as `proxy_permission` for an extension that can replace the profile
+proxy. The commit then needs `"acceptRisks":["proxy_permission"]`, or it answers 422 with that
+code. The Add and Install dialogs send it after the person ticks "I accept this risk". The agent
+tool `install_extension` refuses such a package.
+
 ### The live load
 
 An extension that enters the launch set of a running profile loads into its

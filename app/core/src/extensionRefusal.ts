@@ -3,7 +3,6 @@
 
 export type ExtensionRefusalCode =
   | "manifest_v2"
-  | "proxy_permission"
   | "minimum_chrome"
   | "not_signed_crx3"
   | "not_store_signed"
@@ -51,10 +50,6 @@ export const refusals = {
   manifestV2: (engineChromeVersion: string): ExtensionRefusal => ({
     code: "manifest_v2",
     message: `This extension uses Manifest V2. Chrome ${chromeMajor(engineChromeVersion)} runs Manifest V3 extensions only.`,
-  }),
-  proxyPermission: (): ExtensionRefusal => ({
-    code: "proxy_permission",
-    message: "It can change the proxy, so the profile proxy would stop applying.",
   }),
   minimumChrome: (required: string, engineChromeVersion: string): ExtensionRefusal => ({
     code: "minimum_chrome",

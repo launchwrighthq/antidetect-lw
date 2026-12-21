@@ -101,6 +101,11 @@ export function extensionLifecycle(deps: ExtensionLifecycleDeps): ExtensionLifec
         await library.cancel(staged.stageId);
         throw new ToolError(staged.refusal.code, staged.refusal.message);
       }
+      const risk = staged.risks[0];
+      if (risk && !existing) {
+        await library.cancel(staged.stageId);
+        throw new ToolError(risk.code, `${risk.message} Only a person accepts this risk, in the app.`);
+      }
       if (staged.id === null) throw new Error(`stage ${staged.stageId} of ${source} holds no extension id and no refusal`);
       if (existing) await library.cancel(staged.stageId);
       else await library.commit(staged.stageId);

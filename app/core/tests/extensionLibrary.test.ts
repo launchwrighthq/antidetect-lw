@@ -87,6 +87,19 @@ describe("add (R3)", () => {
     expect((await library.library()).extensions.map((entry) => entry.version)).toEqual(["1.0.0"]);
   });
 
+  it("adds a proxy extension only when the commit accepts its risk", async () => {
+    const staged = await library.stage({ source: "crx", bytes: crx(mv3Manifest({ permissions: ["proxy"] })), fileName: null });
+    expect(staged.refusal).toBeNull();
+    expect(staged.risks).toEqual([{ code: "proxy_permission", message: "It can change the proxy, so the profile proxy would stop applying." }]);
+    await expect(library.commit(staged.stageId)).rejects.toMatchObject({ statusCode: 422, code: "proxy_permission" });
+    await expect(library.commit(staged.stageId, { acceptRisks: ["other"] })).rejects.toMatchObject({ code: "proxy_permission" });
+    expect((await library.library()).extensions).toEqual([]);
+
+    const summary = await library.commit(staged.stageId, { acceptRisks: ["proxy_permission"] });
+    expect(summary.id).toBe(devId);
+    expect(await versionsOf(devId)).toEqual(["1.0.0"]);
+  });
+
   it("drops a cancelled stage", async () => {
     const staged = await library.stage({ source: "crx", bytes: crx(mv3Manifest()), fileName: null });
     await library.cancel(staged.stageId);

@@ -10,6 +10,7 @@ import {
   extensionReach,
   readExtensionManifest,
   type ExtensionReach,
+  type ExtensionRisk,
   type ExtensionWarning,
   type ManifestFacts,
 } from "./extensionManifest.ts";
@@ -29,6 +30,8 @@ export interface StagedPackage {
   facts: ManifestFacts | null;
   reach: ExtensionReach | null;
   warnings: ExtensionWarning[];
+  // Each risk needs its code in the acceptRisks of the commit.
+  risks: ExtensionRisk[];
   refusal: ExtensionRefusal | null;
   packageDir: string;
 }
@@ -68,11 +71,11 @@ export function createExtensionStager(options: ExtensionStagerOptions): Extensio
       const publicKey = await fill(handle, known);
       known.id = await writeManifestKey(handle.packageDir, publicKey);
       const facts = await readExtensionManifest(handle.packageDir);
-      const { refusal, warnings } = checkManifest(facts, engineChromeVersion());
-      return await record({ ...base, id: known.id, facts, reach: extensionReach(facts), warnings, refusal });
+      const { refusal, warnings, risks } = checkManifest(facts, engineChromeVersion());
+      return await record({ ...base, id: known.id, facts, reach: extensionReach(facts), warnings, risks, refusal });
     } catch (error) {
       if (error instanceof ExtensionRefusalError) {
-        return record({ ...base, id: known.id, facts: null, reach: null, warnings: [], refusal: error.refusal });
+        return record({ ...base, id: known.id, facts: null, reach: null, warnings: [], risks: [], refusal: error.refusal });
       }
       await staging.remove(handle.stageId);
       throw error;

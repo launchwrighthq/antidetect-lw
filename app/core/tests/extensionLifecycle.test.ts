@@ -171,6 +171,11 @@ describe("a stopped profile (D14)", () => {
     await expect(port.removeData(profileId, "b".repeat(32))).rejects.toMatchObject(unknown);
     const mv2 = await crxFile({ manifest_version: 2, name: "Old", version: "1.0.0" }, "old.crx");
     await expect(port.install(profileId, mv2)).rejects.toMatchObject({ code: "manifest_v2" });
+    const vpn = await crxFile({ manifest_version: 3, name: "VPN", version: "1.0.0", permissions: ["proxy"] }, "vpn.crx");
+    await expect(port.install(profileId, vpn)).rejects.toMatchObject({
+      code: "proxy_permission",
+      message: expect.stringContaining("Only a person accepts this risk"),
+    });
     await expect(port.install(profileId, "not a store link")).rejects.toMatchObject({ code: "invalid_store_ref" });
     expect(store.list()).toEqual([]);
   });

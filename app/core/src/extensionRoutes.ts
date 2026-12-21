@@ -76,8 +76,18 @@ function groupIds(body: unknown): string[] {
 
 // No body or {} commits into the library only (extensions-marketplace spec 2.6).
 function commitOptions(body: unknown): CommitOptions {
-  const ids = objectBody(body, '{"groupIds":[...]} or no body').groupIds;
-  return ids === undefined ? {} : { groupIds: groupIdList(ids) };
+  const fields = objectBody(body, '{"groupIds":[...],"acceptRisks":[...]} or no body');
+  const options: CommitOptions = {};
+  if (fields.groupIds !== undefined) options.groupIds = groupIdList(fields.groupIds);
+  if (fields.acceptRisks !== undefined) options.acceptRisks = riskCodeList(fields.acceptRisks);
+  return options;
+}
+
+function riskCodeList(value: unknown): string[] {
+  if (!Array.isArray(value) || !value.every((code) => typeof code === "string")) {
+    throw unprocessable('acceptRisks must be a list of risk codes, such as ["proxy_permission"]', { code: "invalid_input" });
+  }
+  return value;
 }
 
 // A bad path is 422, a refused package 422 with its code, and a store failure

@@ -37,8 +37,10 @@ export type StageRequest =
 
 // groupIds turns a new entry on for those groups in the same write
 // (extensions-marketplace spec 2.6). Absent, the entry lands in the library only.
+// acceptRisks names each risk of the stage that a person accepted.
 export interface CommitOptions {
   groupIds?: string[];
+  acceptRisks?: string[];
 }
 
 export interface ExtensionLibraryDeps {
@@ -107,6 +109,7 @@ function stagedDto(staged: StagedPackage, replacesId: string | null): StagedExte
     hostPermissions: staged.facts?.hostPermissions ?? [],
     reach: staged.reach,
     warnings: staged.warnings,
+    risks: staged.risks,
     refusal: staged.refusal,
     replacesId,
   };
@@ -353,6 +356,10 @@ export function createExtensionLibrary(deps: ExtensionLibraryDeps): ExtensionLib
     if (!record || !staged) throw notFound(`no staged extension ${stageId}; a stage ends after commit, cancel or 1 hour`);
     if (staged.refusal) throw unprocessable(staged.refusal.message, { code: staged.refusal.code });
     if (staged.id === null || staged.facts === null) throw unprocessable(`stage ${stageId} holds no verified package`);
+    const unaccepted = staged.risks.find((risk) => !(options.acceptRisks ?? []).includes(risk.code));
+    if (unaccepted) {
+      throw unprocessable(`${unaccepted.message} Accept the risk to add it.`, { code: unaccepted.code });
+    }
     const replacesId = typeof record.meta.replacesId === "string" ? record.meta.replacesId : null;
     const { id, facts } = staged;
     if (options.groupIds !== undefined) {

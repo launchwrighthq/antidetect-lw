@@ -167,6 +167,20 @@ describe("add from the three sources (D5, R3, D7)", () => {
     expect(library.body.extensions.map((entry) => entry.name)).toEqual(["Folder one"]);
   });
 
+  it("commits a proxy folder only with acceptRisks and refuses a bad acceptRisks body", async () => {
+    const vpn = join(dir, "src-vpn");
+    await mkdir(vpn);
+    await writeFile(join(vpn, "manifest.json"), JSON.stringify(mv3Manifest({ name: "VPN", permissions: ["proxy"] })));
+    const staged = await json<StagedExtension>("POST", "/api/extensions/stage", { source: "folder", path: vpn });
+    expect(staged.body).toMatchObject({ refusal: null, risks: [{ code: "proxy_permission" }] });
+    const url = `/api/extensions/stage/${staged.body.stageId}/commit`;
+
+    expect(await json("POST", url)).toMatchObject({ status: 422, body: { code: "proxy_permission" } });
+    expect(await json("POST", url, { acceptRisks: "proxy_permission" })).toMatchObject({ status: 422, body: { code: "invalid_input" } });
+    const committed = await json<ExtensionSummary>("POST", url, { acceptRisks: ["proxy_permission"] });
+    expect(committed).toMatchObject({ status: 200, body: { name: "VPN" } });
+  });
+
   it("cancels a stage with 204", async () => {
     const staged = await json<StagedExtension>("POST", "/api/extensions/stage", { source: "store", ref: storeId });
     const cancel = await app.inject({ method: "DELETE", url: `/api/extensions/stage/${staged.body.stageId}` });

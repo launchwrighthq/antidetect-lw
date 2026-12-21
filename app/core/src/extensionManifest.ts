@@ -25,6 +25,11 @@ export interface ExtensionWarning {
   message: string;
 }
 
+export interface ExtensionRisk {
+  code: "proxy_permission";
+  message: string;
+}
+
 export interface ExtensionReach {
   allSites: boolean;
   contentScriptMatches: string[];
@@ -38,6 +43,15 @@ const WARNINGS: ExtensionWarning[] = [
   { code: "privacy", message: "It can change the WebRTC IP policy of the profile." },
   { code: "debugger", message: "It can attach DevTools to tabs. Chrome then shows a debugging bar." },
   { code: "nativeMessaging", message: "Its desktop app link does not work in profiles." },
+];
+
+// A risk blocks the commit until a person accepts its code. An extension proxy outranks
+// --proxy-server in the pref store order, so it replaces the profile proxy.
+const RISKS: { permission: string; risk: ExtensionRisk }[] = [
+  {
+    permission: "proxy",
+    risk: { code: "proxy_permission", message: "It can change the proxy, so the profile proxy would stop applying." },
+  },
 ];
 
 type Json = Record<string, unknown>;
@@ -137,7 +151,6 @@ function manifestRefusal(facts: ManifestFacts, engineChromeVersion: string): Ext
   if (!isChromeVersion(facts.version)) return refusals.invalidVersion(facts.version);
   if (facts.hasApp || facts.hasTheme) return refusals.appOrTheme();
   if (facts.manifestVersion !== 3) return refusals.manifestV2(engineChromeVersion);
-  if (facts.permissions.includes("proxy")) return refusals.proxyPermission();
   const minimum = facts.minimumChromeVersion;
   if (minimum && compareChromeVersions(minimum, engineChromeVersion) > 0) {
     return refusals.minimumChrome(minimum, engineChromeVersion);
@@ -148,10 +161,11 @@ function manifestRefusal(facts: ManifestFacts, engineChromeVersion: string): Ext
 export function checkManifest(
   facts: ManifestFacts,
   engineChromeVersion: string,
-): { refusal: ExtensionRefusal | null; warnings: ExtensionWarning[] } {
+): { refusal: ExtensionRefusal | null; warnings: ExtensionWarning[]; risks: ExtensionRisk[] } {
   return {
     refusal: manifestRefusal(facts, engineChromeVersion),
     warnings: WARNINGS.filter((warning) => facts.permissions.includes(warning.code)),
+    risks: RISKS.filter((entry) => facts.permissions.includes(entry.permission)).map((entry) => entry.risk),
   };
 }
 

@@ -259,6 +259,7 @@ export interface StagedExtension {
   hostPermissions: string[];
   reach: ExtensionReach | null;
   warnings: { code: string; message: string }[];
+  risks: { code: string; message: string }[];
   refusal: { code: string; message: string } | null;
   replacesId: string | null;
 }
