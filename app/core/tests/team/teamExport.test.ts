@@ -1,9 +1,8 @@
 // The export row of the role table (team-sharing spec 2.5, Q2) and the
 // profile.exported event of 2.11, over the export job of profile-backup-transfer.
 
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createEngineHost } from "@antidetect/engine-host";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -15,6 +14,9 @@ import { TransferJobStore } from "../../src/transfer/transferJobStore.ts";
 import { GROUP, startTeamTestCore, type TeamTestCore } from "./teamTestCore.ts";
 import { StubTeamServer } from "./teamProfileStub.ts";
 
+// The gitignored dist folder of app/core, so an export stays inside the checkout.
+const WORK_FOLDER = join(import.meta.dirname, "../../dist");
+
 describe("team profile export", () => {
   let root: string;
   let core: TeamTestCore;
@@ -24,9 +26,11 @@ describe("team profile export", () => {
   const jobIds: string[] = [];
 
   beforeEach(async () => {
-    root = mkdtempSync(join(tmpdir(), "team-export-"));
+    mkdirSync(WORK_FOLDER, { recursive: true });
+    root = mkdtempSync(join(WORK_FOLDER, "team-export-"));
     await mkdir(join(root, "a"));
     core = await startTeamTestCore(join(root, "a"), new StubTeamServer(), { machine: "laptop" });
+    core.context.settings.update({ exportFolder: join(root, "exports") });
     const jobs = new TransferJobStore(core.db, "core-export-test");
     exports = new ExportService({
       db: core.db,
