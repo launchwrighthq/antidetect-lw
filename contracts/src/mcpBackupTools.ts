@@ -1,11 +1,12 @@
-// The backup tools of live-backup spec 2.6 (D6). They call the core functions of
-// POST /api/profiles/:id/backups, GET /api/backups and GET /api/transfer-jobs/:id.
-// A backup also takes a stopped profile, so these tools carry their own profile
-// argument. No tool restores, exports or deletes a backup (spec 1.5).
+// The backup and transfer tools. They call the core functions of
+// POST /api/profiles/:id/backups, GET /api/backups, POST /api/profiles/:id/export,
+// POST /api/profiles/import and GET /api/transfer-jobs/:id. They take a stopped
+// profile too, so they carry their own profile argument, and import_profile takes
+// none. No tool restores or deletes a backup.
 
 import type { McpToolDefinition } from "./mcpSchema.ts";
 
-export const BACKUP_TOOL_NAMES = ["backup_profile", "list_backups", "backup_job"] as const;
+export const BACKUP_TOOL_NAMES = ["backup_profile", "list_backups", "backup_job", "export_profile", "import_profile"] as const;
 
 export type BackupToolName = (typeof BACKUP_TOOL_NAMES)[number];
 
@@ -74,11 +75,61 @@ export const backupTools: readonly McpToolDefinition[] = [
   {
     name: "backup_job",
     description:
-      "Read a backup job by its id from backup_profile. Returns the job: id, kind, profileId, state (running, done, failed or skipped), bytesDone, bytesTotal, path, size, error, startedAt and finishedAt. A failed job names its code in error. An unknown id fails with not_found.",
+      "Read a backup or export job by its id from backup_profile or export_profile. Returns the job: id, kind (backup or export), profileId, state (running, done, failed or skipped), bytesDone, bytesTotal, path, size, error, startedAt and finishedAt. " +
+      "Call it about once a second until state is done or failed. A done job holds the path and size of the file. A failed job names its code in error. An unknown id fails with not_found.",
     inputSchema: {
       type: "object",
-      properties: { job: { type: "string", description: "The job id that backup_profile returned." } },
+      properties: { job: { type: "string", description: "The job id that backup_profile or export_profile returned." } },
       required: ["job"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "export_profile",
+    description:
+      "Start an export of the profile to one encrypted .adprofile file in the export folder of the core, as Export in the profile menu does. Another install imports the file with the passphrase. " +
+      "Returns { job } with kind export and state running at once: read it with backup_job until state is done or failed. A done job holds the path and size of the file. " +
+      "Fails with passphrase_too_short (fewer than 12 characters), profile_busy (another export, backup or restore holds the profile), profile_ephemeral, invalid_argument and agents_not_allowed.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        ...backupProfileProperty,
+        passphrase: {
+          type: "string",
+          description: "The passphrase that encrypts the file, 12 characters or more. The core stores and logs none of it. The importer needs it.",
+        },
+        includeSecrets: {
+          type: "boolean",
+          description: "true (default) puts the proxy password and the named secrets that the proxy reads into the file. false leaves them out.",
+        },
+      },
+      required: ["passphrase"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "import_profile",
+    description:
+      "Import one .adprofile file from a path on the core machine, as Import profiles in the app does. It takes no profile: it works with no profile launched. " +
+      "With preview true, it reads the file, writes nothing and returns the preview: profileId, profileName, device, proxy, cookieCount, clash (state free or taken, existingName, running), shortfalls and engine. " +
+      "Without preview, it restores the profile and returns the report: the preview fields, restoredId, restoredName, onClash, cookiesQueued, secretsWritten, secretsKept and profile. " +
+      "When a profile with the archived id exists, onClash replace overwrites it and copy imports a new profile. " +
+      "Fails with invalid_paths (not an absolute path), not_a_file, invalid_argument (both or neither of passphrase and recoveryKey, or a wrong onClash), profile_exists (the id exists and onClash is absent), " +
+      "agents_not_allowed (replace over a profile that does not allow agents), wrong_passphrase, not_a_profile_file, archive_damaged, engine_too_old and disk_full.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        path: { type: "string", description: "The absolute path of the .adprofile file on the core machine." },
+        passphrase: { type: "string", description: "The passphrase of the export. Send this or recoveryKey, not both." },
+        recoveryKey: { type: "string", description: "The backup recovery key of another install, for one of its backup files. Send this or passphrase, not both." },
+        preview: { type: "boolean", description: "true reads the file and returns the preview with no change. Default false." },
+        onClash: {
+          type: "string",
+          enum: ["replace", "copy"],
+          description: "What to do when a profile with the archived id exists: replace overwrites it, copy imports a new profile next to it. Run a preview to learn the clash.",
+        },
+      },
+      required: ["path"],
       additionalProperties: false,
     },
   },

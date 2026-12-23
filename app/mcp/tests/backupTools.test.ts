@@ -65,6 +65,12 @@ function recordingPort(): RecordingPort {
       if (jobId !== "job-s1" && jobId !== "job-r1") throw coded("not_found", `no transfer job ${jobId}`);
       return job(jobId.slice(4), "done");
     },
+    exportProfile: async () => {
+      throw new Error("transferTools.test.ts covers export_profile");
+    },
+    importFile: async () => {
+      throw new Error("transferTools.test.ts covers import_profile");
+    },
   };
   return port;
 }

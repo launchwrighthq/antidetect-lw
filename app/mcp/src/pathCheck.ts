@@ -49,6 +49,12 @@ export async function checkDownloadFolder(folder: string): Promise<string> {
   return real;
 }
 
+// The single-file form of checkUploadPaths, for import_profile.
+export async function checkFilePath(path: string): Promise<string> {
+  if (!isAbsolute(path)) throw new ToolError("invalid_paths", `path ${JSON.stringify(path)} is not an absolute path`);
+  return regularFile(path);
+}
+
 async function regularFile(path: string): Promise<string> {
   let real: string;
   try {

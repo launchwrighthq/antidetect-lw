@@ -140,6 +140,8 @@ describe("mcpTools", () => {
       "backup_profile",
       "list_backups",
       "backup_job",
+      "export_profile",
+      "import_profile",
       "list_tabs",
       "new_tab",
       "close_tab",
@@ -221,8 +223,8 @@ describe("mcpTools", () => {
     for (const entry of mcpTools) expect(entry.description, entry.name).toMatch(/\.$/);
   });
 
-  it("gives every tool but list_profiles, the lifecycle tools and backup_job an optional profile", () => {
-    const ownScope: readonly string[] = ["list_profiles", ...PROFILE_LIFECYCLE_TOOL_NAMES, "backup_job"];
+  it("gives every tool but list_profiles, the lifecycle tools, backup_job and import_profile an optional profile", () => {
+    const ownScope: readonly string[] = ["list_profiles", ...PROFILE_LIFECYCLE_TOOL_NAMES, "backup_job", "import_profile"];
     for (const entry of mcpTools) {
       if (ownScope.includes(entry.name)) continue;
       expect(entry.inputSchema.properties).toHaveProperty("profile");
@@ -404,7 +406,7 @@ describe("mcpTools", () => {
   });
 
   it("gives the backup tools their own optional profile and no tab (live-backup spec 2.6)", () => {
-    expect(BACKUP_TOOL_NAMES).toEqual(["backup_profile", "list_backups", "backup_job"]);
+    expect(BACKUP_TOOL_NAMES).toEqual(["backup_profile", "list_backups", "backup_job", "export_profile", "import_profile"]);
     for (const name of ["backup_profile", "list_backups"]) {
       const schema = tool(name).inputSchema;
       expect(Object.keys(schema.properties), name).toEqual(["profile"]);
@@ -418,6 +420,23 @@ describe("mcpTools", () => {
       expect(tool("backup_profile").description).toContain(word);
     }
     expect(tool("list_backups").description).toContain("No path and no key");
+    expect(tool("backup_job").description).toContain("export_profile");
+  });
+
+  it("gives export_profile a profile and a required passphrase, and import_profile a path and no profile", () => {
+    const exportSchema = tool("export_profile").inputSchema;
+    expect(Object.keys(exportSchema.properties).sort()).toEqual(["includeSecrets", "passphrase", "profile"]);
+    expect(exportSchema.required).toEqual(["passphrase"]);
+    for (const code of ["passphrase_too_short", "profile_busy", "profile_ephemeral", "invalid_argument", "agents_not_allowed"]) {
+      expect(tool("export_profile").description).toContain(code);
+    }
+    const importSchema = tool("import_profile").inputSchema;
+    expect(Object.keys(importSchema.properties).sort()).toEqual(["onClash", "passphrase", "path", "preview", "recoveryKey"]);
+    expect(importSchema.required).toEqual(["path"]);
+    expect(importSchema.properties["onClash"]).toMatchObject({ enum: ["replace", "copy"] });
+    for (const code of ["invalid_paths", "not_a_file", "invalid_argument", "profile_exists", "agents_not_allowed", "wrong_passphrase", "not_a_profile_file", "archive_damaged", "engine_too_old", "disk_full"]) {
+      expect(tool("import_profile").description).toContain(code);
+    }
   });
 
   it("gives launch_profile the display and startPages arguments and names the hidden display rule", () => {

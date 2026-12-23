@@ -17,8 +17,9 @@
 // profile lifecycle port with a profile that need not run, on no lane. The extension lifecycle tools
 // call the extension lifecycle port the same way. wait_for_extension_surface
 // polls for up to 120 s, so it runs on no lane and blocks no other tool.
-// backup_profile, list_backups and backup_job call the backup port with a
-// profile that need not run, on no lane (live-backup spec 2.6).
+// The backup and transfer tools, such as backup_profile and import_profile, call
+// the backup port with a profile that need not run, on no lane. import_profile
+// takes no profile.
 // The proxy tools call the proxy rule port (tab-and-domain-proxy spec 2.9): the
 // tab tools on the lane of their tab, the others with a profile that need not
 // run, on no lane. new_tab calls that port only when it has a proxy argument.
