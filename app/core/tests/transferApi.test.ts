@@ -163,12 +163,13 @@ describe("export routes", () => {
     expect((await core.app.inject({ method: "GET", url: "/api/transfer-jobs/job-none" })).statusCode).toBe(404);
   });
 
-  it("refuses the export of a running profile, and a launch during an export (D9)", async () => {
+  it("exports a running profile live, and refuses a launch during the export of a stopped one", async () => {
     const running = await createProfile("Runs Now");
     expect((await core.app.inject({ method: "POST", url: `/api/profiles/${running.id}/launch` })).statusCode).toBe(200);
-    const refused = await startExport(running.id);
-    expect(refused.statusCode).toBe(409);
-    expect(refused.json()).toMatchObject({ code: "profile_running" });
+    const live = await startExport(running.id);
+    expect(live.statusCode).toBe(202);
+    expect((await settle((live.json() as { job: TransferJob }).job.id)).job.state).toBe("done");
+    expect(core.parts.sessions.get(running.id)).toBeDefined();
 
     const held = await createProfile("Held");
     await seedFiles(held.id, 16);

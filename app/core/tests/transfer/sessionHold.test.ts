@@ -1,8 +1,7 @@
-// The profile hold of profile-backup-transfer spec 2.10 (D9). An export refuses
-// a running profile with profile_running; a backup of one runs live
-// (live-backup spec D1). A launch during an in-place job answers profile_busy
-// with the operation, in this core and in a second core on the same database.
-// A scheduled backup due during a run runs at the tick.
+// The profile hold of a transfer job. An export or a backup
+// of a running profile runs live and takes no hold. A launch during an in-place
+// job answers profile_busy with the operation, in this core and in a second core
+// on the same database. A scheduled backup due during a run runs at the tick.
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { HttpError } from "../../src/errors.ts";
@@ -29,15 +28,14 @@ async function refusal(promise: Promise<unknown>): Promise<HttpError> {
 }
 
 describe("profile hold", () => {
-  it("refuses an export of a running profile with profile_running", async () => {
+  it("exports a running profile live, with no hold on the session", async () => {
     const core = openCore(world);
     const profile = await world.profiles.create({ name: "Running", deviceProfileId: DEVICE_ID });
     await core.sessions.launch(profile.id, { display: "hidden" });
 
-    const exportError = await refusal(core.exports.start(profile.id, { passphrase: PASSPHRASE }));
-    expect(exportError.statusCode).toBe(409);
-    expect(exportError.code).toBe("profile_running");
-    expect(world.db.prepare("SELECT COUNT(*) AS n FROM transfer_jobs").get()).toEqual({ n: 0 });
+    const job = await core.exports.settled((await core.exports.start(profile.id, { passphrase: PASSPHRASE })).id);
+    expect(job).toMatchObject({ kind: "export", state: "done" });
+    expect(core.sessions.get(profile.id)).toBeDefined();
     await core.sessions.stop(profile.id);
   });
 

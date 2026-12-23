@@ -1,7 +1,6 @@
-// The manual export of profile-backup-transfer spec 2.10, 2.13 and 2.15 (D9,
-// D12, D14), and the archive job that export and backup share. A job holds the
-// profile, reads its cookies on a copy, builds the manifest, writes
-// <final>.partial with byte progress and renames it when complete.
+// The manual export, and the archive job that export and backup share. A job
+// holds a stopped profile, or copies a running one, reads its cookies, builds
+// the manifest, writes <final>.partial with byte progress and renames it when complete.
 
 import { mkdir, rename, rm, stat } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -10,7 +9,7 @@ import { listKeptFiles, MIN_PASSPHRASE_LENGTH, type ArchiveKey, type BrowserProf
 import type { EngineHost } from "@antidetect/engine-host";
 import type { KeychainStore } from "@antidetect/proxy";
 import type { DeviceDb } from "../deviceDb.ts";
-import { conflict, notFound, unprocessable, type HttpError } from "../errors.ts";
+import { conflict, HttpError, notFound, unprocessable } from "../errors.ts";
 import { boundDeviceConfig } from "../launchDevice.ts";
 import { resolveLaunchEngine } from "../engineResolve.ts";
 import type { EngineStore } from "../engineStore.ts";
@@ -23,6 +22,7 @@ import { readStoppedProfileCookies, type CookieReads } from "./cookieRead.ts";
 import { toCookieJson } from "./cookieJson.ts";
 import { extensionParts } from "./extensionArchive.ts";
 import { exportFileName, PARTIAL_SUFFIX } from "./exportFolder.ts";
+import { writeLiveArchive } from "./liveBackup.ts";
 import { buildManifest } from "./manifestBuild.ts";
 import { buildProxyArchive } from "./proxyArchive.ts";
 import { withRuleArchive } from "./ruleArchive.ts";
@@ -107,6 +107,7 @@ export interface HeldJob {
 // Takes the hold before it returns, then runs body inside it. body calls ready
 // with the job once its row exists, and handles the errors of the job itself.
 // A running session answers profile_running, another hold profile_busy (2.10).
+// An export or a backup of a running profile runs live and takes no hold.
 export function holdForJob(
   deps: Pick<ArchiveJobDeps, "sessions" | "jobs">,
   profileId: string,
@@ -255,19 +256,42 @@ export class ExportService {
       throw unprocessable(`the passphrase needs ${MIN_PASSPHRASE_LENGTH} characters or more`, { code: "passphrase_too_short" });
     }
     const includeSecrets = request.includeSecrets !== false;
+    const key: ArchiveKey = { kind: "passphrase", passphrase };
+    if (this.deps.sessions.get(profileId)) return this.startLive(profile, key, includeSecrets);
     const { job, released } = await holdForJob(this.deps, profileId, "export", async (ready) => {
-      const folder = this.deps.settings.backupSettings().exportFolder;
-      await mkdir(folder, { recursive: true });
-      const finalPath = join(folder, exportFileName(profile.name, (this.deps.clock ?? (() => new Date()))(), folder));
+      const finalPath = await this.newExportPath(profile);
       const started = this.deps.jobs.start("export", profileId, 0, finalPath);
       ready(started);
-      await this.run(profile, started, { kind: "passphrase", passphrase }, includeSecrets, finalPath);
+      await this.run(profile, started, finalPath, () =>
+        writeArchiveFile(this.deps, { profile, jobId: started.id, key, includeSecrets, finalPath }),
+      );
     });
     this.running.set(
       job.id,
       released.then(() => this.deps.jobs.getOrThrow(job.id)).finally(() => this.running.delete(job.id)),
     );
     return job;
+  }
+
+  // A running profile exports from a checked copy, and keeps running. The live
+  // job row holds the profile against the other transfers, and not a launch.
+  private async startLive(profile: BrowserProfile, key: ArchiveKey, includeSecrets: boolean): Promise<TransferJob> {
+    const finalPath = await this.newExportPath(profile);
+    const job = this.deps.jobs.start("export", profile.id, 0, finalPath, true);
+    const archive = { profile, jobId: job.id, key, includeSecrets, finalPath };
+    this.running.set(
+      job.id,
+      this.run(profile, job, finalPath, () => writeLiveArchive(this.deps, { ...archive, stagingRoot: dirname(finalPath) })).finally(() =>
+        this.running.delete(job.id),
+      ),
+    );
+    return job;
+  }
+
+  private async newExportPath(profile: BrowserProfile): Promise<string> {
+    const folder = this.deps.settings.backupSettings().exportFolder;
+    await mkdir(folder, { recursive: true });
+    return join(folder, exportFileName(profile.name, (this.deps.clock ?? (() => new Date()))(), folder));
   }
 
   // The export dialog estimate (spec 2.5): the kept files and the launch-set
@@ -279,6 +303,20 @@ export class ExportService {
     return { totalFileSize: kept.totalFileSize + extensions.treeSize };
   }
 
+  // The file of a done export, for the download route.
+  async finishedFile(jobId: string): Promise<{ path: string; size: number }> {
+    const job = this.deps.jobs.getOrThrow(jobId);
+    const missing = (reason: string) => new HttpError(404, `transfer job ${jobId} ${reason}`, { code: "export_file_missing" });
+    if (job.kind !== "export") throw missing(`is a ${job.kind}, not an export`);
+    if (job.state !== "done" || job.path === null) throw missing(`has no finished file; its state is ${job.state}`);
+    const info = await stat(job.path).catch((error: NodeJS.ErrnoException) => {
+      if (error.code === "ENOENT") return null;
+      throw error;
+    });
+    if (!info?.isFile()) throw missing(`wrote ${job.path}, which is no longer there`);
+    return { path: job.path, size: info.size };
+  }
+
   // Resolves with the finished job of this process once its hold is gone, or the stored row.
   async settled(jobId: string): Promise<TransferJob> {
     return (await this.running.get(jobId)) ?? this.deps.jobs.getOrThrow(jobId);
@@ -287,12 +325,11 @@ export class ExportService {
   private async run(
     profile: BrowserProfile,
     job: TransferJob,
-    key: ArchiveKey,
-    includeSecrets: boolean,
     finalPath: string,
+    write: () => Promise<ArchiveWritten>,
   ): Promise<TransferJob> {
     try {
-      const { size } = await writeArchiveFile(this.deps, { profile, jobId: job.id, key, includeSecrets, finalPath });
+      const { size } = await write();
       return this.deps.jobs.finish(job.id, { state: "done", path: finalPath, size });
     } catch (error) {
       process.stderr.write(`export of profile ${profile.id} (job ${job.id}) failed: ${jobError(error)}\n`);

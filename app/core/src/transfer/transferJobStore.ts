@@ -3,7 +3,7 @@
 // owner refreshes heartbeat_at; a running row whose heartbeat is older than
 // STALE_AFTER_MS belongs to a core that stopped, so it holds nothing. An ended
 // row stays ended: a late finish of an interrupted job changes nothing. A live
-// backup row (live-backup spec D4) holds against the transfers and not a launch.
+// backup or export row holds against the transfers and not a launch.
 
 import { randomUUID } from "node:crypto";
 import { rm } from "node:fs/promises";
@@ -11,7 +11,7 @@ import { dirname } from "node:path";
 import type { Db } from "@antidetect/profiles";
 import { conflict, notFound } from "../errors.ts";
 import { PARTIAL_SUFFIX } from "./exportFolder.ts";
-import { liveStagingFolder } from "./liveCopy.ts";
+import { liveStagingFolder, removeLiveStaging } from "./liveCopy.ts";
 import { ensureColumn } from "./tableColumn.ts";
 import type { TransferJob, TransferKind, TransferState } from "./transferTypes.ts";
 
@@ -84,7 +84,7 @@ export class TransferJobStore {
   }
 
   // path is where the finished file goes; its .partial sits beside it while the job runs.
-  // live marks a backup of a running profile, which lets a launch through.
+  // live marks a backup or an export of a running profile, which lets a launch through.
   start(kind: TransferKind, profileId: string, bytesTotal: number, path: string | null = null, live = false): TransferJob {
     const insert = this.db.transaction((): TransferJob => {
       const running = this.liveRunning(profileId);
@@ -192,13 +192,15 @@ export class TransferJobStore {
   }
 
   // The row ends first, so the late finish of a job still writing keeps it interrupted.
-  // A backup path is <backupFolder>/<profile id>/<file>, which names the live staging folder.
+  // A backup path is <backupFolder>/<profile id>/<file> and an export path is
+  // <exportFolder>/<file>: each names the folder of its live staging.
   private async interrupt(rows: readonly JobRow[]): Promise<void> {
     for (const row of rows) {
       this.finish(row.id, { state: "failed", error: INTERRUPTED_ERROR });
       if (row.path === null) continue;
       await rm(`${row.path}${PARTIAL_SUFFIX}`, { force: true });
-      if (row.kind === "backup") await rm(liveStagingFolder(dirname(dirname(row.path)), row.id), { recursive: true, force: true });
+      if (row.kind === "backup") await removeLiveStaging(liveStagingFolder(dirname(dirname(row.path)), row.id));
+      if (row.kind === "export") await removeLiveStaging(liveStagingFolder(dirname(row.path), row.id));
     }
   }
 }

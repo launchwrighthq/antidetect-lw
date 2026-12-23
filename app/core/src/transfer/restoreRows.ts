@@ -1,6 +1,6 @@
 // The database writes of a restore (profile-backup-transfer spec 2.12 step 7, D8).
-// One transaction writes the profile row, the options, the group, the proxy, the
-// transferred devices and the extension rows. The later steps are async, so the
+// One transaction writes the profile row, the options, the group, the tags, the
+// status, the proxy, the transferred devices and the extension rows. The later steps are async, so the
 // transaction commits first and undo() is the compensation that removes every row
 // it wrote and, for a Replace, puts back the old profile and every row of a table
 // that the foreign key cascade emptied.
@@ -11,6 +11,7 @@ import type { ProfileOptions } from "@antidetect/contracts";
 import { ProfileOptionsStore } from "../profileOptionsStore.ts";
 import type { ArchivedDevice, ArchiveManifest, ArchiveSecrets } from "./archiveManifest.ts";
 import { writeExtensionRows, type AddedExtension } from "./extensionRestore.ts";
+import { removeCreatedLabels, restoreStatus, restoreTags } from "./labelArchive.ts";
 import { leasePasswordKey } from "../leaseStore.ts";
 import { deleteRestoredAccount, insertRestoredHolds, insertRestoredProxy } from "./proxyRestore.ts";
 import { insertRestoredRules, type RestoredRules } from "./ruleArchive.ts";
@@ -146,11 +147,11 @@ function groupFor(db: Db, group: ArchiveManifest["group"]): { id: string | null;
   return { id, created: true };
 }
 
-// Seeds, options, status and times come from the archive. On another install the
+// Seeds, options and times come from the archive. On another install the
 // self-test score goes, because it depends on the host (spec 2.9).
-function restoredProfile(plan: RowPlan, groupId: string | null, proxyId: string | null): BrowserProfile {
+function restoredProfile(plan: RowPlan, groupId: string | null, proxyId: string | null, status: string): BrowserProfile {
   const { groupId: _group, proxyId: _proxy, lastSelfTestScore, ephemeral: _ephemeral, ...archived } = plan.manifest.profile;
-  const profile: BrowserProfile = { ...archived, id: plan.restoredId, name: plan.restoredName, userDataDir: plan.userDataDir };
+  const profile: BrowserProfile = { ...archived, id: plan.restoredId, name: plan.restoredName, status, userDataDir: plan.userDataDir };
   if (groupId !== null) profile.groupId = groupId;
   if (proxyId !== null) profile.proxyId = proxyId;
   if (!plan.otherInstall && lastSelfTestScore !== undefined) profile.lastSelfTestScore = lastSelfTestScore;
@@ -180,7 +181,9 @@ export function writeRestoreRows(db: Db, devices: TransferredDeviceStore, plan: 
     const group = groupFor(db, plan.manifest.group);
     const restoredScripts = new Map<string, string>();
     const proxy = plan.manifest.proxy ? insertRestoredProxy(db, plan.manifest.proxy, plan.secrets, restoredScripts) : null;
-    insertProfileRow(db, restoredProfile(plan, group.id, proxy?.proxyId ?? null));
+    const status = restoreStatus(db, plan.manifest);
+    insertProfileRow(db, restoredProfile(plan, group.id, proxy?.proxyId ?? null, status.id));
+    const createdTags = restoreTags(db, plan.manifest, plan.restoredId);
     const rules = insertRestoredRules(db, plan.restoredId, plan.manifest.proxyRules ?? [], plan.secrets, restoredScripts);
     insertRestoredHolds(db, plan.restoredId, plan.manifest);
     new ProfileOptionsStore(db).set(plan.restoredId, restoredOptions(plan.manifest.options));
@@ -206,6 +209,7 @@ export function writeRestoreRows(db: Db, devices: TransferredDeviceStore, plan: 
       if (group.created && !db.prepare("SELECT 1 FROM profiles WHERE group_id = ?").get(group.id)) {
         db.prepare("DELETE FROM groups WHERE id = ?").run(group.id);
       }
+      removeCreatedLabels(db, createdTags, status.created);
     });
     return { proxyId: proxy?.proxyId ?? null, ruleProxies: rules.proxies, replacedSecrets, undo: () => undo() };
   });

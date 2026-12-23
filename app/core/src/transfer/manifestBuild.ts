@@ -20,6 +20,7 @@ import {
   type ArchivedSelfTest,
   type ArchiveManifest,
 } from "./archiveManifest.ts";
+import { archivedStatus, archivedTags } from "./labelArchive.ts";
 import type { ProxyArchive } from "./proxyArchive.ts";
 
 export interface ManifestDeps {
@@ -129,6 +130,7 @@ async function archiveEngineVersion(deps: ManifestDeps, userDataDir: string): Pr
 export async function buildManifest(deps: ManifestDeps, input: ManifestInput): Promise<ArchiveManifest> {
   const { userDataDir, ...profile } = input.profile;
   const settings = deps.settings.get();
+  const statusLabel = archivedStatus(deps.db, input.profile.status);
   return {
     formatVersion: ARCHIVE_FORMAT_VERSION,
     appVersion: settings.engineVersion,
@@ -151,5 +153,7 @@ export async function buildManifest(deps: ManifestDeps, input: ManifestInput): P
     selfTestResults: selfTestsOf(deps.db, input.profile.id),
     extensions: input.extensions,
     live: input.live,
+    tags: archivedTags(input.profile),
+    ...(statusLabel ? { statusLabel } : {}),
   };
 }

@@ -1096,6 +1096,10 @@ export class CoreApi {
     return this.transfer().jobs.getOrThrow(id);
   }
 
+  exportFile(jobId: string): Promise<{ path: string; size: number }> {
+    return this.transfer().exports.finishedFile(jobId);
+  }
+
   // A preview reads the manifest only; a restore also answers the summary of
   // the restored profile, so the UI shows its tile at once.
   async importArchive(upload: ImportUpload): Promise<ImportPreview | RestoredProfile> {

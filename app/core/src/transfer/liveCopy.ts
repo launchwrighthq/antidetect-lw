@@ -4,7 +4,7 @@
 // again after a pause; after the last failed try the copy fails with
 // live_copy_torn or live_copy_locked. The live folder is only read.
 
-import { copyFile, mkdir, rm } from "node:fs/promises";
+import { copyFile, mkdir, rm, rmdir } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { listKeptFiles, type KeptFile } from "@antidetect/profiles";
@@ -46,8 +46,19 @@ export class LiveCopyLockedError extends Error {
   }
 }
 
-export function liveStagingFolder(backupFolder: string, jobId: string): string {
-  return join(backupFolder, STAGING_FOLDER, jobId);
+export function liveStagingFolder(root: string, jobId: string): string {
+  return join(root, STAGING_FOLDER, jobId);
+}
+
+// Removes the staging folder of one job, and .staging once no other job uses it.
+export async function removeLiveStaging(staging: string): Promise<void> {
+  await rm(staging, { recursive: true, force: true });
+  try {
+    await rmdir(dirname(staging));
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code !== "ENOTEMPTY" && code !== "EEXIST" && code !== "ENOENT") throw error;
+  }
 }
 
 export interface LiveCopyOptions {

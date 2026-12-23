@@ -3,13 +3,14 @@
 // come from the running session, and the archive reads the copy. The staging
 // folder goes after a success and after a failure.
 
-import { rm } from "node:fs/promises";
 import type { Cookie } from "@antidetect/contracts";
 import { startHeartbeat, writeArchiveFile, type ArchiveJobDeps, type ArchiveWrite, type ArchiveWritten } from "./exportService.ts";
-import { copyLiveProfile, liveStagingFolder, type LiveCopyOptions } from "./liveCopy.ts";
+import { copyLiveProfile, liveStagingFolder, removeLiveStaging, type LiveCopyOptions } from "./liveCopy.ts";
 
 export interface LiveArchiveWrite extends ArchiveWrite {
   jobId: string;
+  // The folder that holds .staging/<job id>. Absent, the backup folder.
+  stagingRoot?: string;
 }
 
 // A stop during the copy ends the session (2.4). The cookies then come from
@@ -24,7 +25,7 @@ export async function writeLiveArchive(
   input: LiveArchiveWrite,
   options: LiveCopyOptions = {},
 ): Promise<ArchiveWritten> {
-  const staging = liveStagingFolder(deps.settings.backupSettings().backupFolder, input.jobId);
+  const staging = liveStagingFolder(input.stagingRoot ?? deps.settings.backupSettings().backupFolder, input.jobId);
   const stopHeartbeat = startHeartbeat(deps.jobs, input.jobId);
   try {
     await copyLiveProfile(input.profile.userDataDir, staging, options);
@@ -34,6 +35,6 @@ export async function writeLiveArchive(
     });
   } finally {
     stopHeartbeat();
-    await rm(staging, { recursive: true, force: true });
+    await removeLiveStaging(staging);
   }
 }

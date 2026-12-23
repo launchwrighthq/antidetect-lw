@@ -111,6 +111,12 @@ export interface ArchivedExtensions {
   profileRows: Array<{ extensionId: string; state: ProfileExtensionState }>;
 }
 
+// A tag or a status of the user. Ids differ per install, so the name is the key.
+export interface ArchivedLabel {
+  name: string;
+  color: string;
+}
+
 export interface ArchiveManifest {
   formatVersion: typeof ARCHIVE_FORMAT_VERSION;
   appVersion: string;
@@ -137,4 +143,9 @@ export interface ArchiveManifest {
   // True for a backup of a running profile (live-backup spec D7). Absent in an
   // archive written before live backups, which reads as false.
   live?: boolean;
+  // Absent in an older archive, whose restore reads the names of profile.tags.
+  tags?: ArchivedLabel[];
+  // The status of the user that profile.status names. Absent for a seeded status
+  // and in an older archive.
+  statusLabel?: ArchivedLabel;
 }
