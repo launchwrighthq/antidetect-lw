@@ -1,10 +1,8 @@
-// The export dialog of the tile menu (profile-backup-transfer spec 2.4, 2.10, 2.13, 2.15 and the
-// export-dialog board). States: the form, the job progress, done and failed. A running profile
-// shows its banner in the form and offers Stop and export, from the open when the tile says it
-// runs, else after a 409 profile_running. The passphrase stays in this component only.
+// The export dialog of the tile menu. States: the form, the job progress, done and failed. A
+// running profile keeps running: the core makes a live copy, and the form says so in a banner.
+// The passphrase stays in this component only.
 
 import { useState } from "react";
-import { CoreApiError } from "../api/client.ts";
 import type { TransferJob } from "../api/types.ts";
 import { useCoreClient } from "../app/CoreClientContext.tsx";
 import { useAsync } from "../app/useAsync.ts";
@@ -20,7 +18,7 @@ const MIN_PASSPHRASE = 12;
 export interface ExportDialogProps {
   profileId: string;
   profileName: string;
-  // The tile status at open: a running profile skips the request that would answer 409.
+  // The tile status at open.
   running: boolean;
   // A started job, so the list shows the busy chip at once.
   onStarted(): void;
@@ -33,12 +31,11 @@ type Phase =
   | { kind: "done"; job: TransferJob }
   | { kind: "failed"; message: string };
 
-export function ExportDialog({ profileId, profileName, running: runningAtOpen, onStarted, onClose }: ExportDialogProps) {
+export function ExportDialog({ profileId, profileName, running, onStarted, onClose }: ExportDialogProps) {
   const client = useCoreClient();
   const settings = useAsync(() => client.getSettings(), [client]);
   const estimate = useAsync(() => client.getExportSize(profileId), [client, profileId]);
   const [phase, setPhase] = useState<Phase>({ kind: "form" });
-  const [running, setRunning] = useState(runningAtOpen);
   const [passphrase, setPassphrase] = useState("");
   const [repeat, setRepeat] = useState("");
   const [includeSecrets, setIncludeSecrets] = useState(true);
@@ -60,17 +57,15 @@ export function ExportDialog({ profileId, profileName, running: runningAtOpen, o
   const shortError = attempted && passphrase.length < MIN_PASSPHRASE ? "Use 12 characters or more." : null;
   const repeatError = attempted && shortError === null && repeat !== passphrase ? "The two passphrases differ." : null;
 
-  async function startExport(stopFirst: boolean) {
+  async function startExport() {
     setStartError(null);
     setBusy(true);
     try {
-      if (stopFirst) await client.stopProfile(profileId);
       const started = await client.exportProfile(profileId, { passphrase, includeSecrets });
       setPhase({ kind: "progress", job: started });
       onStarted();
     } catch (error) {
-      if (error instanceof CoreApiError && error.code === "profile_running") setRunning(true);
-      else setStartError(error instanceof Error ? error.message : String(error));
+      setStartError(error instanceof Error ? error.message : String(error));
     } finally {
       setBusy(false);
     }
@@ -79,7 +74,7 @@ export function ExportDialog({ profileId, profileName, running: runningAtOpen, o
   function submit() {
     setAttempted(true);
     if (passphrase.length < MIN_PASSPHRASE || repeat !== passphrase) return;
-    void startExport(running);
+    void startExport();
   }
 
   const footer = (() => {
@@ -89,7 +84,7 @@ export function ExportDialog({ profileId, profileName, running: runningAtOpen, o
           <>
             <Button onClick={onClose}>Cancel</Button>
             <Button variant="primary" disabled={busy} onClick={submit}>
-              {running ? "Stop and export" : "Export"}
+              Export
             </Button>
           </>
         );
@@ -118,8 +113,8 @@ export function ExportDialog({ profileId, profileName, running: runningAtOpen, o
       {phase.kind === "form" ? (
         <>
           {running ? (
-            <Banner tone="warn">
-              {profileName} is running. Stop it to export: the browser writes its cookies when it closes.
+            <Banner tone="info">
+              {profileName} keeps running. The export copies what the browser has saved to disk.
             </Banner>
           ) : null}
           <Field
@@ -169,7 +164,9 @@ export function ExportDialog({ profileId, profileName, running: runningAtOpen, o
       ) : null}
       {phase.kind === "progress" ? (
         <JobProgress label="Exporting" job={job ?? phase.job}>
-          Closing this dialog keeps the export running. The profile cannot launch until it ends.
+          {running
+            ? "Closing this dialog keeps the export running."
+            : "Closing this dialog keeps the export running. The profile cannot launch until it ends."}
         </JobProgress>
       ) : null}
       {phase.kind === "done" ? (

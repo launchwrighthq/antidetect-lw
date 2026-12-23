@@ -666,6 +666,14 @@ input[type="color"] {
   color: var(--danger);
 }
 
+.banner[data-tone="info"] {
+  background: var(--sunken);
+}
+
+.banner[data-tone="info"] > svg {
+  color: var(--ink-2);
+}
+
 .banner-body {
   flex: 1;
   min-width: 0;
@@ -920,14 +928,6 @@ input[type="color"] {
 
 .toast .banner {
   padding-right: 40px;
-}
-
-.toast .banner[data-tone="info"] {
-  background: var(--sunken);
-}
-
-.toast .banner[data-tone="info"] > svg {
-  color: var(--ink-2);
 }
 
 /* A content toast, such as a batch, draws its own body inside the toast frame. */

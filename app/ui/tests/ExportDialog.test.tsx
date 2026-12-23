@@ -61,7 +61,11 @@ describe("ExportDialog (profile-backup-transfer R3, D3, D9)", () => {
 
     expect(client.exportProfile).toHaveBeenCalledWith("p-pixel", { passphrase: GOOD, includeSecrets: false });
     const bar = await screen.findByRole("progressbar", { name: "Exporting" });
-    expect(within(dialog).getByText(/keeps the export running/)).toBeInTheDocument();
+    expect(
+      within(dialog).getByText(
+        "Closing this dialog keeps the export running. The profile cannot launch until it ends.",
+      ),
+    ).toBeInTheDocument();
     expect(await within(dialog).findByText("72 MB of 143 MB", {}, { timeout: 2000 })).toBeInTheDocument();
     expect(bar).toHaveAttribute("aria-valuenow", "71500000");
 
@@ -71,48 +75,38 @@ describe("ExportDialog (profile-backup-transfer R3, D3, D9)", () => {
     expect(within(dialog).getByRole("button", { name: "Done" })).toBeInTheDocument();
   });
 
-  it("offers Stop and export for a running profile, then stops and exports", async () => {
-    const base = makeFakeClient();
-    const exportProfile = vi
-      .fn(base.exportProfile)
-      .mockRejectedValueOnce(new CoreApiError(409, "profile p-pixel is running", "profile_running"));
-    const { client, dialog } = renderDialog(makeFakeClient({ exportProfile, getTransferJob: base.getTransferJob }));
-    typePassphrases(GOOD, GOOD);
-    fireEvent.click(screen.getByRole("button", { name: "Export" }));
-
-    expect(await within(dialog).findByText(/Pixel-7-UK-03 is running\. Stop it to export/)).toBeInTheDocument();
-    fireEvent.click(within(dialog).getByRole("button", { name: "Stop and export" }));
-
-    expect(await screen.findByRole("progressbar", { name: "Exporting" })).toBeInTheDocument();
-    expect(client.stopProfile).toHaveBeenCalledWith("p-pixel");
-    expect(exportProfile).toHaveBeenCalledTimes(2);
-    expect(exportProfile).toHaveBeenLastCalledWith("p-pixel", { passphrase: GOOD, includeSecrets: true });
-  });
-
-  it("says at open that a running profile must stop, offers only Stop and export, and sends no export first", async () => {
+  it("exports a running profile live (D4): info banner, Export, no stop", async () => {
     const { client, dialog } = renderDialog(makeFakeClient(), vi.fn(), true);
 
-    expect(within(dialog).getByText(/Pixel-7-UK-03 is running\. Stop it to export/)).toBeInTheDocument();
-    expect(within(dialog).queryByRole("button", { name: "Export" })).not.toBeInTheDocument();
-    typePassphrases(GOOD, GOOD);
-    fireEvent.click(within(dialog).getByRole("button", { name: "Stop and export" }));
-
-    expect(await screen.findByRole("progressbar", { name: "Exporting" })).toBeInTheDocument();
-    expect(client.stopProfile).toHaveBeenCalledWith("p-pixel");
-    expect(client.exportProfile).toHaveBeenCalledTimes(1);
-    expect(vi.mocked(client.stopProfile).mock.invocationCallOrder[0]).toBeLessThan(
-      vi.mocked(client.exportProfile).mock.invocationCallOrder[0]!,
+    const banner = within(dialog).getByText(
+      "Pixel-7-UK-03 keeps running. The export copies what the browser has saved to disk.",
     );
+    expect(banner.closest(".banner")).toHaveAttribute("data-tone", "info");
+    expect(within(dialog).queryByRole("button", { name: "Stop and export" })).not.toBeInTheDocument();
+    typePassphrases(GOOD, GOOD);
+    fireEvent.click(within(dialog).getByRole("button", { name: "Export" }));
+
+    expect(await screen.findByRole("progressbar", { name: "Exporting" })).toBeInTheDocument();
+    expect(within(dialog).getByText("Closing this dialog keeps the export running.")).toBeInTheDocument();
+    expect(within(dialog).queryByText(/cannot launch/)).not.toBeInTheDocument();
+    expect(client.exportProfile).toHaveBeenCalledTimes(1);
+    expect(client.exportProfile).toHaveBeenCalledWith("p-pixel", { passphrase: GOOD, includeSecrets: true });
+    expect(client.stopProfile).not.toHaveBeenCalled();
   });
 
-  it("checks the passphrase before Stop and export stops the profile", () => {
-    const { client, dialog } = renderDialog(makeFakeClient(), vi.fn(), true);
-    typePassphrases("short", "short");
-    fireEvent.click(within(dialog).getByRole("button", { name: "Stop and export" }));
+  it("shows a 409 profile_running of an older core in the danger banner and never stops the profile", async () => {
+    const client = makeFakeClient({
+      exportProfile: vi.fn(async () => {
+        throw new CoreApiError(409, "profile p-pixel is running", "profile_running");
+      }),
+    });
+    const { dialog } = renderDialog(client, vi.fn(), true);
+    typePassphrases(GOOD, GOOD);
+    fireEvent.click(within(dialog).getByRole("button", { name: "Export" }));
 
-    expect(screen.getByText("Use 12 characters or more.")).toBeInTheDocument();
+    expect(await within(dialog).findByRole("alert")).toHaveTextContent("profile p-pixel is running");
+    expect(within(dialog).getByRole("button", { name: "Export" })).toBeEnabled();
     expect(client.stopProfile).not.toHaveBeenCalled();
-    expect(client.exportProfile).not.toHaveBeenCalled();
   });
 
   it("shows a failed job in a danger banner with the reason in words", async () => {
