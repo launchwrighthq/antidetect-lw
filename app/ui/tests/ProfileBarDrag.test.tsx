@@ -67,6 +67,37 @@ describe("ProfileBar tab drag", () => {
     expect(tabNames()).toEqual(["shopper-pl-02", "store-admin", "shopper-gb-01"]);
   });
 
+  it("follows the moves of a mouse press that arrive as a pen with another pointer id", async () => {
+    stubStrip(false);
+    const moveProfileBarTab = vi.fn(async () => sampleProfileBar({ tabs: running("p-b", "p-c", "p-a"), activeId: "p-a" }));
+    renderBar({ dock: "bottom", activeId: "p-a" }, RUNNING, { moveProfileBarTab });
+    const grab = STRIP.start + 100;
+    const at = (x: number, buttons: number) => ({ clientX: x, clientY: 10, pointerId: 4, pointerType: "pen", buttons });
+
+    fireEvent.pointerDown(await findTab("shopper-gb-01"), { clientX: grab, clientY: 10, pointerId: 1, pointerType: "mouse" });
+    fireEvent.pointerMove(window, at(grab + 2 * STRIP.slot, 1));
+    expect(tabNames()).toEqual(["shopper-pl-02", "store-admin", "shopper-gb-01"]);
+
+    fireEvent.pointerUp(window, { clientX: grab + 2 * STRIP.slot, clientY: 10, pointerId: 1, pointerType: "mouse", button: 0 });
+    await waitFor(() => expect(moveProfileBarTab).toHaveBeenCalledExactlyOnceWith("p-a", 2));
+  });
+
+  it("ignores a pen move without the primary button and a touch move during a mouse press", async () => {
+    stubStrip(false);
+    const moveProfileBarTab = vi.fn(async () => sampleProfileBar());
+    renderBar({ dock: "bottom", activeId: "p-a" }, RUNNING, { moveProfileBarTab });
+    const grab = STRIP.start + 100;
+    const far = grab + 2 * STRIP.slot;
+
+    fireEvent.pointerDown(await findTab("shopper-gb-01"), { clientX: grab, clientY: 10, pointerId: 1, pointerType: "mouse" });
+    fireEvent.pointerMove(window, { clientX: far, clientY: 10, pointerId: 4, pointerType: "pen", buttons: 0 });
+    fireEvent.pointerMove(window, { clientX: far, clientY: 10, pointerId: 7, pointerType: "touch", buttons: 1 });
+    expect(lifted()).toBeNull();
+    expect(tabNames()).toEqual(IN_ORDER);
+    fireEvent.pointerUp(window, { clientX: far, clientY: 10, pointerId: 1, pointerType: "mouse", button: 0 });
+    expect(moveProfileBarTab).not.toHaveBeenCalled();
+  });
+
   it("moves a tab up and down the strip of a left dock", async () => {
     stubStrip(true);
     const moveProfileBarTab = vi.fn(async () => sampleProfileBar({ dock: "left", tabs: running("p-b", "p-a", "p-c") }));

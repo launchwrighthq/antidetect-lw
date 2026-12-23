@@ -61,6 +61,7 @@ interface Press {
   tab: ProfileBarTab;
   element: HTMLElement;
   pointerId: number;
+  pointerType: string;
   startX: number;
   startY: number;
   x: number;
@@ -68,6 +69,14 @@ interface Press {
   lift: Lift | null;
   preview: string[] | null;
   offset: number;
+}
+
+// The engine on X11 under GNOME (Xwayland) reports the moves of a held mouse as a pen with another
+// pointer id, while the press and the release keep the mouse id. So a mouse
+// press follows every move or release that is no touch and holds or lets go of the primary button.
+function followsPress(press: Press, event: PointerEvent, primaryHeld: boolean): boolean {
+  if (event.pointerId === press.pointerId) return true;
+  return press.pointerType === "mouse" && event.pointerType !== "touch" && primaryHeld;
 }
 
 export function useTabDrag(tabs: readonly ProfileBarTab[], options: TabDragOptions): TabDrag {
@@ -160,7 +169,7 @@ function dragController(
 
   function onMove(event: PointerEvent) {
     const press = current;
-    if (press === null || event.pointerId !== press.pointerId) return;
+    if (press === null || !followsPress(press, event, (event.buttons & 1) === 1)) return;
     press.x = event.clientX;
     press.y = event.clientY;
     if (press.lift === null) {
@@ -177,7 +186,7 @@ function dragController(
   // A release before the lift is a click, which the tab button handles.
   function onUp(event: PointerEvent) {
     const press = current;
-    if (press === null || event.pointerId !== press.pointerId) return;
+    if (press === null || !followsPress(press, event, event.button === 0)) return;
     end();
     if (press.lift === null) return;
     setDrag(null);
@@ -206,6 +215,7 @@ function dragController(
       tab,
       element: event.currentTarget,
       pointerId: event.pointerId,
+      pointerType: event.pointerType,
       startX: event.clientX,
       startY: event.clientY,
       x: event.clientX,
