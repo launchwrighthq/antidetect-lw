@@ -10,7 +10,7 @@ import json
 import os
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Any
+from typing import Any, BinaryIO
 from urllib.parse import urlencode
 
 from .errors import AntidetectError
@@ -86,14 +86,24 @@ def export_summary(headers: Mapping[str, str]) -> dict:
 
 
 def write_private_file(path: str | os.PathLike[str], data: bytes) -> None:
-    """Write data to path with mode 0600 on Linux and macOS. An existing file loses its wider
-    mode before the first byte goes in. Windows has no such mode, and the user folder applies."""
-    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_BINARY", 0)
-    descriptor = os.open(path, flags, PRIVATE_FILE_MODE)
-    with os.fdopen(descriptor, "wb") as handle:
-        if os.name == "posix":
-            os.fchmod(handle.fileno(), PRIVATE_FILE_MODE)
+    """Write data to path with mode 0600 on Linux and macOS."""
+    with open_private_file(path) as handle:
         handle.write(data)
+
+
+def open_private_file(path: str | os.PathLike[str]) -> BinaryIO:
+    """Open path for a binary write with mode 0600 on Linux and macOS. An existing file loses its
+    wider mode before the first byte goes in. Windows has no such mode, and the user folder
+    applies."""
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_BINARY", 0)
+    handle = os.fdopen(os.open(path, flags, PRIVATE_FILE_MODE), "wb")
+    if os.name == "posix":
+        try:
+            os.fchmod(handle.fileno(), PRIVATE_FILE_MODE)
+        except OSError:
+            handle.close()
+            raise
+    return handle
 
 
 def check_choice(name: str, value: str, allowed: tuple[str, ...]) -> None:

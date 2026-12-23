@@ -114,6 +114,9 @@ describe("client API document", () => {
       "POST /api/profiles/{id}/backups",
       "GET /api/backups",
       "GET /api/transfer-jobs/{id}",
+      "POST /api/profiles/{id}/export",
+      "POST /api/profiles/import",
+      "GET /api/transfer-jobs/{id}/file",
     ]);
   });
 

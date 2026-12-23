@@ -81,6 +81,9 @@ describe("error codes", () => {
       "invalid_automation_extensions",
       // live-backup spec 2.6
       "profile_busy", "profile_ephemeral", "live_copy_torn", "live_copy_locked", "disk_full",
+      // export and import
+      "passphrase_too_short", "wrong_passphrase", "not_a_profile_file", "archive_damaged", "engine_too_old", "profile_exists",
+      "export_file_missing",
       // tab-and-domain-proxy spec 2.9
       "proxy_unreachable", "invalid_proxy", "invalid_domain", "domain_taken", "too_many_rules", "engine_lacks_proxy_rules",
     ];

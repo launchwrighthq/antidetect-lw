@@ -136,6 +136,9 @@ human delay, so an `alert` never blocks a flow. `set_dialog_policy` changes that
 - `ProviderProxy` and `ScriptProxy` are the proxies of a provider account and of a proxy script.
 - Each error code of these members raises a subclass of `ProxyRuleError` (section "Errors").
 - `FakeSession` and `FakeTab` have the same members. Every 0.9.0 name works as before.
+- `Session.export` exports the profile to an encrypted `.adprofile` file, and `download_to` fetches
+  the file from the core machine. `Client.import_profile` imports such a file from the client
+  machine (section "Export and import"). Each refusal raises a subclass of `TransferError`.
 
 ## Changes in 0.9.0
 
@@ -249,7 +252,8 @@ daemon.
 | `devices()` | Returns the device summaries of `GET /api/devices`: `id`, `os`, `deviceClass`, `formFactor` (`desktop` or `mobile`), `chromeVersion`, `complete` and `shortfalls`. |
 | `import_cookies(profile_id, path, format="auto", mode="merge", dry_run=False)` | Sends the bytes of a cookie file and returns the report: one entry per cookie with `index`, `name`, `domain`, `path`, `status` and `reason`, and a `summary`. The report holds no value. `format` is `auto`, `json` or `netscape`. `mode="replace"` deletes every cookie of the profile first. A running profile gets the cookies at once (state `written`). A stopped profile gets them at its next start, before any page loads (state `pending`). `dry_run=True` writes nothing (state `preview`). |
 | `export_cookies(profile_id, path, format="json", domains=None)` | Writes the cookies of a running profile to `path` and returns `{"path", "count", "leftOut"}`. The file has mode 0600 on Linux and macOS. `format` is `json` (the common extension shape) or `netscape`. `domains` keeps only those sites and their subdomains. A stopped profile raises `NotLaunched`. |
-| `backup_job(job_id)` | Returns the job of a backup from `Session.backup(wait=False)`: `id`, `state` (`running`, `done`, `failed` or `skipped`), `size`, `error` and the times. |
+| `backup_job(job_id)` | Returns the job of a backup or an export from `Session.backup(wait=False)` or `Session.export(wait=False)`: `id`, `kind`, `state` (`running`, `done`, `failed` or `skipped`), `path`, `size`, `error` and the times. |
+| `import_profile(path, passphrase=None, recovery_key=None, on_clash=None, preview=False)` | Sends a local `.adprofile` or `.adbackup` file to the core and returns the restore report with `restoredId` (section "Export and import"). |
 | `Proxy(type, host, port, username=None, password=None)` | A static proxy. `type` is `HTTP`, `HTTPS` or `SOCKS5`. The repr hides the password. |
 | `ProviderProxy(provider, country, account=None, lifetime_minutes=None)` | A lease from a provider account of the core, for a tab or a domain. `provider` is `iproyal` or `webshare`. `country` is a two-letter code. |
 | `ScriptProxy(script_id, country=None, params=None)` | A proxy script of the core, for a tab or a domain. The repr hides `params`. |
@@ -575,12 +579,35 @@ running, and the backup holds the cookies of the running browser.
 | `list_backups()` | The backups of the profile, newest first. Each has `id`, `kind` (`scheduled`, `manual` or `before-restore`), `live`, `size`, `path` and `createdAt`. |
 
 `backup()` raises `ProfileBusy` while a restore, an export or another backup of the profile runs.
-A closed session can still back up: the routes take a stopped profile. The client has no restore,
-export or delete of a backup. A person does those in the app.
+A closed session can still back up: the routes take a stopped profile. The client has no restore
+or delete of a backup. A person does those in the app.
 
 ```python
 job = session.backup()
 print(job["size"], session.list_backups()[0]["live"])
+```
+
+### Export and import
+
+An export writes one encrypted `.adprofile` file with the profile, its device, its cookies and its
+proxy. Another install imports it with the passphrase. A running profile exports live and keeps
+running.
+
+| Call | What it does |
+|---|---|
+| `export(passphrase, include_secrets=True, wait=True, timeout=600.0, download_to=None)` | Starts an export and returns the job. `passphrase` has 12 characters or more. `include_secrets` adds the proxy password and the secrets the proxy reads. With `wait`, it reads the job once a second until it ends, for `timeout` seconds at most. A `failed` job raises the error of its code. |
+| `Client.import_profile(path, passphrase=None, recovery_key=None, on_clash=None, preview=False)` | Streams the local file to `POST /api/profiles/import`. Send `passphrase`, or `recovery_key` for a backup file of another install. `preview=True` returns what the file holds and writes nothing. `on_clash` is `"replace"` or `"copy"`, needed when a profile with the archived id exists. |
+
+The export file lands in the export folder of the core machine, at the `path` of the done job.
+`download_to` fetches it to a local path over `GET /api/transfer-jobs/<id>/file`, with mode 0600
+on Linux and macOS. Use it when the client runs on another machine or in a container.
+`download_to` needs `wait=True`. A failed download deletes the part it wrote.
+
+```python
+job = session.export("a long passphrase", download_to="Daily.adprofile")
+report = other_client.import_profile("Daily.adprofile", passphrase="a long passphrase",
+                                     on_clash="copy")
+print(report["restoredId"])
 ```
 
 ### Show and hide
@@ -655,18 +682,24 @@ status, or `None` when the failure is in the client.
 | `ExtensionNotLoaded`, `ExtensionNotInLibrary` | `extension_not_loaded`, `extension_not_in_library` | The running profile does not hold the extension, or the library does not hold it. |
 | `ProfileBusy`, `ProfileEphemeral` | `profile_busy`, `profile_ephemeral` | `backup()` while another transfer of the profile runs, or on an ephemeral profile. |
 | `LiveCopyTorn`, `LiveCopyLocked`, `DiskFull` | `live_copy_torn`, `live_copy_locked`, `disk_full` | A backup job failed: a database of the running profile failed 3 checked copies, a file of it stayed locked in 3 copies, or the backup folder is full. |
+| `PassphraseTooShort` | `passphrase_too_short` | `export()` got a passphrase of fewer than 12 characters. |
+| `WrongPassphrase`, `NotAProfileFile`, `ArchiveDamaged` | `wrong_passphrase`, `not_a_profile_file`, `archive_damaged` | `import_profile()`: the key does not open the file, the file is not a profile file, or it is cut short or changed. |
+| `ProfileExists` | `profile_exists` | `import_profile()` without `on_clash`, and a profile with the archived id exists. |
+| `ExportFileMissing` | `export_file_missing` | `download_to` of a job that is not a done export, or whose file is gone. |
+| `EngineTooOld` | `engine_too_old` | The engine is older than the engine of an import file, or `hide`/`show` needs a newer engine. The message names the versions. |
 | `ProxyUnreachable` | `proxy_unreachable` | The check or the lease of a new tab or domain proxy failed. Nothing changed. |
 | `InvalidProxy`, `InvalidDomain` | `invalid_proxy`, `invalid_domain` | The proxy or a domain does not parse. The message never repeats a proxy line. |
 | `DomainTaken`, `TooManyRules` | `domain_taken`, `too_many_rules` | Another rule holds the domain, or the profile holds 50 rules of that kind. |
 | `EngineLacksProxyRules` | `engine_lacks_proxy_rules` | The engine of the profile cannot route rules. `open` of a profile with rules raises it too. Update the engine. |
 | Another subclass of `ExtensionError` | each other code of extension-automation spec 2.13 | The class name is the code in PascalCase, for example `NoSidePanel` for `no_side_panel`. |
-| `AntidetectError` | any other code | For example `last_tab`, `not_normal_window`, `no_such_window`, `engine_too_old`, `display_unavailable`, `capture_not_started`, `no_such_request`, `no_such_wait`, `body_evicted`, `invalid_argument`, `unknown_tool`, `not_found`, `internal`. |
+| `AntidetectError` | any other code | For example `last_tab`, `not_normal_window`, `no_such_window`, `display_unavailable`, `capture_not_started`, `no_such_request`, `no_such_wait`, `body_evicted`, `invalid_argument`, `unknown_tool`, `not_found`, `internal`. |
 
 `TimeoutError` of this package is not the built-in `TimeoutError`. Import it from
 `antidetect_client_python`. Catch `ExtensionError` for any failure of an extension member, and
-`BackupError` for any failure of `backup()`. Catch `ProxyRuleError` for a refused tab or domain
+`BackupError` for any failure of `backup()`, and `TransferError` for a refused export or import.
+Catch `ProxyRuleError` for a refused tab or domain
 proxy. A failed job with a code the client does not know
-raises `AntidetectError` with code `backup_failed`.
+raises `AntidetectError` with code `backup_failed`, or `export_failed` for an export job.
 
 ## Examples
 
@@ -871,6 +904,10 @@ client = FakeClient(fake)
   `list_backups()` then lists, with `live` true while the session is open.
   `FakeClient.backup_job(job_id)` reads the jobs of the sessions it handed out. A `failed` job
   given with `answer("backup", job)` raises the error of its code when `wait` is true.
+- `FakeSession.export()` ends at once with a `done` export job. `download_to` gets a fake export
+  file, and `FakeClient.import_profile` reads it back: `profiles()` then lists the profile, under
+  a new id for `on_clash="copy"`. A taken id without `on_clash` raises `ProfileExists`, and
+  another file raises `NotAProfileFile`. The fakes check no passphrase.
 
 ## Build the wheel
 

@@ -538,6 +538,42 @@ export interface BackupEntry {
   createdAt: string;
 }
 
+/** present: this install has the device or preset. carried: the archive brings it. */
+export type ImportCarryState = "present" | "carried";
+
+/** The answer of an import with preview: what the file holds, and whether its profile id is taken. */
+export interface ImportPreview {
+  profileId: string;
+  profileName: string;
+  keyKind: "passphrase" | "backup";
+  device: { id: string; label: string; os: string; chromeVersion: string; targetChromeVersion: string | null; state: ImportCarryState };
+  preset: { id: string; label: string; state: ImportCarryState } | null;
+  sourceOs: string;
+  targetOs: string;
+  createdAt: string;
+  totalFileSize: number;
+  cookieCount: number;
+  savedPasswordCount: number;
+  otherInstall: boolean;
+  proxy: { source: "static" | "provider" | "script"; summary: string } | null;
+  secretNames: string[];
+  clash: { state: "free" | "taken"; existingName: string | null; running: boolean };
+  shortfalls: string[];
+  engine: { archive: string; target: string; tooOld: boolean };
+}
+
+/** The answer of an import: the preview, and the id and name of the restored profile. */
+export interface RestoreReport extends ImportPreview {
+  restoredId: string;
+  restoredName: string;
+  onClash: "replace" | "copy" | null;
+  safetyBackupId: string | null;
+  cookiesQueued: number;
+  secretsWritten: string[];
+  secretsKept: string[];
+  passwordsLeftBehind: number;
+}
+
 /** Where the windows of a running profile are: on the desktop, or off it. */
 export type ProfileDisplay = "visible" | "hidden";
 

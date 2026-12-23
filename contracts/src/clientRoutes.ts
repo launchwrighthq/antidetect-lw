@@ -131,9 +131,67 @@ const listBackups = operation("listBackups", "List the backups, newest first.", 
   responses: { "200": { description: "An array of backups: id, profileId, profileName, path, size, kind, live and createdAt." } },
 });
 
+const jobId = { name: "id", in: "path", required: true, description: "The job id.", schema: { type: "string" } };
+
 const transferJob = operation("transferJob", "Read an export, backup or restore job.", {
-  parameters: [{ name: "id", in: "path", required: true, description: "The job id.", schema: { type: "string" } }],
+  parameters: [jobId],
   responses: { "200": { description: "The job. state is running, done, failed or skipped; a failed job names its code in error." } },
+});
+
+const exportBodySchema = {
+  type: "object",
+  properties: {
+    passphrase: { type: "string", minLength: 12, description: "The import needs it. The core stores and logs none of it." },
+    includeSecrets: { type: "boolean", description: "Default true: the proxy password and the named secrets the proxy reads." },
+  },
+  required: ["passphrase"],
+  additionalProperties: false,
+} as const;
+
+// The core reads the key before the first archive byte, so the fields come before the file part.
+const importBodySchema = {
+  type: "object",
+  description: "Send passphrase or recoveryKey, then preview and onClash, then file, in this order.",
+  properties: {
+    passphrase: { type: "string", description: "The export passphrase. Send this or recoveryKey." },
+    recoveryKey: { type: "string", description: "The backup recovery key, for a backup file of another install." },
+    preview: { type: "string", enum: ["true", "false"], default: "false", description: "true answers the preview and writes nothing." },
+    onClash: { type: "string", enum: ["replace", "copy"], description: "Needed when a profile with the archived id exists." },
+    file: { type: "string", contentMediaType: "application/octet-stream", description: "The .adprofile or .adbackup file." },
+  },
+  required: ["file"],
+} as const;
+
+const exportProfile = operation("exportProfile", "Start an export of the profile to one encrypted .adprofile file.", {
+  description: "The file goes to the export folder of the core machine. GET /api/transfer-jobs/{id}/file fetches it after the job is done.",
+  parameters: [profileId],
+  requestBody: jsonBody(exportBodySchema, true),
+  responses: { "202": { description: "{ job }: the export job, kind export, state running." } },
+});
+
+const importProfile = operation("importProfile", "Import a profile from an .adprofile or .adbackup file.", {
+  requestBody: {
+    required: true,
+    content: { "multipart/form-data": { schema: importBodySchema, encoding: { file: { contentType: "application/octet-stream" } } } },
+  },
+  responses: {
+    "200": { description: "The import preview, for preview true. Nothing is written." },
+    "201": { description: "The restore report, with restoredId and restoredName." },
+    "409": { description: "A profile with the archived id exists and onClash is absent (profile_exists)." },
+    "422": { description: "wrong_passphrase, not_a_profile_file, archive_damaged or engine_too_old." },
+  },
+});
+
+const exportFile = operation("exportFile", "Download the file of a done export job.", {
+  parameters: [jobId],
+  responses: {
+    "200": {
+      description: "The archive bytes.",
+      headers: { "Content-Disposition": { description: "Holds the file name of the export.", schema: { type: "string" } } },
+      content: { "application/octet-stream": { schema: { type: "string", contentMediaType: "application/octet-stream" } } },
+    },
+    "404": { description: "The job is not a done export, or its file is gone (export_file_missing)." },
+  },
 });
 
 export const clientRoutePaths: Readonly<Record<string, OpenApiPathItem>> = {
@@ -190,4 +248,7 @@ export const clientRoutePaths: Readonly<Record<string, OpenApiPathItem>> = {
   "/api/profiles/{id}/backups": { post: backUpProfile },
   "/api/backups": { get: listBackups },
   "/api/transfer-jobs/{id}": { get: transferJob },
+  "/api/profiles/{id}/export": { post: exportProfile },
+  "/api/profiles/import": { post: importProfile },
+  "/api/transfer-jobs/{id}/file": { get: exportFile },
 };

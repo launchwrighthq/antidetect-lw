@@ -51,6 +51,10 @@ SESSION = {
         "frame: 'Frame | str | None' = None) -> 'Any'"
     ),
     'expect_popup': "(self, timeout_ms: 'int' = 30000) -> 'PopupWait'",
+    'export': (
+        "(self, passphrase: 'str', include_secrets: 'bool' = True, wait: 'bool' = True, "
+        "timeout: 'float' = 600.0, download_to: 'str | os.PathLike[str] | None' = None) -> 'dict'"
+    ),
     'expect_navigation': (
         "(self, wait: 'LoadWait' = 'load', timeout_ms: 'int' = 30000) -> 'NavigationWait'"
     ),
@@ -185,6 +189,11 @@ CLIENT = {
         "domains: 'list[str] | None' = None) -> 'dict'"
     ),
     'health': "(self) -> 'dict'",
+    'import_profile': (
+        "(self, path: 'str | os.PathLike[str]', passphrase: 'str | None' = None, "
+        "recovery_key: 'str | None' = None, on_clash: 'str | None' = None, "
+        "preview: 'bool' = False) -> 'dict'"
+    ),
     'import_cookies': (
         "(self, profile_id: 'str', path: 'str | os.PathLike[str]', format: 'str' = 'auto', "
         "mode: 'str' = 'merge', dry_run: 'bool' = False) -> 'dict'"
@@ -281,7 +290,7 @@ PROFILE_ONLY = {
     "install_extension", "set_extension_enabled", "remove_extension_data",
     "click_extension_action", "open_extension_page", "open_extension_side_panel",
     "wait_for_extension_surface", "evaluate_extension_background", "read_extension_prompts",
-    "answer_extension_prompt", "set_extension_site_access", "backup", "list_backups",
+    "answer_extension_prompt", "set_extension_site_access", "backup", "list_backups", "export",
     "set_domain_proxy", "clear_domain_proxy", "list_proxies", "show", "hide",
 }
 TAB = {name: text for name, text in SESSION.items() if name not in PROFILE_ONLY}
@@ -400,6 +409,11 @@ def test_no_member_sets_a_user_agent():
 BACKUP_EXPORTS = {
     "BackupError", "ProfileBusy", "ProfileEphemeral", "LiveCopyTorn", "LiveCopyLocked", "DiskFull",
 }
+# The errors of an export and an import.
+TRANSFER_EXPORTS = {
+    "TransferError", "PassphraseTooShort", "WrongPassphrase", "NotAProfileFile", "ArchiveDamaged",
+    "EngineTooOld", "ProfileExists", "ExportFileMissing",
+}
 # The errors of extension-automation spec 2.13.
 EXTENSION_EXPORTS = {
     "ExtensionError", "ExtensionAutomationOff", "EngineWithoutExtensionAutomation",
@@ -414,7 +428,7 @@ PROXY_EXPORTS = {
     "ProviderProxy", "ScriptProxy", "ProxyRuleError", "ProxyUnreachable", "InvalidProxy",
     "InvalidDomain", "DomainTaken", "TooManyRules", "EngineLacksProxyRules",
 }
-EXPORTS = EXTENSION_EXPORTS | BACKUP_EXPORTS | PROXY_EXPORTS | {
+EXPORTS = EXTENSION_EXPORTS | BACKUP_EXPORTS | TRANSFER_EXPORTS | PROXY_EXPORTS | {
     "AntidetectError", "Busy", "ButtonHeld", "ButtonNotHeld", "Capture", "Client",
     "DaemonUnreachable", "Dialog", "Downloads", "EvaluateError", "FileChooserNotOpened", "Frame",
     "KeyHeld", "KeyNotHeld", "Locator", "NavigationFailed", "NavigationResult",

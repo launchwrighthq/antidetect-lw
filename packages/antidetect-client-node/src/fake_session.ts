@@ -5,6 +5,8 @@
 // and queueExtensionSurface script (fake_extensions.ts).
 
 import { BACKUP_TIMEOUT_MS, jobError, type BackupOptions } from "./backups.ts";
+import { writePrivateFile } from "./cookie_files.ts";
+import { PassphraseTooShort } from "./errors.ts";
 import type { ToolArgs } from "./driver.ts";
 import { AnswerBook, type FakeCall, type Handler } from "./fake_answers.ts";
 import { FakeBackups } from "./fake_backups.ts";
@@ -15,9 +17,13 @@ import { FakeProxyRules } from "./fake_proxy_rules.ts";
 import { FakeScriptedPage } from "./fake_scripted_page.ts";
 import { FakeTab } from "./fake_tab.ts";
 import { FakeTabSet, type FakeTabPage } from "./fake_tabs.ts";
+import { exportBytes } from "./fake_transfers.ts";
 import { withProfileMembers } from "./profile_members.ts";
+import type { ExportOptions } from "./transfers.ts";
 import type { BackupEntry, BackupJob, Cookie, ExtensionCommandInfo, ExtensionEntry, ExtensionMenuItem, ExtensionSiteAccess, HideResult, ProfileDisplay, ShowResult, TabInfo, TabKind } from "./types/results.ts";
 import type { TabLister } from "./waits.ts";
+
+const MIN_PASSPHRASE_LENGTH = 12;
 
 export interface FakeSessionOptions {
   profileId?: string;
@@ -174,6 +180,21 @@ export class FakeSession extends withProfileMembers<FakeTab, typeof FakeScripted
     this._record("list_backups", {});
     if (this._answerBook("list_backups").has("list_backups")) return this._take("list_backups") as BackupEntry[];
     return this._backups.entries.map((entry) => ({ ...entry }));
+  }
+
+  /**
+   * The answer, or else a done export job. downloadTo gets a fake export file that
+   * FakeClient.importProfile reads. With wait, a failed job throws the error of its code.
+   */
+  async export(options: ExportOptions): Promise<BackupJob> {
+    const { passphrase, includeSecrets = true, wait = true, timeout = BACKUP_TIMEOUT_MS, downloadTo } = options;
+    this._record("export", { passphrase, includeSecrets, wait, timeout, downloadTo });
+    if (downloadTo !== undefined && !wait) throw new TypeError("downloadTo needs wait: the file exists once the job is done");
+    if (passphrase.length < MIN_PASSPHRASE_LENGTH) throw new PassphraseTooShort("passphrase_too_short", `the passphrase needs ${MIN_PASSPHRASE_LENGTH} characters`, 422);
+    const job = this._answerBook("export").has("export") ? (this._take("export") as BackupJob) : this._backups.export(this.profileId);
+    if (wait && job.state === "failed") throw jobError(job);
+    if (downloadTo !== undefined) await writePrivateFile(downloadTo, exportBytes(this.profileId));
+    return job;
   }
 
   /** The answer, or else a live move to the desktop, which sets display. */

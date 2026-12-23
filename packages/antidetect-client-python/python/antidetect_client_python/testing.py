@@ -20,10 +20,16 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any, Literal
 
-from . import fake_cookie_files
+from . import fake_cookie_files, fake_transfers
 from .backups import job_error
-from .cookie_files import EXPORT_FORMATS, IMPORT_FORMATS, IMPORT_MODES, check_choice
-from .errors import AntidetectError, NotLaunched
+from .cookie_files import (
+    EXPORT_FORMATS,
+    IMPORT_FORMATS,
+    IMPORT_MODES,
+    check_choice,
+    write_private_file,
+)
+from .errors import AntidetectError, NotLaunched, PassphraseTooShort
 from .fake_backups import FakeBackups
 from .fake_captchas import covered_ids, scripted_covering
 from .fake_cookies import FakeCookieJar
@@ -40,13 +46,15 @@ from .proxy import Proxy, ProxyInput, proxy_argument
 from .proxy_rules import TabProxyResult
 from .results import NavigationResult
 from .tab import move_args
+from .transfers import import_fields
 from .uploads import FileInput
 
+MIN_PASSPHRASE_LENGTH = 12
 TAB_STRIP_TOOLS = {"close_tab", "pin_tab", "unpin_tab", "move_tab"}
 TAB_PROXY_TOOLS = {"set_tab_proxy", "clear_tab_proxy"}
 # Answers of the profile-wide members and of the tools above live on the session, not on a tab.
 PROFILE_ANSWERS = (
-    PROFILE_WIDE_TOOLS | TAB_STRIP_TOOLS | TAB_PROXY_TOOLS | {"backup", "list_backups"}
+    PROFILE_WIDE_TOOLS | TAB_STRIP_TOOLS | TAB_PROXY_TOOLS | {"backup", "list_backups", "export"}
 )
 
 
@@ -552,6 +560,35 @@ class FakeSession(_FakePage, ProfileMembers):
             return self._take("list_backups")
         return [dict(entry) for entry in self._backups.entries]
 
+    def export(
+        self,
+        passphrase: str,
+        include_secrets: bool = True,
+        wait: bool = True,
+        timeout: float = 600.0,
+        download_to: str | os.PathLike[str] | None = None,
+    ) -> dict:
+        """The answer, or else a done export job. download_to gets a fake export file that
+        FakeClient.import_profile reads. With wait, a failed job raises the error of its code."""
+        self._record("export", passphrase=passphrase, include_secrets=include_secrets, wait=wait,
+                     timeout=timeout, download_to=download_to)
+        if download_to is not None and not wait:
+            raise ValueError("download_to needs wait=True: the file exists once the job is done")
+        if len(passphrase) < MIN_PASSPHRASE_LENGTH:
+            raise PassphraseTooShort(
+                "passphrase_too_short", f"the passphrase needs {MIN_PASSPHRASE_LENGTH} characters",
+                422,
+            )
+        if self._has_answer("export"):
+            job = self._take("export")
+        else:
+            job = self._backups.export(self.profile_id)
+        if wait and job.get("state") == "failed":
+            raise job_error(job)
+        if download_to is not None:
+            write_private_file(download_to, fake_transfers.export_bytes(self.profile_id))
+        return job
+
     def show(self) -> dict:
         """The answer, or else a live move to the desktop, which sets display."""
         moved = {"id": self.profile_id, "display": "visible", "restarted": False}
@@ -793,7 +830,7 @@ class FakeClient(_Scripted):
         return fake_cookie_files.export_file(session.cookies, str(path), format, domains)
 
     def backup_job(self, job_id: str) -> dict:
-        """The answer, or else the job of a backup() of a handed-out session."""
+        """The answer, or else the job of a backup() or an export() of a handed-out session."""
         self._record("backup_job", job_id=job_id)
         if self._has_answer("backup_job"):
             return self._take("backup_job")
@@ -801,6 +838,35 @@ class FakeClient(_Scripted):
             if job_id in session._backups.jobs:
                 return dict(session._backups.jobs[job_id])
         raise AntidetectError("not_found", f"no transfer job {job_id}", 404)
+
+    def import_profile(
+        self,
+        path: str | os.PathLike[str],
+        passphrase: str | None = None,
+        recovery_key: str | None = None,
+        on_clash: str | None = None,
+        preview: bool = False,
+    ) -> dict:
+        """The answer, or else the import of a file of FakeSession.export: profiles() then lists
+        the profile, under a new id for on_clash="copy". Another file raises NotAProfileFile, and
+        a taken id without on_clash raises ProfileExists."""
+        self._record("import_profile", path=path, passphrase=passphrase,
+                     recovery_key=recovery_key, on_clash=on_clash, preview=preview)
+        import_fields(passphrase, recovery_key, on_clash, preview)
+        if self._has_answer("import_profile"):
+            return self._take("import_profile")
+        profile_id = fake_transfers.archived_profile_id(Path(path).read_bytes())
+        known = {summary["id"] for summary in self.created}
+        taken = profile_id in known or any(s.profile_id == profile_id for s in self.sessions)
+        report = fake_transfers.import_answer(
+            profile_id, "passphrase" if passphrase is not None else "backup", taken, on_clash,
+            preview, f"{profile_id}-copy-{len(self.created) + 1}",
+        )
+        restored = report.get("restoredId")
+        if restored is not None and restored not in known:
+            self.created.append({"id": restored, "name": restored, "deviceProfileId": None,
+                                 "ephemeral": False, "tileStatus": "idle"})
+        return report
 
     def close(self) -> None:
         self._record("close")

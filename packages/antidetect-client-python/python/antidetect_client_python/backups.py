@@ -21,10 +21,15 @@ _JOB_ERROR = re.compile(r"^([a-z][a-z0-9_]*)(?::|$)")
 
 def back_up(transport: Transport, profile_id: str, wait: bool, timeout: float) -> dict:
     answer = transport.request("POST", f"/api/profiles/{quote(profile_id, safe='')}/backups")
-    if not isinstance(answer, dict) or not isinstance(answer.get("job"), dict):
-        raise AntidetectError("bad_response", f"the backup start is {answer!r:.200}")
-    job = answer["job"]
+    job = started_job(answer, "backup")
     return wait_for_job(lambda: read_job(transport, job["id"]), job, timeout) if wait else job
+
+
+def started_job(answer: object, kind: str) -> dict:
+    """The job of a { job } answer that starts an export or a backup."""
+    if not isinstance(answer, dict) or not isinstance(answer.get("job"), dict):
+        raise AntidetectError("bad_response", f"the {kind} start is {answer!r:.200}")
+    return answer["job"]
 
 
 def list_backups(transport: Transport, profile_id: str) -> list[dict]:
@@ -46,7 +51,8 @@ def wait_for_job(read: Callable[[], dict], job: dict, timeout: float) -> dict:
     deadline = time.monotonic() + timeout
     while job["state"] == "running":
         if time.monotonic() >= deadline:
-            raise TimeoutError("timeout", f"backup job {job['id']} still runs after {timeout} s")
+            message = f"{_kind(job)} job {job['id']} still runs after {timeout} s"
+            raise TimeoutError("timeout", message)
         time.sleep(POLL_INTERVAL_S)
         job = read()
     if job["state"] == "failed":
@@ -57,5 +63,11 @@ def wait_for_job(read: Callable[[], dict], job: dict, timeout: float) -> dict:
 def job_error(job: dict) -> AntidetectError:
     error = job.get("error") or ""
     match = _JOB_ERROR.match(error)
-    code = match.group(1) if match else "backup_failed"
-    return error_for(code, f"backup job {job['id']} failed: {error}", None)
+    kind = _kind(job)
+    code = match.group(1) if match else f"{kind}_failed"
+    return error_for(code, f"{kind} job {job['id']} failed: {error}", None)
+
+
+def _kind(job: dict) -> str:
+    kind = job.get("kind")
+    return kind if isinstance(kind, str) and kind else "backup"

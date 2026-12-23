@@ -178,6 +178,30 @@ export class LiveCopyLocked extends BackupError {}
 /** The backup folder has no space for the backup. */
 export class DiskFull extends BackupError {}
 
+/** An export or an import that the core refused. */
+export class TransferError extends AntidetectError {}
+
+/** The export passphrase has fewer than 12 characters. */
+export class PassphraseTooShort extends TransferError {}
+
+/** The passphrase or the recovery key does not open the file. */
+export class WrongPassphrase extends TransferError {}
+
+/** The file is not an export or a backup of a profile. */
+export class NotAProfileFile extends TransferError {}
+
+/** The file is cut short or changed. The message names the broken part. */
+export class ArchiveDamaged extends TransferError {}
+
+/** The engine is too old: older than the engine of an import file, or without the live move of show and hide. The message names the versions. */
+export class EngineTooOld extends AntidetectError {}
+
+/** A profile with the archived id exists. Pass onClash "replace" or "copy". */
+export class ProfileExists extends TransferError {}
+
+/** The job is not a done export, or its file is gone from the export folder (HTTP 404). */
+export class ExportFileMissing extends TransferError {}
+
 /** A tab or domain proxy that the core refused (tab-and-domain-proxy spec 2.9). */
 export class ProxyRuleError extends AntidetectError {}
 
@@ -248,6 +272,13 @@ export const ERROR_CLASSES: Readonly<Record<string, ErrorClass>> = {
   live_copy_torn: LiveCopyTorn,
   live_copy_locked: LiveCopyLocked,
   disk_full: DiskFull,
+  passphrase_too_short: PassphraseTooShort,
+  wrong_passphrase: WrongPassphrase,
+  not_a_profile_file: NotAProfileFile,
+  archive_damaged: ArchiveDamaged,
+  engine_too_old: EngineTooOld,
+  profile_exists: ProfileExists,
+  export_file_missing: ExportFileMissing,
   proxy_unreachable: ProxyUnreachable,
   invalid_proxy: InvalidProxy,
   invalid_domain: InvalidDomain,

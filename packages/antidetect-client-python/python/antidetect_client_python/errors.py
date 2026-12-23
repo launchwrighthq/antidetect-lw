@@ -218,6 +218,39 @@ class DiskFull(BackupError):
     """The backup folder has no space for the backup."""
 
 
+class TransferError(AntidetectError):
+    """An export or an import that the core refused."""
+
+
+class PassphraseTooShort(TransferError):
+    """The export passphrase has fewer than 12 characters."""
+
+
+class WrongPassphrase(TransferError):
+    """The passphrase or the recovery key does not open the file."""
+
+
+class NotAProfileFile(TransferError):
+    """The file is not an export or a backup of a profile."""
+
+
+class ArchiveDamaged(TransferError):
+    """The file is cut short or changed. The message names the broken part."""
+
+
+class EngineTooOld(AntidetectError):
+    """The engine is too old: older than the engine of an import file, or without the live move
+    of show and hide. The message names the versions."""
+
+
+class ProfileExists(TransferError):
+    """A profile with the archived id exists. Pass on_clash "replace" or "copy"."""
+
+
+class ExportFileMissing(TransferError):
+    """The job is not a done export, or its file is gone from the export folder (HTTP 404)."""
+
+
 class ProxyRuleError(AntidetectError):
     """A tab or domain proxy that the core refused (tab-and-domain-proxy spec 2.9)."""
 
@@ -294,6 +327,13 @@ ERROR_CLASSES: dict[str, type[AntidetectError]] = {
     "live_copy_torn": LiveCopyTorn,
     "live_copy_locked": LiveCopyLocked,
     "disk_full": DiskFull,
+    "passphrase_too_short": PassphraseTooShort,
+    "wrong_passphrase": WrongPassphrase,
+    "not_a_profile_file": NotAProfileFile,
+    "archive_damaged": ArchiveDamaged,
+    "engine_too_old": EngineTooOld,
+    "profile_exists": ProfileExists,
+    "export_file_missing": ExportFileMissing,
     "proxy_unreachable": ProxyUnreachable,
     "invalid_proxy": InvalidProxy,
     "invalid_domain": InvalidDomain,

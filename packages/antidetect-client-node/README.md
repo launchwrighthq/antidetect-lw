@@ -124,7 +124,7 @@ members.
 
 | Class | Members |
 |---|---|
-| `Client` | `health()`, `open(profileId)`, `openEphemeral({ deviceId, proxy, name })`, `createProfile(deviceId, { proxy, name })`, `deleteProfile(profileId)`, `profiles()`, `devices()`, `importCookies(profileId, path, options)`, `exportCookies(profileId, path, options)`, `backupJob(jobId)`, `close()` |
+| `Client` | `health()`, `open(profileId)`, `openEphemeral({ deviceId, proxy, name })`, `createProfile(deviceId, { proxy, name })`, `deleteProfile(profileId)`, `profiles()`, `devices()`, `importCookies(profileId, path, options)`, `exportCookies(profileId, path, options)`, `backupJob(jobId)`, `importProfile(path, { passphrase, recoveryKey, onClash, preview })`, `close()` |
 | `Session` and `Tab`, page state | `navigate(url, { wait })`, `url()`, `title()`, `content()`, `snapshot()`, `screenshot()`, `goBack()`, `goForward()`, `reload()`, `loadState()`, `waitForLoadState()`, `waitForUrl(glob)`, `waitForFunction(expression, arg)`, `evaluate(script, arg)`, `innerText()`, `readConsole()`, `readNetwork()` |
 | `Session` and `Tab`, input | `click(ref)`, `doubleClick(ref)`, `hover(ref)`, `type(ref, text)`, `pressKey(ref, key)`, `scroll(dx, dy)`, `clickAt(x, y)`, `mouseMove(x, y)`, `setInputFiles(ref, files)`, `dropFiles(ref, paths)`, `keyboard`, `mouse`, `touch` |
 | `Session` and `Tab`, locators | `locator(selector)`, `getByRole(role, { name })`, `getByText(text)`, `getByLabel(text)`, `getByPlaceholder(text)` |
@@ -134,7 +134,7 @@ members.
 | `Session` and `Tab`, extensions | `runExtensionCommand(extension, command)`, `extensionMenuItems(x, y, { frame })`, `runExtensionMenuItem(x, y, extension, item, { frame })` |
 | `Session` only, the whole profile | `getCookies()`, `addCookies(cookies)`, `clearCookies()`, `tabs()`, `newTab({ url, window, proxy })`, `tab(id)`, `tabId`, `close()` |
 | `Session` only, proxies | `setDomainProxy(domains, proxy)`, `clearDomainProxy(domains)`, `listProxies()` |
-| `Session` only, backups | `backup({ wait, timeout })`, `listBackups()` |
+| `Session` only, backups and export | `backup({ wait, timeout })`, `listBackups()`, `export({ passphrase, includeSecrets, wait, timeout, downloadTo })` |
 | `Session` only, the desktop | `show()`, `hide()` |
 | `Session` only, extensions | `extensions()`, `installExtension(source)`, `setExtensionEnabled(extension, enabled)`, `removeExtensionData(extension)`, `clickExtensionAction(extension, { window })`, `openExtensionPage(extension, { path, window })`, `openExtensionSidePanel(extension, { window })`, `waitForExtensionSurface({ extension, kind, timeoutMs })`, `evaluateExtensionBackground(extension, script, { context })`, `readExtensionPrompts()`, `answerExtensionPrompt(id, accept)`, `setExtensionSiteAccess(extension, access, { url })` |
 | `Tab` | `id`, `windowId`, `active`, `default`, `kind`, `extensionId`, `pinned`, `index`, `proxy`, `close()`, `pin()`, `unpin()`, `move({ index, window })`, `setProxy(proxy)`, `clearProxy()` |
@@ -206,6 +206,20 @@ const [newest] = await session.listBackups();
 console.log(job.size, newest?.live);
 ```
 
+The section "Export and import" of `packages/antidetect-client-python/README.md` describes the
+export and import members. `export()` waits by default, and `timeout` is in milliseconds, default
+600000. The export file lands in the export folder of the core machine, at the `path` of the done
+job. `downloadTo` fetches it to a local path over `GET /api/transfer-jobs/{id}/file`, with mode
+0600 on Linux and macOS, and needs `wait`. `client.importProfile(path, options)` streams a local
+file, so the file may live on the client machine. With `preview: true` it returns the
+`ImportPreview`, else the `RestoreReport` with `restoredId`.
+
+```ts
+await session.export({ passphrase: "a long passphrase", downloadTo: "Daily.adprofile" });
+const report = await otherClient.importProfile("Daily.adprofile", { passphrase: "a long passphrase", onClash: "copy" });
+console.log(report.restoredId);
+```
+
 The section "Downloads" of `packages/antidetect-client-python/README.md` describes the download
 members. `session.downloads()` returns a `Downloads`, and a `Tab` has `downloads()` too. The handle
 mirrors `capture()`: `setPolicy(policy, options)` arms the `memory`, `save` or `default` policy,
@@ -268,14 +282,20 @@ Every failure throws `AntidetectError` or a subclass, with `code`, `message` and
 | `InvalidProxy`, `InvalidDomain` | `invalid_proxy`, `invalid_domain` | The proxy or a domain does not parse. The message never repeats a proxy line. |
 | `DomainTaken`, `TooManyRules` | `domain_taken`, `too_many_rules` | Another rule holds the domain, or the profile holds 50 rules of that kind. |
 | `EngineLacksProxyRules` | `engine_lacks_proxy_rules` | The engine of the profile cannot route rules. `open` of a profile with rules throws it too. Update the engine. |
+| `PassphraseTooShort` | `passphrase_too_short` | `export()` got a passphrase of fewer than 12 characters. |
+| `WrongPassphrase`, `NotAProfileFile`, `ArchiveDamaged` | `wrong_passphrase`, `not_a_profile_file`, `archive_damaged` | `importProfile()`: the key does not open the file, the file is not a profile file, or it is cut short or changed. |
+| `ProfileExists` | `profile_exists` | `importProfile()` without `onClash`, and a profile with the archived id exists. |
+| `ExportFileMissing` | `export_file_missing` | `downloadTo` of a job that is not a done export, or whose file is gone. |
+| `EngineTooOld` | `engine_too_old` | The engine is older than the engine of an import file, or `hide`/`show` needs a newer engine. The message names the versions. |
 | Another subclass of `ExtensionError` | each other code of extension-automation spec 2.13 | The class name is the code in PascalCase, for example `NoSidePanel` for `no_side_panel`. |
-| `AntidetectError` | any other code | For example `last_tab`, `not_normal_window`, `no_such_window`, `engine_too_old`, `display_unavailable`, `capture_not_started`, `no_such_request`, `invalid_argument`, `unknown_tool`, `internal`. |
+| `AntidetectError` | any other code | For example `last_tab`, `not_normal_window`, `no_such_window`, `display_unavailable`, `capture_not_started`, `no_such_request`, `invalid_argument`, `unknown_tool`, `internal`. |
 
 `TimeoutError` of this package is not the global `DOMException` timeout. Import it from
 `@launchwrighthq/antidetect-lw`. Catch `ExtensionError` for any failure of an extension member,
-and `BackupError` for any failure of `backup()`. Catch `ProxyRuleError` for a refused tab or domain
+`BackupError` for any failure of `backup()`, and `TransferError` for a refused export or import.
+Catch `ProxyRuleError` for a refused tab or domain
 proxy. A failed job with a code the client does not know
-throws `AntidetectError` with code `backup_failed`.
+throws `AntidetectError` with code `backup_failed`, or `export_failed` for an export job.
 
 ## Unit tests in a consumer
 
@@ -297,7 +317,9 @@ The scripting members are those of the Python fake, in camelCase: `addElement`, 
 `addFrame`, `addNavigation`, `addDialog`, `addCaptcha`, `page`, `answer` and `openPopup`. The
 extension members run on `extensionAutomation`, `addExtension(id, name, script)`,
 `addExtensionPrompt`, `addExtensionMenuItem` and `queueExtensionSurface`. `FakeSession.backup()`
-ends at once with a `done` job, and `FakeClient.backupJob(jobId)` reads it. `FakeSession.show()`
+and `FakeSession.export()` end at once with a `done` job, and `FakeClient.backupJob(jobId)` reads
+it. `downloadTo` of the fake export gets a fake file that `FakeClient.importProfile` reads back.
+`FakeSession.show()`
 and `hide()` set `display`, which starts at `visible`. The proxy members work on rules in the
 fake, and `answer("set_tab_proxy", error)` scripts a refusal. The
 section "Unit tests in a consumer" of `packages/antidetect-client-python/README.md` describes

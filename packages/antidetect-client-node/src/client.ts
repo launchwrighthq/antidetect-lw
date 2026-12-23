@@ -6,8 +6,9 @@ import * as cookieFiles from "./cookie_files.ts";
 import { AntidetectError } from "./errors.ts";
 import type { ProviderProxy, Proxy, ScriptProxy } from "./proxy.ts";
 import { Session } from "./session.ts";
+import * as transfers from "./transfers.ts";
 import { Transport } from "./transport.ts";
-import type { BackupJob, CookieImportReport } from "./types/results.ts";
+import type { BackupJob, CookieImportReport, ImportPreview, RestoreReport } from "./types/results.ts";
 import { isRecord } from "./values.ts";
 
 const RUNNING_STATES = new Set(["running", "paused"]);
@@ -119,9 +120,20 @@ export class Client {
     return cookieFiles.exportCookies(this.#transport, profilePath(profileId), path, options);
   }
 
-  /** The job of a backup, from Session.backup({ wait: false }): state running, done or failed. */
+  /** The job of a backup or an export, from Session.backup or Session.export with wait false: state running, done or failed. */
   backupJob(jobId: string): Promise<BackupJob> {
     return backups.readJob(this.#transport, jobId);
+  }
+
+  /**
+   * Send a local .adprofile or .adbackup file to the core and import the profile. Pass the export
+   * passphrase, or the recovery key for a backup of another install. preview answers the preview
+   * and writes nothing. onClash is needed when a profile with the archived id exists.
+   */
+  importProfile(path: transfers.TransferPath, options: transfers.ImportProfileOptions & { preview: true }): Promise<ImportPreview>;
+  importProfile(path: transfers.TransferPath, options: transfers.ImportProfileOptions): Promise<RestoreReport>;
+  importProfile(path: transfers.TransferPath, options: transfers.ImportProfileOptions): Promise<ImportPreview | RestoreReport> {
+    return transfers.importProfile(this.#transport, path, options);
   }
 
   /** fetch keeps no connection pool per client, so close holds nothing to release. */

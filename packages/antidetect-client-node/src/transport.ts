@@ -21,6 +21,8 @@ const TEXT_LIMIT = 500;
 export interface RawRequest {
   body?: unknown;
   content?: Uint8Array;
+  /** A multipart body. fetch sends the entries in order and streams a file Blob. */
+  form?: FormData;
   headers?: Record<string, string>;
   timeoutMs?: number;
 }
@@ -60,15 +62,17 @@ export class Transport {
     return raw.content.length > 0 ? raw.json() : null;
   }
 
-  /** Send a JSON body or raw bytes, and return the answer bytes and headers. */
+  /** Send a JSON body, raw bytes or a multipart body, and return the answer bytes and headers. */
   async requestRaw(method: string, path: string, request: RawRequest = {}): Promise<RawResponse> {
     const headers: Record<string, string> = { ...request.headers };
-    let body: string | Uint8Array | undefined;
+    let body: string | Uint8Array | FormData | undefined;
     if (request.body !== undefined) {
       body = JSON.stringify(request.body);
       headers["content-type"] = "application/json";
     } else if (request.content !== undefined) {
       body = request.content;
+    } else if (request.form !== undefined) {
+      body = request.form;
     }
     const signal = AbortSignal.timeout(request.timeoutMs ?? this.timeoutMs);
     let response: Response;
@@ -81,6 +85,30 @@ export class Transport {
     }
     if (response.status >= 400) throw errorFrom(response.status, content);
     return new RawResponse(method, path, response.status, response.headers, content);
+  }
+
+  /** Stream the answer body of GET path to write, chunk by chunk, and return the byte count. */
+  async download(path: string, write: (chunk: Uint8Array) => Promise<unknown>, timeoutMs?: number): Promise<number> {
+    const signal = AbortSignal.timeout(timeoutMs ?? this.timeoutMs);
+    let response: Response;
+    try {
+      response = await fetch(`${this.baseUrl}${path}`, { signal });
+      if (response.status >= 400) throw errorFrom(response.status, Buffer.from(await response.arrayBuffer()));
+    } catch (error) {
+      if (error instanceof AntidetectError) throw error;
+      throw this.failure("GET", path, error);
+    }
+    if (response.body === null) throw new AntidetectError("bad_response", `GET ${path} answered ${response.status} with no body`, response.status);
+    const reader = response.body.getReader();
+    let written = 0;
+    for (;;) {
+      const next = await reader.read().catch((error: unknown) => {
+        throw this.failure("GET", path, error);
+      });
+      if (next.done) return written;
+      await write(next.value);
+      written += next.value.length;
+    }
   }
 
   private failure(method: string, path: string, error: unknown): AntidetectError {

@@ -522,6 +522,178 @@
         }
       }
     },
+    "/api/profiles/{id}/export": {
+      "post": {
+        "operationId": "exportProfile",
+        "tags": [
+          "profile"
+        ],
+        "summary": "Start an export of the profile to one encrypted .adprofile file.",
+        "description": "The file goes to the export folder of the core machine. GET /api/transfer-jobs/{id}/file fetches it after the job is done.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProfileId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "passphrase": {
+                    "type": "string",
+                    "minLength": 12,
+                    "description": "The import needs it. The core stores and logs none of it."
+                  },
+                  "includeSecrets": {
+                    "type": "boolean",
+                    "description": "Default true: the proxy password and the named secrets the proxy reads."
+                  }
+                },
+                "required": [
+                  "passphrase"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "{ job }: the export job, kind export, state running."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/profiles/import": {
+      "post": {
+        "operationId": "importProfile",
+        "tags": [
+          "profile"
+        ],
+        "summary": "Import a profile from an .adprofile or .adbackup file.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "description": "Send passphrase or recoveryKey, then preview and onClash, then file, in this order.",
+                "properties": {
+                  "passphrase": {
+                    "type": "string",
+                    "description": "The export passphrase. Send this or recoveryKey."
+                  },
+                  "recoveryKey": {
+                    "type": "string",
+                    "description": "The backup recovery key, for a backup file of another install."
+                  },
+                  "preview": {
+                    "type": "string",
+                    "enum": [
+                      "true",
+                      "false"
+                    ],
+                    "default": "false",
+                    "description": "true answers the preview and writes nothing."
+                  },
+                  "onClash": {
+                    "type": "string",
+                    "enum": [
+                      "replace",
+                      "copy"
+                    ],
+                    "description": "Needed when a profile with the archived id exists."
+                  },
+                  "file": {
+                    "type": "string",
+                    "contentMediaType": "application/octet-stream",
+                    "description": "The .adprofile or .adbackup file."
+                  }
+                },
+                "required": [
+                  "file"
+                ]
+              },
+              "encoding": {
+                "file": {
+                  "contentType": "application/octet-stream"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The import preview, for preview true. Nothing is written."
+          },
+          "201": {
+            "description": "The restore report, with restoredId and restoredName."
+          },
+          "409": {
+            "description": "A profile with the archived id exists and onClash is absent (profile_exists)."
+          },
+          "422": {
+            "description": "wrong_passphrase, not_a_profile_file, archive_damaged or engine_too_old."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/transfer-jobs/{id}/file": {
+      "get": {
+        "operationId": "exportFile",
+        "tags": [
+          "profile"
+        ],
+        "summary": "Download the file of a done export job.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The job id.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The archive bytes.",
+            "headers": {
+              "Content-Disposition": {
+                "description": "Holds the file name of the export.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "contentMediaType": "application/octet-stream"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The job is not a done export, or its file is gone (export_file_missing)."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
     "/api/profiles/{id}/tools/answer_extension_prompt": {
       "post": {
         "operationId": "tool_answer_extension_prompt",
@@ -646,7 +818,7 @@
           "tool"
         ],
         "summary": "backup_job",
-        "description": "Read a backup job by its id from backup_profile. Returns the job: id, kind, profileId, state (running, done, failed or skipped), bytesDone, bytesTotal, path, size, error, startedAt and finishedAt. A failed job names its code in error. An unknown id fails with not_found.",
+        "description": "Read a backup or export job by its id from backup_profile or export_profile. Returns the job: id, kind (backup or export), profileId, state (running, done, failed or skipped), bytesDone, bytesTotal, path, size, error, startedAt and finishedAt. Call it about once a second until state is done or failed. A done job holds the path and size of the file. A failed job names its code in error. An unknown id fails with not_found.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ProfileId"
@@ -661,7 +833,7 @@
                 "properties": {
                   "job": {
                     "type": "string",
-                    "description": "The job id that backup_profile returned."
+                    "description": "The job id that backup_profile or export_profile returned."
                   }
                 },
                 "required": [
@@ -1538,6 +1710,53 @@
         }
       }
     },
+    "/api/profiles/{id}/tools/export_profile": {
+      "post": {
+        "operationId": "tool_export_profile",
+        "tags": [
+          "tool"
+        ],
+        "summary": "export_profile",
+        "description": "Start an export of the profile to one encrypted .adprofile file in the export folder of the core, as Export in the profile menu does. Another install imports the file with the passphrase. Returns { job } with kind export and state running at once: read it with backup_job until state is done or failed. A done job holds the path and size of the file. Fails with passphrase_too_short (fewer than 12 characters), profile_busy (another export, backup or restore holds the profile), profile_ephemeral, invalid_argument and agents_not_allowed.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProfileId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "passphrase": {
+                    "type": "string",
+                    "description": "The passphrase that encrypts the file, 12 characters or more. The core stores and logs none of it. The importer needs it."
+                  },
+                  "includeSecrets": {
+                    "type": "boolean",
+                    "description": "true (default) puts the proxy password and the named secrets that the proxy reads into the file. false leaves them out."
+                  }
+                },
+                "required": [
+                  "passphrase"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool result. Its schema is not in version 1 of this document."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
     "/api/profiles/{id}/tools/focus_profile": {
       "post": {
         "operationId": "tool_focus_profile",
@@ -1897,6 +2116,69 @@
                 },
                 "required": [
                   "text"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tool result. Its schema is not in version 1 of this document."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/profiles/{id}/tools/import_profile": {
+      "post": {
+        "operationId": "tool_import_profile",
+        "tags": [
+          "tool"
+        ],
+        "summary": "import_profile",
+        "description": "Import one .adprofile file from a path on the core machine, as Import profiles in the app does. It takes no profile: it works with no profile launched. With preview true, it reads the file, writes nothing and returns the preview: profileId, profileName, device, proxy, cookieCount, clash (state free or taken, existingName, running), shortfalls and engine. Without preview, it restores the profile and returns the report: the preview fields, restoredId, restoredName, onClash, cookiesQueued, secretsWritten, secretsKept and profile. When a profile with the archived id exists, onClash replace overwrites it and copy imports a new profile. Fails with invalid_paths (not an absolute path), not_a_file, invalid_argument (both or neither of passphrase and recoveryKey, or a wrong onClash), profile_exists (the id exists and onClash is absent), agents_not_allowed (replace over a profile that does not allow agents), wrong_passphrase, not_a_profile_file, archive_damaged, engine_too_old and disk_full.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProfileId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "The absolute path of the .adprofile file on the core machine."
+                  },
+                  "passphrase": {
+                    "type": "string",
+                    "description": "The passphrase of the export. Send this or recoveryKey, not both."
+                  },
+                  "recoveryKey": {
+                    "type": "string",
+                    "description": "The backup recovery key of another install, for one of its backup files. Send this or passphrase, not both."
+                  },
+                  "preview": {
+                    "type": "boolean",
+                    "description": "true reads the file and returns the preview with no change. Default false."
+                  },
+                  "onClash": {
+                    "type": "string",
+                    "enum": [
+                      "replace",
+                      "copy"
+                    ],
+                    "description": "What to do when a profile with the archived id exists: replace overwrites it, copy imports a new profile next to it. Run a preview to learn the clash."
+                  }
+                },
+                "required": [
+                  "path"
                 ],
                 "additionalProperties": false
               }

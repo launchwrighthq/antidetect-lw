@@ -10,9 +10,11 @@ import { AntidetectError, NotLaunched } from "./errors.ts";
 import { AnswerBook, checkAnswerName, type FakeCall } from "./fake_answers.ts";
 import { exportFile, parseCookieFile, report, withStatus } from "./fake_cookie_files.ts";
 import { FakeSession } from "./fake_session.ts";
+import { archivedProfileId, importAnswer } from "./fake_transfers.ts";
 import type { DeviceSummary, OpenEphemeralOptions, ProfileOptions, ProfileSummary } from "./client.ts";
 import { Proxy } from "./proxy.ts";
-import type { BackupJob, CookieImportMode, CookieImportReport, CookieInput } from "./types/results.ts";
+import { importForm, type ImportProfileOptions, type TransferPath } from "./transfers.ts";
+import type { BackupJob, CookieImportMode, CookieImportReport, CookieInput, ImportPreview, RestoreReport } from "./types/results.ts";
 
 export interface PendingImport {
   mode: CookieImportMode;
@@ -119,13 +121,36 @@ export class FakeClient {
     return exportFile(session.cookies, path, path instanceof URL ? fileURLToPath(path) : path, format, domains);
   }
 
-  /** The answer, or else the job of a backup() of a handed-out session. */
+  /** The answer, or else the job of a backup() or an export() of a handed-out session. */
   async backupJob(jobId: string): Promise<BackupJob> {
     this.#record("backup_job", { jobId });
     if (this.#answers.has("backup_job")) return this.#take("backup_job") as BackupJob;
     const job = this.sessions.map((session) => session._backups.jobs.get(jobId)).find((found) => found !== undefined);
     if (job === undefined) throw new AntidetectError("not_found", `no transfer job ${jobId}`, 404);
     return { ...job };
+  }
+
+  /**
+   * The answer, or else the import of a file of FakeSession.export: profiles() then lists the
+   * profile, under a new id for onClash "copy". Another file throws NotAProfileFile, and a taken id
+   * without onClash throws ProfileExists.
+   */
+  importProfile(path: TransferPath, options: ImportProfileOptions & { preview: true }): Promise<ImportPreview>;
+  importProfile(path: TransferPath, options: ImportProfileOptions): Promise<RestoreReport>;
+  async importProfile(path: TransferPath, options: ImportProfileOptions): Promise<ImportPreview | RestoreReport> {
+    const { passphrase, recoveryKey, onClash, preview = false } = options;
+    this.#record("import_profile", { path, passphrase, recoveryKey, onClash, preview });
+    importForm(options);
+    if (this.#answers.has("import_profile")) return this.#take("import_profile") as ImportPreview | RestoreReport;
+    const profileId = archivedProfileId(await readFile(path));
+    const known = new Set(this.created.map((summary) => summary.id));
+    const taken = known.has(profileId) || this.sessions.some((session) => session.profileId === profileId);
+    const keyKind = passphrase !== undefined ? "passphrase" : "backup";
+    const answer = importAnswer({ profileId, keyKind, taken, onClash, preview, copyId: `${profileId}-copy-${this.created.length + 1}` });
+    if ("restoredId" in answer && !known.has(answer.restoredId)) {
+      this.created.push({ id: answer.restoredId, name: answer.restoredId, deviceProfileId: null, ephemeral: false, tileStatus: "idle" });
+    }
+    return answer;
   }
 
   async close(): Promise<void> {

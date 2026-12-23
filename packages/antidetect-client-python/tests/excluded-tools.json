@@ -46,5 +46,13 @@
   {
     "tool": "backup_job",
     "reason": "Client.backup_job reads GET /api/transfer-jobs/{id}, which needs no running profile."
+  },
+  {
+    "tool": "export_profile",
+    "reason": "Session.export posts to POST /api/profiles/{id}/export, which also takes a stopped profile, polls the job and can download the file."
+  },
+  {
+    "tool": "import_profile",
+    "reason": "Client.import_profile posts the local file to POST /api/profiles/import; the tool reads a path on the core machine."
   }
 ]

@@ -6,11 +6,12 @@ The session pins the tab that is the default at open, and each tab-scoped call c
 
 from __future__ import annotations
 
+import os
 from collections.abc import Sequence
 from typing import Any
 from urllib.parse import quote
 
-from . import backups
+from . import backups, transfers
 from .driver import field
 from .errors import AntidetectError, NotLaunched
 from .page_api import PageApi
@@ -68,6 +69,24 @@ class Session(PageApi, ProfileMembers):
     def list_backups(self) -> list[dict]:
         """The backups of the profile, newest first: id, kind, live, size and createdAt each."""
         return backups.list_backups(self._transport, self.profile_id)
+
+    def export(
+        self,
+        passphrase: str,
+        include_secrets: bool = True,
+        wait: bool = True,
+        timeout: float = 600.0,
+        download_to: str | os.PathLike[str] | None = None,
+    ) -> dict:
+        """Export the profile to one encrypted .adprofile file and return the job. The file goes
+        to the export folder of the core machine. passphrase has 12 characters or more, and the
+        import needs it. include_secrets adds the proxy password and the secrets the proxy reads.
+        wait polls the job once a second until it ends, up to timeout seconds. A failed job
+        raises the error of its code. download_to then fetches the file to that local path."""
+        return transfers.export(
+            self._transport, self.profile_id, passphrase, include_secrets, wait, timeout,
+            download_to,
+        )
 
     def show(self) -> dict:
         """Move the running profile to the desktop and return {"id", "display", "restarted"}.

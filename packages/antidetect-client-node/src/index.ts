@@ -2,6 +2,7 @@
 // the Python client's __all__ (client-languages spec D4).
 
 export type { BackupOptions } from "./backups.ts";
+export type { ExportOptions, ImportProfileOptions, OnClash, TransferPath } from "./transfers.ts";
 export { Capture, type CaptureReadOptions } from "./capture.ts";
 export { Client, type ClientOptions, type DeviceSummary, type OpenEphemeralOptions, type ProfileOptions, type ProfileSummary } from "./client.ts";
 export type { CookieExportResult, CookiePath, ExportCookiesOptions, ImportCookiesOptions } from "./cookie_files.ts";
@@ -16,6 +17,7 @@ export {
 export {
   ActionDisabled,
   AntidetectError,
+  ArchiveDamaged,
   BackupError,
   Busy,
   ButtonHeld,
@@ -24,8 +26,10 @@ export {
   DiskFull,
   DomainTaken,
   EngineLacksProxyRules,
+  EngineTooOld,
   EngineWithoutExtensionAutomation,
   EvaluateError,
+  ExportFileMissing,
   ExtensionAutomationOff,
   ExtensionError,
   ExtensionNotInLibrary,
@@ -56,11 +60,14 @@ export {
   NoSuchTab,
   NoToolbarWindow,
   NoWorker,
+  NotAProfileFile,
   NotLaunched,
   OutOfViewport,
+  PassphraseTooShort,
   PopupFailed,
   ProfileBusy,
   ProfileEphemeral,
+  ProfileExists,
   ProxyRuleError,
   ProxyUnreachable,
   SyncActive,
@@ -68,10 +75,12 @@ export {
   TimeoutError,
   TooManyRules,
   TouchUnavailable,
+  TransferError,
   UnknownCommand,
   UnknownMenuItem,
   UnloadFailed,
   WorkerStartTimeout,
+  WrongPassphrase,
 } from "./errors.ts";
 export type { ExtensionMenuOptions, OpenExtensionPageOptions, WaitForExtensionSurfaceOptions } from "./extensions.ts";
 export { Frame, type EvaluateOptions, type FrameOptions, type WaitForFunctionOptions } from "./frame.ts";

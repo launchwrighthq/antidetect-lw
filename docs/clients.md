@@ -138,8 +138,38 @@ profile. A running profile backs up live and keeps running.
 Python `timeout` is in seconds and Node `timeout` is in milliseconds, each 10 minutes by default.
 A `failed` job raises the subclass of `BackupError` of its code, such as `LiveCopyTorn` or
 `DiskFull`. `excluded-tools.json` of each client names the agent tools `backup_profile`,
-`list_backups` and `backup_job`, because the members call the routes. No client member restores,
-exports or deletes a backup.
+`list_backups` and `backup_job`, because the members call the routes. No client member restores
+or deletes a backup.
+
+## Export and import members
+
+Each client exports one profile to an encrypted `.adprofile` file and imports such a file. Another
+install opens the file with the export passphrase. A running profile exports live and keeps
+running.
+
+| Python | Node | Route |
+|---|---|---|
+| `Session.export(passphrase, include_secrets=True, wait=True, timeout=600, download_to=None)` | `Session.export({ passphrase, includeSecrets, wait, timeout, downloadTo })` | `POST /api/profiles/{id}/export`, then `GET /api/transfer-jobs/{id}` once a second |
+| `download_to` of `Session.export` | `downloadTo` of `Session.export` | `GET /api/transfer-jobs/{id}/file` after a `done` job |
+| `Client.import_profile(path, passphrase=None, recovery_key=None, on_clash=None, preview=False)` | `Client.importProfile(path, { passphrase, recoveryKey, onClash, preview })` | `POST /api/profiles/import`, multipart |
+
+The export writes its file to the export folder of the core machine, and the done job names that
+`path`. A client on another machine sets `download_to` (`downloadTo`). The client then streams the
+file to that local path, with mode 0600 on Linux and macOS. `download_to` needs `wait`. A failed
+download deletes the part it wrote. `Client.backup_job` reads an export job too.
+
+The import reads a file on the client machine and sends the key field, `preview` and `onClash`
+before the file part. Send `passphrase` for an export file, or `recovery_key` (`recoveryKey`) for
+a backup file of another install. `preview` answers what the file holds and writes nothing. A
+profile with the archived id needs `on_clash` `"replace"` or `"copy"`. The import answers the
+restore report with `restoredId`.
+
+A refused export or import raises a subclass of `TransferError`: `PassphraseTooShort`,
+`WrongPassphrase`, `NotAProfileFile`, `ArchiveDamaged`, `ProfileExists` or `ExportFileMissing`.
+`engine_too_old` raises `EngineTooOld`. A failed export job raises the error of its code, as a
+backup job does. `excluded-tools.json` of each client names the agent tools `export_profile` and
+`import_profile`, because the members call the routes. The agent tool reads a path on the core
+machine, and the client member sends a local file.
 
 ## One window mode
 
@@ -182,7 +212,7 @@ A language with its own rules for a module name uses the closest legal form. Pyt
 
 `contracts/openapi/client-api.json` is an OpenAPI 3.1 document of every route that the clients
 call. It has one `POST /api/profiles/{id}/tools/{tool}` path per tool, the profile routes, the
-cookie routes and `GET /api/health`. Every error answer uses one `Error` schema with `code` and
+cookie routes, the backup, export, import and transfer job routes and `GET /api/health`. Every error answer uses one `Error` schema with `code` and
 `message`. The document has no result bodies yet.
 
 Do not edit the file by hand. Regenerate it after a change to a tool definition in

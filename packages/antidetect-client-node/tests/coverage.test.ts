@@ -146,6 +146,9 @@ const ROUTE_METHODS: Record<string, string> = {
   "POST /api/profiles/{id}/backups": "Session.backup",
   "GET /api/backups": "Session.listBackups",
   "GET /api/transfer-jobs/{id}": "Client.backupJob",
+  "POST /api/profiles/{id}/export": "Session.export",
+  "GET /api/transfer-jobs/{id}/file": "Session.export",
+  "POST /api/profiles/import": "Client.importProfile",
 };
 
 const apiDocument = JSON.parse(readFileSync(DOCUMENT_FILE, "utf8")) as ApiDocument;

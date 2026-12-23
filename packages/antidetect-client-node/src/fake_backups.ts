@@ -1,5 +1,6 @@
-// The backups of a FakeSession (live-backup spec 2.7). Each backup ends at once as a done job and a
-// manual backup, live while the session is open. FakeClient.backupJob reads the jobs.
+// The backups and exports of a FakeSession. Each backup ends at once as a done job and a manual
+// backup, live while the session is open. Each export ends at once as a done job.
+// FakeClient.backupJob reads the jobs.
 
 import type { BackupEntry, BackupJob } from "./types/results.ts";
 
@@ -11,11 +12,22 @@ export class FakeBackups {
 
   backUp(profileId: string, live: boolean): BackupJob {
     const number = this.jobs.size + 1;
-    const at = new Date().toISOString();
     const path = `/fake-backups/${profileId}/${number}.adbackup`;
+    const job = this.#doneJob(profileId, "backup", path);
+    this.entries.unshift({ id: `${profileId}-backup-${number}`, profileId, profileName: profileId, path, size: FAKE_BACKUP_SIZE, kind: "manual", live, createdAt: job.startedAt });
+    return job;
+  }
+
+  export(profileId: string): BackupJob {
+    return this.#doneJob(profileId, "export", `/fake-exports/${profileId}/${this.jobs.size + 1}.adprofile`);
+  }
+
+  #doneJob(profileId: string, kind: "backup" | "export", path: string): BackupJob {
+    const number = this.jobs.size + 1;
+    const at = new Date().toISOString();
     const job: BackupJob = {
-      id: `${profileId}-backup-job-${number}`,
-      kind: "backup",
+      id: `${profileId}-${kind}-job-${number}`,
+      kind,
       profileId,
       state: "done",
       bytesDone: FAKE_BACKUP_SIZE,
@@ -27,7 +39,6 @@ export class FakeBackups {
       finishedAt: at,
     };
     this.jobs.set(job.id, job);
-    this.entries.unshift({ id: `${profileId}-backup-${number}`, profileId, profileName: profileId, path, size: FAKE_BACKUP_SIZE, kind: "manual", live, createdAt: at });
     return { ...job };
   }
 }

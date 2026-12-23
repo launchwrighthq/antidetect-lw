@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import json
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
+from contextlib import contextmanager
 from dataclasses import dataclass
-from typing import Any
+from typing import IO, Any
 
 import httpx
 
@@ -68,26 +69,50 @@ class Transport:
         content: bytes | None = None,
         headers: Mapping[str, str] | None = None,
         timeout_s: float | None = None,
+        fields: Mapping[str, str] | None = None,
+        files: Mapping[str, tuple[str, IO[bytes], str]] | None = None,
     ) -> RawResponse:
-        """Send a JSON body or raw bytes, and return the answer bytes and headers."""
-        try:
+        """Send a JSON body, raw bytes or a multipart body, and return the answer bytes and
+        headers. A multipart body puts fields, in order, before files, and streams each file."""
+        with self._translated(method, path):
             response = self._http.request(
                 method,
                 path,
                 json=body,
                 content=content,
+                data=fields,
+                files=files,
                 headers=headers,
                 timeout=timeout_s or self.timeout_s,
             )
+        if response.is_error:
+            raise _error_from(response)
+        return RawResponse(method, path, response.status_code, response.headers, response.content)
+
+    def download(self, path: str, sink: IO[bytes], timeout_s: float | None = None) -> int:
+        """Stream the answer body of GET path into sink and return the byte count."""
+        written = 0
+        with self._translated("GET", path), self._http.stream(
+            "GET", path, timeout=timeout_s or self.timeout_s
+        ) as response:
+            if response.is_error:
+                response.read()
+                raise _error_from(response)
+            for chunk in response.iter_bytes():
+                sink.write(chunk)
+                written += len(chunk)
+        return written
+
+    @contextmanager
+    def _translated(self, method: str, path: str) -> Iterator[None]:
+        try:
+            yield
         except httpx.TimeoutException as exc:
             if isinstance(exc, httpx.ConnectTimeout):
                 raise self._unreachable(exc) from exc
             raise error_for("timeout", f"{method} {path}: no answer in time: {exc}", None) from exc
         except httpx.TransportError as exc:
             raise self._unreachable(exc) from exc
-        if response.is_error:
-            raise _error_from(response)
-        return RawResponse(method, path, response.status_code, response.headers, response.content)
 
     def close(self) -> None:
         self._http.close()

@@ -3,6 +3,7 @@
 // id (tabs spec D4). The engine default moves to a new window or a popup; the pinned tab does not.
 
 import * as backups from "./backups.ts";
+import * as transfers from "./transfers.ts";
 import { field, type ToolArgs } from "./driver.ts";
 import { AntidetectError, NotLaunched } from "./errors.ts";
 import { PageApi } from "./page_api.ts";
@@ -62,6 +63,16 @@ export class Session extends withProfileMembers<Tab, typeof PageApi<Tab>>(PageAp
   /** The backups of the profile, newest first: id, kind, live, size and createdAt each. */
   listBackups(): Promise<BackupEntry[]> {
     return backups.listBackups(this.#transport, this.profileId);
+  }
+
+  /**
+   * Export the profile to one encrypted .adprofile file and return the job. The file goes to the
+   * export folder of the core machine. wait (default true) polls the job once a second until it
+   * ends, up to timeout ms. A failed job throws the error of its code. downloadTo then fetches the
+   * file to that local path.
+   */
+  export(options: transfers.ExportOptions): Promise<BackupJob> {
+    return transfers.exportProfile(this.#transport, this.profileId, options);
   }
 
   /**

@@ -7,7 +7,7 @@ import secrets
 from typing import Any
 from urllib.parse import quote
 
-from . import backups, cookie_files
+from . import backups, cookie_files, transfers
 from .errors import AntidetectError
 from .proxy import Proxy
 from .session import Session
@@ -109,8 +109,25 @@ class Client:
         )
 
     def backup_job(self, job_id: str) -> dict:
-        """The job of a backup, from Session.backup(wait=False): state running, done or failed."""
+        """The job of a backup or an export, from Session.backup(wait=False) or
+        Session.export(wait=False): state running, done or failed."""
         return backups.read_job(self._transport, job_id)
+
+    def import_profile(
+        self,
+        path: str | os.PathLike[str],
+        passphrase: str | None = None,
+        recovery_key: str | None = None,
+        on_clash: str | None = None,
+        preview: bool = False,
+    ) -> dict:
+        """Send a local .adprofile or .adbackup file to the core and import the profile. Pass the
+        export passphrase, or the recovery key for a backup of another install. preview returns
+        the preview and writes nothing. on_clash is "replace" or "copy", needed when a profile
+        with the archived id exists. Returns the report with restoredId."""
+        return transfers.import_profile(
+            self._transport, path, passphrase, recovery_key, on_clash, preview
+        )
 
     def close(self) -> None:
         self._transport.close()

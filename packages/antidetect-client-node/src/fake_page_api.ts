@@ -21,7 +21,7 @@ import { isRecord } from "./values.ts";
 const TAB_STRIP_TOOLS = ["close_tab", "pin_tab", "unpin_tab", "move_tab"];
 const TAB_PROXY_TOOLS = ["set_tab_proxy", "clear_tab_proxy"];
 // The answers of the profile-wide members and of the tools above live on the session, not on a tab.
-const PROFILE_ANSWERS: ReadonlySet<string> = new Set([...PROFILE_WIDE_TOOLS, ...TAB_STRIP_TOOLS, ...TAB_PROXY_TOOLS, "backup", "list_backups"]);
+const PROFILE_ANSWERS: ReadonlySet<string> = new Set([...PROFILE_WIDE_TOOLS, ...TAB_STRIP_TOOLS, ...TAB_PROXY_TOOLS, "backup", "list_backups", "export"]);
 
 /** The session side that a fake page runs on. */
 export interface FakeSessionSide {
