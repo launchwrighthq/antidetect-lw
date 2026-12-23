@@ -9,6 +9,11 @@ runs". A backup of a running profile now makes a checked live copy, and the prof
 An export and a restore keep D9. That spec also gives backup, and only backup, agent tools and
 client methods, in place of the 1.5 exclusion.
 
+Status note (2026-12-23): `2026-12-23-profile-transfer-agent.md` changes D9 for export: an export
+of a running profile makes a live copy, and the profile keeps running. It also gives export and
+import agent tools and client methods, in place of the 1.5 exclusion. Tags and a status of the user
+now travel by name.
+
 A person cannot move a profile to another computer today, and cannot get a profile back after a
 bad session or a disk fault. The export code writes a file that no route calls, that holds every
 cache, and that cannot hold a large profile. The import route answers 501.

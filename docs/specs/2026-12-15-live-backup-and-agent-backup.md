@@ -3,6 +3,10 @@
 Date: 2026-12-15
 Status: implemented - 9 rows done, audited at main 00e6d45 on 2026-12-15; landed as `feat(core): back up running profiles live, add agent backup tools and group rename`; app-v0.1.0-aee9274 released.
 
+Status note (2026-12-23): `2026-12-23-profile-transfer-agent.md` gives the live copy to export too,
+so an export no longer keeps D9. A restore still keeps it. That spec also adds agent tools and
+client methods for export and import.
+
 A backup refuses a running profile with 409 `profile_running`, and a scheduled backup waits for
 the profile to stop. A profile that runs all day never gets a scheduled backup: a host can run
 many profiles for days without a stop. An agent also cannot back up a profile: no agent tool and no
