@@ -61,6 +61,7 @@ export type { CdpStreams, ProcessSpawner, EngineProcessHandle, EngineExit } from
 
 export { waitForSocket } from "./waitForSocket.ts";
 export {
+  AutomationEndpointTimeoutError,
   CommandLineTooLongError,
   EngineCallError,
   ExtensionPathError,

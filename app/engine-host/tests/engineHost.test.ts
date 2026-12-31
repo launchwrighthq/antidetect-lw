@@ -7,7 +7,7 @@ import { createServer } from "node:net";
 import { PassThrough } from "node:stream";
 import { sampleDesktopConfig } from "@antidetect/fake-engine";
 import { createEngineHost, type EngineProcess } from "../src/engineHost.ts";
-import { EngineCallError, ExtensionPathError } from "../src/errors.ts";
+import { AutomationEndpointTimeoutError, EngineCallError, ExtensionPathError } from "../src/errors.ts";
 import type { EngineClient } from "../src/ipcClient.ts";
 import { AutomationClient } from "../src/automationClient.ts";
 import { CdpPipe } from "../src/cdpPipe.ts";
@@ -165,6 +165,39 @@ describe("EngineHost with a real engine that has no automation endpoint", () => 
     });
     await proc.close();
     expect((await proc.exited).signal).toBe("SIGTERM");
+  });
+
+  it("fails the launch and stops the browser when an engine with the endpoint does not open it in time", async () => {
+    dir = await mkdtemp(join(tmpdir(), "antidetect-host-"));
+    const { spawner, signals, exited } = slowEngine(10);
+    const host = createEngineHost({ spawner, endpointGraceMs: 100 });
+    const launch = host.launch({ ...launchOptions(), automationEndpoint: true });
+    await expect(launch).rejects.toBeInstanceOf(AutomationEndpointTimeoutError);
+    await expect(launch).rejects.toThrow(/did not open its automation endpoint within 0\.1 s/);
+    expect(signals).toEqual(["SIGTERM"]);
+    await exited;
+  });
+
+  it("does not sit out the full wait for an engine known to have no endpoint", { timeout: 10_000 }, async () => {
+    dir = await mkdtemp(join(tmpdir(), "antidetect-host-"));
+    const { spawner } = silentEngine();
+    const proc = await createEngineHost({ spawner }).launch({ ...launchOptions(), automationEndpoint: false });
+    await expect(proc.client.call("readFingerprint", {})).rejects.toMatchObject({
+      code: "NO_AUTOMATION_ENDPOINT",
+      message: expect.stringMatching(/^this engine build has no automation endpoint/),
+    });
+    await proc.close();
+  });
+
+  it("names the wait when nothing says whether the build has the endpoint", async () => {
+    dir = await mkdtemp(join(tmpdir(), "antidetect-host-"));
+    const { spawner } = silentEngine();
+    const proc = await createEngineHost({ spawner, endpointGraceMs: 100 }).launch(launchOptions());
+    await expect(proc.client.call("readFingerprint", {})).rejects.toMatchObject({
+      code: "NO_AUTOMATION_ENDPOINT",
+      message: expect.stringMatching(/opened no automation endpoint within 0\.1 s/),
+    });
+    await proc.close();
   });
 
   it("fails the launch when the engine exits at once", async () => {

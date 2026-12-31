@@ -3,6 +3,15 @@
 // The code of every call to an engine build that has no automation endpoint.
 export const NO_AUTOMATION_ENDPOINT_CODE = "NO_AUTOMATION_ENDPOINT";
 
+// An engine that has the automation endpoint did not open it in time. The launch
+// fails, because a session without the endpoint also skips the launch handshake.
+export class AutomationEndpointTimeoutError extends Error {
+  constructor(timeoutMs: number) {
+    super(`the engine did not open its automation endpoint within ${timeoutMs / 1000} s, so the launch was stopped; the machine may be overloaded, so launch the profile again; if it fails again, read the engine lines in the core log`);
+    this.name = "AutomationEndpointTimeoutError";
+  }
+}
+
 // An error response from the engine over the IPC socket. The code and message
 // come straight from the engine's EngineError.
 export class EngineCallError extends Error {

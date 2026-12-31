@@ -628,7 +628,7 @@ export async function postJson<T>(base: string, path: string, body?: unknown): P
 // Installs an engine folder with engine.json in a store, as tools/engine-install.sh
 // does. The binary is a text file, so a test launches it only through a spawner
 // double or a host that runs the fake engine. Returns the binary path.
-export async function installTestEngine(storeDir: string, version: string, binaryText = `engine ${version}`): Promise<string> {
+export async function installTestEngine(storeDir: string, version: string, binaryText = `engine ${version}`, checks: Record<string, string> = { "verify-spoof": "pass" }): Promise<string> {
   const folder = join(storeDir, version);
   await mkdir(folder, { recursive: true });
   const binary = join(folder, "chrome");
@@ -643,7 +643,7 @@ export async function installTestEngine(storeDir: string, version: string, binar
     commit: "0123456789abcdef0123456789abcdef01234567",
     stableDate: "2026-11-17",
     nextStableDate: "2026-12-08",
-    checks: { "verify-spoof": "pass" },
+    checks,
   };
   await writeFile(join(folder, "engine.json"), JSON.stringify(manifest));
   return binary;

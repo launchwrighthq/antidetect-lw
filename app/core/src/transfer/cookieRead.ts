@@ -18,6 +18,7 @@ export interface CookieReadDeps {
   socketHost?: SocketHost;
   // The binary of the engine that reads the copy; absent runs the fake engine.
   enginePath?: string;
+  automationEndpoint?: boolean;
 }
 
 // Chromium on Windows keeps the jar under Network/; Linux and macOS keep it in Default/.
@@ -115,6 +116,7 @@ export async function readStoppedProfileCookies(
     await copyPresent(profile.userDataDir, folder, [LOCAL_STATE, ...COOKIE_FILES]);
     const engine = await deps.engineHost.launch({
       ...(deps.enginePath ? { enginePath: deps.enginePath } : {}),
+      ...(deps.automationEndpoint === undefined ? {} : { automationEndpoint: deps.automationEndpoint }),
       deviceConfig,
       proxy: null,
       userDataDir: folder,

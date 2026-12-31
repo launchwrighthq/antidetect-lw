@@ -112,6 +112,16 @@ host takes the binary path per launch (`EngineLaunchOptions.enginePath`), with
 the same switch list for every engine. A running session keeps its engine when
 the store changes.
 
+The manifest also says whether the build has the automation endpoint: its
+`checks` list `verify-automation`, with any result. The engine host uses that
+answer when the endpoint does not open (`app/engine-host/src/engineHost.ts`):
+
+| Manifest | Wait | Result |
+|---|---|---|
+| Lists the check | 60 s | The engine stops, and the launch answers 503, code `automation_timeout`. |
+| Does not list it | 2 s | A plain browser. Each automation call fails with `NO_AUTOMATION_ENDPOINT`. |
+| No `engine.json` beside the `ANTIDETECT_ENGINE_PATH` binary | 60 s | A plain browser. The `NO_AUTOMATION_ENDPOINT` message names the wait. |
+
 The release fields of the launch config come from the engine
 (`app/core/src/engineRelease.ts`): the user agent, the brands, the plugins and
 the TLS template from the release file of the engine major, and `chromeVersion`

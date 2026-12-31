@@ -56,6 +56,12 @@ function checksOf(record: Record<string, unknown>, problems: string[]): Record<s
   return Object.fromEntries(entries.map(([name, result]) => [name, String(result)]));
 }
 
+// The release build lists this check for each engine that has the automation
+// endpoint, as "pending" where the build host could not run it.
+export function hasAutomationEndpoint(checks: Record<string, unknown>): boolean {
+  return "verify-automation" in checks;
+}
+
 // folderName is the store folder, which must equal the manifest version.
 export function parseEngineManifest(value: unknown, folderName: string): EngineManifest {
   if (typeof value !== "object" || value === null || Array.isArray(value)) {

@@ -12,7 +12,7 @@ import type { DeviceDb } from "../deviceDb.ts";
 import { conflict, HttpError, notFound, unprocessable } from "../errors.ts";
 import { boundDeviceConfig } from "../launchDevice.ts";
 import { resolveLaunchEngine } from "../engineResolve.ts";
-import type { EngineStore } from "../engineStore.ts";
+import type { EngineStore, InstalledEngine } from "../engineStore.ts";
 import type { ProfileOptionsStore } from "../profileOptionsStore.ts";
 import type { SessionManager } from "../sessionManager.ts";
 import type { SettingsStore } from "../settingsStore.ts";
@@ -158,9 +158,14 @@ async function readFolderCookies(
   deps: ArchiveJobDeps,
   profile: BrowserProfile,
   deviceConfig: DeviceConfig,
-  enginePath: string | null,
+  engine: InstalledEngine,
 ): Promise<Cookie[]> {
-  const cookieRead = { engineHost: deps.engineHost, socketHost: deps.socketHost, ...(enginePath ? { enginePath } : {}) };
+  const cookieRead = {
+    engineHost: deps.engineHost,
+    socketHost: deps.socketHost,
+    ...(engine.path ? { enginePath: engine.path } : {}),
+    ...(engine.automationEndpoint === undefined ? {} : { automationEndpoint: engine.automationEndpoint }),
+  };
   return deps.cookieReads
     ? deps.cookieReads.read(cookieRead, profile, deviceConfig)
     : readStoppedProfileCookies(cookieRead, profile, deviceConfig);
@@ -193,7 +198,7 @@ export async function writeArchiveFile(deps: ArchiveJobDeps, input: ArchiveWrite
     const options = deps.profileOptions.get(profile.id);
     const engine = resolveLaunchEngine(deps.engines, null);
     const deviceConfig = boundDeviceConfig(profile, options, deps.deviceDb, engine);
-    const cookies = (await input.source?.liveCookies()) ?? (await readFolderCookies(deps, read, deviceConfig, engine.path));
+    const cookies = (await input.source?.liveCookies()) ?? (await readFolderCookies(deps, read, deviceConfig, engine));
     const { proxy, rules } = await withRuleArchive(
       deps.db,
       deps.keychain,

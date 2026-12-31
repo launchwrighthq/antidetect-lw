@@ -10,7 +10,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { HiddenDisplayFailedError, HiddenDisplayUnavailableError, type EngineHost, type EngineLaunchOptions } from "@antidetect/engine-host";
+import { AutomationEndpointTimeoutError, HiddenDisplayFailedError, HiddenDisplayUnavailableError, type EngineHost, type EngineLaunchOptions } from "@antidetect/engine-host";
 import { createToolDispatcher, type ProfileInfo, type ToolDispatcher } from "@antidetect/mcp";
 import { allowAgentsGuard, CoreApi, profileLifecycle, profileNameReader, sessionResolver, type ProfileSummary } from "../src/index.ts";
 import { harnessLifecycle, postJson, requestJson, startCoreHarness, type CoreHarness } from "./support/coreHarness.ts";
@@ -144,7 +144,7 @@ describe("profile lifecycle tools", () => {
       expect(harness.sessions.get(created.id)?.display).toBe("hidden");
     });
 
-    it("answers display_unavailable and display_failed from the engine host", async () => {
+    it("answers display_unavailable, display_failed and automation_timeout from the engine host", async () => {
       const created = await profile("Alpha");
       hiddenRefusal = new HiddenDisplayUnavailableError("the hidden display needs kwin_wayland");
       expect(failed(await tools.call("launch_profile", { profile: "Alpha", display: "hidden" }))).toBe(
@@ -153,6 +153,10 @@ describe("profile lifecycle tools", () => {
       hiddenRefusal = new HiddenDisplayFailedError("the private compositor did not start");
       expect(failed(await tools.call("launch_profile", { profile: "Alpha", display: "hidden" }))).toBe(
         "display_failed: the private compositor did not start",
+      );
+      hiddenRefusal = new AutomationEndpointTimeoutError(60_000);
+      expect(failed(await tools.call("launch_profile", { profile: "Alpha", display: "hidden" }))).toMatch(
+        /^automation_timeout: the engine did not open its automation endpoint within 60 s/,
       );
       expect(harness.sessions.get(created.id)).toBeUndefined();
     });
