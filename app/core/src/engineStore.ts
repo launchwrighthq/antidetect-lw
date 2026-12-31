@@ -10,10 +10,10 @@ import { createHash } from "node:crypto";
 import { execFile } from "node:child_process";
 import { createReadStream } from "node:fs";
 import { readdir, readFile, rm, stat } from "node:fs/promises";
-import { join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { promisify } from "node:util";
 import { compareChromeVersions } from "./dataVersion.ts";
-import { CHROME_VERSION, parseEngineManifest, type EngineManifest } from "./engineManifest.ts";
+import { CHROME_VERSION, hasAutomationEndpoint, parseEngineManifest, type EngineManifest } from "./engineManifest.ts";
 import { releaseFullVersion } from "./engineRelease.ts";
 import { peFileVersion } from "./peVersion.ts";
 import { conflict, notFound } from "./errors.ts";
@@ -28,6 +28,8 @@ export interface InstalledEngine {
   // null runs the fake engine.
   path: string | null;
   folder: string | null;
+  // Whether the build has the automation endpoint. Absent when no engine.json says.
+  automationEndpoint?: boolean;
   stableDate: string | null;
   nextStableDate: string | null;
   installedAt: string;
@@ -135,7 +137,7 @@ async function storeEngine(dir: string, name: string, cache: HashCache): Promise
   const problem = await binaryProblem(path, manifest.sha256, cache);
   const installedAt = (await stat(join(folder, MANIFEST_FILE))).mtime.toISOString();
   const { version, major, target, stableDate, nextStableDate } = manifest;
-  const base = { version, major, target, source: "store" as const, folder, stableDate, nextStableDate, installedAt };
+  const base = { version, major, target, source: "store" as const, folder, stableDate, nextStableDate, installedAt, automationEndpoint: hasAutomationEndpoint(manifest.checks) };
   if (problem) return { ...base, path: null, condition: "broken", problem };
   return { ...base, path, condition: "ok", problem: null };
 }
@@ -152,6 +154,13 @@ async function storeEngines(dir: string, cache: HashCache): Promise<InstalledEng
   return Promise.all(folders.map((entry) => storeEngine(dir, entry.name, cache)));
 }
 
+// The endpoint of the env engine, from an engine.json beside its binary. A custom
+// build needs no manifest, so a missing or foreign one means unknown.
+async function envAutomationEndpoint(path: string, version: string): Promise<{ automationEndpoint?: boolean }> {
+  const manifest = await readManifest(dirname(path), version).catch(() => null);
+  return manifest?.binary === basename(path) ? { automationEndpoint: hasAutomationEndpoint(manifest.checks) } : {};
+}
+
 async function envEngine(path: string, readVersion: (binary: string) => Promise<string>): Promise<InstalledEngine> {
   const base = { target: "env", source: "env" as const, folder: null, stableDate: null, nextStableDate: null };
   let installedAt = new Date(0).toISOString();
@@ -159,7 +168,7 @@ async function envEngine(path: string, readVersion: (binary: string) => Promise<
     installedAt = (await stat(path)).mtime.toISOString();
     const version = await readVersion(path);
     if (!CHROME_VERSION.test(version)) throw new Error(`it reports version "${version}"`);
-    return { ...base, version, major: Number(version.split(".")[0]), path, installedAt, condition: "ok", problem: null };
+    return { ...base, ...(await envAutomationEndpoint(path, version)), version, major: Number(version.split(".")[0]), path, installedAt, condition: "ok", problem: null };
   } catch (error) {
     const problem = `ANTIDETECT_ENGINE_PATH ${path} gives no version (${message(error)})`;
     return { ...base, version: "unknown", major: 0, path: null, installedAt, condition: "broken", problem };

@@ -116,7 +116,7 @@ describe("profile lifecycle tools", () => {
   it("passes on each launch and focus error code of the core", async () => {
     const port = recordingPort();
     const dispatcher = createToolDispatcher(resolverFor([]), { profiles: port });
-    for (const code of ["already_running", "display_unavailable", "display_failed"]) {
+    for (const code of ["already_running", "display_unavailable", "display_failed", "automation_timeout"]) {
       port.refusal = coded(code, "refused");
       expect(text(await dispatcher.call("launch_profile", { profile: "Alpha" }))).toBe(`${code}: refused`);
       await expect(dispatcher.run("launch_profile", { profile: "Alpha" })).rejects.toMatchObject({ code });

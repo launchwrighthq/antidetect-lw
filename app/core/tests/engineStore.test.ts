@@ -48,6 +48,22 @@ describe("openEngineStore", () => {
     expect(store.forMajor(150)).toBeNull();
   });
 
+  it("knows from engine.json whether a build has the automation endpoint", async () => {
+    await installTestEngine(storeDir, "141.0.7390.54");
+    const binary = await installTestEngine(storeDir, "152.0.7977.54", "engine", { "verify-automation": "pending" });
+    const store = await openEngineStore({ dir: storeDir, releaseMajors: MAJORS, fakeWhenEmpty: true });
+    expect(store.forMajor(152)?.automationEndpoint).toBe(true);
+    expect(store.forMajor(141)?.automationEndpoint).toBe(false);
+
+    const env = { dir: join(dir, "empty"), releaseMajors: MAJORS, fakeWhenEmpty: false, readVersion: async () => "152.0.7977.54" };
+    expect((await openEngineStore({ ...env, envEnginePath: binary })).latest()?.automationEndpoint).toBe(true);
+    const custom = join(dir, "chrome");
+    await writeFile(custom, "custom");
+    const unknown = (await openEngineStore({ ...env, envEnginePath: custom })).latest();
+    expect(unknown?.condition).toBe("ok");
+    expect(unknown?.automationEndpoint).toBeUndefined();
+  });
+
   it("marks a binary whose sha256 differs from engine.json as broken", async () => {
     const binary = await installTestEngine(storeDir, "152.0.7977.54");
     await writeFile(binary, "a different build");

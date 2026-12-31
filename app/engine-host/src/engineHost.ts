@@ -26,7 +26,7 @@ import {
 import { vulkanDriverEnv } from "./vulkanDriver.ts";
 import type { EngineWindow } from "./engineWindow.ts";
 import { FAKE_ENGINE_SWITCH_PREFIX, fakeEngineCommand } from "./fakeEngineCommand.ts";
-import { EngineCallError, NO_AUTOMATION_ENDPOINT_CODE } from "./errors.ts";
+import { AutomationEndpointTimeoutError, EngineCallError, NO_AUTOMATION_ENDPOINT_CODE } from "./errors.ts";
 import {
   childProcessSpawner,
   type EngineExit,
@@ -39,6 +39,10 @@ import { waitForSocket } from "./waitForSocket.ts";
 export interface EngineLaunchOptions {
   // The real engine binary of this launch. Unset runs the reference fake engine.
   enginePath?: string;
+  // Whether the engine build has the automation endpoint. True: a socket that
+  // stays closed fails the launch. False: a plain browser, with no long wait.
+  // Absent, unknown: the full wait, then a plain browser.
+  automationEndpoint?: boolean;
   deviceConfig: DeviceConfig;
   proxy: ProxyConfig | null;
   userDataDir: string;
@@ -124,9 +128,8 @@ export interface EngineHostOptions {
   spawner?: ProcessSpawner;
   connect?: (socketPath: string) => Promise<EngineClient>;
   startupTimeoutMs?: number;
-  // How long a real engine gets to open its automation socket. A build without
-  // the automation endpoint then runs as a plain browser. The default covers a
-  // cold start of the engine on a loaded machine.
+  // How long a real engine gets to open its automation socket. A cold start on a
+  // loaded 20-core machine took more than 20 s, so the default is 60 s.
   endpointGraceMs?: number;
   // How long a stopped engine gets to exit after SIGTERM before SIGKILL. A close
   // resolves only after the exit, so the caller can remove the user-data-dir.
@@ -143,7 +146,7 @@ export function createEngineHost(options: EngineHostOptions = {}): EngineHost {
   const spawner = options.spawner ?? childProcessSpawner();
   const connect = options.connect ?? connectIpcClient;
   const startupTimeoutMs = options.startupTimeoutMs ?? 10_000;
-  const endpointGraceMs = options.endpointGraceMs ?? 15_000;
+  const endpointGraceMs = options.endpointGraceMs ?? 60_000;
   const stopGraceMs = options.stopGraceMs ?? 10_000;
   const windowCloseGraceMs = options.windowCloseGraceMs ?? WINDOW_CLOSE_GRACE_MS;
   const startRelay = options.startRelay ?? ((upstream: ProxyConfig) => startProxyRelay(upstream));
@@ -241,18 +244,21 @@ export function createEngineHost(options: EngineHostOptions = {}): EngineHost {
     cdp: CdpPipe | null,
   ): Promise<EngineProcess> {
     const real = launchOptions.enginePath !== undefined;
+    const endpointWaitMs =
+      launchOptions.automationEndpoint === false ? Math.min(endpointGraceMs, EARLY_EXIT_MS) : endpointGraceMs;
     const readiness = await waitReady(
       process,
       launchOptions.socketPath,
-      real ? endpointGraceMs : startupTimeoutMs,
+      real ? endpointWaitMs : startupTimeoutMs,
       real,
     );
     if (readiness === "no-endpoint") {
+      if (launchOptions.automationEndpoint) throw new AutomationEndpointTimeoutError(endpointWaitMs);
       return {
         sessionId: `engine-${process.pid}`,
         socketPath: launchOptions.socketPath,
         pid: process.pid,
-        client: noEndpointClient(),
+        client: noEndpointClient(launchOptions.automationEndpoint === false ? null : endpointWaitMs),
         removedExtensionData: [],
         cdp,
         exited: process.exited,
@@ -415,6 +421,9 @@ async function waitReady(
   return outcome;
 }
 
+// The wait for an engine known to have no endpoint: long enough to see one that
+// exits at its start, for example with no display.
+const EARLY_EXIT_MS = 2_000;
 const HANDSHAKE_ATTEMPTS = 3;
 // The default of windowCloseGraceMs.
 const WINDOW_CLOSE_GRACE_MS = 5_000;
@@ -455,14 +464,19 @@ function withHiddenDisplay(engine: EngineProcess, display: HiddenDisplay): Engin
 }
 
 // The client of an engine build that has no automation endpoint. The browser
-// window works; every automation call fails with this error.
-function noEndpointClient(): EngineClient {
+// window works; every automation call fails with this error. waitedMs is null for
+// a build known to have none, else the wait that ended with no socket.
+function noEndpointClient(waitedMs: number | null): EngineClient {
+  const reason =
+    waitedMs === null
+      ? "this engine build has no automation endpoint"
+      : `the engine opened no automation endpoint within ${waitedMs / 1000} s, and no engine.json says whether this build has one`;
   return {
     call: () =>
       Promise.reject(
         new EngineCallError(
           NO_AUTOMATION_ENDPOINT_CODE,
-          "this engine build has no automation endpoint, so the profile runs as a plain browser",
+          `${reason}, so the profile runs as a plain browser`,
         ),
       ),
     close: () => Promise.resolve(),

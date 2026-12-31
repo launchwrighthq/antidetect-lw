@@ -20,6 +20,7 @@ import {
   AutomationClient,
   CommandLineTooLongError,
   EngineInputInjector,
+  AutomationEndpointTimeoutError,
   ExtensionPathError,
   type CdpPipe,
   type EngineClient,
@@ -345,6 +346,9 @@ const EXIT_GRACE_MS = 3000;
 // A folder path with a comma, or a Windows command line over its limit, is a
 // launch the configuration cannot serve (profile-extensions R1).
 function launchHttpError(error: unknown): unknown {
+  if (error instanceof AutomationEndpointTimeoutError) {
+    return new HttpError(503, error.message, { code: "automation_timeout", cause: error });
+  }
   if (error instanceof ExtensionPathError || error instanceof CommandLineTooLongError) {
     return unprocessable(error.message, { code: "extension_launch_refused", cause: error });
   }
@@ -567,6 +571,7 @@ export function createSessionManager(deps: SessionManagerDeps): SessionManager {
       const proxyRoutesPath = rules?.routesPath ?? null;
       engineProcess = await launchWithCookieImport(cookieImport, (cookieImportPath) => deps.engineHost.launch({
         ...(engine.path ? { enginePath: engine.path } : {}),
+        ...(engine.automationEndpoint === undefined ? {} : { automationEndpoint: engine.automationEndpoint }),
         deviceConfig,
         proxy,
         userDataDir: profile.userDataDir,

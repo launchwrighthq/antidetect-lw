@@ -110,7 +110,7 @@ export const profileLifecycleTools: readonly McpToolDefinition[] = [
       "Leave display out unless the person asked for a display: the agent display choice in Settings then applies. A hidden profile runs where no person sees it, and every tool works on it. " +
       "When Settings asks for a hidden profile and the host has no hidden display, the profile opens visible and the result adds displayReason. An explicit display hidden fails with display_unavailable there, and the message names the gap. " +
       "In the One window mode a visible launch starts off the desktop as a tab behind the active profile of the person, and the person's window stays in front. " +
-      "Errors: invalid_argument, invalid_display, already_running, display_unavailable, display_failed.",
+      "Errors: invalid_argument, invalid_display, already_running, display_unavailable, display_failed, automation_timeout (the engine started too slowly and was stopped; launch it again).",
     inputSchema: {
       type: "object",
       properties: {
