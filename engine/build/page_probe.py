@@ -54,6 +54,18 @@ for (const type of ['pointerdown', 'pointermove', 'pointerup', 'mousemove']) {
 }
 </script></body></html>"""
 
+# The frame sits under a rounded clip, so the browser asks the page renderer
+# which frame a press hits.
+ROUNDED_HTML = """<!doctype html><html><head><title>rounded frame</title><style>
+html, body { margin: 0; height: 100%; }
+iframe { position: fixed; left: 700px; top: 60px; width: 300px; height: 200px;
+  border: 0; border-radius: 12px; }
+</style></head><body>
+<iframe name="cross" src="CROSS/pg/child.html"></iframe><script>
+window.__presses = [];
+addEventListener('mousedown', e => window.__presses.push([e.clientX, e.clientY]));
+</script></body></html>"""
+
 PLAIN_HTML = b"""<!doctype html><html><head><title>plain</title></head>
 <body>plain</body></html>"""
 
@@ -88,6 +100,8 @@ class PageServer:
                     "/pg/frames.html": FRAMES_HTML.replace(
                         "CROSS", server.cross).encode(),
                     "/pg/child.html": CHILD_HTML,
+                    "/pg/rounded.html": ROUNDED_HTML.replace(
+                        "CROSS", server.cross).encode(),
                     "/pg/nav-a.html": NAV_A_HTML,
                     "/pg/nav-b.html": NAV_B_HTML,
                     "/pg/drag.html": DRAG_HTML,
@@ -467,6 +481,41 @@ def drag_gesture(expect, client, server):
     expect(abs(log[up]["x"] - end[0]) <= 1.5 and
            abs(log[up]["y"] - end[1]) <= 1.5 and log[up]["buttons"] == 0,
            "pointerup %r" % log[up])
+
+
+def scaled_frame_press(expect, client, server, press):
+    """A real press reaches a cross-process frame under a rounded clip on a
+    page that the emulation draws scaled. press(x, y) presses and releases the
+    left button at a screen point."""
+    bounds = client.call("getWindowBounds")["bounds"]
+    bounds = client.call("setWindowBounds", {"bounds": bounds,
+                                             "state": "maximized"})["bounds"]
+    time.sleep(1)
+    load(client, server.base + "/pg/rounded.html")
+    frame = wait_until(lambda: loaded_frames(client, 2),
+                       "the probe page did not list 2 loaded frames")[1]
+    expect(frame["isOOPIF"], "the frame runs in the page process: %r" % frame)
+    # The page drops a press that comes before its first paint.
+    time.sleep(1)
+    # Two presses on the page give the screen point of a page point.
+    first = (bounds["x"] + 150, bounds["y"] + bounds["height"] * 0.55)
+    second = (bounds["x"] + 450, bounds["y"] + bounds["height"] * 0.75)
+    press(*first)
+    press(*second)
+    seen = wait_until(
+        lambda: len(page(client, "window.__presses")) == 2 and
+        page(client, "window.__presses"), "the page did not get 2 presses")
+    scale = (second[0] - first[0]) / (seen[1][0] - seen[0][0])
+    expect(scale > 1.05, "the page is not drawn scaled (scale %.3f), so the "
+           "check proves nothing: make the window larger than the claimed "
+           "screen" % scale)
+    # The centre of the button of CHILD_HTML, in page CSS pixels.
+    target = (frame["box"]["x"] + 70, frame["box"]["y"] + 50)
+    press(first[0] + (target[0] - seen[0][0]) * scale,
+          first[1] + (target[1] - seen[0][1]) * scale)
+    wait_until(lambda: page(client, "window.clicked", frame["frameId"]) == 1,
+               "a press on the frame button at scale %.3f did not reach the "
+               "frame" % scale, timeout=5)
 
 
 PAGE_CHECKS = [

@@ -5726,6 +5726,32 @@ def integrate_held_window_rect():
     )
 
 
+FRAME_WIDGET = "third_party/blink/renderer/core/frame/web_frame_widget_impl.cc"
+FRAME_SINK_HIT_TEST = (
+    "  HitTestResult result =\n"
+    "      CoreHitTestResultAt(widget_base_->DIPsToBlinkSpace(point_in_dips));\n"
+)
+
+
+def integrate_emulated_frame_hit_test():
+    # The browser asks this hit test for a press on a child frame in another
+    # process that the compositor cannot place alone, as under a rounded clip
+    # or another layer. Stock code reads the point as unscaled, so on a page
+    # that the emulation draws scaled the press went to the parent frame.
+    replace_once(
+        FRAME_WIDGET,
+        FRAME_SINK_HIT_TEST,
+        "  // Antidetect LW: the point has the scale of the emulated view, as the\n"
+        "  // point of an input event has. HitTestResultAt divides the same way.\n"
+        "  gfx::PointF antidetect_hit_point =\n"
+        "      widget_base_->DIPsToBlinkSpace(point_in_dips);\n"
+        "  antidetect_hit_point.Scale(\n"
+        "      1 / GetPage()->GetChromeClient().InputEventsScaleForEmulation());\n"
+        "  HitTestResult result = CoreHitTestResultAt(antidetect_hit_point);\n",
+        marker="CoreHitTestResultAt(antidetect_hit_point)",
+    )
+
+
 def integrate_child_frame_screen_infos():
     # Chromium 159 gives a cross-process child frame the emulated screen infos.
     # The browser divides the frame rect, in pixels of the real scale, by the
@@ -7598,6 +7624,7 @@ STEPS = [
     integrate_profile_window_title,
     integrate_popup_window_size,
     integrate_mobile_emulation,
+    integrate_emulated_frame_hit_test,
     integrate_config_geolocation,
     integrate_profile_frame_color,
     integrate_accept_languages,

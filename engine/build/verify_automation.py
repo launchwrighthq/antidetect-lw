@@ -59,7 +59,8 @@ from leader_probe import (LEADER_HTML, XtePerson,  # noqa: E402
                           capture_skips_replay, input_capture,
                           password_redacted)
 from mac_desktop import MacDesktop  # noqa: E402
-from page_probe import PAGE_CHECKS, PageServer  # noqa: E402
+from page_probe import (PAGE_CHECKS, PageServer,  # noqa: E402
+                        scaled_frame_press)
 from png_codec import decode_png, png_bytes  # noqa: E402
 from private_desktop import PrivateDesktop  # noqa: E402
 from proxy_route_probe import ROUTE_CHECKS, Probe, RoutePerson  # noqa: E402
@@ -4694,6 +4695,33 @@ def person_check(name, body):
     return check
 
 
+def check_scaled_frame_press(run):
+    """A person's press on a frame of another site, on a page that the desktop
+    emulation draws scaled: a headful engine of its own on the private Xvfb,
+    whose screen is larger than the claimed one."""
+    if MAC or WIN:
+        raise CheckSkipped("xte drives an X11 display")
+    if not shutil.which("xte"):
+        raise CheckFailed("the check needs xte (xautomation) on PATH")
+
+    def press(x, y):
+        subprocess.run(["xte", "mousemove %d %d" % (round(x) - 40, round(y) - 20),
+                        "usleep 50000", "mousemove %d %d" % (round(x), round(y)),
+                        "usleep 300000", "mouseclick 1"], check=True)
+        time.sleep(0.3)
+
+    engine, client = start_engine(run, "scaled-press", headful=True)
+    x11 = X11()
+    try:
+        activate_window(x11, engine.pid)
+        scaled_frame_press(expect, client, run.page_server(), press)
+    except AssertionError as error:
+        raise CheckFailed(str(error))
+    finally:
+        stop_extra(engine, client)
+        x11.close()
+
+
 def route_check(name, body, windowed):
     """A check of proxy_route_probe.py (tab-and-domain-proxy spec 3.3), on
     engines of its own. A windowed check opens its window on the private Xvfb,
@@ -4847,6 +4875,7 @@ CHECKS = [
     *[probe_check(name, body, Run.capture_server)
       for name, body in CAPTURE_CHECKS],
     *[probe_check(name, body, Run.page_server) for name, body in PAGE_CHECKS],
+    check_scaled_frame_press,
     person_check("input_capture", input_capture),
     probe_check("capture_skips_replay", capture_skips_replay, leader_url),
     person_check("password_redacted", password_redacted),
