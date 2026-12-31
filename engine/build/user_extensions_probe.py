@@ -343,6 +343,18 @@ def check_d13_extension_tabs_hidden(probe):
         expect(code == "no_tab",
                "evaluate with the extension page as default tab gave %s" %
                code)
+        # A call that drives no page works behind the extension page, such as
+        # the welcome page that an extension opens in a new profile.
+        window = tabs[0]["windowId"]
+        behind = client.call("newTab", {"window": False})["tab"]
+        expect(behind["windowId"] == window and not behind["active"],
+               "newTab behind the extension page gave %r" % behind)
+        cookies = client.call("getCookies")["cookies"]
+        expect(isinstance(cookies, list), "getCookies gave %r" % cookies)
+        client.call("getWindowBounds")
+        opened = client.call("newTab", {"url": "about:blank"})["tab"]
+        expect(opened["windowId"] != window and opened["default"],
+               "newTab in a window gave %r" % opened)
         code = engine_error(client.call, "newTab", {
             "url": "chrome-extension://%s/page.html" % probe.ext_id})
         expect(code == "invalid_params",

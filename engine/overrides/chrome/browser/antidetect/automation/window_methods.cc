@@ -9,7 +9,6 @@
 #include "base/time/time.h"
 #include "build/build_config.h"
 #include "chrome/browser/antidetect/automation/automation_methods.h"
-#include "chrome/browser/antidetect/automation/automation_target.h"
 #include "chrome/browser/antidetect/automation/tab_target.h"
 #include "chrome/browser/antidetect/automation/window_show_memory.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
@@ -71,14 +70,11 @@ base::DictValue RectDict(const gfx::Rect& rect) {
       .Set("height", rect.height());
 }
 
-// The window of the default tab, else null after it failed the responder.
+// LastActiveWebWindow, or null after it failed the responder.
 BrowserWindowInterface* DrivenWindow(AutomationResponder& responder) {
-  content::WebContents* tab = DrivenTab();
-  BrowserWindowInterface* browser =
-      tab ? GlobalBrowserCollection::GetInstance()->FindBrowserWithTab(tab)
-          : nullptr;
+  BrowserWindowInterface* browser = LastActiveWebWindow();
   if (!browser) {
-    responder.Fail(kNoTab, "no browser window has a tab");
+    responder.Fail(kNoTab, "no browser window is open");
   }
   return browser;
 }

@@ -29,7 +29,6 @@
 #include "chrome/browser/tab_list/tab_list_interface.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
-#include "chrome/browser/ui/browser_window/public/global_browser_collection.h"
 #include "chrome/browser/ui/tabs/tab_enums.h"
 #include "chrome/browser/ui/tabs/tab_model.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
@@ -336,13 +335,9 @@ void NewTab(const base::DictValue& params, AutomationResponder responder) {
       !ReadUrl(params, &url, responder)) {
     return;
   }
-  content::WebContents* current = DrivenTab();
-  BrowserWindowInterface* last =
-      current ? GlobalBrowserCollection::GetInstance()->FindBrowserWithTab(
-                    current)
-              : nullptr;
+  BrowserWindowInterface* last = LastActiveWebWindow();
   if (!last) {
-    responder.Fail(kNoTab, "no browser window has a tab");
+    responder.Fail(kNoTab, "no browser window is open");
     return;
   }
   // The tab has its rule before its first request.

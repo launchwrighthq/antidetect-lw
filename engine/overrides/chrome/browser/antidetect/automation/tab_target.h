@@ -41,6 +41,11 @@ BrowserWindowInterface* FindWindow(std::string_view id);
 // The last active normal window that is not closing, or null.
 BrowserWindowInterface* LastActiveNormalWindow();
 
+// The window of a call that needs a window or the profile and drives no page:
+// LastActiveNormalWindow, else the window of the default tab (a popup), or
+// null. The active tab can show an extension page, which DrivenTab refuses.
+BrowserWindowInterface* LastActiveWebWindow();
+
 // Visits every tab of every normal and popup window that is not closing, in
 // the order the windows opened, each window in tab strip order. With
 // extension automation off, a tab that shows an extension page is left out

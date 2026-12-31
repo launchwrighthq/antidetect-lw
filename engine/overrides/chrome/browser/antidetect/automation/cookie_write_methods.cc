@@ -11,12 +11,12 @@
 #include "base/strings/string_util.h"
 #include "base/time/time.h"
 #include "chrome/browser/antidetect/automation/automation_methods.h"
-#include "chrome/browser/antidetect/automation/automation_target.h"
 #include "chrome/browser/antidetect/automation/cookie_partition.h"
 #include "chrome/browser/antidetect/automation/cookie_startup_import.h"
-#include "content/public/browser/browser_context.h"
+#include "chrome/browser/antidetect/automation/tab_target.h"
+#include "chrome/browser/profiles/profile.h"
+#include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
 #include "content/public/browser/storage_partition.h"
-#include "content/public/browser/web_contents.h"
 #include "net/cookies/canonical_cookie.h"
 #include "net/cookies/cookie_access_result.h"
 #include "net/cookies/cookie_constants.h"
@@ -41,8 +41,9 @@ struct CookieOutcome {
   base::DictValue result;
 };
 
-network::mojom::CookieManager* CookieManagerOf(content::WebContents* tab) {
-  return tab->GetBrowserContext()
+network::mojom::CookieManager* CookieManagerOf(
+    BrowserWindowInterface* window) {
+  return window->GetProfile()
       ->GetDefaultStoragePartition()
       ->GetCookieManagerForBrowserProcess();
 }
@@ -257,13 +258,13 @@ void SetCookies(const base::DictValue& params,
     responder.Fail(kInvalidParams, "setCookies needs a cookies list");
     return;
   }
-  content::WebContents* tab = DrivenTab();
-  if (!tab) {
-    responder.Fail(kNoTab, "no browser window has a tab");
+  BrowserWindowInterface* window = LastActiveWebWindow();
+  if (!window) {
+    responder.Fail(kNoTab, "no browser window is open");
     return;
   }
   WriteCookieInputs(
-      CookieManagerOf(tab), *cookies,
+      CookieManagerOf(window), *cookies,
       base::BindOnce(
           [](AutomationResponder responder, base::ListValue results) {
             responder.Reply(base::Value(
@@ -282,13 +283,13 @@ void ClearCookies(const base::DictValue& params,
   if (const std::string* value = params.FindString("name")) {
     name = *value;
   }
-  content::WebContents* tab = DrivenTab();
-  if (!tab) {
-    responder.Fail(kNoTab, "no browser window has a tab");
+  BrowserWindowInterface* window = LastActiveWebWindow();
+  if (!window) {
+    responder.Fail(kNoTab, "no browser window is open");
     return;
   }
   // The manager belongs to the profile, which outlives the call.
-  network::mojom::CookieManager* manager = CookieManagerOf(tab);
+  network::mojom::CookieManager* manager = CookieManagerOf(window);
   manager->GetAllCookies(base::BindOnce(&DeleteMatching,
                                         base::Unretained(manager), domain,
                                         name, std::move(responder)));

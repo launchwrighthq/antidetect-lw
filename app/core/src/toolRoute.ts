@@ -31,6 +31,7 @@ const STATUS_BY_CODE: Record<EngineErrorCode, 408 | 422> = {
   no_such_profile: 422,
   invalid_profile: 422,
   no_such_tab: 422,
+  no_tab: 422,
   tab_hidden: 422,
   no_frame: 422,
   last_tab: 422,

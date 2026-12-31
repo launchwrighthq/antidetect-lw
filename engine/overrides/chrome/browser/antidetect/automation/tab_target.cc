@@ -173,6 +173,15 @@ BrowserWindowInterface* LastActiveNormalWindow() {
   return found;
 }
 
+BrowserWindowInterface* LastActiveWebWindow() {
+  if (BrowserWindowInterface* browser = LastActiveNormalWindow()) {
+    return browser;
+  }
+  content::WebContents* tab = DrivenTab();
+  return tab ? GlobalBrowserCollection::GetInstance()->FindBrowserWithTab(tab)
+             : nullptr;
+}
+
 void ForEachTab(
     base::FunctionRef<void(BrowserWindowInterface*, int, content::WebContents*)>
         visit) {

@@ -963,6 +963,7 @@ and `innerWidth` and `innerHeight` are the `availWidth` and `availHeight` of the
 | `drop_rejected` | The drop target did not accept the drop. |
 | `out_of_viewport` | A point of `mouse_move`, `click_at`, `double_click_at`, `mouse_drag` (its `via` waypoints included), `mouse_press`, `locator_hold`, `mouse_down` or `mouse_up`, a finger point of `touch_pinch` or `touch_rotate`, or a screenshot `clip`, lies outside the viewport. No gesture is sent. |
 | `no_such_tab` | The `tab` argument names no open tab of the profile. |
+| `no_tab` | The call names no tab and there is no default tab, because the active tab of each window shows an extension page. For `newTab`, the cookie methods and the window bounds methods: no browser window is open. The HTTP tool route answers 422. |
 | `tab_hidden` | The tab is not the active tab of its window: a `screenshot` of it, or a replay whose tab the person hid mid-way. |
 | `no_frame` | A `screenshot` got no drawn frame in 5 s. The message is `the window drew no frame in 5 s; is it minimized or on a sleeping display?`. The next call on the tab gets an answer. |
 | `last_tab` | `closeTab` named the only open tab. Closing it would end the session. |

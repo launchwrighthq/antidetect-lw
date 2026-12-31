@@ -799,6 +799,7 @@ export type EngineErrorCode =
   | "no_such_profile"
   | "invalid_profile"
   | "no_such_tab"
+  | "no_tab"
   | "tab_hidden"
   | "no_frame"
   | "last_tab"

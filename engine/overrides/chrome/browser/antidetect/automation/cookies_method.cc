@@ -8,11 +8,11 @@
 #include "base/barrier_callback.h"
 #include "base/functional/bind.h"
 #include "chrome/browser/antidetect/automation/automation_methods.h"
-#include "chrome/browser/antidetect/automation/automation_target.h"
 #include "chrome/browser/antidetect/automation/cookie_partition.h"
-#include "content/public/browser/browser_context.h"
+#include "chrome/browser/antidetect/automation/tab_target.h"
+#include "chrome/browser/profiles/profile.h"
+#include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
 #include "content/public/browser/storage_partition.h"
-#include "content/public/browser/web_contents.h"
 #include "net/cookies/canonical_cookie.h"
 #include "net/cookies/cookie_access_result.h"
 #include "net/cookies/cookie_constants.h"
@@ -114,13 +114,13 @@ void GetCookies(const base::DictValue& params,
       urls.push_back(std::move(url));
     }
   }
-  content::WebContents* tab = DrivenTab();
-  if (!tab) {
-    responder.Fail(kNoTab, "no browser window has a tab");
+  BrowserWindowInterface* window = LastActiveWebWindow();
+  if (!window) {
+    responder.Fail(kNoTab, "no browser window is open");
     return;
   }
   network::mojom::CookieManager* cookies =
-      tab->GetBrowserContext()
+      window->GetProfile()
           ->GetDefaultStoragePartition()
           ->GetCookieManagerForBrowserProcess();
   if (urls.empty()) {

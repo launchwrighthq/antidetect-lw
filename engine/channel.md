@@ -147,9 +147,11 @@ No tab method sees an extension page (profile-extensions spec 2.14, D13).
 `ForEachTab` leaves out every tab whose last committed URL or visible URL has
 the scheme `chrome-extension`, so `listTabs` does not list it and its id fails
 with `no_such_tab`. When the default tab shows an extension page, a call with
-no `tab` fails with `no_tab`. `newTab` refuses a `chrome-extension:` URL with
-`invalid_params`. An agent therefore cannot drive a wallet popup or an options
-page.
+no `tab` fails with `no_tab`. `newTab`, the cookie methods and the window bounds
+methods drive no page, so they take the last active normal window even when
+its active tab shows an extension page (`LastActiveWebWindow`). `newTab`
+refuses a `chrome-extension:` URL with `invalid_params`. An agent therefore
+cannot drive a wallet popup or an options page.
 
 Input to a tab that is not the active tab of its window first makes it the
 active tab of its tab strip (`TabStripModel::ActivateTabAt`), as a person

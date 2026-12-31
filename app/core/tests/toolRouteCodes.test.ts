@@ -18,6 +18,7 @@ describe("toolHttpError", () => {
   });
 
   it.each([
+    "no_tab",
     "capture_not_started",
     "no_such_request",
     "no_such_wait",
