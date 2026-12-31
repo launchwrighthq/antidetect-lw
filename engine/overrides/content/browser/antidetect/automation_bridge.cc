@@ -123,6 +123,8 @@ AntidetectViewportScale AntidetectViewportScales(WebContents* web_contents) {
     }
     scale.dip_per_css *= fit;
   }
+  scale.child_view_dip_per_css = scale.dip_per_css;
+  scale.dip_per_css *= antidetect::DesktopPageScale(web_contents);
 #if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_MAC)
   // Blink puts the page scale into the root bounds only on the other
   // platforms (AXShouldIncludePageScaleFactorInRoot).

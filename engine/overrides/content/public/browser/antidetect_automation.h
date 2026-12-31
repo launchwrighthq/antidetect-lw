@@ -67,6 +67,9 @@ CONTENT_EXPORT void AntidetectRunScript(
 struct AntidetectViewportScale {
   float ax_per_css = 1;
   float dip_per_css = 1;
+  // The view of a child frame in another process keeps its rect unscaled by
+  // the desktop emulation.
+  float child_view_dip_per_css = 1;
 };
 CONTENT_EXPORT AntidetectViewportScale
 AntidetectViewportScales(WebContents* web_contents);

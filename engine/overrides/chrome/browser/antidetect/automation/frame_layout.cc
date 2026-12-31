@@ -191,7 +191,8 @@ void ReadFrameLayouts(
     content::WebContents* tab,
     base::OnceCallback<void(std::vector<FrameLayout>)> callback) {
   content::RenderFrameHost* main = tab->GetPrimaryMainFrame();
-  const float dip_per_css = content::AntidetectViewportScales(tab).dip_per_css;
+  const float dip_per_css =
+      content::AntidetectViewportScales(tab).child_view_dip_per_css;
   std::vector<FrameNode> nodes;
   std::map<int, size_t> child_counts;
   std::vector<content::RenderFrameHost*> parents;

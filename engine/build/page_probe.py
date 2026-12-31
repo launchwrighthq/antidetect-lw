@@ -516,6 +516,36 @@ def scaled_frame_press(expect, client, server, press):
     wait_until(lambda: page(client, "window.clicked", frame["frameId"]) == 1,
                "a press on the frame button at scale %.3f did not reach the "
                "frame" % scale, timeout=5)
+    scaled_page_gesture(expect, client)
+
+
+def scaled_page_gesture(expect, client):
+    """On the scaled page of scaled_frame_press, a replayed click lands at its
+    page point, and the frame boxes stay in page CSS pixels."""
+    main, frame = client.call("listFrames")["frames"]
+    # The scale fits the page width here, so the box is as wide as the page.
+    width = page(client, "innerWidth")
+    expect(abs(main["box"]["width"] - width) <= 1.5,
+           "the top frame box %r, the page is %r wide" % (main["box"], width))
+    expect(box_near(frame["box"], (700, 60, 300, 200)),
+           "the frame box %r" % frame["box"])
+    point = (200, 500)
+    client.call("dispatchGesture", {"gesture": {
+        "type": "pointer", "touch": False, "pointer": {
+            "kind": "click", "button": "left",
+            "path": human_path((40, 40), point)}}})
+    seen = wait_until(lambda: len(page(client, "window.__presses")) == 3 and
+                      page(client, "window.__presses")[-1],
+                      "the page did not get the replayed click")
+    expect(abs(seen[0] - point[0]) <= 1.5 and abs(seen[1] - point[1]) <= 1.5,
+           "a replayed click at %r reached the page at %r" % (point, seen))
+    button = next(e for e in client.call("snapshot")["elements"]
+                  if e["ref"].startswith(frame["frameId"] + "n") and
+                  e["name"] == "Child button")
+    client.call("click", {"ref": button["ref"], "humanInput": False})
+    wait_until(lambda: page(client, "window.clicked", frame["frameId"]) == 2,
+               "a replayed click on the frame button did not reach it",
+               timeout=5)
 
 
 PAGE_CHECKS = [

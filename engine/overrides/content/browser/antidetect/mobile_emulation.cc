@@ -201,6 +201,8 @@ class MobileEmulationController
         ->SetForceDisableOverscrollContent(true);
   }
 
+  float desktop_scale() const { return last_scale_; }
+
   gfx::Rect WindowRect(const gfx::Rect& window) {
     if (!held_frame_) {
       return window;
@@ -463,6 +465,13 @@ gfx::Rect PageWindowRect(RenderWidgetHostImpl* widget, const gfx::Rect& window) 
   MobileEmulationController* controller =
       tab ? MobileEmulationController::FromWebContents(tab) : nullptr;
   return controller ? controller->WindowRect(rect) : rect;
+}
+
+float DesktopPageScale(WebContents* web_contents) {
+  MobileEmulationController* controller =
+      web_contents ? MobileEmulationController::FromWebContents(web_contents)
+                   : nullptr;
+  return controller ? controller->desktop_scale() : 1;
 }
 
 }  // namespace antidetect

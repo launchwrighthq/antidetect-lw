@@ -17,6 +17,7 @@
 
 namespace content {
 class RenderWidgetHostImpl;
+class WebContents;
 }  // namespace content
 
 namespace content::antidetect {
@@ -69,6 +70,11 @@ std::optional<bool> GetConfigPrefersReducedMotion();
 // desktop it keeps the size of the browser frame, until the person resizes the
 // window. Otherwise it is `window`.
 gfx::Rect PageWindowRect(RenderWidgetHostImpl* widget, const gfx::Rect& window);
+
+// The scale at which the desktop emulation draws the page of `web_contents`.
+// It is not 1 while the page area is capped or held. 1 for a phone config and
+// with no config.
+float DesktopPageScale(WebContents* web_contents);
 
 }  // namespace content::antidetect
 
